@@ -1,0 +1,55 @@
+unit = "dg"
+name_source = "ours"
+prefix = "DG"
+title = "display generator display-bus map of the InfiniteReality pipe"
+doc = "The display generator's bus address map and the display-bus registers no other unit describes. The host kernel reaches the bus through an address port and a data port in the host interface (hip: host_vc_address and host_vc_data); the firmware reaches it through a window in its own address space, one 32-bit word per bus address. Offsets in the dg_bus space are bus addresses. The XMAP, video-output, DAC, frame-manager and host-interface registers on this bus are in the xmap, voc, dac, dacidx, fm and hip units; this unit adds the block map, the display-id mode table and the XMAP clock select, and records the addresses of the alternate clock select and the attach probe word as constants. Option-board blocks above the base board's are known only as the addresses the firmware writes and are not described. Reset values are not given."
+from = "DG.h (devices/dg), the kernel video and attach code, and the display-generator firmware's bus accesses"
+
+[spaces.dg_bus]
+unit = "reg"
+doc = "display-bus addresses, one 32-bit word per address"
+
+[constants]
+ARM_WINDOW = { value = 6291456, grade = "established", doc = "The firmware-side window onto the display bus: bus address a is at this base plus 4 a. The firmware's bus read and write requests use it. Inferred to be the same space the kernel reaches through the address and data ports, because the cursor registers, the swap strobe and the video-DAC blocks are written by both with the same values." }
+XMAP_BASE = { value = 256, grade = "established", doc = "Start of the XMAP register window: XMAP register n is at this bus address plus n. The kernel writes the cursor values here and the firmware initialises the first block; see the xmap unit. The chips behind the window are inferred from function names." }
+VOC_BASE = { value = 512, grade = "established", doc = "Start of the video-output-chip register blocks: VOC id v is at this bus address plus VOC_STRIDE times v; see the voc unit. Ids 0 to 7 are the base board's channels and larger ids are inferred to be option-board VOCs." }
+VOC_STRIDE = { value = 256, grade = "established", doc = "Bus addresses per VOC block: every per-channel routine builds its address from the id shifted left by 10 in firmware bytes, which is 256 bus addresses. Each VOC is inferred to decode an 8-bit register number." }
+VDAC_BASE = { value = 2816, grade = "established", doc = "Video DAC register file: channel n is at this bus address plus VDAC_STRIDE times n; see the dac unit. One DAC per output channel is inferred; start-up initialises all of them." }
+VDAC_STRIDE = { value = 256, grade = "established", doc = "Bus addresses per video DAC block." }
+GDAC_BASE = { value = 4864, grade = "established", doc = "Gain DAC register file: the pair of channels n is at this bus address plus GDAC_STRIDE times n. One chip carrying the gains of two channels is inferred." }
+GDAC_STRIDE = { value = 256, grade = "established", doc = "Bus addresses per gain DAC pair block." }
+GDAC_EVEN_C0 = { value = 15, grade = "established", doc = "Register the gain write picks for colour index 0 of an even channel in a pair." }
+GDAC_EVEN_C1 = { value = 4, grade = "established", doc = "Register for colour index 1 of an even channel." }
+GDAC_EVEN_C2 = { value = 5, grade = "established", doc = "Register for colour index 2 of an even channel." }
+GDAC_ODD_C0 = { value = 23, grade = "established", doc = "Register for colour index 0 of an odd channel." }
+GDAC_ODD_C1 = { value = 2, grade = "established", doc = "Register for colour index 1 of an odd channel." }
+GDAC_ODD_C2 = { value = 3, grade = "established", doc = "Register for colour index 2 of an odd channel." }
+ENC_BASE = { value = 6144, grade = "established", doc = "Video encoder window: a control register file reached through an address and a data port, and a colour map with its own address and data ports (the dac unit lists the four ports). Inferred from the writers' use." }
+XMAP_CLOCK_ALT_ADDR = { value = 32768, grade = "established", doc = "Bus address of the XMAP clock select on boards whose board-type word is not zero: the same request word is written here instead of xmap_clock." }
+ATTACH_PROBE_ADDR = { value = 34816, grade = "established", doc = "Bus address of the board-set probe word the kernel reads once at attach; see the ATTACH_PROBE word. The firmware also uses this address as the data word of the I2C controller it hands to its monitor-name routine." }
+
+[registers.dispmode]
+offset = 0x0
+access = "w"
+width = 32
+grade = "established"
+space = "dg_bus"
+count = 128
+doc = "Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte to the address its first word names and then updates the frame manager's swap table when an id is named; the fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id."
+
+[registers.xmap_clock]
+offset = 0x1900
+access = "w"
+width = 32
+grade = "established"
+space = "dg_bus"
+doc = "XMAP clock select: the request word, 0 or 1, is written here when the board-type word is zero; any other value of the request prints an error. Inferred: the value picks one of two XMAP clock sources, and the board type decides which bus address holds the control."
+
+[words.ATTACH_PROBE]
+width = 32
+grade = "established"
+doc = "Board-set probe word, read once at attach. The kernel reads it and then the first video DAC block; if bit 10 of the DAC word is set it records board set 2 and inventory type 19, otherwise the low two bits of this word decide: 1 records board set 5 and type 22, 2 records board set 6 and type 23, other values leave both alone. Why the low bits read 1 or 2, and bits 31:2, are unknown: no shipped software depends on them beyond this test."
+
+[words.ATTACH_PROBE.fields]
+board_code = { bits = [1, 0], grade = "inferred", doc = "Selects the later board sets, which older driver headers predate (inferred)." }
+

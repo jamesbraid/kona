@@ -2,6 +2,8 @@
 
 What the 6.5.30m kernel driver does about video: the cursor, the buffer swap and the retrace wait. Register values and addresses are in [DG.h](DG.h). Facts are labelled **established** (read from the disassembly, function named), **inferred** (reasoning given) or **unknown**. First configuration only: one IP27 Onyx2, one InfiniteReality2 pipe; genlock, other pipe counts and the option boards are not read.
 
+The graded register map is in [registers.toml](registers.toml), with the generated page [registers.md](registers.md).
+
 Sources: `software/kernel/disasm/kona_video/kona_video.text.s` (all function names below), the Kona kernel driver assembly unit 1, the Kona kernel driver genlock assembly unit, and the 6.5.5 installed header the Kona stack header 6 for the ioctl structures.
 
 Notation: `P` is the driver's per-pipe state. Offsets are the ones the code uses.
