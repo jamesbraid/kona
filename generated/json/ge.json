@@ -1,0 +1,973 @@
+{
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 4",
+ "input_sha256": "c6032467166a6a4df8140345d3dcd59958667bb87a9995bcc887ddf2b9927429",
+ "schema": "defs-flat/1",
+ "source": "devices/ge/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "execution_control",
+   "offset": 0,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "execution_control.inval",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "execution_control.uclat",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "execution_control.bpstall",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "execution_control.bpset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "execution_control.sstep",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "execution_control.go",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "breakpoint_address",
+   "offset": 4,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "breakpoint_address.address",
+   "hi": 17,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ramscan_control",
+   "offset": 8,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ramscan_control.scan_path",
+   "hi": 18,
+   "lo": 17,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ramscan_control.step",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "write_sync_fifo",
+   "offset": 12,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "write_sync_fifo.wm",
+   "hi": 5,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "write_sync_fifo.disable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "diag_sel",
+   "offset": 16,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "diag_sel.output",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "enable_mask",
+   "offset": 20,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "enable_mask.enabmsk_b",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "enable_mask.enabmsk_a",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "cm_ofifo_tag",
+   "offset": 24,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "cm_ofifo_tag.pulse_en",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "cm_ofifo_tag.ctrim_dly",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "cm_ofifo_tag.ctrim_wd",
+   "hi": 12,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "cm_ofifo_tag.wtrim_dly",
+   "hi": 9,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "cm_ofifo_tag.wtrim_wd",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "cm_ofifo_tag.cfg",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ucode_error",
+   "offset": 28,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.aalu_wr",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.cmd_uc_tag",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.pcc_cnfl",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.msk_ovfl",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.rd_spreg",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.wr_spreg",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.inval_adr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.eram_switch",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.eram_wr",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.eram_rd",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.eram_hist",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.eram_lut",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.elut_adr",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.rd_ofifo",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.fpu_opr",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.cmd_tag",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.crd_cnfl",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.fpu_op",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.wsc_cnfl",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ucode_error.ecdata_cnfl",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo0_a_status",
+   "offset": 32,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo0_a_status.rd_ptr",
+   "hi": 13,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo0_a_status.wr_ptr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo0_b_status",
+   "offset": 36,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo0_b_status.rd_ptr",
+   "hi": 13,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo0_b_status.wr_ptr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo1_a_status",
+   "offset": 40,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo1_a_status.rd_ptr",
+   "hi": 13,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo1_a_status.wr_ptr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo1_b_status",
+   "offset": 44,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo1_b_status.rd_ptr",
+   "hi": 13,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo1_b_status.wr_ptr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo2_a_status",
+   "offset": 48,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo2_a_status.rd_ptr",
+   "hi": 13,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo2_a_status.wr_ptr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo2_b_status",
+   "offset": 52,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo2_b_status.rd_ptr",
+   "hi": 13,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo2_b_status.wr_ptr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ofifo_control",
+   "offset": 56,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo_control.board_config",
+   "hi": 11,
+   "lo": 10,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ge",
+   "kind": "field",
+   "name": "ofifo_control.bypass",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "wram_wrptr",
+   "offset": 0,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "wram_fifo_hi",
+   "offset": 1,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "wram_fifo_lo",
+   "offset": 2,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "vertex_countt",
+   "offset": 3,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "chip_id",
+   "offset": 4,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "ust_access",
+   "offset": 5,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "chip_rev",
+   "offset": 6,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "diag_pin",
+   "offset": 7,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "comp_format",
+   "offset": 8,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "fpu_mode",
+   "offset": 9,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "lut_mode",
+   "offset": 10,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "flag_glob_lo",
+   "offset": 11,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "cull",
+   "offset": 12,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "clip_homo",
+   "offset": 13,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "clip_user",
+   "offset": 14,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "flag_glob_hi",
+   "offset": 15,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "cull_accum",
+   "offset": 28,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "core_id",
+   "offset": 64,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "fpu_cond_a",
+   "offset": 65,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "flag_thrd_a",
+   "offset": 66,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "flag_thrd_b",
+   "offset": 67,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "sort_thrd_a",
+   "offset": 68,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "sort_thrd_b",
+   "offset": 69,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "register",
+   "name": "fpu_cond_b",
+   "offset": 76,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "ge_special",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "constant",
+   "name": "DIAG_BASE",
+   "value": 262144,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ge",
+   "kind": "constant",
+   "name": "OFIFO_ENTRIES",
+   "value": 128,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ge",
+   "kind": "constant",
+   "name": "SPECIAL_WINDOW_BASE",
+   "value": 4294836224,
+   "count": 1,
+   "grade": "inferred"
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+unit = "ge"
+name_source = "ours"
+prefix = "GE"
+title = "GE11 geometry-engine diagnostic and special registers of the InfiniteReality pipe"
+doc = "Two register sets of the geometry engine (GE11): the control and status registers the pipe-monitor diagnostic dumps (offsets are bytes from the block base, GE_DIAG_BASE), and the numbered special registers that engine microcode reaches (the ge_special space, offset = special register number). Which bus the diagnostic registers are on, and how the host reaches them, is unknown; the firmware stores them through the engine's own register path, and the diagnostic reaches them through a register-write call. Names, numbers and masks are from the diagnostic's tables; roles are marked inferred where only the names or the writers' use show them. Reset values are not given: no shipped software or published source depends on them."
+from = "GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode"
+
+[spaces.ge_special]
+unit = "reg"
+doc = "special register numbers of one geometry-engine core"
+
+[constants]
+DIAG_BASE = { value = 262144, grade = "established", doc = "Address of the first diagnostic register in the address space the diagnostic and the firmware use; the registers below are offsets from it." }
+SPECIAL_WINDOW_BASE = { value = 4294836224, grade = "inferred", doc = "Engine-side address of special register 0 as the microcode forms it: special n is at this base plus 4 n, reached through address registers the start-up code loads. Inferred from the production microcode and its listing." }
+OFIFO_ENTRIES = { value = 128, grade = "inferred", doc = "Entries per output FIFO half, inferred from the seven-bit pointers in the status registers." }
+
+[registers.execution_control]
+offset = 0x0
+access = "rw"
+width = 32
+grade = "established"
+doc = "Execution control. The firmware's engine start-up writes 1 after loading microcode; the diagnostic writes 0 before a reload and 1 after, so go starts and stops the microcode. The other bits are named in the diagnostic's table but no program sets them, so the engine's response to them is unknown: no shipped software or published source depends on it. The diagnostic reads the register twice as the first words of its register dump."
+
+[registers.execution_control.fields]
+go = { bits = [0, 0], grade = "established" }
+sstep = { bits = [1, 1], grade = "established" }
+bpset = { bits = [2, 2], grade = "established" }
+bpstall = { bits = [3, 3], grade = "established" }
+uclat = { bits = [4, 4], grade = "established", doc = "Both writers store 1 here, so it is clear in every value written; what it selects is unknown." }
+inval = { bits = [5, 5], grade = "established" }
+
+[[registers.execution_control.tests]]
+value = 0x1
+expect = { go = 1, sstep = 0, bpset = 0, bpstall = 0, uclat = 0, inval = 0 }
+kind = "example"
+
+[registers.breakpoint_address]
+offset = 0x4
+access = "rw"
+width = 32
+grade = "established"
+doc = "Breakpoint address. The diagnostic reads it for the register dump and as the first word of every RAM-scan transfer; no program writes it, so no shipped tool sets a breakpoint. Inferred from the BPSET and BPSTALL bits: the microcode address at which the engine stalls, 18 bits wide like the engine's microcode address port."
+
+[registers.breakpoint_address.fields]
+address = { bits = [17, 0], grade = "inferred" }
+
+[registers.ramscan_control]
+offset = 0x8
+access = "rw"
+width = 32
+grade = "established"
+doc = "RAM scan control, 'trashed' by a scan in the diagnostic's name. The diagnostic writes 0x60000 before it dumps an engine and 0 afterwards, and pulses 0x60001 then 0x60000 between scan blocks. Inferred: bits 18:17 put the engine's internal RAMs on the scan path and bit 0 advances the scan one step. The firmware never writes it."
+
+[registers.ramscan_control.fields]
+step = { bits = [0, 0], grade = "inferred" }
+scan_path = { bits = [18, 17], grade = "inferred" }
+
+[registers.write_sync_fifo]
+offset = 0xc
+access = "rw"
+width = 32
+grade = "established"
+doc = "Write/sync FIFO control. The diagnostic writes 13 (disable set, water mark 6) just before reading the diagnostic registers of a stopped engine and reads it back later. Inferred: disable turns the write-sync FIFO off so a drain or scan is not held up by it, and wm is the FIFO's water mark. The firmware leaves it at its reset value."
+
+[registers.write_sync_fifo.fields]
+disable = { bits = [0, 0], grade = "established" }
+wm = { bits = [5, 1], grade = "established" }
+
+[[registers.write_sync_fifo.tests]]
+value = 0xd
+expect = { disable = 1, wm = 6 }
+kind = "example"
+
+[registers.diag_sel]
+offset = 0x10
+access = "rw"
+width = 32
+grade = "established"
+doc = "Diagnostic select. The firmware's engine start-up and the diagnostic's microcode load both set its output bit just before setting go; output is its only named field. Inferred: the register picks the internal signals the engine drives on its diagnostic pins and bit 8 turns that output on. Bit 5 is unknown: no program sets it."
+
+[registers.diag_sel.fields]
+output = { bits = [8, 8], grade = "established" }
+
+[registers.enable_mask]
+offset = 0x14
+access = "rw"
+width = 32
+grade = "established"
+doc = "Enable mask, two three-bit fields. The diagnostic only reads it and nothing writes it, so the engines run with the reset mask. Which units the bits enable is unknown: no shipped software or published source depends on it."
+
+[registers.enable_mask.fields]
+enabmsk_a = { bits = [2, 0], grade = "established" }
+enabmsk_b = { bits = [6, 4], grade = "established" }
+
+[registers.cm_ofifo_tag]
+offset = 0x18
+access = "rw"
+width = 32
+grade = "established"
+doc = "Command-memory and output-FIFO tag control. The firmware writes 0x4930 for a Gray-decoded board id of 8 or more and 0x9b60 below that, and the diagnostic clears it and then writes the same two values. Decoded, the trims are (3, 2, 2, 2) for 0x4930 and (6, 6, 6, 4) for 0x9b60, so newer boards get shorter strobes. Inferred: the trims set the width and delay of the write and clock strobes of the tag RAM."
+
+[registers.cm_ofifo_tag.fields]
+cfg = { bits = [0, 0], grade = "established" }
+wtrim_wd = { bits = [6, 4], grade = "established" }
+wtrim_dly = { bits = [9, 7], grade = "established" }
+ctrim_wd = { bits = [12, 10], grade = "established" }
+ctrim_dly = { bits = [15, 13], grade = "established" }
+pulse_en = { bits = [16, 16], grade = "established" }
+
+[[registers.cm_ofifo_tag.tests]]
+value = 0x4930
+expect = { cfg = 0, wtrim_wd = 3, wtrim_dly = 2, ctrim_wd = 2, ctrim_dly = 2, pulse_en = 0 }
+kind = "example"
+
+[[registers.cm_ofifo_tag.tests]]
+value = 0x9b60
+expect = { cfg = 0, wtrim_wd = 6, wtrim_dly = 6, ctrim_wd = 6, ctrim_dly = 4, pulse_en = 0 }
+kind = "example"
+
+[registers.ucode_error]
+offset = 0x1c
+access = "r"
+width = 32
+grade = "established"
+doc = "Microcode error flags, twenty one-bit flags each named for a microcode fault. The diagnostic reads it in its register dump and no program writes it. Inferred: the engine latches a bit when its program commits that fault, which is why a dump of a hung engine includes it."
+
+[registers.ucode_error.fields]
+ecdata_cnfl = { bits = [0, 0], grade = "established" }
+wsc_cnfl = { bits = [1, 1], grade = "established" }
+fpu_op = { bits = [2, 2], grade = "established" }
+crd_cnfl = { bits = [3, 3], grade = "established" }
+cmd_tag = { bits = [4, 4], grade = "established" }
+fpu_opr = { bits = [5, 5], grade = "established" }
+rd_ofifo = { bits = [6, 6], grade = "established" }
+elut_adr = { bits = [7, 7], grade = "established" }
+eram_lut = { bits = [8, 8], grade = "established" }
+eram_hist = { bits = [9, 9], grade = "established" }
+eram_rd = { bits = [10, 10], grade = "established" }
+eram_wr = { bits = [11, 11], grade = "established" }
+eram_switch = { bits = [12, 12], grade = "established" }
+inval_adr = { bits = [13, 13], grade = "established" }
+wr_spreg = { bits = [14, 14], grade = "established" }
+rd_spreg = { bits = [15, 15], grade = "established" }
+msk_ovfl = { bits = [16, 16], grade = "established" }
+pcc_cnfl = { bits = [17, 17], grade = "established" }
+cmd_uc_tag = { bits = [18, 18], grade = "established" }
+aalu_wr = { bits = [19, 19], grade = "established" }
+
+[registers.ofifo0_a_status]
+offset = 0x20
+access = "r"
+width = 32
+grade = "established"
+doc = "Status of the first output FIFO, half A: a seven-bit write pointer and a seven-bit read pointer. The diagnostic reads it in its register dump of sixteen reads and copies the 64-byte result on without splitting the fields, so no shipped code decodes the pointers. Inferred: seven-bit pointers mean 128 entries, and the difference is how many words wait to leave the engine on that path."
+
+[registers.ofifo0_a_status.fields]
+wr_ptr = { bits = [6, 0], grade = "established" }
+rd_ptr = { bits = [13, 7], grade = "established" }
+
+[registers.ofifo0_b_status]
+offset = 0x24
+access = "r"
+width = 32
+grade = "established"
+doc = "Status of the first output FIFO, half B: a seven-bit write pointer and a seven-bit read pointer. The diagnostic reads it in its register dump of sixteen reads and copies the 64-byte result on without splitting the fields, so no shipped code decodes the pointers. Inferred: seven-bit pointers mean 128 entries, and the difference is how many words wait to leave the engine on that path."
+
+[registers.ofifo0_b_status.fields]
+wr_ptr = { bits = [6, 0], grade = "established" }
+rd_ptr = { bits = [13, 7], grade = "established" }
+
+[registers.ofifo1_a_status]
+offset = 0x28
+access = "r"
+width = 32
+grade = "established"
+doc = "Status of the second output FIFO, half A: a seven-bit write pointer and a seven-bit read pointer. The diagnostic reads it in its register dump of sixteen reads and copies the 64-byte result on without splitting the fields, so no shipped code decodes the pointers. Inferred: seven-bit pointers mean 128 entries, and the difference is how many words wait to leave the engine on that path."
+
+[registers.ofifo1_a_status.fields]
+wr_ptr = { bits = [6, 0], grade = "established" }
+rd_ptr = { bits = [13, 7], grade = "established" }
+
+[registers.ofifo1_b_status]
+offset = 0x2c
+access = "r"
+width = 32
+grade = "established"
+doc = "Status of the second output FIFO, half B: a seven-bit write pointer and a seven-bit read pointer. The diagnostic reads it in its register dump of sixteen reads and copies the 64-byte result on without splitting the fields, so no shipped code decodes the pointers. Inferred: seven-bit pointers mean 128 entries, and the difference is how many words wait to leave the engine on that path."
+
+[registers.ofifo1_b_status.fields]
+wr_ptr = { bits = [6, 0], grade = "established" }
+rd_ptr = { bits = [13, 7], grade = "established" }
+
+[registers.ofifo2_a_status]
+offset = 0x30
+access = "r"
+width = 32
+grade = "established"
+doc = "Status of the third output FIFO, half A: a seven-bit write pointer and a seven-bit read pointer. The diagnostic reads it in its register dump of sixteen reads and copies the 64-byte result on without splitting the fields, so no shipped code decodes the pointers. Inferred: seven-bit pointers mean 128 entries, and the difference is how many words wait to leave the engine on that path."
+
+[registers.ofifo2_a_status.fields]
+wr_ptr = { bits = [6, 0], grade = "established" }
+rd_ptr = { bits = [13, 7], grade = "established" }
+
+[registers.ofifo2_b_status]
+offset = 0x34
+access = "r"
+width = 32
+grade = "established"
+doc = "Status of the third output FIFO, half B: a seven-bit write pointer and a seven-bit read pointer. The diagnostic reads it in its register dump of sixteen reads and copies the 64-byte result on without splitting the fields, so no shipped code decodes the pointers. Inferred: seven-bit pointers mean 128 entries, and the difference is how many words wait to leave the engine on that path."
+
+[registers.ofifo2_b_status.fields]
+wr_ptr = { bits = [6, 0], grade = "established" }
+rd_ptr = { bits = [13, 7], grade = "established" }
+
+[registers.ofifo_control]
+offset = 0x38
+access = "rw"
+width = 32
+grade = "established"
+doc = "Output FIFO control, 'trashed' by a RAM scan in the diagnostic's name. The firmware writes 0xce0 when a configuration flag allows it and 0x8e0 otherwise; the diagnostic writes the same pair on microcode load, and writes 0x801 or 0xc01 to all eight engines to enable bypass. Inferred: bits 11:10 follow the board configuration and bit 0 alone puts the output FIFOs in bypass for a diagnostic. Bits 9:1 are unknown: both normal values carry the same bits 7:5, and a read of the FIFO control logic would settle the rest."
+
+[registers.ofifo_control.fields]
+bypass = { bits = [0, 0], grade = "inferred" }
+board_config = { bits = [11, 10], grade = "inferred" }
+
+[[registers.ofifo_control.tests]]
+value = 0xce0
+expect = { bypass = 0, board_config = 3 }
+kind = "example"
+
+[[registers.ofifo_control.tests]]
+value = 0x801
+expect = { bypass = 1, board_config = 2 }
+kind = "example"
+
+[registers.wram_wrptr]
+offset = 0x0
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Working-RAM write pointer. The production microcode writes 0x380 to it at start-up and so does the diagnostic microcode; no other engine word touches it. Inferred: the boot value of the pointer where command words land. Context save carries the FIFO bounds but not this word, which fits a pointer the input hardware advances itself. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.wram_fifo_hi]
+offset = 0x1
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "One bound of the input FIFO in working RAM: written 0x43 at start-up and whenever the FIFO is rebuilt, reloaded and saved with the context. Inferred. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.wram_fifo_lo]
+offset = 0x2
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "The other bound of the input FIFO, written 0x435 by every routine that writes wram_fifo_hi, always with it. Inferred. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.vertex_countt]
+offset = 0x3
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Named vertex count in the diagnostic's table (the double T is its spelling). No engine word addresses it and no shipped software depends on it. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.chip_id]
+offset = 0x4
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Chip identity. No engine instruction reaches it. The diagnostic's version routine reads a RAM word, not this register. No shipped software or published source depends on its value. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.ust_access]
+offset = 0x5
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Named UST access in the diagnostic's table; the engine programs never select it, so no handler stamps anything with the engine's time. No shipped software depends on it. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.chip_rev]
+offset = 0x6
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Chip revision. Neither engine program touches it; no shipped software or published source depends on it. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.diag_pin]
+offset = 0x7
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Diagnostic pin register, unreached by engine code; the firmware picks the diagnostic output through diag_sel instead. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.comp_format]
+offset = 0x8
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Pixel-path format word: pixel set-up handlers copy their first command operand into it, and the context save and restore carry it. Inferred: a format word the host picks per transfer. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.fpu_mode]
+offset = 0x9
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Mode word set by the pixel set-up handlers from their second operand and by the dispatcher, saved with the context. Inferred: per-command state set together with comp_format and lut_mode, not a rounding mode fixed at boot. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.lut_mode]
+offset = 0xa
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Lookup-table mode on the pixel path. Its resting value is 0x14, written at start-up and at the end of an RGB stream; the colour-table and histogram modules change it. Inferred: the mode of the lookup-table step. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.flag_glob_lo]
+offset = 0xb
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Shared mode flags, initialised beside flag_glob_hi and the per-thread flag words, loaded and read back by the dispatcher, read by lighting and feedback modules and restored from the context. Inferred: a word of mode bits set by state commands and tested by per-vertex code. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.cull]
+offset = 0xc
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Face-cull state of the current primitive: every primitive entry handler writes it as the primitive starts, the triangle modules read it and the cull loop rewrites it. Inferred. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.clip_homo]
+offset = 0xd
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "View-volume clip codes of the primitive in progress, written by the primitive entry handlers and read by the frustum clipping code. Inferred. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.clip_user]
+offset = 0xe
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "User clip-plane codes, kept beside clip_homo and tested before user-plane clipping. Inferred. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.flag_glob_hi]
+offset = 0xf
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Second word of shared mode flags, paired with flag_glob_lo in every initialiser; clipping rewrites it in place and feedback, evaluator and context-save code read it. Inferred. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.cull_accum]
+offset = 0x1c
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Result of the cull loop's per-pass flag-setting XOR, stored on every pass; no engine word reads it by number. Inferred: it gathers the loop's result for a reader outside the instruction stream. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.core_id]
+offset = 0x40
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Number of the core within the engine, the first private register; printed by the diagnostic from a saved core record (inferred role). Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.fpu_cond_a]
+offset = 0x41
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Floating-point condition bits of thread A that branches test. Inferred from the name; established as one of the private words the diagnostic lists from a core's saved state. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.flag_thrd_a]
+offset = 0x42
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Per-thread flag word of thread A, beside the shared flag words (inferred from the name); shown among the private registers in a dump of a stopped core. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.flag_thrd_b]
+offset = 0x43
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Thread B's flag word, inferred to hold that thread's condition results. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.sort_thrd_a]
+offset = 0x44
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Primitive-sorting state of thread A (inferred from the name), such as the vertex order a triangle setup keeps. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.sort_thrd_b]
+offset = 0x45
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Thread B's sorting state, by its name (inferred). Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
+[registers.fpu_cond_b]
+offset = 0x4c
+access = "rw"
+width = 32
+grade = "established"
+space = "ge_special"
+doc = "Thread-B partner of fpu_cond_a, inferred from the name; the highest private register number in the diagnostic's table. Number and name are from the diagnostic's special-register table. Numbers 0x40 and up are inferred to be per-core copies and lower numbers shared by the cores of one engine."
+
