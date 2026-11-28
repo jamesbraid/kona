@@ -233,6 +233,24 @@ The steps, in order (display-command numbers from [dg_dispatch.tsv](../../softwa
 
 **Established** (absence): `SyncSource` (+660), `SyncMethod` (+708) and `HalfLineInterp` (+336) are read but no step above sends them, and no other load of +660 or +708 exists in `kona.so` (the loads at +336 elsewhere are screen function-table calls). **Unknown: no shipped software or published source depends on it:** what the hardware would do with those three fields. Routes tried: every load of those offsets in `kona.so`, `ircombine`'s channel form (no control stores them), the Combiner user guide, `setmon`.
 
+## The firmware's own stream for one pipe
+
+**Established** (`pEmergencyBackupFormat`, `arm1.u` 0x040402c8, file offset 0x40330, read word by word against the request table in [dg_dispatch.tsv](../../software/ucode/dg_dispatch.tsv); the stream parses exactly: 50 commands, 0x3fe words, every checksum equal to the command number plus its arguments). `dgAutoInit` runs it when the stored combination is missing or fails, and `dgLoadCombo` runs any stored combination the same way, so a stored combination is a recorded list of display requests. The 50 commands, in order, for the two-channel board the firmware assumes (channel 0 the monitor, channel 1 the encoder, channel 0x1e an option slot):
+
+| Step | Commands (number, arguments) |
+|---|---|
+| quiesce | DisableChannel (24) then ChannelBlanking (31, on) for channels 0, 1 and 0x1e |
+| clocks, encoder | XMapClockSelect (62: 1), MasterClockSelect (43: 1), LoadEncoder (46: 0) |
+| frame buffer | SetupFrameBuffer (8: width 0x500, height 0x400, depth word -1), FastlistChunksize (59: 1) |
+| gamma | ChannelGammaMapState (75) twice, once with channel word -1 and once with channel 0, each with the word 0x3fd9999a three times |
+| channel 0 | CursorPriority (30), LoadFormat (22, 383 words, name `1280x1024_60.vfo`), Vampire (79: source channel 0, output 1280 x 1024, field layout 0, filter sizes 5 and 3), Resize (20: the 1280 x 1024 input rectangle), PlacementRes (67), SyncSelects (35) four times for ports 0 to 3, OutputGain (33: 0x73), OutputPedestal (37: 1), HPhase (11: 0), ChannelBlanking (31: off) |
+| channel 1 | the same set with the format name `640x486_30i.vfo`, a Vampire from channel 0 with a 640 x 486 output and field layout 1, and blanking left on |
+| encoder, ratios, genlock | SCHPhase (49), VPhase (13), BoardResetRatio (72), ChannelResetRatios (64) for channels 0 and 1, LoadGenlockParams (25, 16 words), EncoderTestPattern (51: 0) |
+| enable | EnableChannel (23) six times: [1, 1, 0], [1, 0, 0], [0, 1, 0], [0x1e, 0, 0], [0, 0, 1], [0x1e, 0, 0] |
+| input and genlock | InputSync (9: 3), GenlockSwitching (68: 0) |
+
+The loader of [Loading a combination channel](#loading-a-combination-channel) sends two requests this stream never does, DataFormat (88) and BufferParams (86), and the stream sends several the loader never does (the clock selects, the encoder load, the gamma maps, the reset ratios, genlock). **Inferred:** a channel therefore runs without DataFormat and BufferParams; the per-channel core is LoadFormat, Vampire, Resize, PlacementRes and EnableChannel, bracketed by DisableChannel with blanking on before and blanking off after, with the frame-buffer request 8 first when the managed area or depth class changes (the X server's loader additionally refuses a managed area larger than the running session, [framebuffer-depth-and-visuals.md](../../platforms/ir/framebuffer-depth-and-visuals.md)). **Unknown:** which of the sync, gain, pedestal and phase requests a monitor needs (the stream's values are the defaults the firmware itself chose, but the handlers were not read for a precondition), whether a request sent out of this order is refused, and whether a lone LoadFormat without Vampire and Resize shows a picture. What would settle it: the six request handlers (`DoDGRqstLoadFormat`, `Vampire`, `Resize`, `PlacementRes`, `EnableChannel`, `DisableChannel`) read for the state each tests before acting.
+
 ## Option-board channel slots and what the software refuses
 
 First configuration only: the facts below are read from IRIX 6.5.30m binaries and the shipped `ircombine(1)` page. They say what the software expects of a pipe with an option board; they are not measurements of hardware.
