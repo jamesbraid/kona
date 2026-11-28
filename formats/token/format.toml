@@ -4,7 +4,7 @@ name_source = "ours"
 prefix = "KONA_TOKEN"
 title = "host command tokens of the InfiniteReality2 pipe (all but queries)"
 from = "back-end definitions table, formats/token/command-table.md sections 2 and 3"
-doc = "Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 kpm diagnostic slots numbered 0x200 to 0x20f."
+doc = "Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 slots numbered 0x200 to 0x20f. kpm prints those as `**** 0x0`, so their names (KONA_HP_KPM_SPARE_0 to E and KONA_HP_KPM_PIXELS_STARTGEID) come from the geometry-engine header, not from kpm."
 
 [constants]
 1D_TEXTURE_IMAGE_LOAD = { value = 0xf, grade = "established", doc = "header name KONA_HP_TEXIMAGE1D" }

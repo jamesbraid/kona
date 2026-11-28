@@ -235,7 +235,7 @@ The steps, in order (display-command numbers from [dg_dispatch.tsv](../../softwa
 
 ## The firmware's own stream for one pipe
 
-**Established** (`pEmergencyBackupFormat`, `arm1.u` 0x040402c8, file offset 0x40330, read word by word against the request table in [dg_dispatch.tsv](../../software/ucode/dg_dispatch.tsv); the stream parses exactly: 50 commands, 0x3fe words, every checksum equal to the command number plus its arguments). `dgAutoInit` runs it when the stored combination is missing or fails, and `dgLoadCombo` runs any stored combination the same way, so a stored combination is a recorded list of display requests. The 50 commands, in order, for the two-channel board the firmware assumes (channel 0 the monitor, channel 1 the encoder, channel 0x1e an option slot):
+**Established** (`pEmergencyBackupFormat`, `arm1.u` file offset 0x40330, read word by word against the request table in [dg_dispatch.tsv](../../software/ucode/dg_dispatch.tsv); the stream parses exactly: 50 commands, 0x3fe words, every checksum equal to the command number plus its arguments: DisableChannel (24) with argument 0 gives 0x18, and ChannelBlanking (31) with arguments 0 and 1 gives 0x20). `dgAutoInit` runs it when the stored combination is missing or fails, and `dgLoadCombo` runs any stored combination the same way, so a stored combination is a recorded list of display requests. The 50 commands, in order, for the two-channel board the firmware assumes (channel 0 the monitor, channel 1 the encoder, channel 0x1e an option slot):
 
 | Step | Commands (number, arguments) |
 |---|---|

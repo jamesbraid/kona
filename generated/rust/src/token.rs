@@ -1,7 +1,7 @@
 // @generated from formats/token/format.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 4
-// input sha256 a5a32e528f6290f4fdad4c3c68d8c9d33749ba75768b6290d8847eb5d05d9de0
+// input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376
 // host command tokens of the InfiniteReality2 pipe (all but queries)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

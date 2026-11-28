@@ -4631,7 +4631,7 @@ enum kona_hp_token {
      * screen width, screen height, pixel-depth code 0-3 (a code outside that
      * range makes the handler print a bad-depth message). Established: the
      * token map runs `arm_x_init` at arm1.u 0x0c03d2c8, and the X modules
-     * send it once from `kon_InitHW` (kona.so 0x53ebf0: store at FIFO + 0x2500;
+     * send it once from `kon_InitHW` (kona.so 0x53ebf0: width at FIFO + 0x2500, height and depth at FIFO + 0;
      * konal.so, konad.so, konas.so: immediate 296) with the screen width,
      * height and the pipe's depth word. Not in libGLcore or kernel
      * commands.tsv. */

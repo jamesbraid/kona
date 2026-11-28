@@ -1,11 +1,11 @@
 <!-- generated from formats/token/format.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 4 -->
-<!-- input sha256 a5a32e528f6290f4fdad4c3c68d8c9d33749ba75768b6290d8847eb5d05d9de0 -->
+<!-- input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376 -->
 
 # host command tokens of the InfiniteReality2 pipe (all but queries)
 
-Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 kpm diagnostic slots numbered 0x200 to 0x20f.
+Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 slots numbered 0x200 to 0x20f. kpm prints those as `**** 0x0`, so their names (KONA_HP_KPM_SPARE_0 to E and KONA_HP_KPM_PIXELS_STARTGEID) come from the geometry-engine header, not from kpm.
 
 Unit `token`, macro prefix `KONA_TOKEN`.
 
