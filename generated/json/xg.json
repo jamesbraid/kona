@@ -1,0 +1,1029 @@
+{
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 4",
+ "input_sha256": "c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc",
+ "schema": "defs-flat/1",
+ "source": "devices/xg/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "widget_id",
+   "offset": 4,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "widget_id.revision",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "widget_id.part",
+   "hi": 27,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "widget_id.manufacturer",
+   "hi": 11,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "xt_stat",
+   "offset": 12,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.rec_cnt",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.tx_cnt",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.llp_maxretry",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.llp_seqnum_retry",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.llp_chkbit_retry",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.llp_size",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_stat.pending",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "xt_ctrl",
+   "offset": 36,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.force_perr_guava_out",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.force_perr_guava_in",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.xtalk_classic_mode",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.dma_dest_id",
+   "hi": 25,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.guava_ena_par",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.clr_llp_stats",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.mapram_bad_par",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.mapram_ena_par",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.interrupt_ena",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.f_bad_pkt",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.llp_xbar_crd",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.clr_rllp_cnt",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.clr_tllp_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.sys_end",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.max_trans",
+   "hi": 8,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_ctrl.widget_id",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "req_timeout",
+   "offset": 44,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "intdest_upper",
+   "offset": 52,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "intdest_upper.target_id",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "intdest_upper.address_hi",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "intdest_lower",
+   "offset": 60,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "xt_intrvec",
+   "offset": 92,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_intrvec.xg_intr_vec",
+   "hi": 25,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_intrvec.barrier_vec1",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_intrvec.intr_vec1",
+   "hi": 16,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_intrvec.barrier_vec0",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_intrvec.intr_vec0",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "config",
+   "offset": 100,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "config.mapram_type",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "config.mapram_size",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "config.subsystem",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "err_stat",
+   "offset": 108,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_write_full_input",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_write_too_few",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.idma_response_bad_tnum",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.idma_response_size",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.odma_fifo_overflow",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.cmd_fifo_overflow",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.gfx_dword_credit_udf",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.gfx_dword_credit_ovf",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.gfx_cacheline_credit_udf",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.gfx_cacheline_credit_ovf",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_rsp_credit_udf",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_rsp_credit_ovf",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_req_credit_udf",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_req_credit_ovf",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_bus_parity",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_bus_data_parity",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_bus_cmd_parity",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.mapram_invalid",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.mapram_parity",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.gfifo_overflow",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_request",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_response",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_read_req_timeout",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_bad_command",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.xtalk_address",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_bad_interrupt",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_bad_command",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_valid_when_idle",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_pio_cmd_ovf",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_pio_data_ovf",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "err_stat.guava_overlap",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "hi_lo_water",
+   "offset": 116,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "hi_lo_water.cmd_hiwater",
+   "hi": 27,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "hi_lo_water.cmd_lowater",
+   "hi": 21,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "hi_lo_water.odma_hiwater",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "hi_lo_water.odma_lowater",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "gfx_det",
+   "offset": 124,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "gfx_det.res_tnum",
+   "hi": 5,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "gfx_det.detach",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "gfx_avcc",
+   "offset": 132,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "gfx_avcc.cache_blocks",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "gfx_avdwc",
+   "offset": 140,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "gfx_avdwc.dw_credits",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "map_addr",
+   "offset": 148,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "map_addr.addr",
+   "hi": 17,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "nic",
+   "offset": 156,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "nic.pulse",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "nic.sample",
+   "hi": 9,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "nic.done",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "nic.rd_data",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "register",
+   "name": "xt_llp_log",
+   "offset": 164,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_llp_log.chkbit_err_cnt",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "xt_llp_log.seqnum_err_cnt",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "word",
+   "name": "MAP_RAM_ENTRY",
+   "width": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "MAP_RAM_ENTRY.odd_parity",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "MAP_RAM_ENTRY.pagesize",
+   "hi": 30,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "enum_value",
+   "name": "MAP_RAM_ENTRY.pagesize.kb4",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "enum_value",
+   "name": "MAP_RAM_ENTRY.pagesize.kb16",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "enum_value",
+   "name": "MAP_RAM_ENTRY.pagesize.kb64",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "enum_value",
+   "name": "MAP_RAM_ENTRY.pagesize.mb1",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "MAP_RAM_ENTRY.invalid",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "field",
+   "name": "MAP_RAM_ENTRY.ppn",
+   "hi": 27,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "CLIENT_REGS",
+   "value": 8388608,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "CTRL_RESET_VALUE",
+   "value": 2359808,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "FC_CLIENT_REGS",
+   "value": 12582912,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "FC_GFX",
+   "value": 12648448,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "GFX_DET_TNUM",
+   "value": 17,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "MAP_RAM_BASE",
+   "value": 1048576,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "MAP_RAM_END",
+   "value": 2097152,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "MAP_RAM_INVALID_INIT",
+   "value": 268435456,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "ODMA_WATERMARKS_VALUE",
+   "value": 16192,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "WIDGET_MFR",
+   "value": 682,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xg",
+   "kind": "constant",
+   "name": "WIDGET_PART",
+   "value": 49410,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}

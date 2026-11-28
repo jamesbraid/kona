@@ -2,6 +2,8 @@
 
 What the 6.5.30m kernel driver does to the pipe's Xtalk-side registers when it attaches and resets a pipe. Source: `software/kernel/disasm/kona_edtinit_hip2/kona_edtinit_hip2.text.s`, functions `kona_attach` and `kona_reset_adaptor`. Facts are labelled **established** (read from the disassembly), **inferred** (with the reasoning) or **unknown**. The first configuration read is one IP27 Onyx2 with one InfiniteReality2 pipe.
 
+The graded register map is in [registers.toml](registers.toml), with the generated page [registers.md](registers.md).
+
 Notation: `P` is the driver's pipe state (offset 2376 holds the base of a 16 MB window the driver maps onto the pipe, mapped with `xtalk_piomap_alloc` for 0x1000000 bytes in `kona_attach`). Every register access below is a 32-bit `gfx_pio_read_32` / `gfx_pio_write_32` at `window + offset`. Offsets below 0x800000 are called the XG window here and offsets from 0x800000 the host-interface window (`HIP.h`). **Inferred** from the split in the kpm register tables and from the driver using only these two ranges; offsets 0x04-0x3c are the generic Xtalk widget registers (WIDGET_ID 0x04, WIDGET_CONTROL 0x24, REQ_TIMEOUT 0x2c, INTDEST_UPPER_ADDR 0x34, INTDEST_LOWER_ADDR 0x3c in Linux's `arch/mips/include/asm/xtalk/xwidget.h`), **inferred** because the driver's writes fit those layouts field for field (below). The chip-specific registers from 0x5c have no public name and are named by offset. **Established:** `kona_init` registers the driver for Xtalk part 0xc102, manufacturer 0x2aa, the numbers the same Linux header lists for "InfiniteReality3 / Kona GFX".
 
 ## Attach, `kona_attach`

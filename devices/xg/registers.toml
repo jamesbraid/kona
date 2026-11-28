@@ -1,0 +1,292 @@
+unit = "xg"
+name_source = "ours"
+prefix = "XG"
+title = "XG crosstalk widget registers of the InfiniteReality pipe"
+doc = "Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). hip also names the config and error-status words at their offsets as widget_config and widget_err_status; they are described here with their full field lists. Reset values are not given: no shipped software or published source depends on them."
+from = "XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table"
+
+[constants]
+WIDGET_PART = { value = 49410, grade = "established", doc = "Crosstalk part number the driver registers for; the same value Linux lists for the KONA widget." }
+WIDGET_MFR = { value = 682, grade = "established", doc = "Crosstalk manufacturer number the driver registers for." }
+MAP_RAM_BASE = { value = 1048576, grade = "established", doc = "Start of the page map RAM, one 32-bit entry per 16 KB page, entry n at the base plus 4 n. The window layout comes from the diagnostic's window-base records." }
+MAP_RAM_END = { value = 2097152, grade = "established", doc = "End of the page map RAM window (the base plus 0x40000 entries); the fitted size is set by the config register's map RAM size code." }
+CLIENT_REGS = { value = 8388608, grade = "established", doc = "Host-interface registers, reached without flow control." }
+FC_CLIENT_REGS = { value = 12582912, grade = "established", doc = "The same host-interface registers reached through flow control. That FC means flow control is inferred from the kernel's flow-control kick going here." }
+FC_GFX = { value = 12648448, grade = "established", doc = "Graphics FIFO reached through flow control; the user FIFO page is mapped from here." }
+MAP_RAM_INVALID_INIT = { value = 268435456, grade = "established", doc = "Value or-ed with the entry number that the driver writes to every map RAM entry at start-up and reads back, declaring the pipe dead on a mismatch." }
+CTRL_RESET_VALUE = { value = 2359808, grade = "established", doc = "Base of the control word the adaptor reset writes: map RAM parity and Guava-bus parity enabled, big-endian system, with the interrupt target, crossbar credit count (4, or 3 for an early crossbar revision) and widget number or-ed in. INTERRUPT_ENA is set by a later write." }
+ODMA_WATERMARKS_VALUE = { value = 16192, grade = "established", doc = "Output-DMA water marks the reset writes into hi_lo_water: low mark 0x40, high mark 0x3f. The command marks keep whatever the chip held." }
+GFX_DET_TNUM = { value = 17, grade = "established", doc = "Credit transaction number the flow layer uses when a sender attaches to the graphics FIFO; the attach value is that number shifted left by one." }
+
+[registers.widget_id]
+offset = 0x4
+access = "r"
+width = 32
+grade = "established"
+doc = "Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux)."
+
+[registers.widget_id.fields]
+revision = { bits = [31, 28], grade = "established", doc = "Widget revision, kept by the attach code." }
+part = { bits = [27, 12], grade = "established", doc = "Part number; 0xc102 for this widget." }
+manufacturer = { bits = [11, 1], grade = "established", doc = "Manufacturer number; 0x2aa." }
+
+[[registers.widget_id.tests]]
+value = 0xc102554
+expect = { revision = 0, part = 49410, manufacturer = 682 }
+kind = "example"
+
+[registers.xt_stat]
+offset = 0xc
+access = "r"
+width = 32
+grade = "established"
+doc = "Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. The roles follow the names."
+
+[registers.xt_stat.fields]
+pending = { bits = [4, 0], grade = "established" }
+llp_size = { bits = [5, 5], grade = "established" }
+llp_chkbit_retry = { bits = [6, 6], grade = "established" }
+llp_seqnum_retry = { bits = [7, 7], grade = "established" }
+llp_maxretry = { bits = [8, 8], grade = "established" }
+tx_cnt = { bits = [23, 16], grade = "established" }
+rec_cnt = { bits = [31, 24], grade = "established" }
+
+[registers.xt_ctrl]
+offset = 0x24
+access = "rw"
+width = 32
+grade = "established"
+doc = "Widget control register. The adaptor reset writes the base value with the interrupt target, crossbar credits and widget number, reads it back to push the write out, and later sets the interrupt enable. So the driver turns on map RAM parity and Guava-bus parity and keeps the bad-packet, strobe, classic-mode and forced-parity test bits off. The low fields match the generic widget control layout."
+
+[registers.xt_ctrl.fields]
+widget_id = { bits = [3, 0], grade = "established" }
+max_trans = { bits = [8, 4], grade = "established" }
+sys_end = { bits = [9, 9], grade = "established" }
+clr_tllp_cnt = { bits = [10, 10], grade = "established" }
+clr_rllp_cnt = { bits = [11, 11], grade = "established" }
+llp_xbar_crd = { bits = [15, 12], grade = "established", doc = "Crossbar credit count the driver writes: 4, or 3 for an early crossbar revision." }
+f_bad_pkt = { bits = [16, 16], grade = "established" }
+interrupt_ena = { bits = [17, 17], grade = "established", doc = "Set last by the driver." }
+mapram_ena_par = { bits = [18, 18], grade = "established" }
+mapram_bad_par = { bits = [19, 19], grade = "established" }
+clr_llp_stats = { bits = [20, 20], grade = "established" }
+guava_ena_par = { bits = [21, 21], grade = "established" }
+dma_dest_id = { bits = [25, 22], grade = "established", doc = "The interrupt target number." }
+xtalk_classic_mode = { bits = [26, 26], grade = "established" }
+force_perr_guava_in = { bits = [27, 27], grade = "established" }
+force_perr_guava_out = { bits = [28, 28], grade = "established" }
+
+[[registers.xt_ctrl.tests]]
+value = 0x1644203
+expect = { widget_id = 3, sys_end = 1, llp_xbar_crd = 4, mapram_ena_par = 1, guava_ena_par = 1, dma_dest_id = 5, interrupt_ena = 0 }
+kind = "example"
+
+[registers.req_timeout]
+offset = 0x2c
+access = "rw"
+width = 32
+grade = "inferred"
+doc = "Generic widget request-timeout register. The adaptor reset writes 0 here between two reads of the error status and nothing else touches it; the name and the reading (0 stops an old pending-request timer from raising a new error while the reset clears the status) come from the generic widget layout."
+
+[registers.intdest_upper]
+offset = 0x34
+access = "rw"
+width = 32
+grade = "inferred"
+doc = "Upper half of the interrupt destination, named from the generic widget layout. The adaptor reset writes the interrupt target's crossbar id in bits 19:16 and bits 47:32 of the address the interrupt service returned in bits 15:0; the XG then sends its interrupt packets to that node."
+
+[registers.intdest_upper.fields]
+target_id = { bits = [19, 16], grade = "established" }
+address_hi = { bits = [15, 0], grade = "established" }
+
+[registers.intdest_lower]
+offset = 0x3c
+access = "rw"
+width = 32
+grade = "inferred"
+doc = "Lower half of the interrupt destination, named from the generic widget layout: address bits 31:0, written once by the adaptor reset from the same interrupt-service result, before the upper half. Together they give the hub address each interrupt packet from the pipe is written to."
+
+[registers.xt_intrvec]
+offset = 0x5c
+access = "rw"
+width = 32
+grade = "established"
+doc = "The three interrupt vectors. The adaptor reset writes the second vector's barrier bit with three vector numbers: the XG's own error interrupt, the geometry-engine interrupt and the host-interface interrupt each reach the hub with their own vector. That the barrier bit orders the interrupt behind the DMA writes before it is inferred."
+
+[registers.xt_intrvec.fields]
+intr_vec0 = { bits = [7, 0], grade = "established", doc = "Host-interface vector, no barrier." }
+barrier_vec0 = { bits = [8, 8], grade = "established" }
+intr_vec1 = { bits = [16, 9], grade = "established", doc = "Geometry-engine vector, written with its barrier bit set (inferred from the handler order)." }
+barrier_vec1 = { bits = [17, 17], grade = "established" }
+xg_intr_vec = { bits = [25, 18], grade = "established", doc = "The XG's own error interrupt vector." }
+
+[[registers.xt_intrvec.tests]]
+value = 0x464433
+expect = { xg_intr_vec = 17, intr_vec1 = 34, intr_vec0 = 51, barrier_vec1 = 1, barrier_vec0 = 0 }
+kind = "example"
+
+[registers.config]
+offset = 0x64
+access = "r"
+width = 32
+grade = "established"
+doc = "Widget configuration. The attach code reads it twice and takes the map RAM size code; the entry count is that code shifted left by 15, with 0 meaning 8. The subsystem and map RAM type fields are named in the diagnostic's table but no shipped code reads them."
+
+[registers.config.fields]
+subsystem = { bits = [2, 0], grade = "established" }
+mapram_size = { bits = [5, 3], grade = "established", doc = "Fitted page-map RAM size code." }
+mapram_type = { bits = [7, 6], grade = "established" }
+
+[registers.err_stat]
+offset = 0x6c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Error status, one bit per error. The error handler reads it and logs one message per set bit, bits 0 to 30 in order; which bit prints which message is established. The adaptor reset reads it, writes 0 to req_timeout, reads it again and writes the value back; that the bits are write-one-to-clear is inferred from that sequence. Guava is the driver's word for the other side of a bus the XG talks to; which chip it names is unknown."
+
+[registers.err_stat.fields]
+guava_overlap = { bits = [0, 0], grade = "established" }
+guava_pio_data_ovf = { bits = [1, 1], grade = "established" }
+guava_pio_cmd_ovf = { bits = [2, 2], grade = "established" }
+guava_valid_when_idle = { bits = [3, 3], grade = "established" }
+guava_bad_command = { bits = [4, 4], grade = "established" }
+guava_bad_interrupt = { bits = [5, 5], grade = "established" }
+xtalk_address = { bits = [6, 6], grade = "established" }
+xtalk_bad_command = { bits = [7, 7], grade = "established" }
+xtalk_read_req_timeout = { bits = [8, 8], grade = "established" }
+xtalk_response = { bits = [9, 9], grade = "established" }
+xtalk_request = { bits = [10, 10], grade = "established" }
+gfifo_overflow = { bits = [11, 11], grade = "established" }
+mapram_parity = { bits = [12, 12], grade = "established" }
+mapram_invalid = { bits = [13, 13], grade = "established" }
+guava_bus_cmd_parity = { bits = [14, 14], grade = "established" }
+guava_bus_data_parity = { bits = [15, 15], grade = "established" }
+guava_bus_parity = { bits = [16, 16], grade = "established" }
+xtalk_req_credit_ovf = { bits = [17, 17], grade = "established" }
+xtalk_req_credit_udf = { bits = [18, 18], grade = "established" }
+xtalk_rsp_credit_ovf = { bits = [19, 19], grade = "established" }
+xtalk_rsp_credit_udf = { bits = [20, 20], grade = "established" }
+gfx_cacheline_credit_ovf = { bits = [21, 21], grade = "established" }
+gfx_cacheline_credit_udf = { bits = [22, 22], grade = "established" }
+gfx_dword_credit_ovf = { bits = [23, 23], grade = "established" }
+gfx_dword_credit_udf = { bits = [24, 24], grade = "established" }
+cmd_fifo_overflow = { bits = [25, 25], grade = "established" }
+odma_fifo_overflow = { bits = [26, 26], grade = "established" }
+idma_response_size = { bits = [27, 27], grade = "established" }
+idma_response_bad_tnum = { bits = [28, 28], grade = "established" }
+guava_write_too_few = { bits = [29, 29], grade = "established" }
+xtalk_write_full_input = { bits = [30, 30], grade = "established" }
+
+[registers.hi_lo_water]
+offset = 0x74
+access = "rw"
+width = 32
+grade = "established"
+doc = "FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them)."
+
+[registers.hi_lo_water.fields]
+odma_lowater = { bits = [7, 0], grade = "established" }
+odma_hiwater = { bits = [15, 8], grade = "established" }
+cmd_lowater = { bits = [21, 16], grade = "established" }
+cmd_hiwater = { bits = [27, 22], grade = "established" }
+
+[[registers.hi_lo_water.tests]]
+value = 0x3f40
+expect = { odma_lowater = 64, odma_hiwater = 63, cmd_lowater = 0, cmd_hiwater = 0 }
+kind = "example"
+
+[registers.gfx_det]
+offset = 0x7c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Flow-control attach register. A sender attaches by writing its transaction number shifted left by one (17 gives 0x22) and detaches by writing 1, reading it back at once; every packet sender brackets its writes this way. Inferred: res_tnum is the crossbar transaction number on which the pipe returns flow-control credits to the hub, and detach stops the credit return before another process may own the pipe. The node PROM writes 0x23 here once at install."
+
+[registers.gfx_det.fields]
+detach = { bits = [0, 0], grade = "established" }
+res_tnum = { bits = [5, 1], grade = "established" }
+
+[[registers.gfx_det.tests]]
+value = 0x22
+expect = { detach = 0, res_tnum = 17 }
+kind = "example"
+
+[[registers.gfx_det.tests]]
+value = 0x23
+expect = { detach = 1, res_tnum = 17 }
+kind = "example"
+
+[registers.gfx_avcc]
+offset = 0x84
+access = "r"
+width = 32
+grade = "established"
+doc = "Available cache-line credits, read by the diagnostic through the user I/O window; named in its table. Inferred from the name: how many cache-line credits the pipe has left to return."
+
+[registers.gfx_avcc.fields]
+cache_blocks = { bits = [11, 0], grade = "established" }
+
+[registers.gfx_avdwc]
+offset = 0x8c
+access = "r"
+width = 32
+grade = "established"
+doc = "Available doubleword credits, read by the diagnostic like gfx_avcc."
+
+[registers.gfx_avdwc.fields]
+dw_credits = { bits = [11, 0], grade = "established" }
+
+[registers.map_addr]
+offset = 0x94
+access = "rw"
+width = 32
+grade = "established"
+doc = "Map RAM address register, read by the diagnostic. Inferred from the name: the 18-bit entry number a map RAM access selects."
+
+[registers.map_addr.fields]
+addr = { bits = [17, 0], grade = "established" }
+
+[registers.nic]
+offset = 0x9c
+access = "rw"
+width = 32
+grade = "established"
+doc = "One-wire serial-number port, named in the diagnostic's table. The node PROM drives the same bit layout at a neighbouring address with 32-bit accesses; whether that is this register is unknown."
+
+[registers.nic.fields]
+rd_data = { bits = [0, 0], grade = "established" }
+done = { bits = [1, 1], grade = "established" }
+sample = { bits = [9, 2], grade = "established" }
+pulse = { bits = [19, 10], grade = "established" }
+
+[registers.xt_llp_log]
+offset = 0xa4
+access = "r"
+width = 32
+grade = "established"
+doc = "Link-level error counters, named in the diagnostic's table; the driver never reads it."
+
+[registers.xt_llp_log.fields]
+seqnum_err_cnt = { bits = [9, 0], grade = "established" }
+chkbit_err_cnt = { bits = [19, 10], grade = "established" }
+
+[enums.mapram_pagesize]
+doc = "Page-size codes the 6.5-base driver maps shifts 12, 14, 16 and 20 to, as that driver's expectation and not chip behaviour. The later driver writes only code 1, the 16 KB page."
+values = { kb4 = { value = 0, grade = "established" }, kb16 = { value = 1, grade = "established" }, kb64 = { value = 2, grade = "established" }, mb1 = { value = 3, grade = "established" } }
+
+[words.MAP_RAM_ENTRY]
+width = 32
+grade = "established"
+doc = "One page map RAM entry. The driver writes the page-size code and the 4 KB frame number when it maps a page, and the invalid bit with the entry number when it initialises the table, so DMA addresses the pipe issues are translated through this table. The parity bit is the chip's (map RAM parity is enabled in xt_ctrl)."
+
+[words.MAP_RAM_ENTRY.fields]
+ppn = { bits = [27, 0], grade = "established", doc = "Frame number, in 4 KB units." }
+invalid = { bits = [28, 28], grade = "established" }
+pagesize = { bits = [30, 29], grade = "established", enum = "mapram_pagesize" }
+odd_parity = { bits = [31, 31], grade = "established" }
+
+[[words.MAP_RAM_ENTRY.tests]]
+value = 0x20001234
+expect = { ppn = 4660, invalid = 0, pagesize = 1, odd_parity = 0 }
+kind = "example"
+

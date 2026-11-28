@@ -1,0 +1,203 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 4 -->
+<!-- input sha256 c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc -->
+<genxml unit="xg" prefix="XG" title="XG crosstalk widget registers of the InfiniteReality pipe">
+  <doc>Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). hip also names the config and error-status words at their offsets as widget_config and widget_err_status; they are described here with their full field lists. Reset values are not given: no shipped software or published source depends on them.</doc>
+  <enum name="mapram_pagesize">
+    <value name="kb4" value="0" grade="established"/>
+    <value name="kb16" value="1" grade="established"/>
+    <value name="kb64" value="2" grade="established"/>
+    <value name="mb1" value="3" grade="established"/>
+  </enum>
+  <struct name="WIDGET_ID" size="4" grade="established" register="yes" offset="0x4" access="r" reset="unknown">
+    <doc>Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux).</doc>
+    <field name="revision" start="28" size="4" type="uint" grade="established"/>
+    <field name="part" start="12" size="16" type="uint" grade="established"/>
+    <field name="manufacturer" start="1" size="11" type="uint" grade="established"/>
+    <test value="0xc102554" kind="example">
+      <expect field="revision" value="0"/>
+      <expect field="part" value="49410"/>
+      <expect field="manufacturer" value="682"/>
+    </test>
+  </struct>
+  <struct name="XT_STAT" size="4" grade="established" register="yes" offset="0xc" access="r" reset="unknown">
+    <doc>Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. The roles follow the names.</doc>
+    <field name="rec_cnt" start="24" size="8" type="uint" grade="established"/>
+    <field name="tx_cnt" start="16" size="8" type="uint" grade="established"/>
+    <field name="llp_maxretry" start="8" size="1" type="uint" grade="established"/>
+    <field name="llp_seqnum_retry" start="7" size="1" type="uint" grade="established"/>
+    <field name="llp_chkbit_retry" start="6" size="1" type="uint" grade="established"/>
+    <field name="llp_size" start="5" size="1" type="uint" grade="established"/>
+    <field name="pending" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="XT_CTRL" size="4" grade="established" register="yes" offset="0x24" access="rw" reset="unknown">
+    <doc>Widget control register. The adaptor reset writes the base value with the interrupt target, crossbar credits and widget number, reads it back to push the write out, and later sets the interrupt enable. So the driver turns on map RAM parity and Guava-bus parity and keeps the bad-packet, strobe, classic-mode and forced-parity test bits off. The low fields match the generic widget control layout.</doc>
+    <field name="force_perr_guava_out" start="28" size="1" type="uint" grade="established"/>
+    <field name="force_perr_guava_in" start="27" size="1" type="uint" grade="established"/>
+    <field name="xtalk_classic_mode" start="26" size="1" type="uint" grade="established"/>
+    <field name="dma_dest_id" start="22" size="4" type="uint" grade="established"/>
+    <field name="guava_ena_par" start="21" size="1" type="uint" grade="established"/>
+    <field name="clr_llp_stats" start="20" size="1" type="uint" grade="established"/>
+    <field name="mapram_bad_par" start="19" size="1" type="uint" grade="established"/>
+    <field name="mapram_ena_par" start="18" size="1" type="uint" grade="established"/>
+    <field name="interrupt_ena" start="17" size="1" type="uint" grade="established"/>
+    <field name="f_bad_pkt" start="16" size="1" type="uint" grade="established"/>
+    <field name="llp_xbar_crd" start="12" size="4" type="uint" grade="established"/>
+    <field name="clr_rllp_cnt" start="11" size="1" type="uint" grade="established"/>
+    <field name="clr_tllp_cnt" start="10" size="1" type="uint" grade="established"/>
+    <field name="sys_end" start="9" size="1" type="uint" grade="established"/>
+    <field name="max_trans" start="4" size="5" type="uint" grade="established"/>
+    <field name="widget_id" start="0" size="4" type="uint" grade="established"/>
+    <test value="0x1644203" kind="example">
+      <expect field="widget_id" value="3"/>
+      <expect field="sys_end" value="1"/>
+      <expect field="llp_xbar_crd" value="4"/>
+      <expect field="mapram_ena_par" value="1"/>
+      <expect field="guava_ena_par" value="1"/>
+      <expect field="dma_dest_id" value="5"/>
+      <expect field="interrupt_ena" value="0"/>
+    </test>
+  </struct>
+  <struct name="REQ_TIMEOUT" size="4" grade="inferred" register="yes" offset="0x2c" access="rw" reset="unknown">
+    <doc>Generic widget request-timeout register. The adaptor reset writes 0 here between two reads of the error status and nothing else touches it; the name and the reading (0 stops an old pending-request timer from raising a new error while the reset clears the status) come from the generic widget layout.</doc>
+  </struct>
+  <struct name="INTDEST_UPPER" size="4" grade="inferred" register="yes" offset="0x34" access="rw" reset="unknown">
+    <doc>Upper half of the interrupt destination, named from the generic widget layout. The adaptor reset writes the interrupt target's crossbar id in bits 19:16 and bits 47:32 of the address the interrupt service returned in bits 15:0; the XG then sends its interrupt packets to that node.</doc>
+    <field name="target_id" start="16" size="4" type="uint" grade="established"/>
+    <field name="address_hi" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="INTDEST_LOWER" size="4" grade="inferred" register="yes" offset="0x3c" access="rw" reset="unknown">
+    <doc>Lower half of the interrupt destination, named from the generic widget layout: address bits 31:0, written once by the adaptor reset from the same interrupt-service result, before the upper half. Together they give the hub address each interrupt packet from the pipe is written to.</doc>
+  </struct>
+  <struct name="XT_INTRVEC" size="4" grade="established" register="yes" offset="0x5c" access="rw" reset="unknown">
+    <doc>The three interrupt vectors. The adaptor reset writes the second vector's barrier bit with three vector numbers: the XG's own error interrupt, the geometry-engine interrupt and the host-interface interrupt each reach the hub with their own vector. That the barrier bit orders the interrupt behind the DMA writes before it is inferred.</doc>
+    <field name="xg_intr_vec" start="18" size="8" type="uint" grade="established"/>
+    <field name="barrier_vec1" start="17" size="1" type="uint" grade="established"/>
+    <field name="intr_vec1" start="9" size="8" type="uint" grade="established"/>
+    <field name="barrier_vec0" start="8" size="1" type="uint" grade="established"/>
+    <field name="intr_vec0" start="0" size="8" type="uint" grade="established"/>
+    <test value="0x464433" kind="example">
+      <expect field="xg_intr_vec" value="17"/>
+      <expect field="intr_vec1" value="34"/>
+      <expect field="intr_vec0" value="51"/>
+      <expect field="barrier_vec1" value="1"/>
+      <expect field="barrier_vec0" value="0"/>
+    </test>
+  </struct>
+  <struct name="CONFIG" size="4" grade="established" register="yes" offset="0x64" access="r" reset="unknown">
+    <doc>Widget configuration. The attach code reads it twice and takes the map RAM size code; the entry count is that code shifted left by 15, with 0 meaning 8. The subsystem and map RAM type fields are named in the diagnostic's table but no shipped code reads them.</doc>
+    <field name="mapram_type" start="6" size="2" type="uint" grade="established"/>
+    <field name="mapram_size" start="3" size="3" type="uint" grade="established"/>
+    <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERR_STAT" size="4" grade="established" register="yes" offset="0x6c" access="rw" reset="unknown">
+    <doc>Error status, one bit per error. The error handler reads it and logs one message per set bit, bits 0 to 30 in order; which bit prints which message is established. The adaptor reset reads it, writes 0 to req_timeout, reads it again and writes the value back; that the bits are write-one-to-clear is inferred from that sequence. Guava is the driver's word for the other side of a bus the XG talks to; which chip it names is unknown.</doc>
+    <field name="xtalk_write_full_input" start="30" size="1" type="uint" grade="established"/>
+    <field name="guava_write_too_few" start="29" size="1" type="uint" grade="established"/>
+    <field name="idma_response_bad_tnum" start="28" size="1" type="uint" grade="established"/>
+    <field name="idma_response_size" start="27" size="1" type="uint" grade="established"/>
+    <field name="odma_fifo_overflow" start="26" size="1" type="uint" grade="established"/>
+    <field name="cmd_fifo_overflow" start="25" size="1" type="uint" grade="established"/>
+    <field name="gfx_dword_credit_udf" start="24" size="1" type="uint" grade="established"/>
+    <field name="gfx_dword_credit_ovf" start="23" size="1" type="uint" grade="established"/>
+    <field name="gfx_cacheline_credit_udf" start="22" size="1" type="uint" grade="established"/>
+    <field name="gfx_cacheline_credit_ovf" start="21" size="1" type="uint" grade="established"/>
+    <field name="xtalk_rsp_credit_udf" start="20" size="1" type="uint" grade="established"/>
+    <field name="xtalk_rsp_credit_ovf" start="19" size="1" type="uint" grade="established"/>
+    <field name="xtalk_req_credit_udf" start="18" size="1" type="uint" grade="established"/>
+    <field name="xtalk_req_credit_ovf" start="17" size="1" type="uint" grade="established"/>
+    <field name="guava_bus_parity" start="16" size="1" type="uint" grade="established"/>
+    <field name="guava_bus_data_parity" start="15" size="1" type="uint" grade="established"/>
+    <field name="guava_bus_cmd_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="mapram_invalid" start="13" size="1" type="uint" grade="established"/>
+    <field name="mapram_parity" start="12" size="1" type="uint" grade="established"/>
+    <field name="gfifo_overflow" start="11" size="1" type="uint" grade="established"/>
+    <field name="xtalk_request" start="10" size="1" type="uint" grade="established"/>
+    <field name="xtalk_response" start="9" size="1" type="uint" grade="established"/>
+    <field name="xtalk_read_req_timeout" start="8" size="1" type="uint" grade="established"/>
+    <field name="xtalk_bad_command" start="7" size="1" type="uint" grade="established"/>
+    <field name="xtalk_address" start="6" size="1" type="uint" grade="established"/>
+    <field name="guava_bad_interrupt" start="5" size="1" type="uint" grade="established"/>
+    <field name="guava_bad_command" start="4" size="1" type="uint" grade="established"/>
+    <field name="guava_valid_when_idle" start="3" size="1" type="uint" grade="established"/>
+    <field name="guava_pio_cmd_ovf" start="2" size="1" type="uint" grade="established"/>
+    <field name="guava_pio_data_ovf" start="1" size="1" type="uint" grade="established"/>
+    <field name="guava_overlap" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="HI_LO_WATER" size="4" grade="established" register="yes" offset="0x74" access="rw" reset="unknown">
+    <doc>FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them).</doc>
+    <field name="cmd_hiwater" start="22" size="6" type="uint" grade="established"/>
+    <field name="cmd_lowater" start="16" size="6" type="uint" grade="established"/>
+    <field name="odma_hiwater" start="8" size="8" type="uint" grade="established"/>
+    <field name="odma_lowater" start="0" size="8" type="uint" grade="established"/>
+    <test value="0x3f40" kind="example">
+      <expect field="odma_lowater" value="64"/>
+      <expect field="odma_hiwater" value="63"/>
+      <expect field="cmd_lowater" value="0"/>
+      <expect field="cmd_hiwater" value="0"/>
+    </test>
+  </struct>
+  <struct name="GFX_DET" size="4" grade="established" register="yes" offset="0x7c" access="rw" reset="unknown">
+    <doc>Flow-control attach register. A sender attaches by writing its transaction number shifted left by one (17 gives 0x22) and detaches by writing 1, reading it back at once; every packet sender brackets its writes this way. Inferred: res_tnum is the crossbar transaction number on which the pipe returns flow-control credits to the hub, and detach stops the credit return before another process may own the pipe. The node PROM writes 0x23 here once at install.</doc>
+    <field name="res_tnum" start="1" size="5" type="uint" grade="established"/>
+    <field name="detach" start="0" size="1" type="uint" grade="established"/>
+    <test value="0x22" kind="example">
+      <expect field="detach" value="0"/>
+      <expect field="res_tnum" value="17"/>
+    </test>
+    <test value="0x23" kind="example">
+      <expect field="detach" value="1"/>
+      <expect field="res_tnum" value="17"/>
+    </test>
+  </struct>
+  <struct name="GFX_AVCC" size="4" grade="established" register="yes" offset="0x84" access="r" reset="unknown">
+    <doc>Available cache-line credits, read by the diagnostic through the user I/O window; named in its table. Inferred from the name: how many cache-line credits the pipe has left to return.</doc>
+    <field name="cache_blocks" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="GFX_AVDWC" size="4" grade="established" register="yes" offset="0x8c" access="r" reset="unknown">
+    <doc>Available doubleword credits, read by the diagnostic like gfx_avcc.</doc>
+    <field name="dw_credits" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAP_ADDR" size="4" grade="established" register="yes" offset="0x94" access="rw" reset="unknown">
+    <doc>Map RAM address register, read by the diagnostic. Inferred from the name: the 18-bit entry number a map RAM access selects.</doc>
+    <field name="addr" start="0" size="18" type="uint" grade="established"/>
+  </struct>
+  <struct name="NIC" size="4" grade="established" register="yes" offset="0x9c" access="rw" reset="unknown">
+    <doc>One-wire serial-number port, named in the diagnostic's table. The node PROM drives the same bit layout at a neighbouring address with 32-bit accesses; whether that is this register is unknown.</doc>
+    <field name="pulse" start="10" size="10" type="uint" grade="established"/>
+    <field name="sample" start="2" size="8" type="uint" grade="established"/>
+    <field name="done" start="1" size="1" type="uint" grade="established"/>
+    <field name="rd_data" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="XT_LLP_LOG" size="4" grade="established" register="yes" offset="0xa4" access="r" reset="unknown">
+    <doc>Link-level error counters, named in the diagnostic's table; the driver never reads it.</doc>
+    <field name="chkbit_err_cnt" start="10" size="10" type="uint" grade="established"/>
+    <field name="seqnum_err_cnt" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAP_RAM_ENTRY" size="4" grade="established">
+    <doc>One page map RAM entry. The driver writes the page-size code and the 4 KB frame number when it maps a page, and the invalid bit with the entry number when it initialises the table, so DMA addresses the pipe issues are translated through this table. The parity bit is the chip's (map RAM parity is enabled in xt_ctrl).</doc>
+    <field name="odd_parity" start="31" size="1" type="uint" grade="established"/>
+    <field name="pagesize" start="29" size="2" type="mapram_pagesize" grade="established"/>
+    <field name="invalid" start="28" size="1" type="uint" grade="established"/>
+    <field name="ppn" start="0" size="28" type="uint" grade="established"/>
+    <test value="0x20001234" kind="example">
+      <expect field="ppn" value="4660"/>
+      <expect field="invalid" value="0"/>
+      <expect field="pagesize" value="1"/>
+      <expect field="odd_parity" value="0"/>
+    </test>
+  </struct>
+  <constant name="CLIENT_REGS" value="0x800000" grade="established"/>
+  <constant name="CTRL_RESET_VALUE" value="0x240200" grade="established"/>
+  <constant name="FC_CLIENT_REGS" value="0xc00000" grade="established"/>
+  <constant name="FC_GFX" value="0xc10000" grade="established"/>
+  <constant name="GFX_DET_TNUM" value="0x11" grade="established"/>
+  <constant name="MAP_RAM_BASE" value="0x100000" grade="established"/>
+  <constant name="MAP_RAM_END" value="0x200000" grade="established"/>
+  <constant name="MAP_RAM_INVALID_INIT" value="0x10000000" grade="established"/>
+  <constant name="ODMA_WATERMARKS_VALUE" value="0x3f40" grade="established"/>
+  <constant name="WIDGET_MFR" value="0x2aa" grade="established"/>
+  <constant name="WIDGET_PART" value="0xc102" grade="established"/>
+</genxml>
