@@ -1,9 +1,11 @@
 <!-- generated from formats/token/format.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 4 -->
-<!-- input sha256 7258358a7942bbf8a1024234073f68c73b9cf71d14601d77747d2c5962f4c59a -->
+<!-- input sha256 a5a32e528f6290f4fdad4c3c68d8c9d33749ba75768b6290d8847eb5d05d9de0 -->
 
 # host command tokens of the InfiniteReality2 pipe (all but queries)
+
+Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 kpm diagnostic slots numbered 0x200 to 0x20f.
 
 Unit `token`, macro prefix `KONA_TOKEN`.
 
@@ -13,489 +15,489 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `1D_TEXTURE_IMAGE_LOAD` | 0xf | established |  |  |
-| `2D_TEXTURE_IMAGE_LOAD` | 0x10 | established |  |  |
-| `3D_CONVOLUTION_FILTER` | 0xf1 | established |  |  |
-| `3D_SEPARABLE_FILTER` | 0xf6 | established |  |  |
-| `4D_TEXTURE_IMAGE` | 0x120 | established |  |  |
-| `4D_TEXTURE_SUB_IMAGE` | 0x121 | established |  |  |
-| `ACCUMULATION_BUFFER_OPERATION` | 0xc5 | inferred |  |  |
-| `ALLOCATE_1D_TEXTURE_NAMES` | 0x122 | established |  |  |
-| `ALLOCATE_2D_TEXTURE_NAMES` | 0x123 | established |  |  |
-| `ALLOCATE_3D_TEXTURE_NAMES` | 0x124 | established |  |  |
-| `ASK_WHETHER_CONVOLUTION_COPY_OVERLAPS` | 0x115 | inferred |  |  |
-| `ASK_WHETHER_COPY_SOURCE_OVERLAPS_DESTINATION` | 0x110 | inferred |  |  |
-| `BEGIN_PRIMITIVE` | 0x3 | established |  |  |
-| `BEGIN_PRIMITIVE_057` | 0x57 | established |  |  |
-| `BEGIN_PRIMITIVE_058` | 0x58 | established |  |  |
-| `BEGIN_PRIMITIVE_059` | 0x59 | established |  |  |
-| `BEGIN_PRIMITIVE_05A` | 0x5a | established |  |  |
-| `BEGIN_PRIMITIVE_05B` | 0x5b | established |  |  |
-| `BEGIN_PRIMITIVE_05C` | 0x5c | established |  |  |
-| `BEGIN_PRIMITIVE_05D` | 0x5d | established |  |  |
-| `BEGIN_PRIMITIVE_05E` | 0x5e | established |  |  |
-| `BEGIN_PRIMITIVE_05F` | 0x5f | established |  |  |
-| `BEGIN_PRIMITIVE_060` | 0x60 | established |  |  |
-| `BEGIN_PRIMITIVE_1D4` | 0x1d4 | inferred |  |  |
-| `BEGIN_VERTEX_ARRAY_LOOP` | 0x182 | inferred |  |  |
-| `BIND` | 0x1c4 | established |  |  |
-| `BIND_2D_CLIP_MAP_TEXTURE` | 0x1aa | established |  |  |
-| `BIND_2D_MIP_MAPPED_TEXTURE` | 0x179 | established |  |  |
-| `BIND_3D_MIP_MAPPED_TEXTURE` | 0x17b | established |  |  |
-| `BIND_3D_TEXTURE` | 0x17c | established |  |  |
-| `BIND_BICUBIC_TEXTURE` | 0x17a | established |  |  |
-| `BIND_DETAIL_TEXTURE` | 0x17d | established |  |  |
-| `BIND_LINEAR_TEXTURE` | 0x106 | established |  |  |
-| `BIND_TEXTURE` | 0x1d5 | established |  |  |
-| `BIND_TEXTURE_CACHE_ENTRY_NUMBER` | 0x178 | established |  |  |
-| `BIND_TEXTURE_NAME` | 0x127 | established |  |  |
-| `CHANGE_POST_TEXTURE_SCALE_BIAS` | 0x1d7 | established |  |  |
-| `CLEAR_SELECTED_BUFFERS` | 0x1a | inferred |  |  |
-| `CLEAR_SELECTION_NAME_STACK` | 0x10c | inferred |  |  |
-| `CONFIGURE_FRAME_BUFFER_LAYOUT` | 0x1 | inferred |  |  |
-| `CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT` | 0x4 | inferred |  |  |
-| `CONTEXT_ACTIVATE` | 0x1fa | inferred |  |  |
-| `CONTEXT_CLEAN_UP_EVENT_CODE` | 0x1f8 | inferred |  |  |
-| `CONTEXT_DEACTIVATE` | 0x1fc | inferred |  |  |
-| `CONTEXT_DESTROY` | 0x1f7 | inferred |  |  |
-| `CONTEXT_FIFO_SYNCHRONISE` | 0x1fb | inferred |  |  |
-| `CONTEXT_IMAGE_LOAD` | 0x1f9 | inferred |  |  |
-| `CONTEXT_INITIALISE` | 0x1fd | inferred |  |  |
-| `CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP` | 0x1c2 | inferred |  |  |
-| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D` | 0x9c | inferred |  |  |
-| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F` | 0x9e | inferred |  |  |
-| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2D` | 0xa0 | inferred |  |  |
-| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2F` | 0xa2 | inferred |  |  |
-| `CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT1` | 0xa4 | inferred |  |  |
-| `CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT2` | 0xa6 | inferred |  |  |
-| `CONTINUATION_ENTRY_FLOAT_MATERIAL_PARAMETER` | 0x98 | inferred |  |  |
-| `CONTINUATION_ENTRY_INTEGER_FOG_PARAMETER` | 0xb9 | established |  |  |
-| `CONTINUATION_ENTRY_INTEGER_MATERIAL_PARAMETER` | 0x9a | inferred |  |  |
-| `COPY_1D_CONVOLUTION_FILTER_FRAME_BUFFER` | 0xf2 | inferred |  |  |
-| `COPY_1D_TEXTURE_IMAGE_FRAME_BUFFER` | 0xfc | established |  |  |
-| `COPY_1D_TEXTURE_SUB_IMAGE_FRAME` | 0xfe | established |  |  |
-| `COPY_2D_CONVOLUTION_FILTER_FRAME_BUFFER` | 0xf3 | inferred |  |  |
-| `COPY_2D_TEXTURE_IMAGE_FRAME_BUFFER` | 0xfd | established |  |  |
-| `COPY_2D_TEXTURE_SUB_IMAGE_FRAME` | 0x101 | established |  |  |
-| `COPY_COLOUR_TABLE_FRAME_BUFFER` | 0xe9 | established |  |  |
-| `COPY_ENGINE_WORK_MEMORY_CONTROL_MEMORY` | 0xe0 | inferred |  |  |
-| `COPY_LIST_INPUT_DMA_THEN_LIST` | 0x1c8 | inferred |  |  |
-| `COPY_LIST_LIST_DMA` | 0x16c | inferred |  |  |
-| `COPY_PIXEL_RECTANGLE_WITHIN_FRAME_BUFFER` | 0x38 | inferred |  |  |
-| `COPY_USER_LIST_LIST_DMA` | 0x167 | inferred |  |  |
-| `DEFORMATION_CONTROL` | 0x1bf | inferred |  |  |
-| `DEFORMATION_MAP` | 0x1c0 | inferred |  |  |
-| `DEFORMATION_MAP_1C1` | 0x1c1 | inferred |  |  |
-| `DELETE_TEXTURE_NAMES` | 0x126 | established |  |  |
-| `DESCRIBE_DMA_PAGE_POOL` | 0x1ed | inferred |  |  |
-| `DIAGNOSTIC_SUB_COMMAND_DISPATCH` | 0x169 | inferred |  |  |
-| `DISABLE_CAPABILITY` | 0x25 | inferred |  |  |
-| `DISPLAY_BANK_SET_UP` | 0x1f4 | inferred |  |  |
-| `DISPLAY_GENERATOR_REQUEST_CARRIER` | 0x1a6 | inferred |  |  |
-| `DISTRIBUTOR_NO_OP_PADDING_WORD` | 0x172 | inferred |  |  |
-| `DRAW_ABSOLUTE_POINTS` | 0x14c | established |  |  |
-| `DRAW_ABSOLUTE_POINTS_14D` | 0x14d | established |  |  |
-| `DRAW_ABSOLUTE_POINTS_14E` | 0x14e | established |  |  |
-| `DRAW_BITMAP` | 0x6 | established |  |  |
-| `DRAW_BITMAP_DISPLAY_LIST` | 0x5 | inferred |  |  |
-| `DRAW_CONNECTED_POLYLINE` | 0x15b | inferred |  |  |
-| `DRAW_CONNECTED_POLYLINE_15C` | 0x15c | inferred |  |  |
-| `DRAW_CONNECTED_POLYLINE_15D` | 0x15d | inferred |  |  |
-| `DRAW_CONNECTED_POLYLINE_15E` | 0x15e | inferred |  |  |
-| `DRAW_LINE_SEGMENTS` | 0x159 | unknown |  |  |
-| `DRAW_LINE_SEGMENTS_15A` | 0x15a | inferred |  |  |
-| `DRAW_PIXEL_RECTANGLE_HOST_DATA` | 0x3a | established |  |  |
-| `DRAW_POINTS_BACKGROUND_COLOUR` | 0x15f | inferred |  |  |
-| `DRAW_POINTS_BACKGROUND_COLOUR_160` | 0x160 | inferred |  |  |
-| `DRAW_POINTS_BACKGROUND_COLOUR_161` | 0x161 | inferred |  |  |
-| `DRAW_RELATIVE_POINTS` | 0x14f | inferred |  |  |
-| `DRAW_RELATIVE_POINTS_150` | 0x150 | inferred |  |  |
-| `DRAW_RELATIVE_POINTS_151` | 0x151 | inferred |  |  |
-| `DRAW_TEXELS_INTO_TEXTURE_MEMORY` | 0x174 | established |  |  |
-| `DUMP_DISTRIBUTOR_VERIFICATION_STATE` | 0x1f0 | inferred |  |  |
-| `EEPROM_OPERATION` | 0x1ec | inferred |  |  |
-| `ENABLE_CAPABILITY` | 0x24 | inferred |  |  |
-| `END_OPEN_PRIMITIVE` | 0x71 | established |  |  |
-| `END_SIMULATION_REPORT` | 0xe5 | inferred |  |  |
-| `EVALUATE_1D_GRID_STRIP` | 0x26 | inferred |  |  |
-| `EVALUATE_2D_GRID_STRIP` | 0x27 | inferred |  |  |
-| `EVALUATOR_COORDINATE` | 0x9b | inferred |  |  |
-| `EVALUATOR_COORDINATE_09D` | 0x9d | inferred |  |  |
-| `EVALUATOR_COORDINATE_09F` | 0x9f | inferred |  |  |
-| `EVALUATOR_COORDINATE_0A1` | 0xa1 | inferred |  |  |
-| `EVALUATOR_GRID_POINT` | 0xa3 | inferred |  |  |
-| `EVALUATOR_GRID_POINT_0A5` | 0xa5 | inferred |  |  |
-| `EVALUATOR_MAP` | 0x43 | established |  |  |
-| `EVALUATOR_MAP_044` | 0x44 | established |  |  |
-| `EVALUATOR_MAP_045` | 0x45 | established |  |  |
-| `EXECUTE_LIST_INPUT_DMA` | 0x16e | inferred |  |  |
-| `EXECUTE_LIST_INPUT_DMA_171` | 0x171 | inferred |  |  |
-| `EXECUTE_LIST_LIST_DMA` | 0x16d | inferred |  |  |
-| `EXECUTE_LIST_LIST_DMA_170` | 0x170 | inferred |  |  |
-| `FILL_BOXES` | 0x154 | established |  |  |
-| `FILL_BOXES_155` | 0x155 | established |  |  |
-| `FILL_RECTANGLES` | 0x152 | established |  |  |
-| `FILL_RECTANGLES_153` | 0x153 | established |  |  |
-| `FILL_SPANS` | 0x156 | established |  |  |
-| `FILL_SPANS_157` | 0x157 | established |  |  |
-| `FILL_SPANS_158` | 0x158 | established |  |  |
-| `FINISH` | 0xc6 | inferred |  |  |
-| `FINISH_SELECT_FEEDBACK_EVENT_CODE` | 0x1f6 | inferred |  |  |
-| `FLUSH_RASTER_BOARDS` | 0x1cc | inferred |  |  |
-| `FLUSH_REBUILD_HARDWARE_TOKEN_MAP_PACKED` | 0x2 | inferred |  |  |
-| `FLUSH_VERTEX_PIPELINE` | 0xc7 | inferred |  |  |
-| `FREE_ARM_TEXTURE_CACHE_ENTRY` | 0x1c5 | inferred |  |  |
-| `INSERT_FEEDBACK_PASS_THROUGH_MARKER` | 0xc1 | inferred |  |  |
-| `INVALIDATE_ARM_TEXTURE_CACHE_INDEX` | 0x1e0 | established |  |  |
-| `KERNEL_PRIVATE_COMMAND` | 0x1fe | inferred |  |  |
-| `LIGHT` | 0x42 | established |  |  |
-| `LOAD_1D_CONVOLUTION_FILTER` | 0xef | inferred |  |  |
-| `LOAD_1D_EVALUATOR_CONTROL_POINTS` | 0x2a | inferred |  |  |
-| `LOAD_1D_TEXTURE_SUB_IMAGE` | 0x11c | established |  |  |
-| `LOAD_2D_CONVOLUTION_FILTER` | 0xf0 | inferred |  |  |
-| `LOAD_2D_EVALUATOR_CONTROL_POINTS` | 0x2b | inferred |  |  |
-| `LOAD_2D_TEXTURE_SUB_IMAGE` | 0x11d | established |  |  |
-| `LOAD_3D_TEXTURE_IMAGE` | 0x11f | established |  |  |
-| `LOAD_3D_TEXTURE_SUB_IMAGE` | 0x11e | established |  |  |
-| `LOAD_COLOUR_MAP_ENTRIES` | 0x12e | inferred |  |  |
-| `LOAD_COLOUR_TABLE` | 0xe8 | inferred |  |  |
-| `LOAD_CURSOR_COLOUR_WORDS` | 0x131 | inferred |  |  |
-| `LOAD_CURSOR_IMAGE_BLOCK` | 0x130 | inferred |  |  |
-| `LOAD_DISTRIBUTOR_VERIFICATION_PROGRAM` | 0x1ef | inferred |  |  |
-| `LOAD_ENGINE_TRANSFORM_ATTRIBUTES` | 0x1ca | inferred |  |  |
-| `LOAD_GAMMA_TABLE_ENTRIES` | 0x12f | inferred |  |  |
-| `LOAD_IDENTITY_DEFORMATION` | 0x1c3 | inferred |  |  |
-| `LOAD_IDENTITY_MATRIX` | 0xd2 | established |  |  |
-| `LOAD_MATRIX` | 0xd3 | established |  |  |
-| `LOAD_MATRIX_0D4` | 0xd4 | established |  |  |
-| `LOAD_ONE_ENTRY_DISPLAY_ID_TABLE` | 0x132 | inferred |  |  |
-| `LOAD_ONE_FILTER_TABLE_SLOT` | 0x17e | established |  |  |
-| `LOAD_PIXEL_MAP` | 0x34 | established |  |  |
-| `LOAD_PIXEL_MAP_035` | 0x35 | established |  |  |
-| `LOAD_PIXEL_MAP_036` | 0x36 | established |  |  |
-| `LOAD_POLYGON_STIPPLE_PATTERN` | 0xb | inferred |  |  |
-| `LOAD_POST_TEXTURE_SCALE_BIAS` | 0xed | established |  |  |
-| `LOAD_SEPARABLE_2D_FILTER` | 0xf5 | inferred |  |  |
-| `LOAD_WINDOW_SYSTEM_STIPPLE` | 0x13c | inferred |  |  |
-| `MATERIAL` | 0x47 | established |  |  |
-| `MOVE_LIST_LIST_DMA` | 0x16f | inferred |  |  |
-| `MULTIPLY_CURRENT_MATRIX_FRUSTUM` | 0xd1 | established |  |  |
-| `MULTIPLY_CURRENT_MATRIX_ORTHOGRAPHIC_PROJECTION` | 0xd7 | established |  |  |
-| `MULTIPLY_MATRIX` | 0xd5 | established |  |  |
-| `MULTIPLY_MATRIX_0D6` | 0xd6 | established |  |  |
-| `MULTI_PURPOSE_DIAGNOSTIC_ENTRY` | 0x17f | inferred |  |  |
-| `OLD_STYLE_TEXTURE_BIND` | 0x16 | established |  |  |
-| `PACKED_VERTEX` | 0x1ab | inferred |  |  |
-| `PACKED_VERTEX_1AC` | 0x1ac | inferred |  |  |
-| `PACKED_VERTEX_1AD` | 0x1ad | inferred |  |  |
-| `PACKED_VERTEX_1AE` | 0x1ae | inferred |  |  |
-| `PACKED_VERTEX_1AF` | 0x1af | inferred |  |  |
-| `PACKED_VERTEX_1B0` | 0x1b0 | inferred |  |  |
-| `PACKED_VERTEX_1B1` | 0x1b1 | inferred |  |  |
-| `PACKED_VERTEX_1B2` | 0x1b2 | inferred |  |  |
-| `PACKED_VERTEX_1B3` | 0x1b3 | inferred |  |  |
-| `PACKED_VERTEX_1B4` | 0x1b4 | inferred |  |  |
-| `PACKED_VERTEX_1B5` | 0x1b5 | inferred |  |  |
-| `PACKED_VERTEX_1B6` | 0x1b6 | inferred |  |  |
-| `PACKED_VERTEX_CLEAN_UP` | 0x1cf | inferred |  |  |
-| `PACKED_VERTEX_SET_UP` | 0x1b7 | inferred |  |  |
-| `PASS_ONE_COMMAND_WORD_THROUGH` | 0xe1 | inferred |  |  |
-| `PAYLOAD_PATH_SELF_TEST` | 0x1e8 | inferred |  |  |
-| `PIPE_MEMORY_COPY_DOWN` | 0x1e1 | inferred |  |  |
-| `PIPE_MEMORY_RESERVE` | 0x1e4 | inferred |  |  |
-| `PIPE_MEMORY_RESUME` | 0x1de | inferred |  |  |
-| `PIPE_MEMORY_SUSPEND_EVENT_CODE` | 0x1df | inferred |  |  |
-| `PIPE_MEMORY_SWAP` | 0x1e2 | inferred |  |  |
-| `PIPE_MEMORY_SWAP_OUT` | 0x1e3 | inferred |  |  |
-| `PIPE_SET_UP` | 0x1f1 | inferred |  |  |
-| `PIXEL_MAP` | 0x49 | established |  |  |
-| `PIXEL_MAP_04A` | 0x4a | established |  |  |
-| `PIXEL_TRANSFORM_PARAMETERS` | 0xfb | established |  |  |
-| `POP_ATTRIBUTE_STACK` | 0xc8 | inferred |  |  |
-| `POP_MATRIX_STACK` | 0xd8 | established |  |  |
-| `POP_SAVED_LIGHT_STATE` | 0x119 | inferred |  |  |
-| `POP_SELECTION_NAME` | 0xc2 | inferred |  |  |
-| `POP_TEXTURE_GENERATION_STATE` | 0x1d6 | inferred |  |  |
-| `PUBLISH_RETRACE_SEQUENCE_NUMBER` | 0x1e7 | inferred |  |  |
-| `PUSH_ATTRIBUTE_STACK` | 0xc9 | inferred |  |  |
-| `PUSH_MATRIX_STACK` | 0xd9 | established |  |  |
-| `PUSH_SELECTION_NAME` | 0xc3 | inferred |  |  |
-| `RAISE_HOST_INTERRUPT_EVENT_CODE` | 0x1dd | inferred |  |  |
-| `RAW_DATA_WORD` | 0x0 | established |  |  |
-| `RAW_DATA_WORD_100` | 0x100 | established |  |  |
-| `READ_INSTRUMENTATION_COUNTERS` | 0x1cd | inferred |  |  |
-| `READ_PIXEL_RECTANGLE_BACK_HOST` | 0x39 | inferred |  |  |
-| `RECORD_ERROR_CODE` | 0xe4 | inferred |  |  |
-| `REPLACE_TOP_SELECTION_NAME` | 0x10d | inferred |  |  |
-| `RESERVED_DIAGNOSTIC_TOKEN_0` | 0x16a | inferred |  |  |
-| `RESERVED_DIAGNOSTIC_TOKEN_1` | 0x16b | inferred |  |  |
-| `RESET_HISTOGRAM` | 0x103 | inferred |  |  |
-| `RESET_MIN_MAX_TRACKING` | 0x108 | inferred |  |  |
-| `RESOLVE_WHETHER_PIXEL_FORMAT_SINGLE_COMPONENT` | 0x116 | inferred |  |  |
-| `RESTART_SELECT_FEEDBACK` | 0x1bc | established |  |  |
-| `ROLL_CALL_EVERY_ENGINE` | 0x1e5 | inferred |  |  |
-| `ROTATE` | 0xda | established |  |  |
-| `ROTATE_0DB` | 0xdb | established |  |  |
-| `ROTATE_WINDOW_SYSTEM_STIPPLE` | 0x13e | inferred |  |  |
-| `SAVE_LIGHT_ATTRIBUTES_ENGINE_ATTRIBUTE_STACK` | 0x10b | inferred |  |  |
-| `SCALE` | 0xdc | established |  |  |
-| `SCALE_0DD` | 0xdd | established |  |  |
-| `SELECT_ACTIVE_TEXTURE_TARGET` | 0x177 | established |  |  |
-| `SELECT_BUFFER_REGISTRATION` | 0x18 | established |  |  |
-| `SELECT_CURRENT_MATRIX_STACK` | 0xd0 | inferred |  |  |
-| `SELECT_DRAW_BUFFER` | 0xc4 | inferred |  |  |
-| `SELECT_FEEDBACK_RECORD_TYPE` | 0x17 | inferred |  |  |
-| `SELECT_READ_BUFFER` | 0x37 | inferred |  |  |
-| `SELECT_VIDEO_SOURCE` | 0x114 | inferred |  |  |
-| `SET_ACCUMULATION_BUFFER_CLEAR_VALUE` | 0x1b | inferred |  |  |
-| `SET_ALPHA_TEST` | 0xca | inferred |  |  |
-| `SET_BLEND_EQUATION` | 0xe7 | inferred |  |  |
-| `SET_BLEND_FACTORS` | 0xcb | inferred |  |  |
-| `SET_COLOUR_CLEAR_VALUE` | 0x1d | inferred |  |  |
-| `SET_COLOUR_INDEX_CLEAR_VALUE` | 0x1c | inferred |  |  |
-| `SET_COLOUR_INDEX_WRITE_MASK_TOKEN` | 0x23 | inferred |  |  |
-| `SET_COLOUR_MATERIAL_TRACKING` | 0xb5 | inferred |  |  |
-| `SET_COLOUR_MATERIAL_VALUE` | 0x113 | inferred |  |  |
-| `SET_COLOUR_NORMAL_MODE_VALUE` | 0x1be | inferred |  |  |
-| `SET_COLOUR_TABLE_PARAMETERS` | 0xeb | inferred |  |  |
-| `SET_COLOUR_WRITE_MASK_TOKEN` | 0x21 | inferred |  |  |
-| `SET_CONSTANT_BLEND_COLOUR` | 0xe6 | inferred |  |  |
-| `SET_CURRENT_COLOUR` | 0x61 | inferred |  |  |
-| `SET_CURRENT_COLOUR_062` | 0x62 | inferred |  |  |
-| `SET_CURRENT_COLOUR_063` | 0x63 | inferred |  |  |
-| `SET_CURRENT_COLOUR_064` | 0x64 | inferred |  |  |
-| `SET_CURRENT_COLOUR_065` | 0x65 | inferred |  |  |
-| `SET_CURRENT_COLOUR_066` | 0x66 | inferred |  |  |
-| `SET_CURRENT_COLOUR_067` | 0x67 | inferred |  |  |
-| `SET_CURRENT_COLOUR_068` | 0x68 | inferred |  |  |
-| `SET_CURRENT_COLOUR_069` | 0x69 | inferred |  |  |
-| `SET_CURRENT_COLOUR_06A` | 0x6a | inferred |  |  |
-| `SET_CURRENT_COLOUR_06B` | 0x6b | inferred |  |  |
-| `SET_CURRENT_COLOUR_06C` | 0x6c | inferred |  |  |
-| `SET_CURRENT_COLOUR_06D` | 0x6d | inferred |  |  |
-| `SET_CURRENT_COLOUR_06E` | 0x6e | inferred |  |  |
-| `SET_CURRENT_COLOUR_06F` | 0x6f | inferred |  |  |
-| `SET_CURRENT_COLOUR_070` | 0x70 | inferred |  |  |
-| `SET_CURRENT_COLOUR_INDEX` | 0x72 | inferred |  |  |
-| `SET_CURRENT_COLOUR_INDEX_073` | 0x73 | inferred |  |  |
-| `SET_CURRENT_COLOUR_INDEX_074` | 0x74 | inferred |  |  |
-| `SET_CURRENT_COLOUR_INDEX_075` | 0x75 | inferred |  |  |
-| `SET_CURRENT_EDGE_FLAG` | 0xa7 | inferred |  |  |
-| `SET_CURRENT_NORMAL` | 0x76 | inferred |  |  |
-| `SET_CURRENT_NORMAL_077` | 0x77 | inferred |  |  |
-| `SET_CURRENT_NORMAL_078` | 0x78 | inferred |  |  |
-| `SET_CURRENT_NORMAL_079` | 0x79 | inferred |  |  |
-| `SET_CURRENT_NORMAL_07A` | 0x7a | inferred |  |  |
-| `SET_CURRENT_RASTER_POSITION` | 0x10e | inferred |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE` | 0x7b | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_07C` | 0x7c | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_07D` | 0x7d | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_07E` | 0x7e | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_07F` | 0x7f | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_080` | 0x80 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_081` | 0x81 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_082` | 0x82 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_083` | 0x83 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_084` | 0x84 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_085` | 0x85 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_086` | 0x86 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_087` | 0x87 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_088` | 0x88 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_089` | 0x89 | established |  |  |
-| `SET_CURRENT_TEXTURE_COORDINATE_08A` | 0x8a | established |  |  |
-| `SET_DEPTH_CLEAR_VALUE` | 0x1f | inferred |  |  |
-| `SET_DEPTH_RANGE` | 0xcf | inferred |  |  |
-| `SET_DEPTH_TEST` | 0xce | inferred |  |  |
-| `SET_DEPTH_WRITE_MASK_TOKEN` | 0x22 | inferred |  |  |
-| `SET_FACE_CULLING` | 0xb6 | inferred |  |  |
-| `SET_FLAT_SMOOTH_SHADING` | 0xc0 | inferred |  |  |
-| `SET_FOG_FUNCTION_TABLE` | 0x10f | established |  |  |
-| `SET_FOG_PARAMETER` | 0xb7 | established |  |  |
-| `SET_FOG_PARAMETER_0B8` | 0xb8 | unknown |  |  |
-| `SET_FRONT_FACE_WINDING` | 0xba | inferred |  |  |
-| `SET_INPUT_DMA_WAIT_MODE_FLAG` | 0x1dc | inferred |  |  |
-| `SET_INSTRUMENTATION_BUFFER` | 0x1b8 | inferred |  |  |
-| `SET_LAZY_VALIDATION_MODE` | 0x1ce | inferred |  |  |
-| `SET_LIGHTING_MODEL_PARAMETER` | 0x9 | inferred |  |  |
-| `SET_LIGHTING_MODEL_PARAMETER_00A` | 0xa | inferred |  |  |
-| `SET_LIGHT_PARAMETER` | 0x7 | inferred |  |  |
-| `SET_LIGHT_PARAMETER_008` | 0x8 | inferred |  |  |
-| `SET_LINE_STIPPLE` | 0xbc | inferred |  |  |
-| `SET_LINE_WIDTH` | 0xbd | inferred |  |  |
-| `SET_LOGIC_OPERATION` | 0x2e | inferred |  |  |
-| `SET_MATERIAL_PARAMETER` | 0x97 | inferred |  |  |
-| `SET_MATERIAL_PARAMETER_099` | 0x99 | inferred |  |  |
-| `SET_MULTISAMPLE_COVERAGE_MASK_TOKEN` | 0x118 | inferred |  |  |
-| `SET_MULTISAMPLE_PATTERN` | 0x117 | inferred |  |  |
-| `SET_PER_DISPLAY_ID_MODE_BYTE` | 0x1e6 | inferred |  |  |
-| `SET_PIXEL_STORE_PARAMETER` | 0x32 | established |  |  |
-| `SET_PIXEL_STORE_PARAMETER_033` | 0x33 | inferred |  |  |
-| `SET_PIXEL_TEXTURE_GENERATION` | 0x11a | established |  |  |
-| `SET_PIXEL_TRANSFER_PARAMETER` | 0x31 | established |  |  |
-| `SET_PIXEL_TRANSFER_PARAMETER_030` | 0x30 | inferred |  |  |
-| `SET_PIXEL_TRANSFORM_MODE` | 0x135 | inferred |  |  |
-| `SET_PIXEL_TRANSFORM_PARAMETERS` | 0xf8 | inferred |  |  |
-| `SET_PIXEL_TRANSFORM_PARAMETERS_0F9` | 0xf9 | inferred |  |  |
-| `SET_PIXEL_ZOOM_FACTORS` | 0x2f | inferred |  |  |
-| `SET_POINT_PARAMETER` | 0x1a7 | inferred |  |  |
-| `SET_POINT_PARAMETERS` | 0x1a8 | inferred |  |  |
-| `SET_POINT_SIZE` | 0xbe | inferred |  |  |
-| `SET_POLYGON_FILL_MODE` | 0xbf | established |  |  |
-| `SET_POLYGON_OFFSET` | 0x11b | inferred |  |  |
-| `SET_POLYGON_OFFSET_168` | 0x168 | inferred |  |  |
-| `SET_QUALITY_HINT` | 0xbb | inferred |  |  |
-| `SET_RASTER_POSITION` | 0xa8 | inferred |  |  |
-| `SET_RASTER_POSITION_0A9` | 0xa9 | inferred |  |  |
-| `SET_RASTER_POSITION_0AA` | 0xaa | inferred |  |  |
-| `SET_RASTER_POSITION_0AB` | 0xab | inferred |  |  |
-| `SET_RASTER_POSITION_0AC` | 0xac | inferred |  |  |
-| `SET_RASTER_POSITION_0AD` | 0xad | inferred |  |  |
-| `SET_RASTER_POSITION_0AE` | 0xae | inferred |  |  |
-| `SET_RASTER_POSITION_0AF` | 0xaf | inferred |  |  |
-| `SET_RASTER_POSITION_0B0` | 0xb0 | inferred |  |  |
-| `SET_RASTER_POSITION_0B1` | 0xb1 | inferred |  |  |
-| `SET_RASTER_POSITION_0B2` | 0xb2 | inferred |  |  |
-| `SET_RASTER_POSITION_0B3` | 0xb3 | inferred |  |  |
-| `SET_REFERENCE_PLANE` | 0x1bd | established |  |  |
-| `SET_SCISSOR_BOX` | 0xc | inferred |  |  |
-| `SET_SHADOW_TEXTURE_STATE` | 0x1c7 | inferred |  |  |
-| `SET_SPRITE_PARAMETER` | 0x1a4 | inferred |  |  |
-| `SET_SPRITE_PARAMETERS` | 0x1a5 | inferred |  |  |
-| `SET_STENCIL_CLEAR_VALUE` | 0x1e | inferred |  |  |
-| `SET_STENCIL_OPERATIONS` | 0xcd | inferred |  |  |
-| `SET_STENCIL_TEST` | 0xcc | inferred |  |  |
-| `SET_STENCIL_WRITE_MASK_TOKEN` | 0x20 | inferred |  |  |
-| `SET_TEXEL_STORE_PARAMETER` | 0x1bb | established |  |  |
-| `SET_TEXTURE_ENVIRONMENT_PARAMETER` | 0x11 | established |  |  |
-| `SET_TEXTURE_ENVIRONMENT_PARAMETER_012` | 0x12 | established |  |  |
-| `SET_TRIANGLE_MESH_MODE` | 0x1c9 | inferred |  |  |
-| `SET_UP_1D_EVALUATOR_GRID` | 0x28 | established |  |  |
-| `SET_UP_1D_EVALUATOR_MAP_SPECIFICATION` | 0x2c | inferred |  |  |
-| `SET_UP_2D_EVALUATOR_GRID` | 0x29 | established |  |  |
-| `SET_UP_2D_EVALUATOR_MAP_SPECIFICATION` | 0x2d | inferred |  |  |
-| `SET_UP_HISTOGRAM` | 0x102 | inferred |  |  |
-| `SET_UP_MIN_MAX_TRACKING` | 0x107 | inferred |  |  |
-| `SET_UP_OUTPUT_DMA_HOST_READ` | 0x1f2 | inferred |  |  |
-| `SET_USER_CLIP_PLANE` | 0xb4 | inferred |  |  |
-| `SET_VERTEX_ARRAY_COMMAND_TABLE` | 0x180 | inferred |  |  |
-| `SET_VIEWPORT` | 0xe3 | inferred |  |  |
-| `SKIP_2_WORDS` | 0x1d8 | inferred |  |  |
-| `SKIP_4_WORDS` | 0x1d9 | inferred |  |  |
-| `SKIP_5_WORDS` | 0x1da | inferred |  |  |
-| `START_INPUT_DMA` | 0x1eb | inferred |  |  |
-| `START_INSTRUMENTATION` | 0x1b9 | inferred |  |  |
-| `START_SELECT_FEEDBACK_RETURN_DMA` | 0x1f5 | inferred |  |  |
-| `STATE` | 0x3f | established |  |  |
-| `STATE_040` | 0x40 | established |  |  |
-| `STOP_INSTRUMENTATION` | 0x1ba | inferred |  |  |
-| `STORE_WINDOW_SYSTEM_STIPPLE` | 0x13d | inferred |  |  |
-| `SUBDIVISION_PATCH` | 0x1d0 | inferred |  |  |
-| `SUBDIVISION_PATCH_CLEAN_UP` | 0x1d2 | inferred |  |  |
-| `SUBDIVISION_PATCH_PARAMETER` | 0x1d3 | inferred |  |  |
-| `SUBDIVISION_PATCH_SET_UP` | 0x1d1 | inferred |  |  |
-| `SUBMIT_VERTEX` | 0x8b | inferred |  |  |
-| `SUBMIT_VERTEX_08C` | 0x8c | inferred |  |  |
-| `SUBMIT_VERTEX_08D` | 0x8d | inferred |  |  |
-| `SUBMIT_VERTEX_08E` | 0x8e | inferred |  |  |
-| `SUBMIT_VERTEX_08F` | 0x8f | inferred |  |  |
-| `SUBMIT_VERTEX_090` | 0x90 | inferred |  |  |
-| `SUBMIT_VERTEX_091` | 0x91 | inferred |  |  |
-| `SUBMIT_VERTEX_092` | 0x92 | inferred |  |  |
-| `SUBMIT_VERTEX_093` | 0x93 | inferred |  |  |
-| `SUBMIT_VERTEX_094` | 0x94 | inferred |  |  |
-| `SUBMIT_VERTEX_095` | 0x95 | inferred |  |  |
-| `SUBMIT_VERTEX_096` | 0x96 | inferred |  |  |
-| `SUSPEND_PIXEL_MODE_STATE_AROUND_TRANSFER` | 0x111 | established |  |  |
-| `SWAP_CONTROL` | 0x1db | inferred |  |  |
-| `SWAP_REQUEST_MULTI_PIPE_DISPLAY_OPTION` | 0x166 | inferred |  |  |
-| `SWAP_TRIANGLE_MESH_VERTEX` | 0x1a9 | inferred |  |  |
-| `SWITCH_BETWEEN_RENDER` | 0x19 | inferred |  |  |
-| `SWITCH_LEGACY_API_COMPATIBILITY_MODE` | 0x112 | inferred |  |  |
-| `SYNCHRONISE_PIPE` | 0x1ea | inferred |  |  |
-| `TEXTURE_COORDINATE_GENERATION` | 0x13 | established |  |  |
-| `TEXTURE_COORDINATE_GENERATION_014` | 0x14 | inferred |  |  |
-| `TEXTURE_COORDINATE_GENERATION_015` | 0x15 | established |  |  |
-| `TEXTURE_ENVIRONMENT` | 0x4e | established |  |  |
-| `TEXTURE_GENERATION` | 0x4f | established |  |  |
-| `TEXTURE_GENERATION_051` | 0x51 | established |  |  |
-| `TEXTURE_LEVEL_PARAMETER` | 0x55 | established |  |  |
-| `TEXTURE_LEVEL_PARAMETER_056` | 0x56 | established |  |  |
-| `TEXTURE_LOAD_FINISH` | 0x176 | established |  |  |
-| `TEXTURE_LOAD_SET_UP` | 0x173 | established |  |  |
-| `TEXTURE_LOAD_SET_UP_175` | 0x175 | inferred |  |  |
-| `TEXTURE_PARAMETER` | 0xd | established |  |  |
-| `TEXTURE_PARAMETER_00E` | 0xe | established |  |  |
-| `TEXTURE_PARAMETER_053` | 0x53 | established |  |  |
-| `TEXTURE_PARAMETER_054` | 0x54 | established |  |  |
-| `TRANSLATE` | 0xde | established |  |  |
-| `TRANSLATE_0DF` | 0xdf | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_3` | 0x13b | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_4` | 0x13f | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_5` | 0x140 | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_6` | 0x162 | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_7` | 0x163 | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_8` | 0x164 | established |  |  |
-| `UNUSED_WINDOW_SYSTEM_SLOT_9` | 0x165 | established |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_0` | 0x183 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_1` | 0x184 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_10` | 0x18d | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_11` | 0x18e | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_12` | 0x18f | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_13` | 0x190 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_14` | 0x191 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_15` | 0x192 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_16` | 0x193 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_17` | 0x194 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_18` | 0x195 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_19` | 0x196 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_2` | 0x185 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_20` | 0x197 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_21` | 0x198 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_22` | 0x199 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_23` | 0x19a | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_24` | 0x19b | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_25` | 0x19c | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_26` | 0x19d | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_27` | 0x19e | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_28` | 0x19f | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_29` | 0x1a0 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_3` | 0x186 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_30` | 0x1a1 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_31` | 0x1a2 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_4` | 0x187 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_5` | 0x188 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_6` | 0x189 | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_7` | 0x18a | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_8` | 0x18b | inferred |  |  |
-| `VERTEX_ARRAY_LOOP_ENTRY_9` | 0x18c | inferred |  |  |
-| `VERTEX_ARRAY_SET_UP` | 0x181 | inferred |  |  |
-| `VERTEX_ARRAY_TEAR_DOWN` | 0x1a3 | inferred |  |  |
-| `WHETHER_NAME_TEXTURE` | 0x125 | established |  |  |
-| `WINDOW_CLIP_SET_UP` | 0x1f3 | inferred |  |  |
-| `WINDOW_CREATED_DESTROYED_NOTICE_COLOUR_MAP` | 0x133 | inferred |  |  |
-| `WINDOW_READ_CLIP_SET_UP` | 0x1ee | inferred |  |  |
-| `WINDOW_SYSTEM_10_WORD_DATA_PRELOAD` | 0x14b | inferred |  |  |
-| `WINDOW_SYSTEM_1_WORD_DATA_PRELOAD` | 0x141 | inferred |  |  |
-| `WINDOW_SYSTEM_2_WORD_DATA_PRELOAD` | 0x142 | inferred |  |  |
-| `WINDOW_SYSTEM_3_WORD_DATA_PRELOAD` | 0x143 | inferred |  |  |
-| `WINDOW_SYSTEM_4_WORD_DATA_PRELOAD` | 0x144 | inferred |  |  |
-| `WINDOW_SYSTEM_5_WORD_DATA_PRELOAD` | 0x146 | inferred |  |  |
-| `WINDOW_SYSTEM_6_WORD_DATA_PRELOAD` | 0x147 | inferred |  |  |
-| `WINDOW_SYSTEM_7_WORD_DATA_PRELOAD` | 0x148 | inferred |  |  |
-| `WINDOW_SYSTEM_8_WORD_DATA_PRELOAD` | 0x149 | inferred |  |  |
-| `WINDOW_SYSTEM_9_WORD_DATA_PRELOAD` | 0x14a | inferred |  |  |
-| `WINDOW_SYSTEM_CLIP_LIST_LOAD` | 0x12c | inferred |  |  |
-| `WINDOW_SYSTEM_CLIP_LOAD` | 0x12b | established |  |  |
-| `WINDOW_SYSTEM_CONTEXT_INITIALISE` | 0x128 | inferred |  |  |
-| `WINDOW_SYSTEM_DRAWABLE_ORIGIN_SIZE_LOAD` | 0x12a | established |  |  |
-| `WINDOW_SYSTEM_FOUR_WORD_DATA_PRELOAD` | 0x145 | inferred |  |  |
-| `WINDOW_SYSTEM_GRAPHICS_CONTEXT_LOAD` | 0x129 | established |  |  |
-| `WINDOW_SYSTEM_PIXEL_COPY` | 0x137 | inferred |  |  |
-| `WINDOW_SYSTEM_PIXEL_PATH_FINISH` | 0x13a | inferred |  |  |
-| `WINDOW_SYSTEM_PIXEL_PATH_SET_UP` | 0x136 | inferred |  |  |
-| `WINDOW_SYSTEM_PIXEL_READ` | 0x138 | inferred |  |  |
-| `WINDOW_SYSTEM_PIXEL_WRITE` | 0x139 | inferred |  |  |
-| `WINDOW_SYSTEM_SCISSOR_LOAD` | 0x12d | established |  |  |
-| `WRITE_GATHER_FLUSH` | 0xff | established |  |  |
-| `WRITE_GATHER_FLUSH_1FF` | 0x1ff | established |  |  |
-| `WRITE_ONE_RASTER_BUS_WORD` | 0xe2 | established |  |  |
+| `1D_TEXTURE_IMAGE_LOAD` | 0xf | established |  | header name KONA_HP_TEXIMAGE1D |
+| `2D_TEXTURE_IMAGE_LOAD` | 0x10 | established |  | header name KONA_HP_TEXIMAGE2D |
+| `3D_CONVOLUTION_FILTER` | 0xf1 | established |  | header name KONA_HP_CONVOLUTIONFILTER3D |
+| `3D_SEPARABLE_FILTER` | 0xf6 | established |  | header name KONA_HP_SEPARABLEFILTER3D |
+| `4D_TEXTURE_IMAGE` | 0x120 | established |  | header name KONA_HP_TEXIMAGE4D |
+| `4D_TEXTURE_SUB_IMAGE` | 0x121 | established |  | header name KONA_HP_TEXSUBIMAGE4D |
+| `ACCUMULATION_BUFFER_OPERATION` | 0xc5 | inferred |  | header name KONA_HP_ACCUM |
+| `ALLOCATE_1D_TEXTURE_NAMES` | 0x122 | established |  | header name KONA_HP_GENTEXTURES1D |
+| `ALLOCATE_2D_TEXTURE_NAMES` | 0x123 | established |  | header name KONA_HP_GENTEXTURES2D |
+| `ALLOCATE_3D_TEXTURE_NAMES` | 0x124 | established |  | header name KONA_HP_GENTEXTURES3D |
+| `ASK_WHETHER_CONVOLUTION_COPY_OVERLAPS` | 0x115 | inferred |  | header name KONA_HP_COPYCONVISOVERLAPPED |
+| `ASK_WHETHER_COPY_SOURCE_OVERLAPS_DESTINATION` | 0x110 | inferred |  | header name KONA_HP_COPYISOVERLAPPED |
+| `BEGIN_PRIMITIVE` | 0x3 | established |  | header name KONA_HP_BEGIN_RECT |
+| `BEGIN_PRIMITIVE_057` | 0x57 | established |  | header name KONA_HP_BEGIN_POINTS |
+| `BEGIN_PRIMITIVE_058` | 0x58 | established |  | header name KONA_HP_BEGIN_LINES |
+| `BEGIN_PRIMITIVE_059` | 0x59 | established |  | header name KONA_HP_BEGIN_LINELOOP |
+| `BEGIN_PRIMITIVE_05A` | 0x5a | established |  | header name KONA_HP_BEGIN_LINESTRIP |
+| `BEGIN_PRIMITIVE_05B` | 0x5b | established |  | header name KONA_HP_BEGIN_TRIANGLES |
+| `BEGIN_PRIMITIVE_05C` | 0x5c | established |  | header name KONA_HP_BEGIN_TSTRIP |
+| `BEGIN_PRIMITIVE_05D` | 0x5d | established |  | header name KONA_HP_BEGIN_TFAN |
+| `BEGIN_PRIMITIVE_05E` | 0x5e | established |  | header name KONA_HP_BEGIN_QUADS |
+| `BEGIN_PRIMITIVE_05F` | 0x5f | established |  | header name KONA_HP_BEGIN_QSTRIP |
+| `BEGIN_PRIMITIVE_060` | 0x60 | established |  | header name KONA_HP_BEGIN_POLYGON |
+| `BEGIN_PRIMITIVE_1D4` | 0x1d4 | inferred |  | header name KONA_HP_BEGIN_SUBDIV_PATCH |
+| `BEGIN_VERTEX_ARRAY_LOOP` | 0x182 | inferred |  | header name KONA_HP_VARRAY_BGN_LOOP |
+| `BIND` | 0x1c4 | established |  | header name KONA_HP_BIND_ARM_TEX_CACHE |
+| `BIND_2D_CLIP_MAP_TEXTURE` | 0x1aa | established |  | header name KONA_HP_BIND_2D_CLIPMAP_TEXTURE |
+| `BIND_2D_MIP_MAPPED_TEXTURE` | 0x179 | established |  | header name KONA_HP_BIND_2D_MIPMAP_TEXTURE |
+| `BIND_3D_MIP_MAPPED_TEXTURE` | 0x17b | established |  | header name KONA_HP_BIND_3D_MIPMAP_TEXTURE |
+| `BIND_3D_TEXTURE` | 0x17c | established |  | header name KONA_HP_BIND_3D_TEXTURE |
+| `BIND_BICUBIC_TEXTURE` | 0x17a | established |  | header name KONA_HP_BIND_BICUBIC_TEXTURE |
+| `BIND_DETAIL_TEXTURE` | 0x17d | established |  | header name KONA_HP_BIND_DETAIL_TEXTURE |
+| `BIND_LINEAR_TEXTURE` | 0x106 | established |  | header name KONA_HP_BIND_LINEAR_TEXTURE |
+| `BIND_TEXTURE` | 0x1d5 | established |  | header name KONA_HP_BIND_TEXTURE |
+| `BIND_TEXTURE_CACHE_ENTRY_NUMBER` | 0x178 | established |  | header name KONA_HP_TEXBIND_ID |
+| `BIND_TEXTURE_NAME` | 0x127 | established |  | header name KONA_HP_BINDTEXTURE |
+| `CHANGE_POST_TEXTURE_SCALE_BIAS` | 0x1d7 | established |  | header name KONA_HP_CHANGE_POST_TEX_SCALE_BIAS |
+| `CLEAR_SELECTED_BUFFERS` | 0x1a | inferred |  | header name KONA_HP_CLEAR |
+| `CLEAR_SELECTION_NAME_STACK` | 0x10c | inferred |  | header name KONA_HP_INITNAMES |
+| `CONFIGURE_FRAME_BUFFER_LAYOUT` | 0x1 | inferred |  | header name KONA_HP_BUFFER_CONFIG |
+| `CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT` | 0x4 | inferred |  | header name KONA_HP_READBUFFER_CONFIG |
+| `CONTEXT_ACTIVATE` | 0x1fa | inferred |  | header name KONA_HP_CONTEXT_ACTIVATE |
+| `CONTEXT_CLEAN_UP_EVENT_CODE` | 0x1f8 | inferred |  | header name KONA_HP_CONTEXT_MOPUP |
+| `CONTEXT_DEACTIVATE` | 0x1fc | inferred |  | header name KONA_HP_CONTEXT_DEACTIVATE |
+| `CONTEXT_DESTROY` | 0x1f7 | inferred |  | header name KONA_HP_CONTEXT_DESTROY |
+| `CONTEXT_FIFO_SYNCHRONISE` | 0x1fb | inferred |  | header name KONA_HP_CONTEXT_FIFO_SYNC |
+| `CONTEXT_IMAGE_LOAD` | 0x1f9 | inferred |  | header name KONA_HP_CONTEXT_LOAD |
+| `CONTEXT_INITIALISE` | 0x1fd | inferred |  | header name KONA_HP_CONTEXT_INIT |
+| `CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP` | 0x1c2 | inferred |  | header name KONA_HP_DEFORMATION_MAP3_1D_cont |
+| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D` | 0x9c | inferred |  | header name KONA_HP_EVAL_COORD1D_cont |
+| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F` | 0x9e | inferred |  | header name KONA_HP_EVAL_COORD1F_cont |
+| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2D` | 0xa0 | inferred |  | header name KONA_HP_EVAL_COORD2D_cont |
+| `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2F` | 0xa2 | inferred |  | header name KONA_HP_EVAL_COORD2F_cont |
+| `CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT1` | 0xa4 | inferred |  | header name KONA_HP_EVAL_POINT1_cont |
+| `CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT2` | 0xa6 | inferred |  | header name KONA_HP_EVAL_POINT2_cont |
+| `CONTINUATION_ENTRY_FLOAT_MATERIAL_PARAMETER` | 0x98 | inferred |  | header name KONA_HP_MATERIALF_cont |
+| `CONTINUATION_ENTRY_INTEGER_FOG_PARAMETER` | 0xb9 | established |  | header name KONA_HP_FOGI_cont |
+| `CONTINUATION_ENTRY_INTEGER_MATERIAL_PARAMETER` | 0x9a | inferred |  | header name KONA_HP_MATERIALI_cont |
+| `COPY_1D_CONVOLUTION_FILTER_FRAME_BUFFER` | 0xf2 | inferred |  | header name KONA_HP_COPYCONVOLUTIONFILTER1D |
+| `COPY_1D_TEXTURE_IMAGE_FRAME_BUFFER` | 0xfc | established |  | header name KONA_HP_COPYTEXIMAGE1D |
+| `COPY_1D_TEXTURE_SUB_IMAGE_FRAME` | 0xfe | established |  | header name KONA_HP_COPYTEXSUBIMAGE1D |
+| `COPY_2D_CONVOLUTION_FILTER_FRAME_BUFFER` | 0xf3 | inferred |  | header name KONA_HP_COPYCONVOLUTIONFILTER2D |
+| `COPY_2D_TEXTURE_IMAGE_FRAME_BUFFER` | 0xfd | established |  | header name KONA_HP_COPYTEXIMAGE |
+| `COPY_2D_TEXTURE_SUB_IMAGE_FRAME` | 0x101 | established |  | header name KONA_HP_COPYTEXSUBIMAGE2D |
+| `COPY_COLOUR_TABLE_FRAME_BUFFER` | 0xe9 | established |  | header name KONA_HP_COPYCOLORTABLE |
+| `COPY_ENGINE_WORK_MEMORY_CONTROL_MEMORY` | 0xe0 | inferred |  | header name KONA_HP_WRAM2CRAM |
+| `COPY_LIST_INPUT_DMA_THEN_LIST` | 0x1c8 | inferred |  | header name KONA_HP_IDMACOPYLIST_LDMA |
+| `COPY_LIST_LIST_DMA` | 0x16c | inferred |  | header name KONA_HP_COPYLIST_LDMA |
+| `COPY_PIXEL_RECTANGLE_WITHIN_FRAME_BUFFER` | 0x38 | inferred |  | header name KONA_HP_COPYPIXELS |
+| `COPY_USER_LIST_LIST_DMA` | 0x167 | inferred |  | header name KONA_HP_USERCOPYLIST_LDMA |
+| `DEFORMATION_CONTROL` | 0x1bf | inferred |  | header name KONA_HP_DEFORM |
+| `DEFORMATION_MAP` | 0x1c0 | inferred |  | header name KONA_HP_DEFORMATION_MAP3_1F |
+| `DEFORMATION_MAP_1C1` | 0x1c1 | inferred |  | header name KONA_HP_DEFORMATION_MAP3_1D |
+| `DELETE_TEXTURE_NAMES` | 0x126 | established |  | header name KONA_HP_DELETETEXTURES |
+| `DESCRIBE_DMA_PAGE_POOL` | 0x1ed | inferred |  | header name KONA_HP_DMAPOOL_SETUP |
+| `DIAGNOSTIC_SUB_COMMAND_DISPATCH` | 0x169 | inferred |  | header name KONA_HP_DIAG_DISPATCH |
+| `DISABLE_CAPABILITY` | 0x25 | inferred |  | header name KONA_HP_DISABLE |
+| `DISPLAY_BANK_SET_UP` | 0x1f4 | inferred |  | header name KONA_HP_VALIDATE_BANK |
+| `DISPLAY_GENERATOR_REQUEST_CARRIER` | 0x1a6 | inferred |  | header name KONA_HP_VIDEO_CMD |
+| `DISTRIBUTOR_NO_OP_PADDING_WORD` | 0x172 | inferred |  | header name KONA_HP_GED_NOP |
+| `DRAW_ABSOLUTE_POINTS` | 0x14c | established |  | header name KONA_HP_X_POINT |
+| `DRAW_ABSOLUTE_POINTS_14D` | 0x14d | established |  | header name KONA_HP_X_POINT6 |
+| `DRAW_ABSOLUTE_POINTS_14E` | 0x14e | established |  | header name KONA_HP_X_POINT24 |
+| `DRAW_BITMAP` | 0x6 | established |  | header name KONA_HP_BITMAP |
+| `DRAW_BITMAP_DISPLAY_LIST` | 0x5 | inferred |  | header name KONA_HP_BITMAP_DLIST |
+| `DRAW_CONNECTED_POLYLINE` | 0x15b | inferred |  | header name KONA_HP_X_LINE |
+| `DRAW_CONNECTED_POLYLINE_15C` | 0x15c | inferred |  | header name KONA_HP_X_LINE6 |
+| `DRAW_CONNECTED_POLYLINE_15D` | 0x15d | inferred |  | header name KONA_HP_X_LINE_R |
+| `DRAW_CONNECTED_POLYLINE_15E` | 0x15e | inferred |  | header name KONA_HP_X_LINE6_R |
+| `DRAW_LINE_SEGMENTS` | 0x159 | unknown |  | header name KONA_HP_X_SEGMENT |
+| `DRAW_LINE_SEGMENTS_15A` | 0x15a | inferred |  | header name KONA_HP_X_SEGMENT6 |
+| `DRAW_PIXEL_RECTANGLE_HOST_DATA` | 0x3a | established |  | header name KONA_HP_DRAWPIXELS |
+| `DRAW_POINTS_BACKGROUND_COLOUR` | 0x15f | inferred |  | header name KONA_HP_X_BGPOINT |
+| `DRAW_POINTS_BACKGROUND_COLOUR_160` | 0x160 | inferred |  | header name KONA_HP_X_BGPOINT6 |
+| `DRAW_POINTS_BACKGROUND_COLOUR_161` | 0x161 | inferred |  | header name KONA_HP_X_BGPOINT24 |
+| `DRAW_RELATIVE_POINTS` | 0x14f | inferred |  | header name KONA_HP_X_POINT_R |
+| `DRAW_RELATIVE_POINTS_150` | 0x150 | inferred |  | header name KONA_HP_X_POINT6_R |
+| `DRAW_RELATIVE_POINTS_151` | 0x151 | inferred |  | header name KONA_HP_X_POINT24_R |
+| `DRAW_TEXELS_INTO_TEXTURE_MEMORY` | 0x174 | established |  | header name KONA_HP_DRAWTEXELS |
+| `DUMP_DISTRIBUTOR_VERIFICATION_STATE` | 0x1f0 | inferred |  | header name KONA_HP_GED_VERIF_DUMP |
+| `EEPROM_OPERATION` | 0x1ec | inferred |  | header name KONA_HP_EEPROM_OP |
+| `ENABLE_CAPABILITY` | 0x24 | inferred |  | header name KONA_HP_ENABLE |
+| `END_OPEN_PRIMITIVE` | 0x71 | established |  | header name KONA_HP_END |
+| `END_SIMULATION_REPORT` | 0xe5 | inferred |  | header name KONA_HP_END_OF_SIMULATION |
+| `EVALUATE_1D_GRID_STRIP` | 0x26 | inferred |  | header name KONA_HP_EVALSTRIP1D |
+| `EVALUATE_2D_GRID_STRIP` | 0x27 | inferred |  | header name KONA_HP_EVALSTRIP2D |
+| `EVALUATOR_COORDINATE` | 0x9b | inferred |  | header name KONA_HP_EVAL_COORD1D |
+| `EVALUATOR_COORDINATE_09D` | 0x9d | inferred |  | header name KONA_HP_EVAL_COORD1F |
+| `EVALUATOR_COORDINATE_09F` | 0x9f | inferred |  | header name KONA_HP_EVAL_COORD2D |
+| `EVALUATOR_COORDINATE_0A1` | 0xa1 | inferred |  | header name KONA_HP_EVAL_COORD2F |
+| `EVALUATOR_GRID_POINT` | 0xa3 | inferred |  | header name KONA_HP_EVAL_POINT1 |
+| `EVALUATOR_GRID_POINT_0A5` | 0xa5 | inferred |  | header name KONA_HP_EVAL_POINT2 |
+| `EVALUATOR_MAP` | 0x43 | established |  | header name KONA_HP_GETMAPDV |
+| `EVALUATOR_MAP_044` | 0x44 | established |  | header name KONA_HP_GETMAPFV |
+| `EVALUATOR_MAP_045` | 0x45 | established |  | header name KONA_HP_GETMAPIV |
+| `EXECUTE_LIST_INPUT_DMA` | 0x16e | inferred |  | header name KONA_HP_EXECLIST_IDMA |
+| `EXECUTE_LIST_INPUT_DMA_171` | 0x171 | inferred |  | header name KONA_HP_EXECLIST_IDMA_N |
+| `EXECUTE_LIST_LIST_DMA` | 0x16d | inferred |  | header name KONA_HP_EXECLIST_LDMA |
+| `EXECUTE_LIST_LIST_DMA_170` | 0x170 | inferred |  | header name KONA_HP_EXECLIST_LDMA_N |
+| `FILL_BOXES` | 0x154 | established |  | header name KONA_HP_X_BOX |
+| `FILL_BOXES_155` | 0x155 | established |  | header name KONA_HP_X_BOX6 |
+| `FILL_RECTANGLES` | 0x152 | established |  | header name KONA_HP_X_RECT |
+| `FILL_RECTANGLES_153` | 0x153 | established |  | header name KONA_HP_X_RECT6 |
+| `FILL_SPANS` | 0x156 | established |  | header name KONA_HP_X_SPANS |
+| `FILL_SPANS_157` | 0x157 | established |  | header name KONA_HP_X_SPANS2 |
+| `FILL_SPANS_158` | 0x158 | established |  | header name KONA_HP_X_SPANS6 |
+| `FINISH` | 0xc6 | inferred |  | header name KONA_HP_FINISH |
+| `FINISH_SELECT_FEEDBACK_EVENT_CODE` | 0x1f6 | inferred |  | header name KONA_HP_FINISH_SELECTFEED |
+| `FLUSH_RASTER_BOARDS` | 0x1cc | inferred |  | header name KONA_HP_FLUSH_RASTER |
+| `FLUSH_REBUILD_HARDWARE_TOKEN_MAP_PACKED` | 0x2 | inferred |  | header name KONA_HP_PACK |
+| `FLUSH_VERTEX_PIPELINE` | 0xc7 | inferred |  | header name KONA_HP_FLUSH |
+| `FREE_ARM_TEXTURE_CACHE_ENTRY` | 0x1c5 | inferred |  | header name KONA_HP_FREE_ARM_TEX_CACHE |
+| `INSERT_FEEDBACK_PASS_THROUGH_MARKER` | 0xc1 | inferred |  | header name KONA_HP_PASSTHROUGH |
+| `INVALIDATE_ARM_TEXTURE_CACHE_INDEX` | 0x1e0 | established |  | header name KONA_HP_TEX_ARM_CACHE_INDEX_INVALID |
+| `KERNEL_PRIVATE_COMMAND` | 0x1fe | inferred |  | header name KONA_HP_KERNEL_PRIVATE |
+| `LIGHT` | 0x42 | established |  | header name KONA_HP_GETLIGHTIV |
+| `LOAD_1D_CONVOLUTION_FILTER` | 0xef | inferred |  | header name KONA_HP_CONVOLUTIONFILTER1D |
+| `LOAD_1D_EVALUATOR_CONTROL_POINTS` | 0x2a | inferred |  | header name KONA_HP_MAPDATA1D |
+| `LOAD_1D_TEXTURE_SUB_IMAGE` | 0x11c | established |  | header name KONA_HP_TEXSUBIMAGE1D |
+| `LOAD_2D_CONVOLUTION_FILTER` | 0xf0 | inferred |  | header name KONA_HP_CONVOLUTIONFILTER2D |
+| `LOAD_2D_EVALUATOR_CONTROL_POINTS` | 0x2b | inferred |  | header name KONA_HP_MAPDATA2D |
+| `LOAD_2D_TEXTURE_SUB_IMAGE` | 0x11d | established |  | header name KONA_HP_TEXSUBIMAGE2D |
+| `LOAD_3D_TEXTURE_IMAGE` | 0x11f | established |  | header name KONA_HP_TEXIMAGE3D |
+| `LOAD_3D_TEXTURE_SUB_IMAGE` | 0x11e | established |  | header name KONA_HP_TEXSUBIMAGE3D |
+| `LOAD_COLOUR_MAP_ENTRIES` | 0x12e | inferred |  | header name KONA_HP_X_LOADCMAP |
+| `LOAD_COLOUR_TABLE` | 0xe8 | inferred |  | header name KONA_HP_COLORTABLE |
+| `LOAD_CURSOR_COLOUR_WORDS` | 0x131 | inferred |  | header name KONA_HP_X_LOADCURSORCOLOR |
+| `LOAD_CURSOR_IMAGE_BLOCK` | 0x130 | inferred |  | header name KONA_HP_X_LOADCURSOR |
+| `LOAD_DISTRIBUTOR_VERIFICATION_PROGRAM` | 0x1ef | inferred |  | header name KONA_HP_GED_VERIF_LOAD |
+| `LOAD_ENGINE_TRANSFORM_ATTRIBUTES` | 0x1ca | inferred |  | header name KONA_HP_LOAD_GE_XFORM_ATTRIB |
+| `LOAD_GAMMA_TABLE_ENTRIES` | 0x12f | inferred |  | header name KONA_HP_X_LOADGAMMA |
+| `LOAD_IDENTITY_DEFORMATION` | 0x1c3 | inferred |  | header name KONA_HP_LOAD_IDENTITY_DEFORMATION |
+| `LOAD_IDENTITY_MATRIX` | 0xd2 | established |  | header name KONA_HP_LOADIDENTITY |
+| `LOAD_MATRIX` | 0xd3 | established |  | header name KONA_HP_LOADMATRIXF |
+| `LOAD_MATRIX_0D4` | 0xd4 | established |  | header name KONA_HP_LOADMATRIXD |
+| `LOAD_ONE_ENTRY_DISPLAY_ID_TABLE` | 0x132 | inferred |  | header name KONA_HP_X_LOADXMAP_DID |
+| `LOAD_ONE_FILTER_TABLE_SLOT` | 0x17e | established |  | header name KONA_HP_TEX_SEND_ARM_TABLE |
+| `LOAD_PIXEL_MAP` | 0x34 | established |  | header name KONA_HP_PIXELMAPFV |
+| `LOAD_PIXEL_MAP_035` | 0x35 | established |  | header name KONA_HP_PIXELMAPUIV |
+| `LOAD_PIXEL_MAP_036` | 0x36 | established |  | header name KONA_HP_PIXELMAPUSV |
+| `LOAD_POLYGON_STIPPLE_PATTERN` | 0xb | inferred |  | header name KONA_HP_POLYGONSTIPPLE |
+| `LOAD_POST_TEXTURE_SCALE_BIAS` | 0xed | established |  | header name KONA_HP_LOAD_POST_TEX_SCALE_BIAS |
+| `LOAD_SEPARABLE_2D_FILTER` | 0xf5 | inferred |  | header name KONA_HP_SEPARABLEFILTER2D |
+| `LOAD_WINDOW_SYSTEM_STIPPLE` | 0x13c | inferred |  | header name KONA_HP_X_LOADSTIPPLE |
+| `MATERIAL` | 0x47 | established |  | header name KONA_HP_GETMATERIALIV |
+| `MOVE_LIST_LIST_DMA` | 0x16f | inferred |  | header name KONA_HP_MOVELIST_LDMA |
+| `MULTIPLY_CURRENT_MATRIX_FRUSTUM` | 0xd1 | established |  | header name KONA_HP_FRUSTUM |
+| `MULTIPLY_CURRENT_MATRIX_ORTHOGRAPHIC_PROJECTION` | 0xd7 | established |  | header name KONA_HP_ORTHO |
+| `MULTIPLY_MATRIX` | 0xd5 | established |  | header name KONA_HP_MULTMATRIXF |
+| `MULTIPLY_MATRIX_0D6` | 0xd6 | established |  | header name KONA_HP_MULTMATRIXD |
+| `MULTI_PURPOSE_DIAGNOSTIC_ENTRY` | 0x17f | inferred |  | header name KONA_HP_SLOP |
+| `OLD_STYLE_TEXTURE_BIND` | 0x16 | established |  | header name KONA_HP_TEXBIND |
+| `PACKED_VERTEX` | 0x1ab | inferred |  | header name KONA_HP_PVERTEX_V3F |
+| `PACKED_VERTEX_1AC` | 0x1ac | inferred |  | header name KONA_HP_PVERTEX_V3F_C4UB |
+| `PACKED_VERTEX_1AD` | 0x1ad | inferred |  | header name KONA_HP_PVERTEX_V3F_N3S |
+| `PACKED_VERTEX_1AE` | 0x1ae | inferred |  | header name KONA_HP_PVERTEX_V3F_C4UB_N3S |
+| `PACKED_VERTEX_1AF` | 0x1af | inferred |  | header name KONA_HP_PVERTEX_V3F_T2F |
+| `PACKED_VERTEX_1B0` | 0x1b0 | inferred |  | header name KONA_HP_PVERTEX_V3F_C4UB_T2F |
+| `PACKED_VERTEX_1B1` | 0x1b1 | inferred |  | header name KONA_HP_PVERTEX_V3F_N3S_T2F |
+| `PACKED_VERTEX_1B2` | 0x1b2 | inferred |  | header name KONA_HP_PVERTEX_V3F_C4UB_N3S_T2F |
+| `PACKED_VERTEX_1B3` | 0x1b3 | inferred |  | header name KONA_HP_PVERTEX_V3F_T2S |
+| `PACKED_VERTEX_1B4` | 0x1b4 | inferred |  | header name KONA_HP_PVERTEX_V3F_C4UB_T2S |
+| `PACKED_VERTEX_1B5` | 0x1b5 | inferred |  | header name KONA_HP_PVERTEX_V3F_N3S_T2S |
+| `PACKED_VERTEX_1B6` | 0x1b6 | inferred |  | header name KONA_HP_PVERTEX_V3F_C4UB_N3S_T2S |
+| `PACKED_VERTEX_CLEAN_UP` | 0x1cf | inferred |  | header name KONA_HP_PVERTEX_CLEANUP |
+| `PACKED_VERTEX_SET_UP` | 0x1b7 | inferred |  | header name KONA_HP_PVERTEX_SETUP |
+| `PASS_ONE_COMMAND_WORD_THROUGH` | 0xe1 | inferred |  | header name KONA_HP_GEPASSCMD |
+| `PAYLOAD_PATH_SELF_TEST` | 0x1e8 | inferred |  | header name KONA_HP_ARM_NOP |
+| `PIPE_MEMORY_COPY_DOWN` | 0x1e1 | inferred |  | header name KONA_HP_MEM_COPYDOWN |
+| `PIPE_MEMORY_RESERVE` | 0x1e4 | inferred |  | header name KONA_HP_MEM_RESERVE |
+| `PIPE_MEMORY_RESUME` | 0x1de | inferred |  | header name KONA_HP_MEM_RESUME |
+| `PIPE_MEMORY_SUSPEND_EVENT_CODE` | 0x1df | inferred |  | header name KONA_HP_MEM_SUSPEND |
+| `PIPE_MEMORY_SWAP` | 0x1e2 | inferred |  | header name KONA_HP_MEM_SWAPIN |
+| `PIPE_MEMORY_SWAP_OUT` | 0x1e3 | inferred |  | header name KONA_HP_MEM_SWAPOUT |
+| `PIPE_SET_UP` | 0x1f1 | inferred |  | header name KONA_HP_PIPE_SETUP |
+| `PIXEL_MAP` | 0x49 | established |  | header name KONA_HP_GETPIXELMAPUIV |
+| `PIXEL_MAP_04A` | 0x4a | established |  | header name KONA_HP_GETPIXELMAPUSV |
+| `PIXEL_TRANSFORM_PARAMETERS` | 0xfb | established |  | header name KONA_HP_GET_PIXEL_TRANSFORM_PARAMETERFV |
+| `POP_ATTRIBUTE_STACK` | 0xc8 | inferred |  | header name KONA_HP_POPATTRIB |
+| `POP_MATRIX_STACK` | 0xd8 | established |  | header name KONA_HP_POPMATRIX |
+| `POP_SAVED_LIGHT_STATE` | 0x119 | inferred |  | header name KONA_HP_POPLIGHTS |
+| `POP_SELECTION_NAME` | 0xc2 | inferred |  | header name KONA_HP_POPNAME |
+| `POP_TEXTURE_GENERATION_STATE` | 0x1d6 | inferred |  | header name KONA_HP_TEXGEN_POP |
+| `PUBLISH_RETRACE_SEQUENCE_NUMBER` | 0x1e7 | inferred |  | header name KONA_HP_RETRACE_SEQID |
+| `PUSH_ATTRIBUTE_STACK` | 0xc9 | inferred |  | header name KONA_HP_PUSHATTRIB |
+| `PUSH_MATRIX_STACK` | 0xd9 | established |  | header name KONA_HP_PUSHMATRIX |
+| `PUSH_SELECTION_NAME` | 0xc3 | inferred |  | header name KONA_HP_PUSHNAME |
+| `RAISE_HOST_INTERRUPT_EVENT_CODE` | 0x1dd | inferred |  | header name KONA_HP_GE_INTR |
+| `RAW_DATA_WORD` | 0x0 | established |  | header name KONA_HP_DATA |
+| `RAW_DATA_WORD_100` | 0x100 | established |  | header name KONA_HP_DATA_1 |
+| `READ_INSTRUMENTATION_COUNTERS` | 0x1cd | inferred |  | header name KONA_HP_READ_INSTRUMENTS |
+| `READ_PIXEL_RECTANGLE_BACK_HOST` | 0x39 | inferred |  | header name KONA_HP_READPIXELS |
+| `RECORD_ERROR_CODE` | 0xe4 | inferred |  | header name KONA_HP_SETERROR |
+| `REPLACE_TOP_SELECTION_NAME` | 0x10d | inferred |  | header name KONA_HP_LOADNAME |
+| `RESERVED_DIAGNOSTIC_TOKEN_0` | 0x16a | inferred |  | header name KONA_HP_DIAG_RESERVED0 |
+| `RESERVED_DIAGNOSTIC_TOKEN_1` | 0x16b | inferred |  | header name KONA_HP_DIAG_RESERVED1 |
+| `RESET_HISTOGRAM` | 0x103 | inferred |  | header name KONA_HP_RESETHISTOGRAM |
+| `RESET_MIN_MAX_TRACKING` | 0x108 | inferred |  | header name KONA_HP_RESETMINMAX |
+| `RESOLVE_WHETHER_PIXEL_FORMAT_SINGLE_COMPONENT` | 0x116 | inferred |  | header name KONA_HP_RESOLVEISSINGLECOMP |
+| `RESTART_SELECT_FEEDBACK` | 0x1bc | established |  | header name KONA_HP_RESTART_SELECTFEED |
+| `ROLL_CALL_EVERY_ENGINE` | 0x1e5 | inferred |  | header name KONA_HP_GEROLLCALL |
+| `ROTATE` | 0xda | established |  | header name KONA_HP_ROTATED |
+| `ROTATE_0DB` | 0xdb | established |  | header name KONA_HP_ROTATEF |
+| `ROTATE_WINDOW_SYSTEM_STIPPLE` | 0x13e | inferred |  | header name KONA_HP_X_ROTATESTIPPLE |
+| `SAVE_LIGHT_ATTRIBUTES_ENGINE_ATTRIBUTE_STACK` | 0x10b | inferred |  | header name KONA_HP_GET_LIGHT_ATTRIBS |
+| `SCALE` | 0xdc | established |  | header name KONA_HP_SCALED |
+| `SCALE_0DD` | 0xdd | established |  | header name KONA_HP_SCALEF |
+| `SELECT_ACTIVE_TEXTURE_TARGET` | 0x177 | established |  | header name KONA_HP_ACTIVE_TEXTURE |
+| `SELECT_BUFFER_REGISTRATION` | 0x18 | established |  | header name KONA_HP_SELECTBUFFER |
+| `SELECT_CURRENT_MATRIX_STACK` | 0xd0 | inferred |  | header name KONA_HP_MATRIXMODE |
+| `SELECT_DRAW_BUFFER` | 0xc4 | inferred |  | header name KONA_HP_DRAWBUFFER |
+| `SELECT_FEEDBACK_RECORD_TYPE` | 0x17 | inferred |  | header name KONA_HP_FEEDBACK_TYPE |
+| `SELECT_READ_BUFFER` | 0x37 | inferred |  | header name KONA_HP_READBUFFER |
+| `SELECT_VIDEO_SOURCE` | 0x114 | inferred |  | header name KONA_HP_VIDEO_SOURCE |
+| `SET_ACCUMULATION_BUFFER_CLEAR_VALUE` | 0x1b | inferred |  | header name KONA_HP_CLEARACCUM |
+| `SET_ALPHA_TEST` | 0xca | inferred |  | header name KONA_HP_ALPHAFUNC |
+| `SET_BLEND_EQUATION` | 0xe7 | inferred |  | header name KONA_HP_BLENDEQUATION |
+| `SET_BLEND_FACTORS` | 0xcb | inferred |  | header name KONA_HP_BLENDFUNC |
+| `SET_COLOUR_CLEAR_VALUE` | 0x1d | inferred |  | header name KONA_HP_CLEARCOLOR |
+| `SET_COLOUR_INDEX_CLEAR_VALUE` | 0x1c | inferred |  | header name KONA_HP_CLEARINDEX |
+| `SET_COLOUR_INDEX_WRITE_MASK_TOKEN` | 0x23 | inferred |  | header name KONA_HP_INDEXMASK |
+| `SET_COLOUR_MATERIAL_TRACKING` | 0xb5 | inferred |  | header name KONA_HP_COLORMATERIAL |
+| `SET_COLOUR_MATERIAL_VALUE` | 0x113 | inferred |  | header name KONA_HP_LMC_COLOR |
+| `SET_COLOUR_NORMAL_MODE_VALUE` | 0x1be | inferred |  | header name KONA_HP_SETCOLORNORMAL |
+| `SET_COLOUR_TABLE_PARAMETERS` | 0xeb | inferred |  | header name KONA_HP_COLORTABLEPARAMETERFV |
+| `SET_COLOUR_WRITE_MASK_TOKEN` | 0x21 | inferred |  | header name KONA_HP_COLORMASK |
+| `SET_CONSTANT_BLEND_COLOUR` | 0xe6 | inferred |  | header name KONA_HP_BLENDCOLOR |
+| `SET_CURRENT_COLOUR` | 0x61 | inferred |  | header name KONA_HP_COLOR3B |
+| `SET_CURRENT_COLOUR_062` | 0x62 | inferred |  | header name KONA_HP_COLOR3D |
+| `SET_CURRENT_COLOUR_063` | 0x63 | inferred |  | header name KONA_HP_COLOR3F |
+| `SET_CURRENT_COLOUR_064` | 0x64 | inferred |  | header name KONA_HP_COLOR3I |
+| `SET_CURRENT_COLOUR_065` | 0x65 | inferred |  | header name KONA_HP_COLOR3S |
+| `SET_CURRENT_COLOUR_066` | 0x66 | inferred |  | header name KONA_HP_COLOR3UB |
+| `SET_CURRENT_COLOUR_067` | 0x67 | inferred |  | header name KONA_HP_COLOR3UI |
+| `SET_CURRENT_COLOUR_068` | 0x68 | inferred |  | header name KONA_HP_COLOR3US |
+| `SET_CURRENT_COLOUR_069` | 0x69 | inferred |  | header name KONA_HP_COLOR4B |
+| `SET_CURRENT_COLOUR_06A` | 0x6a | inferred |  | header name KONA_HP_COLOR4D |
+| `SET_CURRENT_COLOUR_06B` | 0x6b | inferred |  | header name KONA_HP_COLOR4F |
+| `SET_CURRENT_COLOUR_06C` | 0x6c | inferred |  | header name KONA_HP_COLOR4I |
+| `SET_CURRENT_COLOUR_06D` | 0x6d | inferred |  | header name KONA_HP_COLOR4S |
+| `SET_CURRENT_COLOUR_06E` | 0x6e | inferred |  | header name KONA_HP_COLOR4UB |
+| `SET_CURRENT_COLOUR_06F` | 0x6f | inferred |  | header name KONA_HP_COLOR4UI |
+| `SET_CURRENT_COLOUR_070` | 0x70 | inferred |  | header name KONA_HP_COLOR4US |
+| `SET_CURRENT_COLOUR_INDEX` | 0x72 | inferred |  | header name KONA_HP_INDEXD |
+| `SET_CURRENT_COLOUR_INDEX_073` | 0x73 | inferred |  | header name KONA_HP_INDEXF |
+| `SET_CURRENT_COLOUR_INDEX_074` | 0x74 | inferred |  | header name KONA_HP_INDEXI |
+| `SET_CURRENT_COLOUR_INDEX_075` | 0x75 | inferred |  | header name KONA_HP_INDEXS |
+| `SET_CURRENT_EDGE_FLAG` | 0xa7 | inferred |  | header name KONA_HP_EDGEFLAG |
+| `SET_CURRENT_NORMAL` | 0x76 | inferred |  | header name KONA_HP_NORMAL3B |
+| `SET_CURRENT_NORMAL_077` | 0x77 | inferred |  | header name KONA_HP_NORMAL3D |
+| `SET_CURRENT_NORMAL_078` | 0x78 | inferred |  | header name KONA_HP_NORMAL3F |
+| `SET_CURRENT_NORMAL_079` | 0x79 | inferred |  | header name KONA_HP_NORMAL3I |
+| `SET_CURRENT_NORMAL_07A` | 0x7a | inferred |  | header name KONA_HP_NORMAL3S |
+| `SET_CURRENT_RASTER_POSITION` | 0x10e | inferred |  | header name KONA_HP_SET_CURRENT_RASTER |
+| `SET_CURRENT_TEXTURE_COORDINATE` | 0x7b | established |  | header name KONA_HP_TEXCOORD1D |
+| `SET_CURRENT_TEXTURE_COORDINATE_07C` | 0x7c | established |  | header name KONA_HP_TEXCOORD1F |
+| `SET_CURRENT_TEXTURE_COORDINATE_07D` | 0x7d | established |  | header name KONA_HP_TEXCOORD1I |
+| `SET_CURRENT_TEXTURE_COORDINATE_07E` | 0x7e | established |  | header name KONA_HP_TEXCOORD1S |
+| `SET_CURRENT_TEXTURE_COORDINATE_07F` | 0x7f | established |  | header name KONA_HP_TEXCOORD2D |
+| `SET_CURRENT_TEXTURE_COORDINATE_080` | 0x80 | established |  | header name KONA_HP_TEXCOORD2F |
+| `SET_CURRENT_TEXTURE_COORDINATE_081` | 0x81 | established |  | header name KONA_HP_TEXCOORD2I |
+| `SET_CURRENT_TEXTURE_COORDINATE_082` | 0x82 | established |  | header name KONA_HP_TEXCOORD2S |
+| `SET_CURRENT_TEXTURE_COORDINATE_083` | 0x83 | established |  | header name KONA_HP_TEXCOORD3D |
+| `SET_CURRENT_TEXTURE_COORDINATE_084` | 0x84 | established |  | header name KONA_HP_TEXCOORD3F |
+| `SET_CURRENT_TEXTURE_COORDINATE_085` | 0x85 | established |  | header name KONA_HP_TEXCOORD3I |
+| `SET_CURRENT_TEXTURE_COORDINATE_086` | 0x86 | established |  | header name KONA_HP_TEXCOORD3S |
+| `SET_CURRENT_TEXTURE_COORDINATE_087` | 0x87 | established |  | header name KONA_HP_TEXCOORD4D |
+| `SET_CURRENT_TEXTURE_COORDINATE_088` | 0x88 | established |  | header name KONA_HP_TEXCOORD4F |
+| `SET_CURRENT_TEXTURE_COORDINATE_089` | 0x89 | established |  | header name KONA_HP_TEXCOORD4I |
+| `SET_CURRENT_TEXTURE_COORDINATE_08A` | 0x8a | established |  | header name KONA_HP_TEXCOORD4S |
+| `SET_DEPTH_CLEAR_VALUE` | 0x1f | inferred |  | header name KONA_HP_CLEARDEPTH |
+| `SET_DEPTH_RANGE` | 0xcf | inferred |  | header name KONA_HP_DEPTHRANGE |
+| `SET_DEPTH_TEST` | 0xce | inferred |  | header name KONA_HP_DEPTHFUNC |
+| `SET_DEPTH_WRITE_MASK_TOKEN` | 0x22 | inferred |  | header name KONA_HP_DEPTHMASK |
+| `SET_FACE_CULLING` | 0xb6 | inferred |  | header name KONA_HP_CULLFACE |
+| `SET_FLAT_SMOOTH_SHADING` | 0xc0 | inferred |  | header name KONA_HP_SHADEMODEL |
+| `SET_FOG_FUNCTION_TABLE` | 0x10f | established |  | header name KONA_HP_FOGFUNC |
+| `SET_FOG_PARAMETER` | 0xb7 | established |  | header name KONA_HP_FOGF |
+| `SET_FOG_PARAMETER_0B8` | 0xb8 | unknown |  | header name KONA_HP_FOGI |
+| `SET_FRONT_FACE_WINDING` | 0xba | inferred |  | header name KONA_HP_FRONTFACE |
+| `SET_INPUT_DMA_WAIT_MODE_FLAG` | 0x1dc | inferred |  | header name KONA_HP_F3_WAR |
+| `SET_INSTRUMENTATION_BUFFER` | 0x1b8 | inferred |  | header name KONA_HP_INSTRUMENTS_BUFFER |
+| `SET_LAZY_VALIDATION_MODE` | 0x1ce | inferred |  | header name KONA_HP_LAZYMODE |
+| `SET_LIGHTING_MODEL_PARAMETER` | 0x9 | inferred |  | header name KONA_HP_LIGHTMODELF |
+| `SET_LIGHTING_MODEL_PARAMETER_00A` | 0xa | inferred |  | header name KONA_HP_LIGHTMODELI |
+| `SET_LIGHT_PARAMETER` | 0x7 | inferred |  | header name KONA_HP_LIGHTF |
+| `SET_LIGHT_PARAMETER_008` | 0x8 | inferred |  | header name KONA_HP_LIGHTI |
+| `SET_LINE_STIPPLE` | 0xbc | inferred |  | header name KONA_HP_LINESTIPPLE |
+| `SET_LINE_WIDTH` | 0xbd | inferred |  | header name KONA_HP_LINEWIDTH |
+| `SET_LOGIC_OPERATION` | 0x2e | inferred |  | header name KONA_HP_LOGICOP |
+| `SET_MATERIAL_PARAMETER` | 0x97 | inferred |  | header name KONA_HP_MATERIALF |
+| `SET_MATERIAL_PARAMETER_099` | 0x99 | inferred |  | header name KONA_HP_MATERIALI |
+| `SET_MULTISAMPLE_COVERAGE_MASK_TOKEN` | 0x118 | inferred |  | header name KONA_HP_SAMPLEMASK |
+| `SET_MULTISAMPLE_PATTERN` | 0x117 | inferred |  | header name KONA_HP_SAMPLEPATTERN |
+| `SET_PER_DISPLAY_ID_MODE_BYTE` | 0x1e6 | inferred |  | header name KONA_HP_DISPMODE |
+| `SET_PIXEL_STORE_PARAMETER` | 0x32 | established |  | header name KONA_HP_PIXELSTOREF |
+| `SET_PIXEL_STORE_PARAMETER_033` | 0x33 | inferred |  | header name KONA_HP_PIXELSTOREI |
+| `SET_PIXEL_TEXTURE_GENERATION` | 0x11a | established |  | header name KONA_HP_PIXELTEXGEN |
+| `SET_PIXEL_TRANSFER_PARAMETER` | 0x31 | established |  | header name KONA_HP_PIXELTRANSFERI |
+| `SET_PIXEL_TRANSFER_PARAMETER_030` | 0x30 | inferred |  | header name KONA_HP_PIXELTRANSFERF |
+| `SET_PIXEL_TRANSFORM_MODE` | 0x135 | inferred |  | header name KONA_HP_PIXEL_TRANSFORM |
+| `SET_PIXEL_TRANSFORM_PARAMETERS` | 0xf8 | inferred |  | header name KONA_HP_PIXEL_TRANSFORM_PARAMETERIV |
+| `SET_PIXEL_TRANSFORM_PARAMETERS_0F9` | 0xf9 | inferred |  | header name KONA_HP_PIXEL_TRANSFORM_PARAMETERFV |
+| `SET_PIXEL_ZOOM_FACTORS` | 0x2f | inferred |  | header name KONA_HP_PIXELZOOM |
+| `SET_POINT_PARAMETER` | 0x1a7 | inferred |  | header name KONA_HP_POINTPARAMETERF |
+| `SET_POINT_PARAMETERS` | 0x1a8 | inferred |  | header name KONA_HP_POINTPARAMETERFV |
+| `SET_POINT_SIZE` | 0xbe | inferred |  | header name KONA_HP_POINTSIZE |
+| `SET_POLYGON_FILL_MODE` | 0xbf | established |  | header name KONA_HP_POLYGONMODE |
+| `SET_POLYGON_OFFSET` | 0x11b | inferred |  | header name KONA_HP_POLYGONOFFSETEXT |
+| `SET_POLYGON_OFFSET_168` | 0x168 | inferred |  | header name KONA_HP_POLYGONOFFSET |
+| `SET_QUALITY_HINT` | 0xbb | inferred |  | header name KONA_HP_HINT |
+| `SET_RASTER_POSITION` | 0xa8 | inferred |  | header name KONA_HP_RASTERPOS2D |
+| `SET_RASTER_POSITION_0A9` | 0xa9 | inferred |  | header name KONA_HP_RASTERPOS2F |
+| `SET_RASTER_POSITION_0AA` | 0xaa | inferred |  | header name KONA_HP_RASTERPOS2I |
+| `SET_RASTER_POSITION_0AB` | 0xab | inferred |  | header name KONA_HP_RASTERPOS2S |
+| `SET_RASTER_POSITION_0AC` | 0xac | inferred |  | header name KONA_HP_RASTERPOS3D |
+| `SET_RASTER_POSITION_0AD` | 0xad | inferred |  | header name KONA_HP_RASTERPOS3F |
+| `SET_RASTER_POSITION_0AE` | 0xae | inferred |  | header name KONA_HP_RASTERPOS3I |
+| `SET_RASTER_POSITION_0AF` | 0xaf | inferred |  | header name KONA_HP_RASTERPOS3S |
+| `SET_RASTER_POSITION_0B0` | 0xb0 | inferred |  | header name KONA_HP_RASTERPOS4D |
+| `SET_RASTER_POSITION_0B1` | 0xb1 | inferred |  | header name KONA_HP_RASTERPOS4F |
+| `SET_RASTER_POSITION_0B2` | 0xb2 | inferred |  | header name KONA_HP_RASTERPOS4I |
+| `SET_RASTER_POSITION_0B3` | 0xb3 | inferred |  | header name KONA_HP_RASTERPOS4S |
+| `SET_REFERENCE_PLANE` | 0x1bd | established |  | header name KONA_HP_REFERENCE_PLANE |
+| `SET_SCISSOR_BOX` | 0xc | inferred |  | header name KONA_HP_SCISSOR |
+| `SET_SHADOW_TEXTURE_STATE` | 0x1c7 | inferred |  | header name KONA_HP_SHADOW_TEXTURE |
+| `SET_SPRITE_PARAMETER` | 0x1a4 | inferred |  | header name KONA_HP_SPRITEPARAMETERI |
+| `SET_SPRITE_PARAMETERS` | 0x1a5 | inferred |  | header name KONA_HP_SPRITEPARAMETERFV |
+| `SET_STENCIL_CLEAR_VALUE` | 0x1e | inferred |  | header name KONA_HP_CLEARSTENCIL |
+| `SET_STENCIL_OPERATIONS` | 0xcd | inferred |  | header name KONA_HP_STENCILOP |
+| `SET_STENCIL_TEST` | 0xcc | inferred |  | header name KONA_HP_STENCILFUNC |
+| `SET_STENCIL_WRITE_MASK_TOKEN` | 0x20 | inferred |  | header name KONA_HP_STENCILMASK |
+| `SET_TEXEL_STORE_PARAMETER` | 0x1bb | established |  | header name KONA_HP_TEXELSTOREI |
+| `SET_TEXTURE_ENVIRONMENT_PARAMETER` | 0x11 | established |  | header name KONA_HP_TEXENVF |
+| `SET_TEXTURE_ENVIRONMENT_PARAMETER_012` | 0x12 | established |  | header name KONA_HP_TEXENVI |
+| `SET_TRIANGLE_MESH_MODE` | 0x1c9 | inferred |  | header name KONA_HP_TMESHMODE |
+| `SET_UP_1D_EVALUATOR_GRID` | 0x28 | established |  | header name KONA_HP_MAPGRID1D |
+| `SET_UP_1D_EVALUATOR_MAP_SPECIFICATION` | 0x2c | inferred |  | header name KONA_HP_MAPSPEC1D |
+| `SET_UP_2D_EVALUATOR_GRID` | 0x29 | established |  | header name KONA_HP_MAPGRID2D |
+| `SET_UP_2D_EVALUATOR_MAP_SPECIFICATION` | 0x2d | inferred |  | header name KONA_HP_MAPSPEC2D |
+| `SET_UP_HISTOGRAM` | 0x102 | inferred |  | header name KONA_HP_HISTOGRAM |
+| `SET_UP_MIN_MAX_TRACKING` | 0x107 | inferred |  | header name KONA_HP_MINMAX |
+| `SET_UP_OUTPUT_DMA_HOST_READ` | 0x1f2 | inferred |  | header name KONA_HP_RDATA_SETUP |
+| `SET_USER_CLIP_PLANE` | 0xb4 | inferred |  | header name KONA_HP_CLIPPLANE |
+| `SET_VERTEX_ARRAY_COMMAND_TABLE` | 0x180 | inferred |  | header name KONA_HP_VARRAY_SET_CMDS |
+| `SET_VIEWPORT` | 0xe3 | inferred |  | header name KONA_HP_VIEWPORT |
+| `SKIP_2_WORDS` | 0x1d8 | inferred |  | header name KONA_HP_SKIP2 |
+| `SKIP_4_WORDS` | 0x1d9 | inferred |  | header name KONA_HP_SKIP4 |
+| `SKIP_5_WORDS` | 0x1da | inferred |  | header name KONA_HP_SKIP5 |
+| `START_INPUT_DMA` | 0x1eb | inferred |  | header name KONA_HP_DO_IDMA |
+| `START_INSTRUMENTATION` | 0x1b9 | inferred |  | header name KONA_HP_START_INSTRUMENTS |
+| `START_SELECT_FEEDBACK_RETURN_DMA` | 0x1f5 | inferred |  | header name KONA_HP_START_SELECTFEED |
+| `STATE` | 0x3f | established |  | header name KONA_HP_GETFLOATV |
+| `STATE_040` | 0x40 | established |  | header name KONA_HP_GETINTEGERV |
+| `STOP_INSTRUMENTATION` | 0x1ba | inferred |  | header name KONA_HP_STOP_INSTRUMENTS |
+| `STORE_WINDOW_SYSTEM_STIPPLE` | 0x13d | inferred |  | header name KONA_HP_X_STORESTIPPLE |
+| `SUBDIVISION_PATCH` | 0x1d0 | inferred |  | header name KONA_HP_SUBDIV_PATCH |
+| `SUBDIVISION_PATCH_CLEAN_UP` | 0x1d2 | inferred |  | header name KONA_HP_SUBDIV_PATCH_CLEANUP |
+| `SUBDIVISION_PATCH_PARAMETER` | 0x1d3 | inferred |  | header name KONA_HP_SUBDIV_PATCH_PARAMETER |
+| `SUBDIVISION_PATCH_SET_UP` | 0x1d1 | inferred |  | header name KONA_HP_SUBDIV_PATCH_SETUP |
+| `SUBMIT_VERTEX` | 0x8b | inferred |  | header name KONA_HP_VERTEX2D |
+| `SUBMIT_VERTEX_08C` | 0x8c | inferred |  | header name KONA_HP_VERTEX2F |
+| `SUBMIT_VERTEX_08D` | 0x8d | inferred |  | header name KONA_HP_VERTEX2I |
+| `SUBMIT_VERTEX_08E` | 0x8e | inferred |  | header name KONA_HP_VERTEX2S |
+| `SUBMIT_VERTEX_08F` | 0x8f | inferred |  | header name KONA_HP_VERTEX3D |
+| `SUBMIT_VERTEX_090` | 0x90 | inferred |  | header name KONA_HP_VERTEX3F |
+| `SUBMIT_VERTEX_091` | 0x91 | inferred |  | header name KONA_HP_VERTEX3I |
+| `SUBMIT_VERTEX_092` | 0x92 | inferred |  | header name KONA_HP_VERTEX3S |
+| `SUBMIT_VERTEX_093` | 0x93 | inferred |  | header name KONA_HP_VERTEX4D |
+| `SUBMIT_VERTEX_094` | 0x94 | inferred |  | header name KONA_HP_VERTEX4F |
+| `SUBMIT_VERTEX_095` | 0x95 | inferred |  | header name KONA_HP_VERTEX4I |
+| `SUBMIT_VERTEX_096` | 0x96 | inferred |  | header name KONA_HP_VERTEX4S |
+| `SUSPEND_PIXEL_MODE_STATE_AROUND_TRANSFER` | 0x111 | established |  | header name KONA_HP_PIXEL_NOMODE |
+| `SWAP_CONTROL` | 0x1db | inferred |  | header name KONA_HP_SWAP_CNTRL |
+| `SWAP_REQUEST_MULTI_PIPE_DISPLAY_OPTION` | 0x166 | inferred |  | header name KONA_HP_DPLEX_SWAP |
+| `SWAP_TRIANGLE_MESH_VERTEX` | 0x1a9 | inferred |  | header name KONA_HP_SWAPTMESH |
+| `SWITCH_BETWEEN_RENDER` | 0x19 | inferred |  | header name KONA_HP_RENDERMODE |
+| `SWITCH_LEGACY_API_COMPATIBILITY_MODE` | 0x112 | inferred |  | header name KONA_HP_IRISGL_MODE |
+| `SYNCHRONISE_PIPE` | 0x1ea | inferred |  | header name KONA_HP_PIPE_SYNC |
+| `TEXTURE_COORDINATE_GENERATION` | 0x13 | established |  | header name KONA_HP_TEXGEND |
+| `TEXTURE_COORDINATE_GENERATION_014` | 0x14 | inferred |  | header name KONA_HP_TEXGENF |
+| `TEXTURE_COORDINATE_GENERATION_015` | 0x15 | established |  | header name KONA_HP_TEXGENI |
+| `TEXTURE_ENVIRONMENT` | 0x4e | established |  | header name KONA_HP_GETTEXENVIV |
+| `TEXTURE_GENERATION` | 0x4f | established |  | header name KONA_HP_GETTEXGENDV |
+| `TEXTURE_GENERATION_051` | 0x51 | established |  | header name KONA_HP_GETTEXGENIV |
+| `TEXTURE_LEVEL_PARAMETER` | 0x55 | established |  | header name KONA_HP_GETTEXLEVELPARAMETERFV |
+| `TEXTURE_LEVEL_PARAMETER_056` | 0x56 | established |  | header name KONA_HP_GETTEXLEVELPARAMETERIV |
+| `TEXTURE_LOAD_FINISH` | 0x176 | established |  | header name KONA_HP_TEXLOAD_ID |
+| `TEXTURE_LOAD_SET_UP` | 0x173 | established |  | header name KONA_HP_TEXSETUP |
+| `TEXTURE_LOAD_SET_UP_175` | 0x175 | inferred |  | header name KONA_HP_TEXLOAD_SETUP |
+| `TEXTURE_PARAMETER` | 0xd | established |  | header name KONA_HP_TEXPARAMETERF |
+| `TEXTURE_PARAMETER_00E` | 0xe | established |  | header name KONA_HP_TEXPARAMETERI |
+| `TEXTURE_PARAMETER_053` | 0x53 | established |  | header name KONA_HP_GETTEXPARAMETERFV |
+| `TEXTURE_PARAMETER_054` | 0x54 | established |  | header name KONA_HP_GETTEXPARAMETERIV |
+| `TRANSLATE` | 0xde | established |  | header name KONA_HP_TRANSLATED |
+| `TRANSLATE_0DF` | 0xdf | established |  | header name KONA_HP_TRANSLATEF |
+| `UNUSED_WINDOW_SYSTEM_SLOT_3` | 0x13b | established |  | header name KONA_HP_X_UNUSED3 |
+| `UNUSED_WINDOW_SYSTEM_SLOT_4` | 0x13f | established |  | header name KONA_HP_X_UNUSED4 |
+| `UNUSED_WINDOW_SYSTEM_SLOT_5` | 0x140 | established |  | header name KONA_HP_X_UNUSED5 |
+| `UNUSED_WINDOW_SYSTEM_SLOT_6` | 0x162 | established |  | header name KONA_HP_X_UNUSED6 |
+| `UNUSED_WINDOW_SYSTEM_SLOT_7` | 0x163 | established |  | header name KONA_HP_X_UNUSED7 |
+| `UNUSED_WINDOW_SYSTEM_SLOT_8` | 0x164 | established |  | header name KONA_HP_X_UNUSED8 |
+| `UNUSED_WINDOW_SYSTEM_SLOT_9` | 0x165 | established |  | header name KONA_HP_X_UNUSED9 |
+| `VERTEX_ARRAY_LOOP_ENTRY_0` | 0x183 | inferred |  | header name KONA_HP_VARRAY_LOOP00 |
+| `VERTEX_ARRAY_LOOP_ENTRY_1` | 0x184 | inferred |  | header name KONA_HP_VARRAY_LOOP01 |
+| `VERTEX_ARRAY_LOOP_ENTRY_10` | 0x18d | inferred |  | header name KONA_HP_VARRAY_LOOP0A |
+| `VERTEX_ARRAY_LOOP_ENTRY_11` | 0x18e | inferred |  | header name KONA_HP_VARRAY_LOOP0B |
+| `VERTEX_ARRAY_LOOP_ENTRY_12` | 0x18f | inferred |  | header name KONA_HP_VARRAY_LOOP0C |
+| `VERTEX_ARRAY_LOOP_ENTRY_13` | 0x190 | inferred |  | header name KONA_HP_VARRAY_LOOP0D |
+| `VERTEX_ARRAY_LOOP_ENTRY_14` | 0x191 | inferred |  | header name KONA_HP_VARRAY_LOOP0E |
+| `VERTEX_ARRAY_LOOP_ENTRY_15` | 0x192 | inferred |  | header name KONA_HP_VARRAY_LOOP0F |
+| `VERTEX_ARRAY_LOOP_ENTRY_16` | 0x193 | inferred |  | header name KONA_HP_VARRAY_LOOP10 |
+| `VERTEX_ARRAY_LOOP_ENTRY_17` | 0x194 | inferred |  | header name KONA_HP_VARRAY_LOOP11 |
+| `VERTEX_ARRAY_LOOP_ENTRY_18` | 0x195 | inferred |  | header name KONA_HP_VARRAY_LOOP12 |
+| `VERTEX_ARRAY_LOOP_ENTRY_19` | 0x196 | inferred |  | header name KONA_HP_VARRAY_LOOP13 |
+| `VERTEX_ARRAY_LOOP_ENTRY_2` | 0x185 | inferred |  | header name KONA_HP_VARRAY_LOOP02 |
+| `VERTEX_ARRAY_LOOP_ENTRY_20` | 0x197 | inferred |  | header name KONA_HP_VARRAY_LOOP14 |
+| `VERTEX_ARRAY_LOOP_ENTRY_21` | 0x198 | inferred |  | header name KONA_HP_VARRAY_LOOP15 |
+| `VERTEX_ARRAY_LOOP_ENTRY_22` | 0x199 | inferred |  | header name KONA_HP_VARRAY_LOOP16 |
+| `VERTEX_ARRAY_LOOP_ENTRY_23` | 0x19a | inferred |  | header name KONA_HP_VARRAY_LOOP17 |
+| `VERTEX_ARRAY_LOOP_ENTRY_24` | 0x19b | inferred |  | header name KONA_HP_VARRAY_LOOP18 |
+| `VERTEX_ARRAY_LOOP_ENTRY_25` | 0x19c | inferred |  | header name KONA_HP_VARRAY_LOOP19 |
+| `VERTEX_ARRAY_LOOP_ENTRY_26` | 0x19d | inferred |  | header name KONA_HP_VARRAY_LOOP1A |
+| `VERTEX_ARRAY_LOOP_ENTRY_27` | 0x19e | inferred |  | header name KONA_HP_VARRAY_LOOP1B |
+| `VERTEX_ARRAY_LOOP_ENTRY_28` | 0x19f | inferred |  | header name KONA_HP_VARRAY_LOOP1C |
+| `VERTEX_ARRAY_LOOP_ENTRY_29` | 0x1a0 | inferred |  | header name KONA_HP_VARRAY_LOOP1D |
+| `VERTEX_ARRAY_LOOP_ENTRY_3` | 0x186 | inferred |  | header name KONA_HP_VARRAY_LOOP03 |
+| `VERTEX_ARRAY_LOOP_ENTRY_30` | 0x1a1 | inferred |  | header name KONA_HP_VARRAY_LOOP1E |
+| `VERTEX_ARRAY_LOOP_ENTRY_31` | 0x1a2 | inferred |  | header name KONA_HP_VARRAY_LOOP1F |
+| `VERTEX_ARRAY_LOOP_ENTRY_4` | 0x187 | inferred |  | header name KONA_HP_VARRAY_LOOP04 |
+| `VERTEX_ARRAY_LOOP_ENTRY_5` | 0x188 | inferred |  | header name KONA_HP_VARRAY_LOOP05 |
+| `VERTEX_ARRAY_LOOP_ENTRY_6` | 0x189 | inferred |  | header name KONA_HP_VARRAY_LOOP06 |
+| `VERTEX_ARRAY_LOOP_ENTRY_7` | 0x18a | inferred |  | header name KONA_HP_VARRAY_LOOP07 |
+| `VERTEX_ARRAY_LOOP_ENTRY_8` | 0x18b | inferred |  | header name KONA_HP_VARRAY_LOOP08 |
+| `VERTEX_ARRAY_LOOP_ENTRY_9` | 0x18c | inferred |  | header name KONA_HP_VARRAY_LOOP09 |
+| `VERTEX_ARRAY_SET_UP` | 0x181 | inferred |  | header name KONA_HP_VARRAY_SETUP |
+| `VERTEX_ARRAY_TEAR_DOWN` | 0x1a3 | inferred |  | header name KONA_HP_VARRAY_UNSETUP |
+| `WHETHER_NAME_TEXTURE` | 0x125 | established |  | header name KONA_HP_ISTEXTURE |
+| `WINDOW_CLIP_SET_UP` | 0x1f3 | inferred |  | header name KONA_HP_VALIDATE_CLIP |
+| `WINDOW_CREATED_DESTROYED_NOTICE_COLOUR_MAP` | 0x133 | inferred |  | header name KONA_HP_X_LOADXMAP_CONFIG |
+| `WINDOW_READ_CLIP_SET_UP` | 0x1ee | inferred |  | header name KONA_HP_VALIDATE_READCLIP |
+| `WINDOW_SYSTEM_10_WORD_DATA_PRELOAD` | 0x14b | inferred |  | header name KONA_HP_X_DATA10 |
+| `WINDOW_SYSTEM_1_WORD_DATA_PRELOAD` | 0x141 | inferred |  | header name KONA_HP_X_DATA1 |
+| `WINDOW_SYSTEM_2_WORD_DATA_PRELOAD` | 0x142 | inferred |  | header name KONA_HP_X_DATA2 |
+| `WINDOW_SYSTEM_3_WORD_DATA_PRELOAD` | 0x143 | inferred |  | header name KONA_HP_X_DATA3 |
+| `WINDOW_SYSTEM_4_WORD_DATA_PRELOAD` | 0x144 | inferred |  | header name KONA_HP_X_DATA4 |
+| `WINDOW_SYSTEM_5_WORD_DATA_PRELOAD` | 0x146 | inferred |  | header name KONA_HP_X_DATA5 |
+| `WINDOW_SYSTEM_6_WORD_DATA_PRELOAD` | 0x147 | inferred |  | header name KONA_HP_X_DATA6 |
+| `WINDOW_SYSTEM_7_WORD_DATA_PRELOAD` | 0x148 | inferred |  | header name KONA_HP_X_DATA7 |
+| `WINDOW_SYSTEM_8_WORD_DATA_PRELOAD` | 0x149 | inferred |  | header name KONA_HP_X_DATA8 |
+| `WINDOW_SYSTEM_9_WORD_DATA_PRELOAD` | 0x14a | inferred |  | header name KONA_HP_X_DATA9 |
+| `WINDOW_SYSTEM_CLIP_LIST_LOAD` | 0x12c | inferred |  | header name KONA_HP_X_LOADCLIP_ARM |
+| `WINDOW_SYSTEM_CLIP_LOAD` | 0x12b | established |  | header name KONA_HP_X_LOADCLIP |
+| `WINDOW_SYSTEM_CONTEXT_INITIALISE` | 0x128 | inferred |  | header name KONA_HP_X_INIT |
+| `WINDOW_SYSTEM_DRAWABLE_ORIGIN_SIZE_LOAD` | 0x12a | established |  | header name KONA_HP_X_LOADPOS |
+| `WINDOW_SYSTEM_FOUR_WORD_DATA_PRELOAD` | 0x145 | inferred |  | header name KONA_HP_X_BDATA4 |
+| `WINDOW_SYSTEM_GRAPHICS_CONTEXT_LOAD` | 0x129 | established |  | header name KONA_HP_X_LOADGC |
+| `WINDOW_SYSTEM_PIXEL_COPY` | 0x137 | inferred |  | header name KONA_HP_X_PIX_COPY |
+| `WINDOW_SYSTEM_PIXEL_PATH_FINISH` | 0x13a | inferred |  | header name KONA_HP_X_PIX_FINISH |
+| `WINDOW_SYSTEM_PIXEL_PATH_SET_UP` | 0x136 | inferred |  | header name KONA_HP_X_PIX_SETUP |
+| `WINDOW_SYSTEM_PIXEL_READ` | 0x138 | inferred |  | header name KONA_HP_X_PIX_READ |
+| `WINDOW_SYSTEM_PIXEL_WRITE` | 0x139 | inferred |  | header name KONA_HP_X_PIX_WRITE |
+| `WINDOW_SYSTEM_SCISSOR_LOAD` | 0x12d | established |  | header name KONA_HP_X_LOADSCISSOR |
+| `WRITE_GATHER_FLUSH` | 0xff | established |  | header name KONA_HP_WG_FLUSH_0 |
+| `WRITE_GATHER_FLUSH_1FF` | 0x1ff | established |  | header name KONA_HP_WG_FLUSH_1 |
+| `WRITE_ONE_RASTER_BUS_WORD` | 0xe2 | established |  | header name KONA_HP_TBUS_1 |

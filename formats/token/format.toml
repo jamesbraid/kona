@@ -4,500 +4,501 @@ name_source = "ours"
 prefix = "KONA_TOKEN"
 title = "host command tokens of the InfiniteReality2 pipe (all but queries)"
 from = "back-end definitions table, formats/token/command-table.md sections 2 and 3"
+doc = "Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 kpm diagnostic slots numbered 0x200 to 0x20f."
 
 [constants]
-1D_TEXTURE_IMAGE_LOAD = { value = 0xf, grade = "established" }
-2D_TEXTURE_IMAGE_LOAD = { value = 0x10, grade = "established" }
-3D_CONVOLUTION_FILTER = { value = 0xf1, grade = "established" }
-3D_SEPARABLE_FILTER = { value = 0xf6, grade = "established" }
-4D_TEXTURE_IMAGE = { value = 0x120, grade = "established" }
-4D_TEXTURE_SUB_IMAGE = { value = 0x121, grade = "established" }
-ACCUMULATION_BUFFER_OPERATION = { value = 0xc5, grade = "inferred" }
-ALLOCATE_1D_TEXTURE_NAMES = { value = 0x122, grade = "established" }
-ALLOCATE_2D_TEXTURE_NAMES = { value = 0x123, grade = "established" }
-ALLOCATE_3D_TEXTURE_NAMES = { value = 0x124, grade = "established" }
-ASK_WHETHER_CONVOLUTION_COPY_OVERLAPS = { value = 0x115, grade = "inferred" }
-ASK_WHETHER_COPY_SOURCE_OVERLAPS_DESTINATION = { value = 0x110, grade = "inferred" }
-BEGIN_PRIMITIVE = { value = 0x3, grade = "established" }
-BEGIN_PRIMITIVE_057 = { value = 0x57, grade = "established" }
-BEGIN_PRIMITIVE_058 = { value = 0x58, grade = "established" }
-BEGIN_PRIMITIVE_059 = { value = 0x59, grade = "established" }
-BEGIN_PRIMITIVE_05A = { value = 0x5a, grade = "established" }
-BEGIN_PRIMITIVE_05B = { value = 0x5b, grade = "established" }
-BEGIN_PRIMITIVE_05C = { value = 0x5c, grade = "established" }
-BEGIN_PRIMITIVE_05D = { value = 0x5d, grade = "established" }
-BEGIN_PRIMITIVE_05E = { value = 0x5e, grade = "established" }
-BEGIN_PRIMITIVE_05F = { value = 0x5f, grade = "established" }
-BEGIN_PRIMITIVE_060 = { value = 0x60, grade = "established" }
-BEGIN_PRIMITIVE_1D4 = { value = 0x1d4, grade = "inferred" }
-BEGIN_VERTEX_ARRAY_LOOP = { value = 0x182, grade = "inferred" }
-BIND = { value = 0x1c4, grade = "established" }
-BIND_2D_CLIP_MAP_TEXTURE = { value = 0x1aa, grade = "established" }
-BIND_2D_MIP_MAPPED_TEXTURE = { value = 0x179, grade = "established" }
-BIND_3D_MIP_MAPPED_TEXTURE = { value = 0x17b, grade = "established" }
-BIND_3D_TEXTURE = { value = 0x17c, grade = "established" }
-BIND_BICUBIC_TEXTURE = { value = 0x17a, grade = "established" }
-BIND_DETAIL_TEXTURE = { value = 0x17d, grade = "established" }
-BIND_LINEAR_TEXTURE = { value = 0x106, grade = "established" }
-BIND_TEXTURE = { value = 0x1d5, grade = "established" }
-BIND_TEXTURE_CACHE_ENTRY_NUMBER = { value = 0x178, grade = "established" }
-BIND_TEXTURE_NAME = { value = 0x127, grade = "established" }
-CHANGE_POST_TEXTURE_SCALE_BIAS = { value = 0x1d7, grade = "established" }
-CLEAR_SELECTED_BUFFERS = { value = 0x1a, grade = "inferred" }
-CLEAR_SELECTION_NAME_STACK = { value = 0x10c, grade = "inferred" }
-CONFIGURE_FRAME_BUFFER_LAYOUT = { value = 0x1, grade = "inferred" }
-CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT = { value = 0x4, grade = "inferred" }
-CONTEXT_ACTIVATE = { value = 0x1fa, grade = "inferred" }
-CONTEXT_CLEAN_UP_EVENT_CODE = { value = 0x1f8, grade = "inferred" }
-CONTEXT_DEACTIVATE = { value = 0x1fc, grade = "inferred" }
-CONTEXT_DESTROY = { value = 0x1f7, grade = "inferred" }
-CONTEXT_FIFO_SYNCHRONISE = { value = 0x1fb, grade = "inferred" }
-CONTEXT_IMAGE_LOAD = { value = 0x1f9, grade = "inferred" }
-CONTEXT_INITIALISE = { value = 0x1fd, grade = "inferred" }
-CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP = { value = 0x1c2, grade = "inferred" }
-CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D = { value = 0x9c, grade = "inferred" }
-CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F = { value = 0x9e, grade = "inferred" }
-CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2D = { value = 0xa0, grade = "inferred" }
-CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2F = { value = 0xa2, grade = "inferred" }
-CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT1 = { value = 0xa4, grade = "inferred" }
-CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT2 = { value = 0xa6, grade = "inferred" }
-CONTINUATION_ENTRY_FLOAT_MATERIAL_PARAMETER = { value = 0x98, grade = "inferred" }
-CONTINUATION_ENTRY_INTEGER_FOG_PARAMETER = { value = 0xb9, grade = "established" }
-CONTINUATION_ENTRY_INTEGER_MATERIAL_PARAMETER = { value = 0x9a, grade = "inferred" }
-COPY_1D_CONVOLUTION_FILTER_FRAME_BUFFER = { value = 0xf2, grade = "inferred" }
-COPY_1D_TEXTURE_IMAGE_FRAME_BUFFER = { value = 0xfc, grade = "established" }
-COPY_1D_TEXTURE_SUB_IMAGE_FRAME = { value = 0xfe, grade = "established" }
-COPY_2D_CONVOLUTION_FILTER_FRAME_BUFFER = { value = 0xf3, grade = "inferred" }
-COPY_2D_TEXTURE_IMAGE_FRAME_BUFFER = { value = 0xfd, grade = "established" }
-COPY_2D_TEXTURE_SUB_IMAGE_FRAME = { value = 0x101, grade = "established" }
-COPY_COLOUR_TABLE_FRAME_BUFFER = { value = 0xe9, grade = "established" }
-COPY_ENGINE_WORK_MEMORY_CONTROL_MEMORY = { value = 0xe0, grade = "inferred" }
-COPY_LIST_INPUT_DMA_THEN_LIST = { value = 0x1c8, grade = "inferred" }
-COPY_LIST_LIST_DMA = { value = 0x16c, grade = "inferred" }
-COPY_PIXEL_RECTANGLE_WITHIN_FRAME_BUFFER = { value = 0x38, grade = "inferred" }
-COPY_USER_LIST_LIST_DMA = { value = 0x167, grade = "inferred" }
-DEFORMATION_CONTROL = { value = 0x1bf, grade = "inferred" }
-DEFORMATION_MAP = { value = 0x1c0, grade = "inferred" }
-DEFORMATION_MAP_1C1 = { value = 0x1c1, grade = "inferred" }
-DELETE_TEXTURE_NAMES = { value = 0x126, grade = "established" }
-DESCRIBE_DMA_PAGE_POOL = { value = 0x1ed, grade = "inferred" }
-DIAGNOSTIC_SUB_COMMAND_DISPATCH = { value = 0x169, grade = "inferred" }
-DISABLE_CAPABILITY = { value = 0x25, grade = "inferred" }
-DISPLAY_BANK_SET_UP = { value = 0x1f4, grade = "inferred" }
-DISPLAY_GENERATOR_REQUEST_CARRIER = { value = 0x1a6, grade = "inferred" }
-DISTRIBUTOR_NO_OP_PADDING_WORD = { value = 0x172, grade = "inferred" }
-DRAW_ABSOLUTE_POINTS = { value = 0x14c, grade = "established" }
-DRAW_ABSOLUTE_POINTS_14D = { value = 0x14d, grade = "established" }
-DRAW_ABSOLUTE_POINTS_14E = { value = 0x14e, grade = "established" }
-DRAW_BITMAP = { value = 0x6, grade = "established" }
-DRAW_BITMAP_DISPLAY_LIST = { value = 0x5, grade = "inferred" }
-DRAW_CONNECTED_POLYLINE = { value = 0x15b, grade = "inferred" }
-DRAW_CONNECTED_POLYLINE_15C = { value = 0x15c, grade = "inferred" }
-DRAW_CONNECTED_POLYLINE_15D = { value = 0x15d, grade = "inferred" }
-DRAW_CONNECTED_POLYLINE_15E = { value = 0x15e, grade = "inferred" }
-DRAW_LINE_SEGMENTS = { value = 0x159, grade = "unknown" }
-DRAW_LINE_SEGMENTS_15A = { value = 0x15a, grade = "inferred" }
-DRAW_PIXEL_RECTANGLE_HOST_DATA = { value = 0x3a, grade = "established" }
-DRAW_POINTS_BACKGROUND_COLOUR = { value = 0x15f, grade = "inferred" }
-DRAW_POINTS_BACKGROUND_COLOUR_160 = { value = 0x160, grade = "inferred" }
-DRAW_POINTS_BACKGROUND_COLOUR_161 = { value = 0x161, grade = "inferred" }
-DRAW_RELATIVE_POINTS = { value = 0x14f, grade = "inferred" }
-DRAW_RELATIVE_POINTS_150 = { value = 0x150, grade = "inferred" }
-DRAW_RELATIVE_POINTS_151 = { value = 0x151, grade = "inferred" }
-DRAW_TEXELS_INTO_TEXTURE_MEMORY = { value = 0x174, grade = "established" }
-DUMP_DISTRIBUTOR_VERIFICATION_STATE = { value = 0x1f0, grade = "inferred" }
-EEPROM_OPERATION = { value = 0x1ec, grade = "inferred" }
-ENABLE_CAPABILITY = { value = 0x24, grade = "inferred" }
-END_OPEN_PRIMITIVE = { value = 0x71, grade = "established" }
-END_SIMULATION_REPORT = { value = 0xe5, grade = "inferred" }
-EVALUATE_1D_GRID_STRIP = { value = 0x26, grade = "inferred" }
-EVALUATE_2D_GRID_STRIP = { value = 0x27, grade = "inferred" }
-EVALUATOR_COORDINATE = { value = 0x9b, grade = "inferred" }
-EVALUATOR_COORDINATE_09D = { value = 0x9d, grade = "inferred" }
-EVALUATOR_COORDINATE_09F = { value = 0x9f, grade = "inferred" }
-EVALUATOR_COORDINATE_0A1 = { value = 0xa1, grade = "inferred" }
-EVALUATOR_GRID_POINT = { value = 0xa3, grade = "inferred" }
-EVALUATOR_GRID_POINT_0A5 = { value = 0xa5, grade = "inferred" }
-EVALUATOR_MAP = { value = 0x43, grade = "established" }
-EVALUATOR_MAP_044 = { value = 0x44, grade = "established" }
-EVALUATOR_MAP_045 = { value = 0x45, grade = "established" }
-EXECUTE_LIST_INPUT_DMA = { value = 0x16e, grade = "inferred" }
-EXECUTE_LIST_INPUT_DMA_171 = { value = 0x171, grade = "inferred" }
-EXECUTE_LIST_LIST_DMA = { value = 0x16d, grade = "inferred" }
-EXECUTE_LIST_LIST_DMA_170 = { value = 0x170, grade = "inferred" }
-FILL_BOXES = { value = 0x154, grade = "established" }
-FILL_BOXES_155 = { value = 0x155, grade = "established" }
-FILL_RECTANGLES = { value = 0x152, grade = "established" }
-FILL_RECTANGLES_153 = { value = 0x153, grade = "established" }
-FILL_SPANS = { value = 0x156, grade = "established" }
-FILL_SPANS_157 = { value = 0x157, grade = "established" }
-FILL_SPANS_158 = { value = 0x158, grade = "established" }
-FINISH = { value = 0xc6, grade = "inferred" }
-FINISH_SELECT_FEEDBACK_EVENT_CODE = { value = 0x1f6, grade = "inferred" }
-FLUSH_RASTER_BOARDS = { value = 0x1cc, grade = "inferred" }
-FLUSH_REBUILD_HARDWARE_TOKEN_MAP_PACKED = { value = 0x2, grade = "inferred" }
-FLUSH_VERTEX_PIPELINE = { value = 0xc7, grade = "inferred" }
-FREE_ARM_TEXTURE_CACHE_ENTRY = { value = 0x1c5, grade = "inferred" }
-INSERT_FEEDBACK_PASS_THROUGH_MARKER = { value = 0xc1, grade = "inferred" }
-INVALIDATE_ARM_TEXTURE_CACHE_INDEX = { value = 0x1e0, grade = "established" }
-KERNEL_PRIVATE_COMMAND = { value = 0x1fe, grade = "inferred" }
-LIGHT = { value = 0x42, grade = "established" }
-LOAD_1D_CONVOLUTION_FILTER = { value = 0xef, grade = "inferred" }
-LOAD_1D_EVALUATOR_CONTROL_POINTS = { value = 0x2a, grade = "inferred" }
-LOAD_1D_TEXTURE_SUB_IMAGE = { value = 0x11c, grade = "established" }
-LOAD_2D_CONVOLUTION_FILTER = { value = 0xf0, grade = "inferred" }
-LOAD_2D_EVALUATOR_CONTROL_POINTS = { value = 0x2b, grade = "inferred" }
-LOAD_2D_TEXTURE_SUB_IMAGE = { value = 0x11d, grade = "established" }
-LOAD_3D_TEXTURE_IMAGE = { value = 0x11f, grade = "established" }
-LOAD_3D_TEXTURE_SUB_IMAGE = { value = 0x11e, grade = "established" }
-LOAD_COLOUR_MAP_ENTRIES = { value = 0x12e, grade = "inferred" }
-LOAD_COLOUR_TABLE = { value = 0xe8, grade = "inferred" }
-LOAD_CURSOR_COLOUR_WORDS = { value = 0x131, grade = "inferred" }
-LOAD_CURSOR_IMAGE_BLOCK = { value = 0x130, grade = "inferred" }
-LOAD_DISTRIBUTOR_VERIFICATION_PROGRAM = { value = 0x1ef, grade = "inferred" }
-LOAD_ENGINE_TRANSFORM_ATTRIBUTES = { value = 0x1ca, grade = "inferred" }
-LOAD_GAMMA_TABLE_ENTRIES = { value = 0x12f, grade = "inferred" }
-LOAD_IDENTITY_DEFORMATION = { value = 0x1c3, grade = "inferred" }
-LOAD_IDENTITY_MATRIX = { value = 0xd2, grade = "established" }
-LOAD_MATRIX = { value = 0xd3, grade = "established" }
-LOAD_MATRIX_0D4 = { value = 0xd4, grade = "established" }
-LOAD_ONE_ENTRY_DISPLAY_ID_TABLE = { value = 0x132, grade = "inferred" }
-LOAD_ONE_FILTER_TABLE_SLOT = { value = 0x17e, grade = "established" }
-LOAD_PIXEL_MAP = { value = 0x34, grade = "established" }
-LOAD_PIXEL_MAP_035 = { value = 0x35, grade = "established" }
-LOAD_PIXEL_MAP_036 = { value = 0x36, grade = "established" }
-LOAD_POLYGON_STIPPLE_PATTERN = { value = 0xb, grade = "inferred" }
-LOAD_POST_TEXTURE_SCALE_BIAS = { value = 0xed, grade = "established" }
-LOAD_SEPARABLE_2D_FILTER = { value = 0xf5, grade = "inferred" }
-LOAD_WINDOW_SYSTEM_STIPPLE = { value = 0x13c, grade = "inferred" }
-MATERIAL = { value = 0x47, grade = "established" }
-MOVE_LIST_LIST_DMA = { value = 0x16f, grade = "inferred" }
-MULTIPLY_CURRENT_MATRIX_FRUSTUM = { value = 0xd1, grade = "established" }
-MULTIPLY_CURRENT_MATRIX_ORTHOGRAPHIC_PROJECTION = { value = 0xd7, grade = "established" }
-MULTIPLY_MATRIX = { value = 0xd5, grade = "established" }
-MULTIPLY_MATRIX_0D6 = { value = 0xd6, grade = "established" }
-MULTI_PURPOSE_DIAGNOSTIC_ENTRY = { value = 0x17f, grade = "inferred" }
-OLD_STYLE_TEXTURE_BIND = { value = 0x16, grade = "established" }
-PACKED_VERTEX = { value = 0x1ab, grade = "inferred" }
-PACKED_VERTEX_1AC = { value = 0x1ac, grade = "inferred" }
-PACKED_VERTEX_1AD = { value = 0x1ad, grade = "inferred" }
-PACKED_VERTEX_1AE = { value = 0x1ae, grade = "inferred" }
-PACKED_VERTEX_1AF = { value = 0x1af, grade = "inferred" }
-PACKED_VERTEX_1B0 = { value = 0x1b0, grade = "inferred" }
-PACKED_VERTEX_1B1 = { value = 0x1b1, grade = "inferred" }
-PACKED_VERTEX_1B2 = { value = 0x1b2, grade = "inferred" }
-PACKED_VERTEX_1B3 = { value = 0x1b3, grade = "inferred" }
-PACKED_VERTEX_1B4 = { value = 0x1b4, grade = "inferred" }
-PACKED_VERTEX_1B5 = { value = 0x1b5, grade = "inferred" }
-PACKED_VERTEX_1B6 = { value = 0x1b6, grade = "inferred" }
-PACKED_VERTEX_CLEAN_UP = { value = 0x1cf, grade = "inferred" }
-PACKED_VERTEX_SET_UP = { value = 0x1b7, grade = "inferred" }
-PASS_ONE_COMMAND_WORD_THROUGH = { value = 0xe1, grade = "inferred" }
-PAYLOAD_PATH_SELF_TEST = { value = 0x1e8, grade = "inferred" }
-PIPE_MEMORY_COPY_DOWN = { value = 0x1e1, grade = "inferred" }
-PIPE_MEMORY_RESERVE = { value = 0x1e4, grade = "inferred" }
-PIPE_MEMORY_RESUME = { value = 0x1de, grade = "inferred" }
-PIPE_MEMORY_SUSPEND_EVENT_CODE = { value = 0x1df, grade = "inferred" }
-PIPE_MEMORY_SWAP = { value = 0x1e2, grade = "inferred" }
-PIPE_MEMORY_SWAP_OUT = { value = 0x1e3, grade = "inferred" }
-PIPE_SET_UP = { value = 0x1f1, grade = "inferred" }
-PIXEL_MAP = { value = 0x49, grade = "established" }
-PIXEL_MAP_04A = { value = 0x4a, grade = "established" }
-PIXEL_TRANSFORM_PARAMETERS = { value = 0xfb, grade = "established" }
-POP_ATTRIBUTE_STACK = { value = 0xc8, grade = "inferred" }
-POP_MATRIX_STACK = { value = 0xd8, grade = "established" }
-POP_SAVED_LIGHT_STATE = { value = 0x119, grade = "inferred" }
-POP_SELECTION_NAME = { value = 0xc2, grade = "inferred" }
-POP_TEXTURE_GENERATION_STATE = { value = 0x1d6, grade = "inferred" }
-PUBLISH_RETRACE_SEQUENCE_NUMBER = { value = 0x1e7, grade = "inferred" }
-PUSH_ATTRIBUTE_STACK = { value = 0xc9, grade = "inferred" }
-PUSH_MATRIX_STACK = { value = 0xd9, grade = "established" }
-PUSH_SELECTION_NAME = { value = 0xc3, grade = "inferred" }
-RAISE_HOST_INTERRUPT_EVENT_CODE = { value = 0x1dd, grade = "inferred" }
-RAW_DATA_WORD = { value = 0x0, grade = "established" }
-RAW_DATA_WORD_100 = { value = 0x100, grade = "established" }
-READ_INSTRUMENTATION_COUNTERS = { value = 0x1cd, grade = "inferred" }
-READ_PIXEL_RECTANGLE_BACK_HOST = { value = 0x39, grade = "inferred" }
-RECORD_ERROR_CODE = { value = 0xe4, grade = "inferred" }
-REPLACE_TOP_SELECTION_NAME = { value = 0x10d, grade = "inferred" }
+1D_TEXTURE_IMAGE_LOAD = { value = 0xf, grade = "established", doc = "header name KONA_HP_TEXIMAGE1D" }
+2D_TEXTURE_IMAGE_LOAD = { value = 0x10, grade = "established", doc = "header name KONA_HP_TEXIMAGE2D" }
+3D_CONVOLUTION_FILTER = { value = 0xf1, grade = "established", doc = "header name KONA_HP_CONVOLUTIONFILTER3D" }
+3D_SEPARABLE_FILTER = { value = 0xf6, grade = "established", doc = "header name KONA_HP_SEPARABLEFILTER3D" }
+4D_TEXTURE_IMAGE = { value = 0x120, grade = "established", doc = "header name KONA_HP_TEXIMAGE4D" }
+4D_TEXTURE_SUB_IMAGE = { value = 0x121, grade = "established", doc = "header name KONA_HP_TEXSUBIMAGE4D" }
+ACCUMULATION_BUFFER_OPERATION = { value = 0xc5, grade = "inferred", doc = "header name KONA_HP_ACCUM" }
+ALLOCATE_1D_TEXTURE_NAMES = { value = 0x122, grade = "established", doc = "header name KONA_HP_GENTEXTURES1D" }
+ALLOCATE_2D_TEXTURE_NAMES = { value = 0x123, grade = "established", doc = "header name KONA_HP_GENTEXTURES2D" }
+ALLOCATE_3D_TEXTURE_NAMES = { value = 0x124, grade = "established", doc = "header name KONA_HP_GENTEXTURES3D" }
+ASK_WHETHER_CONVOLUTION_COPY_OVERLAPS = { value = 0x115, grade = "inferred", doc = "header name KONA_HP_COPYCONVISOVERLAPPED" }
+ASK_WHETHER_COPY_SOURCE_OVERLAPS_DESTINATION = { value = 0x110, grade = "inferred", doc = "header name KONA_HP_COPYISOVERLAPPED" }
+BEGIN_PRIMITIVE = { value = 0x3, grade = "established", doc = "header name KONA_HP_BEGIN_RECT" }
+BEGIN_PRIMITIVE_057 = { value = 0x57, grade = "established", doc = "header name KONA_HP_BEGIN_POINTS" }
+BEGIN_PRIMITIVE_058 = { value = 0x58, grade = "established", doc = "header name KONA_HP_BEGIN_LINES" }
+BEGIN_PRIMITIVE_059 = { value = 0x59, grade = "established", doc = "header name KONA_HP_BEGIN_LINELOOP" }
+BEGIN_PRIMITIVE_05A = { value = 0x5a, grade = "established", doc = "header name KONA_HP_BEGIN_LINESTRIP" }
+BEGIN_PRIMITIVE_05B = { value = 0x5b, grade = "established", doc = "header name KONA_HP_BEGIN_TRIANGLES" }
+BEGIN_PRIMITIVE_05C = { value = 0x5c, grade = "established", doc = "header name KONA_HP_BEGIN_TSTRIP" }
+BEGIN_PRIMITIVE_05D = { value = 0x5d, grade = "established", doc = "header name KONA_HP_BEGIN_TFAN" }
+BEGIN_PRIMITIVE_05E = { value = 0x5e, grade = "established", doc = "header name KONA_HP_BEGIN_QUADS" }
+BEGIN_PRIMITIVE_05F = { value = 0x5f, grade = "established", doc = "header name KONA_HP_BEGIN_QSTRIP" }
+BEGIN_PRIMITIVE_060 = { value = 0x60, grade = "established", doc = "header name KONA_HP_BEGIN_POLYGON" }
+BEGIN_PRIMITIVE_1D4 = { value = 0x1d4, grade = "inferred", doc = "header name KONA_HP_BEGIN_SUBDIV_PATCH" }
+BEGIN_VERTEX_ARRAY_LOOP = { value = 0x182, grade = "inferred", doc = "header name KONA_HP_VARRAY_BGN_LOOP" }
+BIND = { value = 0x1c4, grade = "established", doc = "header name KONA_HP_BIND_ARM_TEX_CACHE" }
+BIND_2D_CLIP_MAP_TEXTURE = { value = 0x1aa, grade = "established", doc = "header name KONA_HP_BIND_2D_CLIPMAP_TEXTURE" }
+BIND_2D_MIP_MAPPED_TEXTURE = { value = 0x179, grade = "established", doc = "header name KONA_HP_BIND_2D_MIPMAP_TEXTURE" }
+BIND_3D_MIP_MAPPED_TEXTURE = { value = 0x17b, grade = "established", doc = "header name KONA_HP_BIND_3D_MIPMAP_TEXTURE" }
+BIND_3D_TEXTURE = { value = 0x17c, grade = "established", doc = "header name KONA_HP_BIND_3D_TEXTURE" }
+BIND_BICUBIC_TEXTURE = { value = 0x17a, grade = "established", doc = "header name KONA_HP_BIND_BICUBIC_TEXTURE" }
+BIND_DETAIL_TEXTURE = { value = 0x17d, grade = "established", doc = "header name KONA_HP_BIND_DETAIL_TEXTURE" }
+BIND_LINEAR_TEXTURE = { value = 0x106, grade = "established", doc = "header name KONA_HP_BIND_LINEAR_TEXTURE" }
+BIND_TEXTURE = { value = 0x1d5, grade = "established", doc = "header name KONA_HP_BIND_TEXTURE" }
+BIND_TEXTURE_CACHE_ENTRY_NUMBER = { value = 0x178, grade = "established", doc = "header name KONA_HP_TEXBIND_ID" }
+BIND_TEXTURE_NAME = { value = 0x127, grade = "established", doc = "header name KONA_HP_BINDTEXTURE" }
+CHANGE_POST_TEXTURE_SCALE_BIAS = { value = 0x1d7, grade = "established", doc = "header name KONA_HP_CHANGE_POST_TEX_SCALE_BIAS" }
+CLEAR_SELECTED_BUFFERS = { value = 0x1a, grade = "inferred", doc = "header name KONA_HP_CLEAR" }
+CLEAR_SELECTION_NAME_STACK = { value = 0x10c, grade = "inferred", doc = "header name KONA_HP_INITNAMES" }
+CONFIGURE_FRAME_BUFFER_LAYOUT = { value = 0x1, grade = "inferred", doc = "header name KONA_HP_BUFFER_CONFIG" }
+CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT = { value = 0x4, grade = "inferred", doc = "header name KONA_HP_READBUFFER_CONFIG" }
+CONTEXT_ACTIVATE = { value = 0x1fa, grade = "inferred", doc = "header name KONA_HP_CONTEXT_ACTIVATE" }
+CONTEXT_CLEAN_UP_EVENT_CODE = { value = 0x1f8, grade = "inferred", doc = "header name KONA_HP_CONTEXT_MOPUP" }
+CONTEXT_DEACTIVATE = { value = 0x1fc, grade = "inferred", doc = "header name KONA_HP_CONTEXT_DEACTIVATE" }
+CONTEXT_DESTROY = { value = 0x1f7, grade = "inferred", doc = "header name KONA_HP_CONTEXT_DESTROY" }
+CONTEXT_FIFO_SYNCHRONISE = { value = 0x1fb, grade = "inferred", doc = "header name KONA_HP_CONTEXT_FIFO_SYNC" }
+CONTEXT_IMAGE_LOAD = { value = 0x1f9, grade = "inferred", doc = "header name KONA_HP_CONTEXT_LOAD" }
+CONTEXT_INITIALISE = { value = 0x1fd, grade = "inferred", doc = "header name KONA_HP_CONTEXT_INIT" }
+CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP = { value = 0x1c2, grade = "inferred", doc = "header name KONA_HP_DEFORMATION_MAP3_1D_cont" }
+CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D = { value = 0x9c, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD1D_cont" }
+CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F = { value = 0x9e, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD1F_cont" }
+CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2D = { value = 0xa0, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD2D_cont" }
+CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2F = { value = 0xa2, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD2F_cont" }
+CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT1 = { value = 0xa4, grade = "inferred", doc = "header name KONA_HP_EVAL_POINT1_cont" }
+CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT2 = { value = 0xa6, grade = "inferred", doc = "header name KONA_HP_EVAL_POINT2_cont" }
+CONTINUATION_ENTRY_FLOAT_MATERIAL_PARAMETER = { value = 0x98, grade = "inferred", doc = "header name KONA_HP_MATERIALF_cont" }
+CONTINUATION_ENTRY_INTEGER_FOG_PARAMETER = { value = 0xb9, grade = "established", doc = "header name KONA_HP_FOGI_cont" }
+CONTINUATION_ENTRY_INTEGER_MATERIAL_PARAMETER = { value = 0x9a, grade = "inferred", doc = "header name KONA_HP_MATERIALI_cont" }
+COPY_1D_CONVOLUTION_FILTER_FRAME_BUFFER = { value = 0xf2, grade = "inferred", doc = "header name KONA_HP_COPYCONVOLUTIONFILTER1D" }
+COPY_1D_TEXTURE_IMAGE_FRAME_BUFFER = { value = 0xfc, grade = "established", doc = "header name KONA_HP_COPYTEXIMAGE1D" }
+COPY_1D_TEXTURE_SUB_IMAGE_FRAME = { value = 0xfe, grade = "established", doc = "header name KONA_HP_COPYTEXSUBIMAGE1D" }
+COPY_2D_CONVOLUTION_FILTER_FRAME_BUFFER = { value = 0xf3, grade = "inferred", doc = "header name KONA_HP_COPYCONVOLUTIONFILTER2D" }
+COPY_2D_TEXTURE_IMAGE_FRAME_BUFFER = { value = 0xfd, grade = "established", doc = "header name KONA_HP_COPYTEXIMAGE" }
+COPY_2D_TEXTURE_SUB_IMAGE_FRAME = { value = 0x101, grade = "established", doc = "header name KONA_HP_COPYTEXSUBIMAGE2D" }
+COPY_COLOUR_TABLE_FRAME_BUFFER = { value = 0xe9, grade = "established", doc = "header name KONA_HP_COPYCOLORTABLE" }
+COPY_ENGINE_WORK_MEMORY_CONTROL_MEMORY = { value = 0xe0, grade = "inferred", doc = "header name KONA_HP_WRAM2CRAM" }
+COPY_LIST_INPUT_DMA_THEN_LIST = { value = 0x1c8, grade = "inferred", doc = "header name KONA_HP_IDMACOPYLIST_LDMA" }
+COPY_LIST_LIST_DMA = { value = 0x16c, grade = "inferred", doc = "header name KONA_HP_COPYLIST_LDMA" }
+COPY_PIXEL_RECTANGLE_WITHIN_FRAME_BUFFER = { value = 0x38, grade = "inferred", doc = "header name KONA_HP_COPYPIXELS" }
+COPY_USER_LIST_LIST_DMA = { value = 0x167, grade = "inferred", doc = "header name KONA_HP_USERCOPYLIST_LDMA" }
+DEFORMATION_CONTROL = { value = 0x1bf, grade = "inferred", doc = "header name KONA_HP_DEFORM" }
+DEFORMATION_MAP = { value = 0x1c0, grade = "inferred", doc = "header name KONA_HP_DEFORMATION_MAP3_1F" }
+DEFORMATION_MAP_1C1 = { value = 0x1c1, grade = "inferred", doc = "header name KONA_HP_DEFORMATION_MAP3_1D" }
+DELETE_TEXTURE_NAMES = { value = 0x126, grade = "established", doc = "header name KONA_HP_DELETETEXTURES" }
+DESCRIBE_DMA_PAGE_POOL = { value = 0x1ed, grade = "inferred", doc = "header name KONA_HP_DMAPOOL_SETUP" }
+DIAGNOSTIC_SUB_COMMAND_DISPATCH = { value = 0x169, grade = "inferred", doc = "header name KONA_HP_DIAG_DISPATCH" }
+DISABLE_CAPABILITY = { value = 0x25, grade = "inferred", doc = "header name KONA_HP_DISABLE" }
+DISPLAY_BANK_SET_UP = { value = 0x1f4, grade = "inferred", doc = "header name KONA_HP_VALIDATE_BANK" }
+DISPLAY_GENERATOR_REQUEST_CARRIER = { value = 0x1a6, grade = "inferred", doc = "header name KONA_HP_VIDEO_CMD" }
+DISTRIBUTOR_NO_OP_PADDING_WORD = { value = 0x172, grade = "inferred", doc = "header name KONA_HP_GED_NOP" }
+DRAW_ABSOLUTE_POINTS = { value = 0x14c, grade = "established", doc = "header name KONA_HP_X_POINT" }
+DRAW_ABSOLUTE_POINTS_14D = { value = 0x14d, grade = "established", doc = "header name KONA_HP_X_POINT6" }
+DRAW_ABSOLUTE_POINTS_14E = { value = 0x14e, grade = "established", doc = "header name KONA_HP_X_POINT24" }
+DRAW_BITMAP = { value = 0x6, grade = "established", doc = "header name KONA_HP_BITMAP" }
+DRAW_BITMAP_DISPLAY_LIST = { value = 0x5, grade = "inferred", doc = "header name KONA_HP_BITMAP_DLIST" }
+DRAW_CONNECTED_POLYLINE = { value = 0x15b, grade = "inferred", doc = "header name KONA_HP_X_LINE" }
+DRAW_CONNECTED_POLYLINE_15C = { value = 0x15c, grade = "inferred", doc = "header name KONA_HP_X_LINE6" }
+DRAW_CONNECTED_POLYLINE_15D = { value = 0x15d, grade = "inferred", doc = "header name KONA_HP_X_LINE_R" }
+DRAW_CONNECTED_POLYLINE_15E = { value = 0x15e, grade = "inferred", doc = "header name KONA_HP_X_LINE6_R" }
+DRAW_LINE_SEGMENTS = { value = 0x159, grade = "unknown", doc = "header name KONA_HP_X_SEGMENT" }
+DRAW_LINE_SEGMENTS_15A = { value = 0x15a, grade = "inferred", doc = "header name KONA_HP_X_SEGMENT6" }
+DRAW_PIXEL_RECTANGLE_HOST_DATA = { value = 0x3a, grade = "established", doc = "header name KONA_HP_DRAWPIXELS" }
+DRAW_POINTS_BACKGROUND_COLOUR = { value = 0x15f, grade = "inferred", doc = "header name KONA_HP_X_BGPOINT" }
+DRAW_POINTS_BACKGROUND_COLOUR_160 = { value = 0x160, grade = "inferred", doc = "header name KONA_HP_X_BGPOINT6" }
+DRAW_POINTS_BACKGROUND_COLOUR_161 = { value = 0x161, grade = "inferred", doc = "header name KONA_HP_X_BGPOINT24" }
+DRAW_RELATIVE_POINTS = { value = 0x14f, grade = "inferred", doc = "header name KONA_HP_X_POINT_R" }
+DRAW_RELATIVE_POINTS_150 = { value = 0x150, grade = "inferred", doc = "header name KONA_HP_X_POINT6_R" }
+DRAW_RELATIVE_POINTS_151 = { value = 0x151, grade = "inferred", doc = "header name KONA_HP_X_POINT24_R" }
+DRAW_TEXELS_INTO_TEXTURE_MEMORY = { value = 0x174, grade = "established", doc = "header name KONA_HP_DRAWTEXELS" }
+DUMP_DISTRIBUTOR_VERIFICATION_STATE = { value = 0x1f0, grade = "inferred", doc = "header name KONA_HP_GED_VERIF_DUMP" }
+EEPROM_OPERATION = { value = 0x1ec, grade = "inferred", doc = "header name KONA_HP_EEPROM_OP" }
+ENABLE_CAPABILITY = { value = 0x24, grade = "inferred", doc = "header name KONA_HP_ENABLE" }
+END_OPEN_PRIMITIVE = { value = 0x71, grade = "established", doc = "header name KONA_HP_END" }
+END_SIMULATION_REPORT = { value = 0xe5, grade = "inferred", doc = "header name KONA_HP_END_OF_SIMULATION" }
+EVALUATE_1D_GRID_STRIP = { value = 0x26, grade = "inferred", doc = "header name KONA_HP_EVALSTRIP1D" }
+EVALUATE_2D_GRID_STRIP = { value = 0x27, grade = "inferred", doc = "header name KONA_HP_EVALSTRIP2D" }
+EVALUATOR_COORDINATE = { value = 0x9b, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD1D" }
+EVALUATOR_COORDINATE_09D = { value = 0x9d, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD1F" }
+EVALUATOR_COORDINATE_09F = { value = 0x9f, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD2D" }
+EVALUATOR_COORDINATE_0A1 = { value = 0xa1, grade = "inferred", doc = "header name KONA_HP_EVAL_COORD2F" }
+EVALUATOR_GRID_POINT = { value = 0xa3, grade = "inferred", doc = "header name KONA_HP_EVAL_POINT1" }
+EVALUATOR_GRID_POINT_0A5 = { value = 0xa5, grade = "inferred", doc = "header name KONA_HP_EVAL_POINT2" }
+EVALUATOR_MAP = { value = 0x43, grade = "established", doc = "header name KONA_HP_GETMAPDV" }
+EVALUATOR_MAP_044 = { value = 0x44, grade = "established", doc = "header name KONA_HP_GETMAPFV" }
+EVALUATOR_MAP_045 = { value = 0x45, grade = "established", doc = "header name KONA_HP_GETMAPIV" }
+EXECUTE_LIST_INPUT_DMA = { value = 0x16e, grade = "inferred", doc = "header name KONA_HP_EXECLIST_IDMA" }
+EXECUTE_LIST_INPUT_DMA_171 = { value = 0x171, grade = "inferred", doc = "header name KONA_HP_EXECLIST_IDMA_N" }
+EXECUTE_LIST_LIST_DMA = { value = 0x16d, grade = "inferred", doc = "header name KONA_HP_EXECLIST_LDMA" }
+EXECUTE_LIST_LIST_DMA_170 = { value = 0x170, grade = "inferred", doc = "header name KONA_HP_EXECLIST_LDMA_N" }
+FILL_BOXES = { value = 0x154, grade = "established", doc = "header name KONA_HP_X_BOX" }
+FILL_BOXES_155 = { value = 0x155, grade = "established", doc = "header name KONA_HP_X_BOX6" }
+FILL_RECTANGLES = { value = 0x152, grade = "established", doc = "header name KONA_HP_X_RECT" }
+FILL_RECTANGLES_153 = { value = 0x153, grade = "established", doc = "header name KONA_HP_X_RECT6" }
+FILL_SPANS = { value = 0x156, grade = "established", doc = "header name KONA_HP_X_SPANS" }
+FILL_SPANS_157 = { value = 0x157, grade = "established", doc = "header name KONA_HP_X_SPANS2" }
+FILL_SPANS_158 = { value = 0x158, grade = "established", doc = "header name KONA_HP_X_SPANS6" }
+FINISH = { value = 0xc6, grade = "inferred", doc = "header name KONA_HP_FINISH" }
+FINISH_SELECT_FEEDBACK_EVENT_CODE = { value = 0x1f6, grade = "inferred", doc = "header name KONA_HP_FINISH_SELECTFEED" }
+FLUSH_RASTER_BOARDS = { value = 0x1cc, grade = "inferred", doc = "header name KONA_HP_FLUSH_RASTER" }
+FLUSH_REBUILD_HARDWARE_TOKEN_MAP_PACKED = { value = 0x2, grade = "inferred", doc = "header name KONA_HP_PACK" }
+FLUSH_VERTEX_PIPELINE = { value = 0xc7, grade = "inferred", doc = "header name KONA_HP_FLUSH" }
+FREE_ARM_TEXTURE_CACHE_ENTRY = { value = 0x1c5, grade = "inferred", doc = "header name KONA_HP_FREE_ARM_TEX_CACHE" }
+INSERT_FEEDBACK_PASS_THROUGH_MARKER = { value = 0xc1, grade = "inferred", doc = "header name KONA_HP_PASSTHROUGH" }
+INVALIDATE_ARM_TEXTURE_CACHE_INDEX = { value = 0x1e0, grade = "established", doc = "header name KONA_HP_TEX_ARM_CACHE_INDEX_INVALID" }
+KERNEL_PRIVATE_COMMAND = { value = 0x1fe, grade = "inferred", doc = "header name KONA_HP_KERNEL_PRIVATE" }
+LIGHT = { value = 0x42, grade = "established", doc = "header name KONA_HP_GETLIGHTIV" }
+LOAD_1D_CONVOLUTION_FILTER = { value = 0xef, grade = "inferred", doc = "header name KONA_HP_CONVOLUTIONFILTER1D" }
+LOAD_1D_EVALUATOR_CONTROL_POINTS = { value = 0x2a, grade = "inferred", doc = "header name KONA_HP_MAPDATA1D" }
+LOAD_1D_TEXTURE_SUB_IMAGE = { value = 0x11c, grade = "established", doc = "header name KONA_HP_TEXSUBIMAGE1D" }
+LOAD_2D_CONVOLUTION_FILTER = { value = 0xf0, grade = "inferred", doc = "header name KONA_HP_CONVOLUTIONFILTER2D" }
+LOAD_2D_EVALUATOR_CONTROL_POINTS = { value = 0x2b, grade = "inferred", doc = "header name KONA_HP_MAPDATA2D" }
+LOAD_2D_TEXTURE_SUB_IMAGE = { value = 0x11d, grade = "established", doc = "header name KONA_HP_TEXSUBIMAGE2D" }
+LOAD_3D_TEXTURE_IMAGE = { value = 0x11f, grade = "established", doc = "header name KONA_HP_TEXIMAGE3D" }
+LOAD_3D_TEXTURE_SUB_IMAGE = { value = 0x11e, grade = "established", doc = "header name KONA_HP_TEXSUBIMAGE3D" }
+LOAD_COLOUR_MAP_ENTRIES = { value = 0x12e, grade = "inferred", doc = "header name KONA_HP_X_LOADCMAP" }
+LOAD_COLOUR_TABLE = { value = 0xe8, grade = "inferred", doc = "header name KONA_HP_COLORTABLE" }
+LOAD_CURSOR_COLOUR_WORDS = { value = 0x131, grade = "inferred", doc = "header name KONA_HP_X_LOADCURSORCOLOR" }
+LOAD_CURSOR_IMAGE_BLOCK = { value = 0x130, grade = "inferred", doc = "header name KONA_HP_X_LOADCURSOR" }
+LOAD_DISTRIBUTOR_VERIFICATION_PROGRAM = { value = 0x1ef, grade = "inferred", doc = "header name KONA_HP_GED_VERIF_LOAD" }
+LOAD_ENGINE_TRANSFORM_ATTRIBUTES = { value = 0x1ca, grade = "inferred", doc = "header name KONA_HP_LOAD_GE_XFORM_ATTRIB" }
+LOAD_GAMMA_TABLE_ENTRIES = { value = 0x12f, grade = "inferred", doc = "header name KONA_HP_X_LOADGAMMA" }
+LOAD_IDENTITY_DEFORMATION = { value = 0x1c3, grade = "inferred", doc = "header name KONA_HP_LOAD_IDENTITY_DEFORMATION" }
+LOAD_IDENTITY_MATRIX = { value = 0xd2, grade = "established", doc = "header name KONA_HP_LOADIDENTITY" }
+LOAD_MATRIX = { value = 0xd3, grade = "established", doc = "header name KONA_HP_LOADMATRIXF" }
+LOAD_MATRIX_0D4 = { value = 0xd4, grade = "established", doc = "header name KONA_HP_LOADMATRIXD" }
+LOAD_ONE_ENTRY_DISPLAY_ID_TABLE = { value = 0x132, grade = "inferred", doc = "header name KONA_HP_X_LOADXMAP_DID" }
+LOAD_ONE_FILTER_TABLE_SLOT = { value = 0x17e, grade = "established", doc = "header name KONA_HP_TEX_SEND_ARM_TABLE" }
+LOAD_PIXEL_MAP = { value = 0x34, grade = "established", doc = "header name KONA_HP_PIXELMAPFV" }
+LOAD_PIXEL_MAP_035 = { value = 0x35, grade = "established", doc = "header name KONA_HP_PIXELMAPUIV" }
+LOAD_PIXEL_MAP_036 = { value = 0x36, grade = "established", doc = "header name KONA_HP_PIXELMAPUSV" }
+LOAD_POLYGON_STIPPLE_PATTERN = { value = 0xb, grade = "inferred", doc = "header name KONA_HP_POLYGONSTIPPLE" }
+LOAD_POST_TEXTURE_SCALE_BIAS = { value = 0xed, grade = "established", doc = "header name KONA_HP_LOAD_POST_TEX_SCALE_BIAS" }
+LOAD_SEPARABLE_2D_FILTER = { value = 0xf5, grade = "inferred", doc = "header name KONA_HP_SEPARABLEFILTER2D" }
+LOAD_WINDOW_SYSTEM_STIPPLE = { value = 0x13c, grade = "inferred", doc = "header name KONA_HP_X_LOADSTIPPLE" }
+MATERIAL = { value = 0x47, grade = "established", doc = "header name KONA_HP_GETMATERIALIV" }
+MOVE_LIST_LIST_DMA = { value = 0x16f, grade = "inferred", doc = "header name KONA_HP_MOVELIST_LDMA" }
+MULTIPLY_CURRENT_MATRIX_FRUSTUM = { value = 0xd1, grade = "established", doc = "header name KONA_HP_FRUSTUM" }
+MULTIPLY_CURRENT_MATRIX_ORTHOGRAPHIC_PROJECTION = { value = 0xd7, grade = "established", doc = "header name KONA_HP_ORTHO" }
+MULTIPLY_MATRIX = { value = 0xd5, grade = "established", doc = "header name KONA_HP_MULTMATRIXF" }
+MULTIPLY_MATRIX_0D6 = { value = 0xd6, grade = "established", doc = "header name KONA_HP_MULTMATRIXD" }
+MULTI_PURPOSE_DIAGNOSTIC_ENTRY = { value = 0x17f, grade = "inferred", doc = "header name KONA_HP_SLOP" }
+OLD_STYLE_TEXTURE_BIND = { value = 0x16, grade = "established", doc = "header name KONA_HP_TEXBIND" }
+PACKED_VERTEX = { value = 0x1ab, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F" }
+PACKED_VERTEX_1AC = { value = 0x1ac, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_C4UB" }
+PACKED_VERTEX_1AD = { value = 0x1ad, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_N3S" }
+PACKED_VERTEX_1AE = { value = 0x1ae, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_C4UB_N3S" }
+PACKED_VERTEX_1AF = { value = 0x1af, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_T2F" }
+PACKED_VERTEX_1B0 = { value = 0x1b0, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_C4UB_T2F" }
+PACKED_VERTEX_1B1 = { value = 0x1b1, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_N3S_T2F" }
+PACKED_VERTEX_1B2 = { value = 0x1b2, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_C4UB_N3S_T2F" }
+PACKED_VERTEX_1B3 = { value = 0x1b3, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_T2S" }
+PACKED_VERTEX_1B4 = { value = 0x1b4, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_C4UB_T2S" }
+PACKED_VERTEX_1B5 = { value = 0x1b5, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_N3S_T2S" }
+PACKED_VERTEX_1B6 = { value = 0x1b6, grade = "inferred", doc = "header name KONA_HP_PVERTEX_V3F_C4UB_N3S_T2S" }
+PACKED_VERTEX_CLEAN_UP = { value = 0x1cf, grade = "inferred", doc = "header name KONA_HP_PVERTEX_CLEANUP" }
+PACKED_VERTEX_SET_UP = { value = 0x1b7, grade = "inferred", doc = "header name KONA_HP_PVERTEX_SETUP" }
+PASS_ONE_COMMAND_WORD_THROUGH = { value = 0xe1, grade = "inferred", doc = "header name KONA_HP_GEPASSCMD" }
+PAYLOAD_PATH_SELF_TEST = { value = 0x1e8, grade = "inferred", doc = "header name KONA_HP_ARM_NOP" }
+PIPE_MEMORY_COPY_DOWN = { value = 0x1e1, grade = "inferred", doc = "header name KONA_HP_MEM_COPYDOWN" }
+PIPE_MEMORY_RESERVE = { value = 0x1e4, grade = "inferred", doc = "header name KONA_HP_MEM_RESERVE" }
+PIPE_MEMORY_RESUME = { value = 0x1de, grade = "inferred", doc = "header name KONA_HP_MEM_RESUME" }
+PIPE_MEMORY_SUSPEND_EVENT_CODE = { value = 0x1df, grade = "inferred", doc = "header name KONA_HP_MEM_SUSPEND" }
+PIPE_MEMORY_SWAP = { value = 0x1e2, grade = "inferred", doc = "header name KONA_HP_MEM_SWAPIN" }
+PIPE_MEMORY_SWAP_OUT = { value = 0x1e3, grade = "inferred", doc = "header name KONA_HP_MEM_SWAPOUT" }
+PIPE_SET_UP = { value = 0x1f1, grade = "inferred", doc = "header name KONA_HP_PIPE_SETUP" }
+PIXEL_MAP = { value = 0x49, grade = "established", doc = "header name KONA_HP_GETPIXELMAPUIV" }
+PIXEL_MAP_04A = { value = 0x4a, grade = "established", doc = "header name KONA_HP_GETPIXELMAPUSV" }
+PIXEL_TRANSFORM_PARAMETERS = { value = 0xfb, grade = "established", doc = "header name KONA_HP_GET_PIXEL_TRANSFORM_PARAMETERFV" }
+POP_ATTRIBUTE_STACK = { value = 0xc8, grade = "inferred", doc = "header name KONA_HP_POPATTRIB" }
+POP_MATRIX_STACK = { value = 0xd8, grade = "established", doc = "header name KONA_HP_POPMATRIX" }
+POP_SAVED_LIGHT_STATE = { value = 0x119, grade = "inferred", doc = "header name KONA_HP_POPLIGHTS" }
+POP_SELECTION_NAME = { value = 0xc2, grade = "inferred", doc = "header name KONA_HP_POPNAME" }
+POP_TEXTURE_GENERATION_STATE = { value = 0x1d6, grade = "inferred", doc = "header name KONA_HP_TEXGEN_POP" }
+PUBLISH_RETRACE_SEQUENCE_NUMBER = { value = 0x1e7, grade = "inferred", doc = "header name KONA_HP_RETRACE_SEQID" }
+PUSH_ATTRIBUTE_STACK = { value = 0xc9, grade = "inferred", doc = "header name KONA_HP_PUSHATTRIB" }
+PUSH_MATRIX_STACK = { value = 0xd9, grade = "established", doc = "header name KONA_HP_PUSHMATRIX" }
+PUSH_SELECTION_NAME = { value = 0xc3, grade = "inferred", doc = "header name KONA_HP_PUSHNAME" }
+RAISE_HOST_INTERRUPT_EVENT_CODE = { value = 0x1dd, grade = "inferred", doc = "header name KONA_HP_GE_INTR" }
+RAW_DATA_WORD = { value = 0x0, grade = "established", doc = "header name KONA_HP_DATA" }
+RAW_DATA_WORD_100 = { value = 0x100, grade = "established", doc = "header name KONA_HP_DATA_1" }
+READ_INSTRUMENTATION_COUNTERS = { value = 0x1cd, grade = "inferred", doc = "header name KONA_HP_READ_INSTRUMENTS" }
+READ_PIXEL_RECTANGLE_BACK_HOST = { value = 0x39, grade = "inferred", doc = "header name KONA_HP_READPIXELS" }
+RECORD_ERROR_CODE = { value = 0xe4, grade = "inferred", doc = "header name KONA_HP_SETERROR" }
+REPLACE_TOP_SELECTION_NAME = { value = 0x10d, grade = "inferred", doc = "header name KONA_HP_LOADNAME" }
 # UNSURE: positional: function unknown
-RESERVED_DIAGNOSTIC_TOKEN_0 = { value = 0x16a, grade = "inferred" }
+RESERVED_DIAGNOSTIC_TOKEN_0 = { value = 0x16a, grade = "inferred", doc = "header name KONA_HP_DIAG_RESERVED0" }
 # UNSURE: positional: function unknown
-RESERVED_DIAGNOSTIC_TOKEN_1 = { value = 0x16b, grade = "inferred" }
-RESET_HISTOGRAM = { value = 0x103, grade = "inferred" }
-RESET_MIN_MAX_TRACKING = { value = 0x108, grade = "inferred" }
-RESOLVE_WHETHER_PIXEL_FORMAT_SINGLE_COMPONENT = { value = 0x116, grade = "inferred" }
-RESTART_SELECT_FEEDBACK = { value = 0x1bc, grade = "established" }
-ROLL_CALL_EVERY_ENGINE = { value = 0x1e5, grade = "inferred" }
-ROTATE = { value = 0xda, grade = "established" }
-ROTATE_0DB = { value = 0xdb, grade = "established" }
-ROTATE_WINDOW_SYSTEM_STIPPLE = { value = 0x13e, grade = "inferred" }
-SAVE_LIGHT_ATTRIBUTES_ENGINE_ATTRIBUTE_STACK = { value = 0x10b, grade = "inferred" }
-SCALE = { value = 0xdc, grade = "established" }
-SCALE_0DD = { value = 0xdd, grade = "established" }
-SELECT_ACTIVE_TEXTURE_TARGET = { value = 0x177, grade = "established" }
-SELECT_BUFFER_REGISTRATION = { value = 0x18, grade = "established" }
-SELECT_CURRENT_MATRIX_STACK = { value = 0xd0, grade = "inferred" }
-SELECT_DRAW_BUFFER = { value = 0xc4, grade = "inferred" }
-SELECT_FEEDBACK_RECORD_TYPE = { value = 0x17, grade = "inferred" }
-SELECT_READ_BUFFER = { value = 0x37, grade = "inferred" }
-SELECT_VIDEO_SOURCE = { value = 0x114, grade = "inferred" }
-SET_ACCUMULATION_BUFFER_CLEAR_VALUE = { value = 0x1b, grade = "inferred" }
-SET_ALPHA_TEST = { value = 0xca, grade = "inferred" }
-SET_BLEND_EQUATION = { value = 0xe7, grade = "inferred" }
-SET_BLEND_FACTORS = { value = 0xcb, grade = "inferred" }
-SET_COLOUR_CLEAR_VALUE = { value = 0x1d, grade = "inferred" }
-SET_COLOUR_INDEX_CLEAR_VALUE = { value = 0x1c, grade = "inferred" }
-SET_COLOUR_INDEX_WRITE_MASK_TOKEN = { value = 0x23, grade = "inferred" }
-SET_COLOUR_MATERIAL_TRACKING = { value = 0xb5, grade = "inferred" }
-SET_COLOUR_MATERIAL_VALUE = { value = 0x113, grade = "inferred" }
-SET_COLOUR_NORMAL_MODE_VALUE = { value = 0x1be, grade = "inferred" }
-SET_COLOUR_TABLE_PARAMETERS = { value = 0xeb, grade = "inferred" }
-SET_COLOUR_WRITE_MASK_TOKEN = { value = 0x21, grade = "inferred" }
-SET_CONSTANT_BLEND_COLOUR = { value = 0xe6, grade = "inferred" }
-SET_CURRENT_COLOUR = { value = 0x61, grade = "inferred" }
-SET_CURRENT_COLOUR_062 = { value = 0x62, grade = "inferred" }
-SET_CURRENT_COLOUR_063 = { value = 0x63, grade = "inferred" }
-SET_CURRENT_COLOUR_064 = { value = 0x64, grade = "inferred" }
-SET_CURRENT_COLOUR_065 = { value = 0x65, grade = "inferred" }
-SET_CURRENT_COLOUR_066 = { value = 0x66, grade = "inferred" }
-SET_CURRENT_COLOUR_067 = { value = 0x67, grade = "inferred" }
-SET_CURRENT_COLOUR_068 = { value = 0x68, grade = "inferred" }
-SET_CURRENT_COLOUR_069 = { value = 0x69, grade = "inferred" }
-SET_CURRENT_COLOUR_06A = { value = 0x6a, grade = "inferred" }
-SET_CURRENT_COLOUR_06B = { value = 0x6b, grade = "inferred" }
-SET_CURRENT_COLOUR_06C = { value = 0x6c, grade = "inferred" }
-SET_CURRENT_COLOUR_06D = { value = 0x6d, grade = "inferred" }
-SET_CURRENT_COLOUR_06E = { value = 0x6e, grade = "inferred" }
-SET_CURRENT_COLOUR_06F = { value = 0x6f, grade = "inferred" }
-SET_CURRENT_COLOUR_070 = { value = 0x70, grade = "inferred" }
-SET_CURRENT_COLOUR_INDEX = { value = 0x72, grade = "inferred" }
-SET_CURRENT_COLOUR_INDEX_073 = { value = 0x73, grade = "inferred" }
-SET_CURRENT_COLOUR_INDEX_074 = { value = 0x74, grade = "inferred" }
-SET_CURRENT_COLOUR_INDEX_075 = { value = 0x75, grade = "inferred" }
-SET_CURRENT_EDGE_FLAG = { value = 0xa7, grade = "inferred" }
-SET_CURRENT_NORMAL = { value = 0x76, grade = "inferred" }
-SET_CURRENT_NORMAL_077 = { value = 0x77, grade = "inferred" }
-SET_CURRENT_NORMAL_078 = { value = 0x78, grade = "inferred" }
-SET_CURRENT_NORMAL_079 = { value = 0x79, grade = "inferred" }
-SET_CURRENT_NORMAL_07A = { value = 0x7a, grade = "inferred" }
-SET_CURRENT_RASTER_POSITION = { value = 0x10e, grade = "inferred" }
-SET_CURRENT_TEXTURE_COORDINATE = { value = 0x7b, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_07C = { value = 0x7c, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_07D = { value = 0x7d, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_07E = { value = 0x7e, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_07F = { value = 0x7f, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_080 = { value = 0x80, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_081 = { value = 0x81, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_082 = { value = 0x82, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_083 = { value = 0x83, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_084 = { value = 0x84, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_085 = { value = 0x85, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_086 = { value = 0x86, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_087 = { value = 0x87, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_088 = { value = 0x88, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_089 = { value = 0x89, grade = "established" }
-SET_CURRENT_TEXTURE_COORDINATE_08A = { value = 0x8a, grade = "established" }
-SET_DEPTH_CLEAR_VALUE = { value = 0x1f, grade = "inferred" }
-SET_DEPTH_RANGE = { value = 0xcf, grade = "inferred" }
-SET_DEPTH_TEST = { value = 0xce, grade = "inferred" }
-SET_DEPTH_WRITE_MASK_TOKEN = { value = 0x22, grade = "inferred" }
-SET_FACE_CULLING = { value = 0xb6, grade = "inferred" }
-SET_FLAT_SMOOTH_SHADING = { value = 0xc0, grade = "inferred" }
-SET_FOG_FUNCTION_TABLE = { value = 0x10f, grade = "established" }
-SET_FOG_PARAMETER = { value = 0xb7, grade = "established" }
-SET_FOG_PARAMETER_0B8 = { value = 0xb8, grade = "unknown" }
-SET_FRONT_FACE_WINDING = { value = 0xba, grade = "inferred" }
-SET_INPUT_DMA_WAIT_MODE_FLAG = { value = 0x1dc, grade = "inferred" }
-SET_INSTRUMENTATION_BUFFER = { value = 0x1b8, grade = "inferred" }
-SET_LAZY_VALIDATION_MODE = { value = 0x1ce, grade = "inferred" }
-SET_LIGHTING_MODEL_PARAMETER = { value = 0x9, grade = "inferred" }
-SET_LIGHTING_MODEL_PARAMETER_00A = { value = 0xa, grade = "inferred" }
-SET_LIGHT_PARAMETER = { value = 0x7, grade = "inferred" }
-SET_LIGHT_PARAMETER_008 = { value = 0x8, grade = "inferred" }
-SET_LINE_STIPPLE = { value = 0xbc, grade = "inferred" }
-SET_LINE_WIDTH = { value = 0xbd, grade = "inferred" }
-SET_LOGIC_OPERATION = { value = 0x2e, grade = "inferred" }
-SET_MATERIAL_PARAMETER = { value = 0x97, grade = "inferred" }
-SET_MATERIAL_PARAMETER_099 = { value = 0x99, grade = "inferred" }
-SET_MULTISAMPLE_COVERAGE_MASK_TOKEN = { value = 0x118, grade = "inferred" }
-SET_MULTISAMPLE_PATTERN = { value = 0x117, grade = "inferred" }
-SET_PER_DISPLAY_ID_MODE_BYTE = { value = 0x1e6, grade = "inferred" }
-SET_PIXEL_STORE_PARAMETER = { value = 0x32, grade = "established" }
-SET_PIXEL_STORE_PARAMETER_033 = { value = 0x33, grade = "inferred" }
-SET_PIXEL_TEXTURE_GENERATION = { value = 0x11a, grade = "established" }
-SET_PIXEL_TRANSFER_PARAMETER = { value = 0x31, grade = "established" }
-SET_PIXEL_TRANSFER_PARAMETER_030 = { value = 0x30, grade = "inferred" }
-SET_PIXEL_TRANSFORM_MODE = { value = 0x135, grade = "inferred" }
-SET_PIXEL_TRANSFORM_PARAMETERS = { value = 0xf8, grade = "inferred" }
-SET_PIXEL_TRANSFORM_PARAMETERS_0F9 = { value = 0xf9, grade = "inferred" }
-SET_PIXEL_ZOOM_FACTORS = { value = 0x2f, grade = "inferred" }
-SET_POINT_PARAMETER = { value = 0x1a7, grade = "inferred" }
-SET_POINT_PARAMETERS = { value = 0x1a8, grade = "inferred" }
-SET_POINT_SIZE = { value = 0xbe, grade = "inferred" }
-SET_POLYGON_FILL_MODE = { value = 0xbf, grade = "established" }
-SET_POLYGON_OFFSET = { value = 0x11b, grade = "inferred" }
-SET_POLYGON_OFFSET_168 = { value = 0x168, grade = "inferred" }
-SET_QUALITY_HINT = { value = 0xbb, grade = "inferred" }
-SET_RASTER_POSITION = { value = 0xa8, grade = "inferred" }
-SET_RASTER_POSITION_0A9 = { value = 0xa9, grade = "inferred" }
-SET_RASTER_POSITION_0AA = { value = 0xaa, grade = "inferred" }
-SET_RASTER_POSITION_0AB = { value = 0xab, grade = "inferred" }
-SET_RASTER_POSITION_0AC = { value = 0xac, grade = "inferred" }
-SET_RASTER_POSITION_0AD = { value = 0xad, grade = "inferred" }
-SET_RASTER_POSITION_0AE = { value = 0xae, grade = "inferred" }
-SET_RASTER_POSITION_0AF = { value = 0xaf, grade = "inferred" }
-SET_RASTER_POSITION_0B0 = { value = 0xb0, grade = "inferred" }
-SET_RASTER_POSITION_0B1 = { value = 0xb1, grade = "inferred" }
-SET_RASTER_POSITION_0B2 = { value = 0xb2, grade = "inferred" }
-SET_RASTER_POSITION_0B3 = { value = 0xb3, grade = "inferred" }
-SET_REFERENCE_PLANE = { value = 0x1bd, grade = "established" }
-SET_SCISSOR_BOX = { value = 0xc, grade = "inferred" }
-SET_SHADOW_TEXTURE_STATE = { value = 0x1c7, grade = "inferred" }
-SET_SPRITE_PARAMETER = { value = 0x1a4, grade = "inferred" }
-SET_SPRITE_PARAMETERS = { value = 0x1a5, grade = "inferred" }
-SET_STENCIL_CLEAR_VALUE = { value = 0x1e, grade = "inferred" }
-SET_STENCIL_OPERATIONS = { value = 0xcd, grade = "inferred" }
-SET_STENCIL_TEST = { value = 0xcc, grade = "inferred" }
-SET_STENCIL_WRITE_MASK_TOKEN = { value = 0x20, grade = "inferred" }
-SET_TEXEL_STORE_PARAMETER = { value = 0x1bb, grade = "established" }
-SET_TEXTURE_ENVIRONMENT_PARAMETER = { value = 0x11, grade = "established" }
-SET_TEXTURE_ENVIRONMENT_PARAMETER_012 = { value = 0x12, grade = "established" }
-SET_TRIANGLE_MESH_MODE = { value = 0x1c9, grade = "inferred" }
-SET_UP_1D_EVALUATOR_GRID = { value = 0x28, grade = "established" }
-SET_UP_1D_EVALUATOR_MAP_SPECIFICATION = { value = 0x2c, grade = "inferred" }
-SET_UP_2D_EVALUATOR_GRID = { value = 0x29, grade = "established" }
-SET_UP_2D_EVALUATOR_MAP_SPECIFICATION = { value = 0x2d, grade = "inferred" }
-SET_UP_HISTOGRAM = { value = 0x102, grade = "inferred" }
-SET_UP_MIN_MAX_TRACKING = { value = 0x107, grade = "inferred" }
-SET_UP_OUTPUT_DMA_HOST_READ = { value = 0x1f2, grade = "inferred" }
-SET_USER_CLIP_PLANE = { value = 0xb4, grade = "inferred" }
-SET_VERTEX_ARRAY_COMMAND_TABLE = { value = 0x180, grade = "inferred" }
-SET_VIEWPORT = { value = 0xe3, grade = "inferred" }
-SKIP_2_WORDS = { value = 0x1d8, grade = "inferred" }
-SKIP_4_WORDS = { value = 0x1d9, grade = "inferred" }
-SKIP_5_WORDS = { value = 0x1da, grade = "inferred" }
-START_INPUT_DMA = { value = 0x1eb, grade = "inferred" }
-START_INSTRUMENTATION = { value = 0x1b9, grade = "inferred" }
-START_SELECT_FEEDBACK_RETURN_DMA = { value = 0x1f5, grade = "inferred" }
-STATE = { value = 0x3f, grade = "established" }
-STATE_040 = { value = 0x40, grade = "established" }
-STOP_INSTRUMENTATION = { value = 0x1ba, grade = "inferred" }
-STORE_WINDOW_SYSTEM_STIPPLE = { value = 0x13d, grade = "inferred" }
-SUBDIVISION_PATCH = { value = 0x1d0, grade = "inferred" }
-SUBDIVISION_PATCH_CLEAN_UP = { value = 0x1d2, grade = "inferred" }
-SUBDIVISION_PATCH_PARAMETER = { value = 0x1d3, grade = "inferred" }
-SUBDIVISION_PATCH_SET_UP = { value = 0x1d1, grade = "inferred" }
-SUBMIT_VERTEX = { value = 0x8b, grade = "inferred" }
-SUBMIT_VERTEX_08C = { value = 0x8c, grade = "inferred" }
-SUBMIT_VERTEX_08D = { value = 0x8d, grade = "inferred" }
-SUBMIT_VERTEX_08E = { value = 0x8e, grade = "inferred" }
-SUBMIT_VERTEX_08F = { value = 0x8f, grade = "inferred" }
-SUBMIT_VERTEX_090 = { value = 0x90, grade = "inferred" }
-SUBMIT_VERTEX_091 = { value = 0x91, grade = "inferred" }
-SUBMIT_VERTEX_092 = { value = 0x92, grade = "inferred" }
-SUBMIT_VERTEX_093 = { value = 0x93, grade = "inferred" }
-SUBMIT_VERTEX_094 = { value = 0x94, grade = "inferred" }
-SUBMIT_VERTEX_095 = { value = 0x95, grade = "inferred" }
-SUBMIT_VERTEX_096 = { value = 0x96, grade = "inferred" }
-SUSPEND_PIXEL_MODE_STATE_AROUND_TRANSFER = { value = 0x111, grade = "established" }
-SWAP_CONTROL = { value = 0x1db, grade = "inferred" }
-SWAP_REQUEST_MULTI_PIPE_DISPLAY_OPTION = { value = 0x166, grade = "inferred" }
-SWAP_TRIANGLE_MESH_VERTEX = { value = 0x1a9, grade = "inferred" }
-SWITCH_BETWEEN_RENDER = { value = 0x19, grade = "inferred" }
-SWITCH_LEGACY_API_COMPATIBILITY_MODE = { value = 0x112, grade = "inferred" }
-SYNCHRONISE_PIPE = { value = 0x1ea, grade = "inferred" }
-TEXTURE_COORDINATE_GENERATION = { value = 0x13, grade = "established" }
-TEXTURE_COORDINATE_GENERATION_014 = { value = 0x14, grade = "inferred" }
-TEXTURE_COORDINATE_GENERATION_015 = { value = 0x15, grade = "established" }
-TEXTURE_ENVIRONMENT = { value = 0x4e, grade = "established" }
-TEXTURE_GENERATION = { value = 0x4f, grade = "established" }
-TEXTURE_GENERATION_051 = { value = 0x51, grade = "established" }
-TEXTURE_LEVEL_PARAMETER = { value = 0x55, grade = "established" }
-TEXTURE_LEVEL_PARAMETER_056 = { value = 0x56, grade = "established" }
-TEXTURE_LOAD_FINISH = { value = 0x176, grade = "established" }
-TEXTURE_LOAD_SET_UP = { value = 0x173, grade = "established" }
-TEXTURE_LOAD_SET_UP_175 = { value = 0x175, grade = "inferred" }
-TEXTURE_PARAMETER = { value = 0xd, grade = "established" }
-TEXTURE_PARAMETER_00E = { value = 0xe, grade = "established" }
-TEXTURE_PARAMETER_053 = { value = 0x53, grade = "established" }
-TEXTURE_PARAMETER_054 = { value = 0x54, grade = "established" }
-TRANSLATE = { value = 0xde, grade = "established" }
-TRANSLATE_0DF = { value = 0xdf, grade = "established" }
+RESERVED_DIAGNOSTIC_TOKEN_1 = { value = 0x16b, grade = "inferred", doc = "header name KONA_HP_DIAG_RESERVED1" }
+RESET_HISTOGRAM = { value = 0x103, grade = "inferred", doc = "header name KONA_HP_RESETHISTOGRAM" }
+RESET_MIN_MAX_TRACKING = { value = 0x108, grade = "inferred", doc = "header name KONA_HP_RESETMINMAX" }
+RESOLVE_WHETHER_PIXEL_FORMAT_SINGLE_COMPONENT = { value = 0x116, grade = "inferred", doc = "header name KONA_HP_RESOLVEISSINGLECOMP" }
+RESTART_SELECT_FEEDBACK = { value = 0x1bc, grade = "established", doc = "header name KONA_HP_RESTART_SELECTFEED" }
+ROLL_CALL_EVERY_ENGINE = { value = 0x1e5, grade = "inferred", doc = "header name KONA_HP_GEROLLCALL" }
+ROTATE = { value = 0xda, grade = "established", doc = "header name KONA_HP_ROTATED" }
+ROTATE_0DB = { value = 0xdb, grade = "established", doc = "header name KONA_HP_ROTATEF" }
+ROTATE_WINDOW_SYSTEM_STIPPLE = { value = 0x13e, grade = "inferred", doc = "header name KONA_HP_X_ROTATESTIPPLE" }
+SAVE_LIGHT_ATTRIBUTES_ENGINE_ATTRIBUTE_STACK = { value = 0x10b, grade = "inferred", doc = "header name KONA_HP_GET_LIGHT_ATTRIBS" }
+SCALE = { value = 0xdc, grade = "established", doc = "header name KONA_HP_SCALED" }
+SCALE_0DD = { value = 0xdd, grade = "established", doc = "header name KONA_HP_SCALEF" }
+SELECT_ACTIVE_TEXTURE_TARGET = { value = 0x177, grade = "established", doc = "header name KONA_HP_ACTIVE_TEXTURE" }
+SELECT_BUFFER_REGISTRATION = { value = 0x18, grade = "established", doc = "header name KONA_HP_SELECTBUFFER" }
+SELECT_CURRENT_MATRIX_STACK = { value = 0xd0, grade = "inferred", doc = "header name KONA_HP_MATRIXMODE" }
+SELECT_DRAW_BUFFER = { value = 0xc4, grade = "inferred", doc = "header name KONA_HP_DRAWBUFFER" }
+SELECT_FEEDBACK_RECORD_TYPE = { value = 0x17, grade = "inferred", doc = "header name KONA_HP_FEEDBACK_TYPE" }
+SELECT_READ_BUFFER = { value = 0x37, grade = "inferred", doc = "header name KONA_HP_READBUFFER" }
+SELECT_VIDEO_SOURCE = { value = 0x114, grade = "inferred", doc = "header name KONA_HP_VIDEO_SOURCE" }
+SET_ACCUMULATION_BUFFER_CLEAR_VALUE = { value = 0x1b, grade = "inferred", doc = "header name KONA_HP_CLEARACCUM" }
+SET_ALPHA_TEST = { value = 0xca, grade = "inferred", doc = "header name KONA_HP_ALPHAFUNC" }
+SET_BLEND_EQUATION = { value = 0xe7, grade = "inferred", doc = "header name KONA_HP_BLENDEQUATION" }
+SET_BLEND_FACTORS = { value = 0xcb, grade = "inferred", doc = "header name KONA_HP_BLENDFUNC" }
+SET_COLOUR_CLEAR_VALUE = { value = 0x1d, grade = "inferred", doc = "header name KONA_HP_CLEARCOLOR" }
+SET_COLOUR_INDEX_CLEAR_VALUE = { value = 0x1c, grade = "inferred", doc = "header name KONA_HP_CLEARINDEX" }
+SET_COLOUR_INDEX_WRITE_MASK_TOKEN = { value = 0x23, grade = "inferred", doc = "header name KONA_HP_INDEXMASK" }
+SET_COLOUR_MATERIAL_TRACKING = { value = 0xb5, grade = "inferred", doc = "header name KONA_HP_COLORMATERIAL" }
+SET_COLOUR_MATERIAL_VALUE = { value = 0x113, grade = "inferred", doc = "header name KONA_HP_LMC_COLOR" }
+SET_COLOUR_NORMAL_MODE_VALUE = { value = 0x1be, grade = "inferred", doc = "header name KONA_HP_SETCOLORNORMAL" }
+SET_COLOUR_TABLE_PARAMETERS = { value = 0xeb, grade = "inferred", doc = "header name KONA_HP_COLORTABLEPARAMETERFV" }
+SET_COLOUR_WRITE_MASK_TOKEN = { value = 0x21, grade = "inferred", doc = "header name KONA_HP_COLORMASK" }
+SET_CONSTANT_BLEND_COLOUR = { value = 0xe6, grade = "inferred", doc = "header name KONA_HP_BLENDCOLOR" }
+SET_CURRENT_COLOUR = { value = 0x61, grade = "inferred", doc = "header name KONA_HP_COLOR3B" }
+SET_CURRENT_COLOUR_062 = { value = 0x62, grade = "inferred", doc = "header name KONA_HP_COLOR3D" }
+SET_CURRENT_COLOUR_063 = { value = 0x63, grade = "inferred", doc = "header name KONA_HP_COLOR3F" }
+SET_CURRENT_COLOUR_064 = { value = 0x64, grade = "inferred", doc = "header name KONA_HP_COLOR3I" }
+SET_CURRENT_COLOUR_065 = { value = 0x65, grade = "inferred", doc = "header name KONA_HP_COLOR3S" }
+SET_CURRENT_COLOUR_066 = { value = 0x66, grade = "inferred", doc = "header name KONA_HP_COLOR3UB" }
+SET_CURRENT_COLOUR_067 = { value = 0x67, grade = "inferred", doc = "header name KONA_HP_COLOR3UI" }
+SET_CURRENT_COLOUR_068 = { value = 0x68, grade = "inferred", doc = "header name KONA_HP_COLOR3US" }
+SET_CURRENT_COLOUR_069 = { value = 0x69, grade = "inferred", doc = "header name KONA_HP_COLOR4B" }
+SET_CURRENT_COLOUR_06A = { value = 0x6a, grade = "inferred", doc = "header name KONA_HP_COLOR4D" }
+SET_CURRENT_COLOUR_06B = { value = 0x6b, grade = "inferred", doc = "header name KONA_HP_COLOR4F" }
+SET_CURRENT_COLOUR_06C = { value = 0x6c, grade = "inferred", doc = "header name KONA_HP_COLOR4I" }
+SET_CURRENT_COLOUR_06D = { value = 0x6d, grade = "inferred", doc = "header name KONA_HP_COLOR4S" }
+SET_CURRENT_COLOUR_06E = { value = 0x6e, grade = "inferred", doc = "header name KONA_HP_COLOR4UB" }
+SET_CURRENT_COLOUR_06F = { value = 0x6f, grade = "inferred", doc = "header name KONA_HP_COLOR4UI" }
+SET_CURRENT_COLOUR_070 = { value = 0x70, grade = "inferred", doc = "header name KONA_HP_COLOR4US" }
+SET_CURRENT_COLOUR_INDEX = { value = 0x72, grade = "inferred", doc = "header name KONA_HP_INDEXD" }
+SET_CURRENT_COLOUR_INDEX_073 = { value = 0x73, grade = "inferred", doc = "header name KONA_HP_INDEXF" }
+SET_CURRENT_COLOUR_INDEX_074 = { value = 0x74, grade = "inferred", doc = "header name KONA_HP_INDEXI" }
+SET_CURRENT_COLOUR_INDEX_075 = { value = 0x75, grade = "inferred", doc = "header name KONA_HP_INDEXS" }
+SET_CURRENT_EDGE_FLAG = { value = 0xa7, grade = "inferred", doc = "header name KONA_HP_EDGEFLAG" }
+SET_CURRENT_NORMAL = { value = 0x76, grade = "inferred", doc = "header name KONA_HP_NORMAL3B" }
+SET_CURRENT_NORMAL_077 = { value = 0x77, grade = "inferred", doc = "header name KONA_HP_NORMAL3D" }
+SET_CURRENT_NORMAL_078 = { value = 0x78, grade = "inferred", doc = "header name KONA_HP_NORMAL3F" }
+SET_CURRENT_NORMAL_079 = { value = 0x79, grade = "inferred", doc = "header name KONA_HP_NORMAL3I" }
+SET_CURRENT_NORMAL_07A = { value = 0x7a, grade = "inferred", doc = "header name KONA_HP_NORMAL3S" }
+SET_CURRENT_RASTER_POSITION = { value = 0x10e, grade = "inferred", doc = "header name KONA_HP_SET_CURRENT_RASTER" }
+SET_CURRENT_TEXTURE_COORDINATE = { value = 0x7b, grade = "established", doc = "header name KONA_HP_TEXCOORD1D" }
+SET_CURRENT_TEXTURE_COORDINATE_07C = { value = 0x7c, grade = "established", doc = "header name KONA_HP_TEXCOORD1F" }
+SET_CURRENT_TEXTURE_COORDINATE_07D = { value = 0x7d, grade = "established", doc = "header name KONA_HP_TEXCOORD1I" }
+SET_CURRENT_TEXTURE_COORDINATE_07E = { value = 0x7e, grade = "established", doc = "header name KONA_HP_TEXCOORD1S" }
+SET_CURRENT_TEXTURE_COORDINATE_07F = { value = 0x7f, grade = "established", doc = "header name KONA_HP_TEXCOORD2D" }
+SET_CURRENT_TEXTURE_COORDINATE_080 = { value = 0x80, grade = "established", doc = "header name KONA_HP_TEXCOORD2F" }
+SET_CURRENT_TEXTURE_COORDINATE_081 = { value = 0x81, grade = "established", doc = "header name KONA_HP_TEXCOORD2I" }
+SET_CURRENT_TEXTURE_COORDINATE_082 = { value = 0x82, grade = "established", doc = "header name KONA_HP_TEXCOORD2S" }
+SET_CURRENT_TEXTURE_COORDINATE_083 = { value = 0x83, grade = "established", doc = "header name KONA_HP_TEXCOORD3D" }
+SET_CURRENT_TEXTURE_COORDINATE_084 = { value = 0x84, grade = "established", doc = "header name KONA_HP_TEXCOORD3F" }
+SET_CURRENT_TEXTURE_COORDINATE_085 = { value = 0x85, grade = "established", doc = "header name KONA_HP_TEXCOORD3I" }
+SET_CURRENT_TEXTURE_COORDINATE_086 = { value = 0x86, grade = "established", doc = "header name KONA_HP_TEXCOORD3S" }
+SET_CURRENT_TEXTURE_COORDINATE_087 = { value = 0x87, grade = "established", doc = "header name KONA_HP_TEXCOORD4D" }
+SET_CURRENT_TEXTURE_COORDINATE_088 = { value = 0x88, grade = "established", doc = "header name KONA_HP_TEXCOORD4F" }
+SET_CURRENT_TEXTURE_COORDINATE_089 = { value = 0x89, grade = "established", doc = "header name KONA_HP_TEXCOORD4I" }
+SET_CURRENT_TEXTURE_COORDINATE_08A = { value = 0x8a, grade = "established", doc = "header name KONA_HP_TEXCOORD4S" }
+SET_DEPTH_CLEAR_VALUE = { value = 0x1f, grade = "inferred", doc = "header name KONA_HP_CLEARDEPTH" }
+SET_DEPTH_RANGE = { value = 0xcf, grade = "inferred", doc = "header name KONA_HP_DEPTHRANGE" }
+SET_DEPTH_TEST = { value = 0xce, grade = "inferred", doc = "header name KONA_HP_DEPTHFUNC" }
+SET_DEPTH_WRITE_MASK_TOKEN = { value = 0x22, grade = "inferred", doc = "header name KONA_HP_DEPTHMASK" }
+SET_FACE_CULLING = { value = 0xb6, grade = "inferred", doc = "header name KONA_HP_CULLFACE" }
+SET_FLAT_SMOOTH_SHADING = { value = 0xc0, grade = "inferred", doc = "header name KONA_HP_SHADEMODEL" }
+SET_FOG_FUNCTION_TABLE = { value = 0x10f, grade = "established", doc = "header name KONA_HP_FOGFUNC" }
+SET_FOG_PARAMETER = { value = 0xb7, grade = "established", doc = "header name KONA_HP_FOGF" }
+SET_FOG_PARAMETER_0B8 = { value = 0xb8, grade = "unknown", doc = "header name KONA_HP_FOGI" }
+SET_FRONT_FACE_WINDING = { value = 0xba, grade = "inferred", doc = "header name KONA_HP_FRONTFACE" }
+SET_INPUT_DMA_WAIT_MODE_FLAG = { value = 0x1dc, grade = "inferred", doc = "header name KONA_HP_F3_WAR" }
+SET_INSTRUMENTATION_BUFFER = { value = 0x1b8, grade = "inferred", doc = "header name KONA_HP_INSTRUMENTS_BUFFER" }
+SET_LAZY_VALIDATION_MODE = { value = 0x1ce, grade = "inferred", doc = "header name KONA_HP_LAZYMODE" }
+SET_LIGHTING_MODEL_PARAMETER = { value = 0x9, grade = "inferred", doc = "header name KONA_HP_LIGHTMODELF" }
+SET_LIGHTING_MODEL_PARAMETER_00A = { value = 0xa, grade = "inferred", doc = "header name KONA_HP_LIGHTMODELI" }
+SET_LIGHT_PARAMETER = { value = 0x7, grade = "inferred", doc = "header name KONA_HP_LIGHTF" }
+SET_LIGHT_PARAMETER_008 = { value = 0x8, grade = "inferred", doc = "header name KONA_HP_LIGHTI" }
+SET_LINE_STIPPLE = { value = 0xbc, grade = "inferred", doc = "header name KONA_HP_LINESTIPPLE" }
+SET_LINE_WIDTH = { value = 0xbd, grade = "inferred", doc = "header name KONA_HP_LINEWIDTH" }
+SET_LOGIC_OPERATION = { value = 0x2e, grade = "inferred", doc = "header name KONA_HP_LOGICOP" }
+SET_MATERIAL_PARAMETER = { value = 0x97, grade = "inferred", doc = "header name KONA_HP_MATERIALF" }
+SET_MATERIAL_PARAMETER_099 = { value = 0x99, grade = "inferred", doc = "header name KONA_HP_MATERIALI" }
+SET_MULTISAMPLE_COVERAGE_MASK_TOKEN = { value = 0x118, grade = "inferred", doc = "header name KONA_HP_SAMPLEMASK" }
+SET_MULTISAMPLE_PATTERN = { value = 0x117, grade = "inferred", doc = "header name KONA_HP_SAMPLEPATTERN" }
+SET_PER_DISPLAY_ID_MODE_BYTE = { value = 0x1e6, grade = "inferred", doc = "header name KONA_HP_DISPMODE" }
+SET_PIXEL_STORE_PARAMETER = { value = 0x32, grade = "established", doc = "header name KONA_HP_PIXELSTOREF" }
+SET_PIXEL_STORE_PARAMETER_033 = { value = 0x33, grade = "inferred", doc = "header name KONA_HP_PIXELSTOREI" }
+SET_PIXEL_TEXTURE_GENERATION = { value = 0x11a, grade = "established", doc = "header name KONA_HP_PIXELTEXGEN" }
+SET_PIXEL_TRANSFER_PARAMETER = { value = 0x31, grade = "established", doc = "header name KONA_HP_PIXELTRANSFERI" }
+SET_PIXEL_TRANSFER_PARAMETER_030 = { value = 0x30, grade = "inferred", doc = "header name KONA_HP_PIXELTRANSFERF" }
+SET_PIXEL_TRANSFORM_MODE = { value = 0x135, grade = "inferred", doc = "header name KONA_HP_PIXEL_TRANSFORM" }
+SET_PIXEL_TRANSFORM_PARAMETERS = { value = 0xf8, grade = "inferred", doc = "header name KONA_HP_PIXEL_TRANSFORM_PARAMETERIV" }
+SET_PIXEL_TRANSFORM_PARAMETERS_0F9 = { value = 0xf9, grade = "inferred", doc = "header name KONA_HP_PIXEL_TRANSFORM_PARAMETERFV" }
+SET_PIXEL_ZOOM_FACTORS = { value = 0x2f, grade = "inferred", doc = "header name KONA_HP_PIXELZOOM" }
+SET_POINT_PARAMETER = { value = 0x1a7, grade = "inferred", doc = "header name KONA_HP_POINTPARAMETERF" }
+SET_POINT_PARAMETERS = { value = 0x1a8, grade = "inferred", doc = "header name KONA_HP_POINTPARAMETERFV" }
+SET_POINT_SIZE = { value = 0xbe, grade = "inferred", doc = "header name KONA_HP_POINTSIZE" }
+SET_POLYGON_FILL_MODE = { value = 0xbf, grade = "established", doc = "header name KONA_HP_POLYGONMODE" }
+SET_POLYGON_OFFSET = { value = 0x11b, grade = "inferred", doc = "header name KONA_HP_POLYGONOFFSETEXT" }
+SET_POLYGON_OFFSET_168 = { value = 0x168, grade = "inferred", doc = "header name KONA_HP_POLYGONOFFSET" }
+SET_QUALITY_HINT = { value = 0xbb, grade = "inferred", doc = "header name KONA_HP_HINT" }
+SET_RASTER_POSITION = { value = 0xa8, grade = "inferred", doc = "header name KONA_HP_RASTERPOS2D" }
+SET_RASTER_POSITION_0A9 = { value = 0xa9, grade = "inferred", doc = "header name KONA_HP_RASTERPOS2F" }
+SET_RASTER_POSITION_0AA = { value = 0xaa, grade = "inferred", doc = "header name KONA_HP_RASTERPOS2I" }
+SET_RASTER_POSITION_0AB = { value = 0xab, grade = "inferred", doc = "header name KONA_HP_RASTERPOS2S" }
+SET_RASTER_POSITION_0AC = { value = 0xac, grade = "inferred", doc = "header name KONA_HP_RASTERPOS3D" }
+SET_RASTER_POSITION_0AD = { value = 0xad, grade = "inferred", doc = "header name KONA_HP_RASTERPOS3F" }
+SET_RASTER_POSITION_0AE = { value = 0xae, grade = "inferred", doc = "header name KONA_HP_RASTERPOS3I" }
+SET_RASTER_POSITION_0AF = { value = 0xaf, grade = "inferred", doc = "header name KONA_HP_RASTERPOS3S" }
+SET_RASTER_POSITION_0B0 = { value = 0xb0, grade = "inferred", doc = "header name KONA_HP_RASTERPOS4D" }
+SET_RASTER_POSITION_0B1 = { value = 0xb1, grade = "inferred", doc = "header name KONA_HP_RASTERPOS4F" }
+SET_RASTER_POSITION_0B2 = { value = 0xb2, grade = "inferred", doc = "header name KONA_HP_RASTERPOS4I" }
+SET_RASTER_POSITION_0B3 = { value = 0xb3, grade = "inferred", doc = "header name KONA_HP_RASTERPOS4S" }
+SET_REFERENCE_PLANE = { value = 0x1bd, grade = "established", doc = "header name KONA_HP_REFERENCE_PLANE" }
+SET_SCISSOR_BOX = { value = 0xc, grade = "inferred", doc = "header name KONA_HP_SCISSOR" }
+SET_SHADOW_TEXTURE_STATE = { value = 0x1c7, grade = "inferred", doc = "header name KONA_HP_SHADOW_TEXTURE" }
+SET_SPRITE_PARAMETER = { value = 0x1a4, grade = "inferred", doc = "header name KONA_HP_SPRITEPARAMETERI" }
+SET_SPRITE_PARAMETERS = { value = 0x1a5, grade = "inferred", doc = "header name KONA_HP_SPRITEPARAMETERFV" }
+SET_STENCIL_CLEAR_VALUE = { value = 0x1e, grade = "inferred", doc = "header name KONA_HP_CLEARSTENCIL" }
+SET_STENCIL_OPERATIONS = { value = 0xcd, grade = "inferred", doc = "header name KONA_HP_STENCILOP" }
+SET_STENCIL_TEST = { value = 0xcc, grade = "inferred", doc = "header name KONA_HP_STENCILFUNC" }
+SET_STENCIL_WRITE_MASK_TOKEN = { value = 0x20, grade = "inferred", doc = "header name KONA_HP_STENCILMASK" }
+SET_TEXEL_STORE_PARAMETER = { value = 0x1bb, grade = "established", doc = "header name KONA_HP_TEXELSTOREI" }
+SET_TEXTURE_ENVIRONMENT_PARAMETER = { value = 0x11, grade = "established", doc = "header name KONA_HP_TEXENVF" }
+SET_TEXTURE_ENVIRONMENT_PARAMETER_012 = { value = 0x12, grade = "established", doc = "header name KONA_HP_TEXENVI" }
+SET_TRIANGLE_MESH_MODE = { value = 0x1c9, grade = "inferred", doc = "header name KONA_HP_TMESHMODE" }
+SET_UP_1D_EVALUATOR_GRID = { value = 0x28, grade = "established", doc = "header name KONA_HP_MAPGRID1D" }
+SET_UP_1D_EVALUATOR_MAP_SPECIFICATION = { value = 0x2c, grade = "inferred", doc = "header name KONA_HP_MAPSPEC1D" }
+SET_UP_2D_EVALUATOR_GRID = { value = 0x29, grade = "established", doc = "header name KONA_HP_MAPGRID2D" }
+SET_UP_2D_EVALUATOR_MAP_SPECIFICATION = { value = 0x2d, grade = "inferred", doc = "header name KONA_HP_MAPSPEC2D" }
+SET_UP_HISTOGRAM = { value = 0x102, grade = "inferred", doc = "header name KONA_HP_HISTOGRAM" }
+SET_UP_MIN_MAX_TRACKING = { value = 0x107, grade = "inferred", doc = "header name KONA_HP_MINMAX" }
+SET_UP_OUTPUT_DMA_HOST_READ = { value = 0x1f2, grade = "inferred", doc = "header name KONA_HP_RDATA_SETUP" }
+SET_USER_CLIP_PLANE = { value = 0xb4, grade = "inferred", doc = "header name KONA_HP_CLIPPLANE" }
+SET_VERTEX_ARRAY_COMMAND_TABLE = { value = 0x180, grade = "inferred", doc = "header name KONA_HP_VARRAY_SET_CMDS" }
+SET_VIEWPORT = { value = 0xe3, grade = "inferred", doc = "header name KONA_HP_VIEWPORT" }
+SKIP_2_WORDS = { value = 0x1d8, grade = "inferred", doc = "header name KONA_HP_SKIP2" }
+SKIP_4_WORDS = { value = 0x1d9, grade = "inferred", doc = "header name KONA_HP_SKIP4" }
+SKIP_5_WORDS = { value = 0x1da, grade = "inferred", doc = "header name KONA_HP_SKIP5" }
+START_INPUT_DMA = { value = 0x1eb, grade = "inferred", doc = "header name KONA_HP_DO_IDMA" }
+START_INSTRUMENTATION = { value = 0x1b9, grade = "inferred", doc = "header name KONA_HP_START_INSTRUMENTS" }
+START_SELECT_FEEDBACK_RETURN_DMA = { value = 0x1f5, grade = "inferred", doc = "header name KONA_HP_START_SELECTFEED" }
+STATE = { value = 0x3f, grade = "established", doc = "header name KONA_HP_GETFLOATV" }
+STATE_040 = { value = 0x40, grade = "established", doc = "header name KONA_HP_GETINTEGERV" }
+STOP_INSTRUMENTATION = { value = 0x1ba, grade = "inferred", doc = "header name KONA_HP_STOP_INSTRUMENTS" }
+STORE_WINDOW_SYSTEM_STIPPLE = { value = 0x13d, grade = "inferred", doc = "header name KONA_HP_X_STORESTIPPLE" }
+SUBDIVISION_PATCH = { value = 0x1d0, grade = "inferred", doc = "header name KONA_HP_SUBDIV_PATCH" }
+SUBDIVISION_PATCH_CLEAN_UP = { value = 0x1d2, grade = "inferred", doc = "header name KONA_HP_SUBDIV_PATCH_CLEANUP" }
+SUBDIVISION_PATCH_PARAMETER = { value = 0x1d3, grade = "inferred", doc = "header name KONA_HP_SUBDIV_PATCH_PARAMETER" }
+SUBDIVISION_PATCH_SET_UP = { value = 0x1d1, grade = "inferred", doc = "header name KONA_HP_SUBDIV_PATCH_SETUP" }
+SUBMIT_VERTEX = { value = 0x8b, grade = "inferred", doc = "header name KONA_HP_VERTEX2D" }
+SUBMIT_VERTEX_08C = { value = 0x8c, grade = "inferred", doc = "header name KONA_HP_VERTEX2F" }
+SUBMIT_VERTEX_08D = { value = 0x8d, grade = "inferred", doc = "header name KONA_HP_VERTEX2I" }
+SUBMIT_VERTEX_08E = { value = 0x8e, grade = "inferred", doc = "header name KONA_HP_VERTEX2S" }
+SUBMIT_VERTEX_08F = { value = 0x8f, grade = "inferred", doc = "header name KONA_HP_VERTEX3D" }
+SUBMIT_VERTEX_090 = { value = 0x90, grade = "inferred", doc = "header name KONA_HP_VERTEX3F" }
+SUBMIT_VERTEX_091 = { value = 0x91, grade = "inferred", doc = "header name KONA_HP_VERTEX3I" }
+SUBMIT_VERTEX_092 = { value = 0x92, grade = "inferred", doc = "header name KONA_HP_VERTEX3S" }
+SUBMIT_VERTEX_093 = { value = 0x93, grade = "inferred", doc = "header name KONA_HP_VERTEX4D" }
+SUBMIT_VERTEX_094 = { value = 0x94, grade = "inferred", doc = "header name KONA_HP_VERTEX4F" }
+SUBMIT_VERTEX_095 = { value = 0x95, grade = "inferred", doc = "header name KONA_HP_VERTEX4I" }
+SUBMIT_VERTEX_096 = { value = 0x96, grade = "inferred", doc = "header name KONA_HP_VERTEX4S" }
+SUSPEND_PIXEL_MODE_STATE_AROUND_TRANSFER = { value = 0x111, grade = "established", doc = "header name KONA_HP_PIXEL_NOMODE" }
+SWAP_CONTROL = { value = 0x1db, grade = "inferred", doc = "header name KONA_HP_SWAP_CNTRL" }
+SWAP_REQUEST_MULTI_PIPE_DISPLAY_OPTION = { value = 0x166, grade = "inferred", doc = "header name KONA_HP_DPLEX_SWAP" }
+SWAP_TRIANGLE_MESH_VERTEX = { value = 0x1a9, grade = "inferred", doc = "header name KONA_HP_SWAPTMESH" }
+SWITCH_BETWEEN_RENDER = { value = 0x19, grade = "inferred", doc = "header name KONA_HP_RENDERMODE" }
+SWITCH_LEGACY_API_COMPATIBILITY_MODE = { value = 0x112, grade = "inferred", doc = "header name KONA_HP_IRISGL_MODE" }
+SYNCHRONISE_PIPE = { value = 0x1ea, grade = "inferred", doc = "header name KONA_HP_PIPE_SYNC" }
+TEXTURE_COORDINATE_GENERATION = { value = 0x13, grade = "established", doc = "header name KONA_HP_TEXGEND" }
+TEXTURE_COORDINATE_GENERATION_014 = { value = 0x14, grade = "inferred", doc = "header name KONA_HP_TEXGENF" }
+TEXTURE_COORDINATE_GENERATION_015 = { value = 0x15, grade = "established", doc = "header name KONA_HP_TEXGENI" }
+TEXTURE_ENVIRONMENT = { value = 0x4e, grade = "established", doc = "header name KONA_HP_GETTEXENVIV" }
+TEXTURE_GENERATION = { value = 0x4f, grade = "established", doc = "header name KONA_HP_GETTEXGENDV" }
+TEXTURE_GENERATION_051 = { value = 0x51, grade = "established", doc = "header name KONA_HP_GETTEXGENIV" }
+TEXTURE_LEVEL_PARAMETER = { value = 0x55, grade = "established", doc = "header name KONA_HP_GETTEXLEVELPARAMETERFV" }
+TEXTURE_LEVEL_PARAMETER_056 = { value = 0x56, grade = "established", doc = "header name KONA_HP_GETTEXLEVELPARAMETERIV" }
+TEXTURE_LOAD_FINISH = { value = 0x176, grade = "established", doc = "header name KONA_HP_TEXLOAD_ID" }
+TEXTURE_LOAD_SET_UP = { value = 0x173, grade = "established", doc = "header name KONA_HP_TEXSETUP" }
+TEXTURE_LOAD_SET_UP_175 = { value = 0x175, grade = "inferred", doc = "header name KONA_HP_TEXLOAD_SETUP" }
+TEXTURE_PARAMETER = { value = 0xd, grade = "established", doc = "header name KONA_HP_TEXPARAMETERF" }
+TEXTURE_PARAMETER_00E = { value = 0xe, grade = "established", doc = "header name KONA_HP_TEXPARAMETERI" }
+TEXTURE_PARAMETER_053 = { value = 0x53, grade = "established", doc = "header name KONA_HP_GETTEXPARAMETERFV" }
+TEXTURE_PARAMETER_054 = { value = 0x54, grade = "established", doc = "header name KONA_HP_GETTEXPARAMETERIV" }
+TRANSLATE = { value = 0xde, grade = "established", doc = "header name KONA_HP_TRANSLATED" }
+TRANSLATE_0DF = { value = 0xdf, grade = "established", doc = "header name KONA_HP_TRANSLATEF" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_3 = { value = 0x13b, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_3 = { value = 0x13b, grade = "established", doc = "header name KONA_HP_X_UNUSED3" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_4 = { value = 0x13f, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_4 = { value = 0x13f, grade = "established", doc = "header name KONA_HP_X_UNUSED4" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_5 = { value = 0x140, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_5 = { value = 0x140, grade = "established", doc = "header name KONA_HP_X_UNUSED5" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_6 = { value = 0x162, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_6 = { value = 0x162, grade = "established", doc = "header name KONA_HP_X_UNUSED6" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_7 = { value = 0x163, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_7 = { value = 0x163, grade = "established", doc = "header name KONA_HP_X_UNUSED7" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_8 = { value = 0x164, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_8 = { value = 0x164, grade = "established", doc = "header name KONA_HP_X_UNUSED8" }
 # UNSURE: positional: function unknown
-UNUSED_WINDOW_SYSTEM_SLOT_9 = { value = 0x165, grade = "established" }
-VERTEX_ARRAY_LOOP_ENTRY_0 = { value = 0x183, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_1 = { value = 0x184, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_10 = { value = 0x18d, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_11 = { value = 0x18e, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_12 = { value = 0x18f, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_13 = { value = 0x190, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_14 = { value = 0x191, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_15 = { value = 0x192, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_16 = { value = 0x193, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_17 = { value = 0x194, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_18 = { value = 0x195, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_19 = { value = 0x196, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_2 = { value = 0x185, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_20 = { value = 0x197, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_21 = { value = 0x198, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_22 = { value = 0x199, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_23 = { value = 0x19a, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_24 = { value = 0x19b, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_25 = { value = 0x19c, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_26 = { value = 0x19d, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_27 = { value = 0x19e, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_28 = { value = 0x19f, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_29 = { value = 0x1a0, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_3 = { value = 0x186, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_30 = { value = 0x1a1, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_31 = { value = 0x1a2, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_4 = { value = 0x187, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_5 = { value = 0x188, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_6 = { value = 0x189, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_7 = { value = 0x18a, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_8 = { value = 0x18b, grade = "inferred" }
-VERTEX_ARRAY_LOOP_ENTRY_9 = { value = 0x18c, grade = "inferred" }
-VERTEX_ARRAY_SET_UP = { value = 0x181, grade = "inferred" }
-VERTEX_ARRAY_TEAR_DOWN = { value = 0x1a3, grade = "inferred" }
-WHETHER_NAME_TEXTURE = { value = 0x125, grade = "established" }
-WINDOW_CLIP_SET_UP = { value = 0x1f3, grade = "inferred" }
-WINDOW_CREATED_DESTROYED_NOTICE_COLOUR_MAP = { value = 0x133, grade = "inferred" }
-WINDOW_READ_CLIP_SET_UP = { value = 0x1ee, grade = "inferred" }
-WINDOW_SYSTEM_10_WORD_DATA_PRELOAD = { value = 0x14b, grade = "inferred" }
-WINDOW_SYSTEM_1_WORD_DATA_PRELOAD = { value = 0x141, grade = "inferred" }
-WINDOW_SYSTEM_2_WORD_DATA_PRELOAD = { value = 0x142, grade = "inferred" }
-WINDOW_SYSTEM_3_WORD_DATA_PRELOAD = { value = 0x143, grade = "inferred" }
-WINDOW_SYSTEM_4_WORD_DATA_PRELOAD = { value = 0x144, grade = "inferred" }
-WINDOW_SYSTEM_5_WORD_DATA_PRELOAD = { value = 0x146, grade = "inferred" }
-WINDOW_SYSTEM_6_WORD_DATA_PRELOAD = { value = 0x147, grade = "inferred" }
-WINDOW_SYSTEM_7_WORD_DATA_PRELOAD = { value = 0x148, grade = "inferred" }
-WINDOW_SYSTEM_8_WORD_DATA_PRELOAD = { value = 0x149, grade = "inferred" }
-WINDOW_SYSTEM_9_WORD_DATA_PRELOAD = { value = 0x14a, grade = "inferred" }
-WINDOW_SYSTEM_CLIP_LIST_LOAD = { value = 0x12c, grade = "inferred" }
-WINDOW_SYSTEM_CLIP_LOAD = { value = 0x12b, grade = "established" }
-WINDOW_SYSTEM_CONTEXT_INITIALISE = { value = 0x128, grade = "inferred" }
-WINDOW_SYSTEM_DRAWABLE_ORIGIN_SIZE_LOAD = { value = 0x12a, grade = "established" }
-WINDOW_SYSTEM_FOUR_WORD_DATA_PRELOAD = { value = 0x145, grade = "inferred" }
-WINDOW_SYSTEM_GRAPHICS_CONTEXT_LOAD = { value = 0x129, grade = "established" }
-WINDOW_SYSTEM_PIXEL_COPY = { value = 0x137, grade = "inferred" }
-WINDOW_SYSTEM_PIXEL_PATH_FINISH = { value = 0x13a, grade = "inferred" }
-WINDOW_SYSTEM_PIXEL_PATH_SET_UP = { value = 0x136, grade = "inferred" }
-WINDOW_SYSTEM_PIXEL_READ = { value = 0x138, grade = "inferred" }
-WINDOW_SYSTEM_PIXEL_WRITE = { value = 0x139, grade = "inferred" }
-WINDOW_SYSTEM_SCISSOR_LOAD = { value = 0x12d, grade = "established" }
-WRITE_GATHER_FLUSH = { value = 0xff, grade = "established" }
-WRITE_GATHER_FLUSH_1FF = { value = 0x1ff, grade = "established" }
-WRITE_ONE_RASTER_BUS_WORD = { value = 0xe2, grade = "established" }
+UNUSED_WINDOW_SYSTEM_SLOT_9 = { value = 0x165, grade = "established", doc = "header name KONA_HP_X_UNUSED9" }
+VERTEX_ARRAY_LOOP_ENTRY_0 = { value = 0x183, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP00" }
+VERTEX_ARRAY_LOOP_ENTRY_1 = { value = 0x184, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP01" }
+VERTEX_ARRAY_LOOP_ENTRY_10 = { value = 0x18d, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP0A" }
+VERTEX_ARRAY_LOOP_ENTRY_11 = { value = 0x18e, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP0B" }
+VERTEX_ARRAY_LOOP_ENTRY_12 = { value = 0x18f, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP0C" }
+VERTEX_ARRAY_LOOP_ENTRY_13 = { value = 0x190, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP0D" }
+VERTEX_ARRAY_LOOP_ENTRY_14 = { value = 0x191, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP0E" }
+VERTEX_ARRAY_LOOP_ENTRY_15 = { value = 0x192, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP0F" }
+VERTEX_ARRAY_LOOP_ENTRY_16 = { value = 0x193, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP10" }
+VERTEX_ARRAY_LOOP_ENTRY_17 = { value = 0x194, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP11" }
+VERTEX_ARRAY_LOOP_ENTRY_18 = { value = 0x195, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP12" }
+VERTEX_ARRAY_LOOP_ENTRY_19 = { value = 0x196, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP13" }
+VERTEX_ARRAY_LOOP_ENTRY_2 = { value = 0x185, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP02" }
+VERTEX_ARRAY_LOOP_ENTRY_20 = { value = 0x197, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP14" }
+VERTEX_ARRAY_LOOP_ENTRY_21 = { value = 0x198, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP15" }
+VERTEX_ARRAY_LOOP_ENTRY_22 = { value = 0x199, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP16" }
+VERTEX_ARRAY_LOOP_ENTRY_23 = { value = 0x19a, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP17" }
+VERTEX_ARRAY_LOOP_ENTRY_24 = { value = 0x19b, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP18" }
+VERTEX_ARRAY_LOOP_ENTRY_25 = { value = 0x19c, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP19" }
+VERTEX_ARRAY_LOOP_ENTRY_26 = { value = 0x19d, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP1A" }
+VERTEX_ARRAY_LOOP_ENTRY_27 = { value = 0x19e, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP1B" }
+VERTEX_ARRAY_LOOP_ENTRY_28 = { value = 0x19f, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP1C" }
+VERTEX_ARRAY_LOOP_ENTRY_29 = { value = 0x1a0, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP1D" }
+VERTEX_ARRAY_LOOP_ENTRY_3 = { value = 0x186, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP03" }
+VERTEX_ARRAY_LOOP_ENTRY_30 = { value = 0x1a1, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP1E" }
+VERTEX_ARRAY_LOOP_ENTRY_31 = { value = 0x1a2, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP1F" }
+VERTEX_ARRAY_LOOP_ENTRY_4 = { value = 0x187, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP04" }
+VERTEX_ARRAY_LOOP_ENTRY_5 = { value = 0x188, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP05" }
+VERTEX_ARRAY_LOOP_ENTRY_6 = { value = 0x189, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP06" }
+VERTEX_ARRAY_LOOP_ENTRY_7 = { value = 0x18a, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP07" }
+VERTEX_ARRAY_LOOP_ENTRY_8 = { value = 0x18b, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP08" }
+VERTEX_ARRAY_LOOP_ENTRY_9 = { value = 0x18c, grade = "inferred", doc = "header name KONA_HP_VARRAY_LOOP09" }
+VERTEX_ARRAY_SET_UP = { value = 0x181, grade = "inferred", doc = "header name KONA_HP_VARRAY_SETUP" }
+VERTEX_ARRAY_TEAR_DOWN = { value = 0x1a3, grade = "inferred", doc = "header name KONA_HP_VARRAY_UNSETUP" }
+WHETHER_NAME_TEXTURE = { value = 0x125, grade = "established", doc = "header name KONA_HP_ISTEXTURE" }
+WINDOW_CLIP_SET_UP = { value = 0x1f3, grade = "inferred", doc = "header name KONA_HP_VALIDATE_CLIP" }
+WINDOW_CREATED_DESTROYED_NOTICE_COLOUR_MAP = { value = 0x133, grade = "inferred", doc = "header name KONA_HP_X_LOADXMAP_CONFIG" }
+WINDOW_READ_CLIP_SET_UP = { value = 0x1ee, grade = "inferred", doc = "header name KONA_HP_VALIDATE_READCLIP" }
+WINDOW_SYSTEM_10_WORD_DATA_PRELOAD = { value = 0x14b, grade = "inferred", doc = "header name KONA_HP_X_DATA10" }
+WINDOW_SYSTEM_1_WORD_DATA_PRELOAD = { value = 0x141, grade = "inferred", doc = "header name KONA_HP_X_DATA1" }
+WINDOW_SYSTEM_2_WORD_DATA_PRELOAD = { value = 0x142, grade = "inferred", doc = "header name KONA_HP_X_DATA2" }
+WINDOW_SYSTEM_3_WORD_DATA_PRELOAD = { value = 0x143, grade = "inferred", doc = "header name KONA_HP_X_DATA3" }
+WINDOW_SYSTEM_4_WORD_DATA_PRELOAD = { value = 0x144, grade = "inferred", doc = "header name KONA_HP_X_DATA4" }
+WINDOW_SYSTEM_5_WORD_DATA_PRELOAD = { value = 0x146, grade = "inferred", doc = "header name KONA_HP_X_DATA5" }
+WINDOW_SYSTEM_6_WORD_DATA_PRELOAD = { value = 0x147, grade = "inferred", doc = "header name KONA_HP_X_DATA6" }
+WINDOW_SYSTEM_7_WORD_DATA_PRELOAD = { value = 0x148, grade = "inferred", doc = "header name KONA_HP_X_DATA7" }
+WINDOW_SYSTEM_8_WORD_DATA_PRELOAD = { value = 0x149, grade = "inferred", doc = "header name KONA_HP_X_DATA8" }
+WINDOW_SYSTEM_9_WORD_DATA_PRELOAD = { value = 0x14a, grade = "inferred", doc = "header name KONA_HP_X_DATA9" }
+WINDOW_SYSTEM_CLIP_LIST_LOAD = { value = 0x12c, grade = "inferred", doc = "header name KONA_HP_X_LOADCLIP_ARM" }
+WINDOW_SYSTEM_CLIP_LOAD = { value = 0x12b, grade = "established", doc = "header name KONA_HP_X_LOADCLIP" }
+WINDOW_SYSTEM_CONTEXT_INITIALISE = { value = 0x128, grade = "inferred", doc = "header name KONA_HP_X_INIT" }
+WINDOW_SYSTEM_DRAWABLE_ORIGIN_SIZE_LOAD = { value = 0x12a, grade = "established", doc = "header name KONA_HP_X_LOADPOS" }
+WINDOW_SYSTEM_FOUR_WORD_DATA_PRELOAD = { value = 0x145, grade = "inferred", doc = "header name KONA_HP_X_BDATA4" }
+WINDOW_SYSTEM_GRAPHICS_CONTEXT_LOAD = { value = 0x129, grade = "established", doc = "header name KONA_HP_X_LOADGC" }
+WINDOW_SYSTEM_PIXEL_COPY = { value = 0x137, grade = "inferred", doc = "header name KONA_HP_X_PIX_COPY" }
+WINDOW_SYSTEM_PIXEL_PATH_FINISH = { value = 0x13a, grade = "inferred", doc = "header name KONA_HP_X_PIX_FINISH" }
+WINDOW_SYSTEM_PIXEL_PATH_SET_UP = { value = 0x136, grade = "inferred", doc = "header name KONA_HP_X_PIX_SETUP" }
+WINDOW_SYSTEM_PIXEL_READ = { value = 0x138, grade = "inferred", doc = "header name KONA_HP_X_PIX_READ" }
+WINDOW_SYSTEM_PIXEL_WRITE = { value = 0x139, grade = "inferred", doc = "header name KONA_HP_X_PIX_WRITE" }
+WINDOW_SYSTEM_SCISSOR_LOAD = { value = 0x12d, grade = "established", doc = "header name KONA_HP_X_LOADSCISSOR" }
+WRITE_GATHER_FLUSH = { value = 0xff, grade = "established", doc = "header name KONA_HP_WG_FLUSH_0" }
+WRITE_GATHER_FLUSH_1FF = { value = 0x1ff, grade = "established", doc = "header name KONA_HP_WG_FLUSH_1" }
+WRITE_ONE_RASTER_BUS_WORD = { value = 0xe2, grade = "established", doc = "header name KONA_HP_TBUS_1" }

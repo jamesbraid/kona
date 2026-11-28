@@ -1,7 +1,7 @@
 """generated from formats/token/format.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 4
-input sha256 7258358a7942bbf8a1024234073f68c73b9cf71d14601d77747d2c5962f4c59a
+input sha256 a5a32e528f6290f4fdad4c3c68d8c9d33749ba75768b6290d8847eb5d05d9de0
 host command tokens of the InfiniteReality2 pipe (all but queries)"""
 
 UNIT = 'token'
