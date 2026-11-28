@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 4 */
-/* input sha256 c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc */
+/* input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25 */
 /* XG crosstalk widget registers of the InfiniteReality pipe */
 #ifndef XG_GEN_H
 #define XG_GEN_H
@@ -37,29 +37,29 @@
 
 /*
  * Crosstalk link status and counters. Named and masked in the diagnostic's
- * table; the driver never reads it. The roles follow the names.
+ * table; the driver never reads it. Inferred: the roles follow the names.
  */
 /* xt_stat: r32, reset unknown */
 #define XG_XT_STAT_OFFSET                            0xcu /* established */
-#define XG_XT_STAT_REC_CNT_SHIFT                     24 /* established */
+#define XG_XT_STAT_REC_CNT_SHIFT                     24 /* inferred */
 #define XG_XT_STAT_REC_CNT_MASK                      0xffu
 #define XG_XT_STAT_REC_CNT_INPLACE (XG_XT_STAT_REC_CNT_MASK << XG_XT_STAT_REC_CNT_SHIFT)
-#define XG_XT_STAT_TX_CNT_SHIFT                      16 /* established */
+#define XG_XT_STAT_TX_CNT_SHIFT                      16 /* inferred */
 #define XG_XT_STAT_TX_CNT_MASK                       0xffu
 #define XG_XT_STAT_TX_CNT_INPLACE (XG_XT_STAT_TX_CNT_MASK << XG_XT_STAT_TX_CNT_SHIFT)
-#define XG_XT_STAT_LLP_MAXRETRY_SHIFT                8 /* established */
+#define XG_XT_STAT_LLP_MAXRETRY_SHIFT                8 /* inferred */
 #define XG_XT_STAT_LLP_MAXRETRY_MASK                 0x1u
 #define XG_XT_STAT_LLP_MAXRETRY_INPLACE (XG_XT_STAT_LLP_MAXRETRY_MASK << XG_XT_STAT_LLP_MAXRETRY_SHIFT)
-#define XG_XT_STAT_LLP_SEQNUM_RETRY_SHIFT            7 /* established */
+#define XG_XT_STAT_LLP_SEQNUM_RETRY_SHIFT            7 /* inferred */
 #define XG_XT_STAT_LLP_SEQNUM_RETRY_MASK             0x1u
 #define XG_XT_STAT_LLP_SEQNUM_RETRY_INPLACE (XG_XT_STAT_LLP_SEQNUM_RETRY_MASK << XG_XT_STAT_LLP_SEQNUM_RETRY_SHIFT)
-#define XG_XT_STAT_LLP_CHKBIT_RETRY_SHIFT            6 /* established */
+#define XG_XT_STAT_LLP_CHKBIT_RETRY_SHIFT            6 /* inferred */
 #define XG_XT_STAT_LLP_CHKBIT_RETRY_MASK             0x1u
 #define XG_XT_STAT_LLP_CHKBIT_RETRY_INPLACE (XG_XT_STAT_LLP_CHKBIT_RETRY_MASK << XG_XT_STAT_LLP_CHKBIT_RETRY_SHIFT)
-#define XG_XT_STAT_LLP_SIZE_SHIFT                    5 /* established */
+#define XG_XT_STAT_LLP_SIZE_SHIFT                    5 /* inferred */
 #define XG_XT_STAT_LLP_SIZE_MASK                     0x1u
 #define XG_XT_STAT_LLP_SIZE_INPLACE (XG_XT_STAT_LLP_SIZE_MASK << XG_XT_STAT_LLP_SIZE_SHIFT)
-#define XG_XT_STAT_PENDING_SHIFT                     0 /* established */
+#define XG_XT_STAT_PENDING_SHIFT                     0 /* inferred */
 #define XG_XT_STAT_PENDING_MASK                      0x1fu
 #define XG_XT_STAT_PENDING_INPLACE (XG_XT_STAT_PENDING_MASK << XG_XT_STAT_PENDING_SHIFT)
 
@@ -394,14 +394,14 @@
 
 /*
  * Link-level error counters, named in the diagnostic's table; the driver never
- * reads it.
+ * reads it. Inferred: the counters' roles follow their names.
  */
 /* xt_llp_log: r32, reset unknown */
 #define XG_XT_LLP_LOG_OFFSET                         0xa4u /* established */
-#define XG_XT_LLP_LOG_CHKBIT_ERR_CNT_SHIFT           10 /* established */
+#define XG_XT_LLP_LOG_CHKBIT_ERR_CNT_SHIFT           10 /* inferred */
 #define XG_XT_LLP_LOG_CHKBIT_ERR_CNT_MASK            0x3ffu
 #define XG_XT_LLP_LOG_CHKBIT_ERR_CNT_INPLACE (XG_XT_LLP_LOG_CHKBIT_ERR_CNT_MASK << XG_XT_LLP_LOG_CHKBIT_ERR_CNT_SHIFT)
-#define XG_XT_LLP_LOG_SEQNUM_ERR_CNT_SHIFT           0 /* established */
+#define XG_XT_LLP_LOG_SEQNUM_ERR_CNT_SHIFT           0 /* inferred */
 #define XG_XT_LLP_LOG_SEQNUM_ERR_CNT_MASK            0x3ffu
 #define XG_XT_LLP_LOG_SEQNUM_ERR_CNT_INPLACE (XG_XT_LLP_LOG_SEQNUM_ERR_CNT_MASK << XG_XT_LLP_LOG_SEQNUM_ERR_CNT_SHIFT)
 

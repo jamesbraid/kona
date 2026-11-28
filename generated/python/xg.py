@@ -1,7 +1,7 @@
 """generated from devices/xg/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 4
-input sha256 c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc
+input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25
 XG crosstalk widget registers of the InfiniteReality pipe"""
 
 UNIT = 'xg'

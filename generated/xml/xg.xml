@@ -2,7 +2,7 @@
 <!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 4 -->
-<!-- input sha256 c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc -->
+<!-- input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25 -->
 <genxml unit="xg" prefix="XG" title="XG crosstalk widget registers of the InfiniteReality pipe">
   <doc>Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). hip also names the config and error-status words at their offsets as widget_config and widget_err_status; they are described here with their full field lists. Reset values are not given: no shipped software or published source depends on them.</doc>
   <enum name="mapram_pagesize">
@@ -23,14 +23,14 @@
     </test>
   </struct>
   <struct name="XT_STAT" size="4" grade="established" register="yes" offset="0xc" access="r" reset="unknown">
-    <doc>Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. The roles follow the names.</doc>
-    <field name="rec_cnt" start="24" size="8" type="uint" grade="established"/>
-    <field name="tx_cnt" start="16" size="8" type="uint" grade="established"/>
-    <field name="llp_maxretry" start="8" size="1" type="uint" grade="established"/>
-    <field name="llp_seqnum_retry" start="7" size="1" type="uint" grade="established"/>
-    <field name="llp_chkbit_retry" start="6" size="1" type="uint" grade="established"/>
-    <field name="llp_size" start="5" size="1" type="uint" grade="established"/>
-    <field name="pending" start="0" size="5" type="uint" grade="established"/>
+    <doc>Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. Inferred: the roles follow the names.</doc>
+    <field name="rec_cnt" start="24" size="8" type="uint" grade="inferred"/>
+    <field name="tx_cnt" start="16" size="8" type="uint" grade="inferred"/>
+    <field name="llp_maxretry" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="llp_seqnum_retry" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="llp_chkbit_retry" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="llp_size" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="pending" start="0" size="5" type="uint" grade="inferred"/>
   </struct>
   <struct name="XT_CTRL" size="4" grade="established" register="yes" offset="0x24" access="rw" reset="unknown">
     <doc>Widget control register. The adaptor reset writes the base value with the interrupt target, crossbar credits and widget number, reads it back to push the write out, and later sets the interrupt enable. So the driver turns on map RAM parity and Guava-bus parity and keeps the bad-packet, strobe, classic-mode and forced-parity test bits off. The low fields match the generic widget control layout.</doc>
@@ -172,9 +172,9 @@
     <field name="rd_data" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="XT_LLP_LOG" size="4" grade="established" register="yes" offset="0xa4" access="r" reset="unknown">
-    <doc>Link-level error counters, named in the diagnostic's table; the driver never reads it.</doc>
-    <field name="chkbit_err_cnt" start="10" size="10" type="uint" grade="established"/>
-    <field name="seqnum_err_cnt" start="0" size="10" type="uint" grade="established"/>
+    <doc>Link-level error counters, named in the diagnostic's table; the driver never reads it. Inferred: the counters' roles follow their names.</doc>
+    <field name="chkbit_err_cnt" start="10" size="10" type="uint" grade="inferred"/>
+    <field name="seqnum_err_cnt" start="0" size="10" type="uint" grade="inferred"/>
   </struct>
   <struct name="MAP_RAM_ENTRY" size="4" grade="established">
     <doc>One page map RAM entry. The driver writes the page-size code and the 4 KB frame number when it maps a page, and the invalid bit with the entry number when it initialises the table, so DMA addresses the pipe issues are translated through this table. The parity bit is the chip's (map RAM parity is enabled in xt_ctrl).</doc>

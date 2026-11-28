@@ -1,7 +1,7 @@
 // @generated from devices/xg/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 4
-// input sha256 c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc
+// input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25
 // XG crosstalk widget registers of the InfiniteReality pipe
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -79,11 +79,11 @@ pub mod widget_id {
         }
     }
 }
-/// Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. The roles follow the names. (established)
+/// Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. Inferred: the roles follow the names. (established)
 pub mod xt_stat {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xc;
-    pub mod rec_cnt { // bits 31:24, established
+    pub mod rec_cnt { // bits 31:24, inferred
         pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -93,7 +93,7 @@ pub mod xt_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod tx_cnt { // bits 23:16, established
+    pub mod tx_cnt { // bits 23:16, inferred
         pub const SHIFT: u32 = 16;
         pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
@@ -103,7 +103,7 @@ pub mod xt_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod llp_maxretry { // bits 8:8, established
+    pub mod llp_maxretry { // bits 8:8, inferred
         pub const SHIFT: u32 = 8;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -113,7 +113,7 @@ pub mod xt_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod llp_seqnum_retry { // bits 7:7, established
+    pub mod llp_seqnum_retry { // bits 7:7, inferred
         pub const SHIFT: u32 = 7;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -123,7 +123,7 @@ pub mod xt_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod llp_chkbit_retry { // bits 6:6, established
+    pub mod llp_chkbit_retry { // bits 6:6, inferred
         pub const SHIFT: u32 = 6;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -133,7 +133,7 @@ pub mod xt_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod llp_size { // bits 5:5, established
+    pub mod llp_size { // bits 5:5, inferred
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -143,7 +143,7 @@ pub mod xt_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pending { // bits 4:0, established
+    pub mod pending { // bits 4:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -919,11 +919,11 @@ pub mod nic {
         }
     }
 }
-/// Link-level error counters, named in the diagnostic's table; the driver never reads it. (established)
+/// Link-level error counters, named in the diagnostic's table; the driver never reads it. Inferred: the counters' roles follow their names. (established)
 pub mod xt_llp_log {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa4;
-    pub mod chkbit_err_cnt { // bits 19:10, established
+    pub mod chkbit_err_cnt { // bits 19:10, inferred
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -933,7 +933,7 @@ pub mod xt_llp_log {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod seqnum_err_cnt { // bits 9:0, established
+    pub mod seqnum_err_cnt { // bits 9:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {

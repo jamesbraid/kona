@@ -40,16 +40,16 @@ offset = 0xc
 access = "r"
 width = 32
 grade = "established"
-doc = "Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. The roles follow the names."
+doc = "Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. Inferred: the roles follow the names."
 
 [registers.xt_stat.fields]
-pending = { bits = [4, 0], grade = "established" }
-llp_size = { bits = [5, 5], grade = "established" }
-llp_chkbit_retry = { bits = [6, 6], grade = "established" }
-llp_seqnum_retry = { bits = [7, 7], grade = "established" }
-llp_maxretry = { bits = [8, 8], grade = "established" }
-tx_cnt = { bits = [23, 16], grade = "established" }
-rec_cnt = { bits = [31, 24], grade = "established" }
+pending = { bits = [4, 0], grade = "inferred" }
+llp_size = { bits = [5, 5], grade = "inferred" }
+llp_chkbit_retry = { bits = [6, 6], grade = "inferred" }
+llp_seqnum_retry = { bits = [7, 7], grade = "inferred" }
+llp_maxretry = { bits = [8, 8], grade = "inferred" }
+tx_cnt = { bits = [23, 16], grade = "inferred" }
+rec_cnt = { bits = [31, 24], grade = "inferred" }
 
 [registers.xt_ctrl]
 offset = 0x24
@@ -264,11 +264,11 @@ offset = 0xa4
 access = "r"
 width = 32
 grade = "established"
-doc = "Link-level error counters, named in the diagnostic's table; the driver never reads it."
+doc = "Link-level error counters, named in the diagnostic's table; the driver never reads it. Inferred: the counters' roles follow their names."
 
 [registers.xt_llp_log.fields]
-seqnum_err_cnt = { bits = [9, 0], grade = "established" }
-chkbit_err_cnt = { bits = [19, 10], grade = "established" }
+seqnum_err_cnt = { bits = [9, 0], grade = "inferred" }
+chkbit_err_cnt = { bits = [19, 10], grade = "inferred" }
 
 [enums.mapram_pagesize]
 doc = "Page-size codes the 6.5-base driver maps shifts 12, 14, 16 and 20 to, as that driver's expectation and not chip behaviour. The later driver writes only code 1, the 16 KB page."

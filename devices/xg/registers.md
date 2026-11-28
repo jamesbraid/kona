@@ -1,7 +1,7 @@
 <!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 4 -->
-<!-- input sha256 c113c4c06a7a8fcfa80a499e02fbb8c141dbe57f2f482807763b55c47582d5bc -->
+<!-- input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25 -->
 
 # XG crosstalk widget registers of the InfiniteReality pipe
 
@@ -44,17 +44,17 @@ Generic widget identification word. The attach code reads it and keeps the revis
 
 ### Register `xt_stat`
 
-Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. The roles follow the names.
+Crosstalk link status and counters. Named and masked in the diagnostic's table; the driver never reads it. Inferred: the roles follow the names.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `rec_cnt` | established |  |  |  |
-| 23:16 | `tx_cnt` | established |  |  |  |
-| 8 | `llp_maxretry` | established |  |  |  |
-| 7 | `llp_seqnum_retry` | established |  |  |  |
-| 6 | `llp_chkbit_retry` | established |  |  |  |
-| 5 | `llp_size` | established |  |  |  |
-| 4:0 | `pending` | established |  |  |  |
+| 31:24 | `rec_cnt` | inferred |  |  |  |
+| 23:16 | `tx_cnt` | inferred |  |  |  |
+| 8 | `llp_maxretry` | inferred |  |  |  |
+| 7 | `llp_seqnum_retry` | inferred |  |  |  |
+| 6 | `llp_chkbit_retry` | inferred |  |  |  |
+| 5 | `llp_size` | inferred |  |  |  |
+| 4:0 | `pending` | inferred |  |  |  |
 
 ### Register `xt_ctrl`
 
@@ -213,12 +213,12 @@ One-wire serial-number port, named in the diagnostic's table. The node PROM driv
 
 ### Register `xt_llp_log`
 
-Link-level error counters, named in the diagnostic's table; the driver never reads it.
+Link-level error counters, named in the diagnostic's table; the driver never reads it. Inferred: the counters' roles follow their names.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:10 | `chkbit_err_cnt` | established |  |  |  |
-| 9:0 | `seqnum_err_cnt` | established |  |  |  |
+| 19:10 | `chkbit_err_cnt` | inferred |  |  |  |
+| 9:0 | `seqnum_err_cnt` | inferred |  |  |  |
 
 ## Words
 
