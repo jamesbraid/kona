@@ -659,6 +659,16 @@ Leads from posts, forum threads and a talk. Each was checked against the shipped
 - [hardware only] HN frame scheduler: run the frame scheduler with a vertical-retrace interrupt; the period must follow the video format.
 - [hardware only] GLUT videoresize and shadowmap: run both demos on an IR system; videoresize must change the scanned-out size.
 
+## Open after the driver-facing reading (2026-11-28)
+
+Each entry names the routes already tried; the pages linked hold the evidence.
+
+- **Byte lanes and `SYS_END`.** What bit 9 of `XG_XT_CTRL` swaps and which lane a 32-bit store from a little-endian CPU takes. Tried: kernel, `gfxinit`, X modules, kpm, IRIX 6.5.7 `xwidget.h` (name only), the Crossbow and Bridge specifications, the published papers and reports. Next: a published XG description ([xg](../devices/xg/README.md#byte-order-and-sys_end)).
+- **Map RAM parity and reset content.** Whether the chip generates, checks or ignores bit 31, and what an entry holds before its first write. Tried as above plus `irsaudit` and the attach test. Next: a published XG description ([non-irix-driver](../platforms/ir/non-irix-driver.md#5-dma-and-the-map-ram)).
+- **Engine program behind the textport.** What the engines run at the addresses `tport.bin` stores (0x3028, 0x3035, 0x300d) while only the EEPROM program runs. Tried: `tport.bin`, `ge11.u` labels, `ireeprom`'s reader. Next: an `ireeprom -r` image or the engine ROM ([non-irix-driver](../platforms/ir/non-irix-driver.md#2-textport-behaviour)).
+- **High-edge rule of `X_BOX` and `X_RECT`.** The fill path and the display-id painter disagree by one. Tried: both senders, `nfbPolyFillRect`, the engine's rectangle-extent loop. Next: the rectangle path of `xclipdraw.S` against the raster-bus words ([non-irix-driver](../platforms/ir/non-irix-driver.md#3-x-pixel-grammar)).
+- **Display requests a channel needs.** Which of the sync, gain, pedestal and phase requests a monitor needs beyond LoadFormat, Vampire, Resize, PlacementRes and EnableChannel. Tried: the firmware's built-in stream and the shipped loader. Next: the six request handlers read for preconditions ([dg](../devices/dg/README.md#the-firmwares-own-stream-for-one-pipe)).
+
 ## A disagreement in earlier notes (2026-11-11)
 
 Two readings of the same kernel code disagree. The entry gives both sides. The kona text stays as it is until one side is settled from a binary.

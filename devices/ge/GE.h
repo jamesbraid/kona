@@ -4630,9 +4630,11 @@ enum kona_hp_token {
      * and depth, and loads ERAM with a 12-word initial block. Payload 3:
      * screen width, screen height, pixel-depth code 0-3 (a code outside that
      * range makes the handler print a bad-depth message). Established: the
-     * token map runs `arm_x_init` at arm1.u 0x0c03d2c8. No sender found: no
-     * store at X module offset 0x2500, no li 296 near a FIFO store in
-     * libGLcore, not in kernel commands.tsv. */
+     * token map runs `arm_x_init` at arm1.u 0x0c03d2c8, and the X modules
+     * send it once from `kon_InitHW` (kona.so 0x53ebf0: store at FIFO + 0x2500;
+     * konal.so, konad.so, konas.so: immediate 296) with the screen width,
+     * height and the pipe's depth word. Not in libGLcore or kernel
+     * commands.tsv. */
     KONA_HP_X_INIT                       = 0x128,
 
     /* Read at icu_map.tsv 0x129; ged_bound_table.tsv idx 51; ge.u xload.S
