@@ -1,104 +1,112 @@
 /* generated from devices/xmap/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 53f0452eb91eba4a71c9ad1071de9076b9b3ad4a823092ab999b6633e7bd2c42 */
 /* XMAP registers and the words written through them */
 /* Names are KONA_XMAP_*; name source: ours. */
-/* Offsets are bytes; registers of a register-indexed space are written as index
- * * size. */
-#ifndef HW_SGI_GPU_KONA_XMAP_REGS_H
-#define HW_SGI_GPU_KONA_XMAP_REGS_H
+/* A register-indexed space has _INDEX numbers, not byte offsets. */
+#ifndef HW_KONA_XMAP_REGS_H
+#define HW_KONA_XMAP_REGS_H
 
 #include "hw/core/registerfields.h"
 
-REG32(KONA_XMAP_CURSOR_CHANNEL, 0x400) /* established */
+#define KONA_XMAP_CURSOR_CHANNEL_INDEX 256 /* established */
 FIELD(KONA_XMAP_CURSOR_CHANNEL, CHANNEL, 0, 5) /* established */
 
-REG32(KONA_XMAP_CURSOR_BASE, 0x404) /* established */
+#define KONA_XMAP_CURSOR_BASE_INDEX 257 /* established */
 FIELD(KONA_XMAP_CURSOR_BASE, BASE, 0, 17) /* established */
 
-REG32(KONA_XMAP_CURSOR_POS, 0x408) /* established */
+#define KONA_XMAP_CURSOR_POS_INDEX 258 /* established */
 FIELD(KONA_XMAP_CURSOR_POS, Y, 13, 13) /* established */
 FIELD(KONA_XMAP_CURSOR_POS, X, 0, 13) /* established */
 
-REG32(KONA_XMAP_CURSOR_MODE, 0x40c) /* established */
+#define KONA_XMAP_CURSOR_MODE_INDEX 259 /* established */
 FIELD(KONA_XMAP_CURSOR_MODE, MODE, 0, 9) /* established */
+#define KONA_XMAP_CURSOR_MODE_MODE_OFF 0 /* established */
+#define KONA_XMAP_CURSOR_MODE_MODE_CROSSHAIR 1 /* established */
+#define KONA_XMAP_CURSOR_MODE_MODE_GLYPH 2 /* established */
 
-REG32(KONA_XMAP_COPY_STROBE, 0x410) /* established */
+#define KONA_XMAP_COPY_STROBE_INDEX 260 /* established */
 FIELD(KONA_XMAP_COPY_STROBE, FORCE_CURSOR_POS, 2, 1) /* inferred */
 FIELD(KONA_XMAP_COPY_STROBE, COPY, 0, 1) /* established */
 
-REG32(KONA_XMAP_SUBST_ENABLE, 0x414) /* inferred */
+#define KONA_XMAP_SUBST_ENABLE_INDEX 261 /* inferred */
 FIELD(KONA_XMAP_SUBST_ENABLE, ENABLE, 0, 1) /* inferred */
 
-REG32(KONA_XMAP_SUBST_LOW, 0x418) /* established */
+#define KONA_XMAP_SUBST_LOW_INDEX 262 /* established */
 
-REG32(KONA_XMAP_SUBST_HIGH, 0x41c) /* established */
+#define KONA_XMAP_SUBST_HIGH_INDEX 263 /* established */
 FIELD(KONA_XMAP_SUBST_HIGH, MODE, 10, 2) /* established */
 FIELD(KONA_XMAP_SUBST_HIGH, COLOUR_HIGH, 0, 10) /* inferred */
 
-REG32(KONA_XMAP_READ_SELECT, 0x420) /* inferred */
+#define KONA_XMAP_READ_SELECT_INDEX 264 /* inferred */
 FIELD(KONA_XMAP_READ_SELECT, CHIP, 0, 2) /* inferred */
 
-REG32(KONA_XMAP_UNREAD_09, 0x424) /* unknown */
+#define KONA_XMAP_UNREAD_09_INDEX 265 /* unknown */
 
-REG32(KONA_XMAP_CRC_STATUS, 0x428) /* unknown */
+#define KONA_XMAP_CRC_STATUS_INDEX 266 /* unknown */
 
-REG32(KONA_XMAP_BOARD_COUNT, 0x42c) /* established */
+#define KONA_XMAP_BOARD_COUNT_INDEX 267 /* established */
 FIELD(KONA_XMAP_BOARD_COUNT, CODE, 0, 2) /* established */
+#define KONA_XMAP_BOARD_COUNT_CODE_ONE_BOARD 0 /* established */
+#define KONA_XMAP_BOARD_COUNT_CODE_TWO_BOARDS 1 /* established */
+#define KONA_XMAP_BOARD_COUNT_CODE_FOUR_BOARDS 2 /* established */
 
-REG32(KONA_XMAP_DISPLAY_ID_COMPARE_ADDR, 0x430) /* inferred */
+#define KONA_XMAP_DISPLAY_ID_COMPARE_ADDR_INDEX 268 /* inferred */
 FIELD(KONA_XMAP_DISPLAY_ID_COMPARE_ADDR, ADDR, 0, 6) /* inferred */
 
-REG32(KONA_XMAP_IMAGE_PROCESSOR_DELAY, 0x434) /* inferred */
+#define KONA_XMAP_IMAGE_PROCESSOR_DELAY_INDEX 269 /* inferred */
 FIELD(KONA_XMAP_IMAGE_PROCESSOR_DELAY, DELAY, 0, 9) /* inferred */
 
-REG32(KONA_XMAP_PIPE_DELAY, 0x438) /* inferred */
+#define KONA_XMAP_PIPE_DELAY_INDEX 270 /* inferred */
 FIELD(KONA_XMAP_PIPE_DELAY, DELAY, 0, 3) /* inferred */
 
-REG32(KONA_XMAP_LIST_CHUNK_CONFIG, 0x43c) /* inferred */
+#define KONA_XMAP_LIST_CHUNK_CONFIG_INDEX 271 /* inferred */
 FIELD(KONA_XMAP_LIST_CHUNK_CONFIG, FIXED, 5, 5) /* inferred */
 FIELD(KONA_XMAP_LIST_CHUNK_CONFIG, CHUNK_SIZE, 0, 5) /* inferred */
 
-REG32(KONA_XMAP_UNREAD_10, 0x440) /* unknown */
+#define KONA_XMAP_UNREAD_10_INDEX 272 /* unknown */
 
-REG32(KONA_XMAP_READBACK_ADDR, 0x444) /* inferred */
+#define KONA_XMAP_READBACK_ADDR_INDEX 273 /* inferred */
 FIELD(KONA_XMAP_READBACK_ADDR, ADDR, 0, 19) /* inferred */
 
-REG32(KONA_XMAP_READBACK_DATA, 0x448) /* inferred */
+#define KONA_XMAP_READBACK_DATA_INDEX 274 /* inferred */
 
-REG32(KONA_XMAP_INDIRECT_ADDR, 0x460) /* established */
+#define KONA_XMAP_INDIRECT_ADDR_INDEX 280 /* established */
 FIELD(KONA_XMAP_INDIRECT_ADDR, FLAG, 18, 1) /* unknown */
 FIELD(KONA_XMAP_INDIRECT_ADDR, PAGE, 14, 4) /* established */
 FIELD(KONA_XMAP_INDIRECT_ADDR, COLOUR, 12, 2) /* established */
+#define KONA_XMAP_INDIRECT_ADDR_COLOUR_RED 0 /* established */
+#define KONA_XMAP_INDIRECT_ADDR_COLOUR_GREEN 1 /* established */
+#define KONA_XMAP_INDIRECT_ADDR_COLOUR_BLUE 2 /* established */
 FIELD(KONA_XMAP_INDIRECT_ADDR, ENTRY, 0, 12) /* established */
 
-REG32(KONA_XMAP_CMAP_DATA, 0x464) /* established */
+#define KONA_XMAP_CMAP_DATA_INDEX 281 /* established */
 FIELD(KONA_XMAP_CMAP_DATA, RED, 20, 10) /* established */
 FIELD(KONA_XMAP_CMAP_DATA, GREEN, 10, 10) /* established */
 FIELD(KONA_XMAP_CMAP_DATA, BLUE, 0, 10) /* established */
 
-REG32(KONA_XMAP_UNUSED_1A, 0x468) /* unknown */
+#define KONA_XMAP_UNUSED_1A_INDEX 282 /* unknown */
 
-REG32(KONA_XMAP_GAMMA_DATA, 0x46c) /* established */
+#define KONA_XMAP_GAMMA_DATA_INDEX 283 /* established */
 FIELD(KONA_XMAP_GAMMA_DATA, ENTRY, 0, 12) /* established */
 
-REG32(KONA_XMAP_DISPLAY_ID_DATA, 0x470) /* established */
+#define KONA_XMAP_DISPLAY_ID_DATA_INDEX 284 /* established */
 FIELD(KONA_XMAP_DISPLAY_ID_DATA, CMAP_BASE, 7, 17) /* established */
 FIELD(KONA_XMAP_DISPLAY_ID_DATA, PLANES_MINUS_1, 3, 4) /* established */
 FIELD(KONA_XMAP_DISPLAY_ID_DATA, LUMINANCE, 2, 1) /* established */
 FIELD(KONA_XMAP_DISPLAY_ID_DATA, GREY, 1, 1) /* established */
 
-REG32(KONA_XMAP_CHANNEL_SETUP, 0x474) /* established */
+#define KONA_XMAP_CHANNEL_SETUP_INDEX 285 /* established */
 FIELD(KONA_XMAP_CHANNEL_SETUP, ALPHA_TO_BLUE, 6, 1) /* established */
 FIELD(KONA_XMAP_CHANNEL_SETUP, NO_GAMMA, 5, 1) /* established */
 FIELD(KONA_XMAP_CHANNEL_SETUP, EXT_GAMMA, 4, 1) /* established */
 FIELD(KONA_XMAP_CHANNEL_SETUP, GAMMA_PAGE, 0, 4) /* established */
 
-REG32(KONA_XMAP_TABLE_CLOSE, 0x478) /* inferred */
+#define KONA_XMAP_TABLE_CLOSE_INDEX 286 /* inferred */
 
-REG32(KONA_XMAP_FLUSH, 0x47c) /* inferred */
+#define KONA_XMAP_FLUSH_INDEX 287 /* inferred */
 
 #define KONA_XMAP_CHIP_SELECT_COUNT 0x4u /* established */
 #define KONA_XMAP_CMAP_LOAD_PIECE_WORDS 0x200u /* established */
@@ -117,4 +125,4 @@ REG32(KONA_XMAP_FLUSH, 0x47c) /* inferred */
 #define KONA_XMAP_GAMMA_PAGES 0x10u /* established */
 #define KONA_XMAP_TRAILING_FLUSH_WRITES 0x3u /* established */
 
-#endif /* HW_SGI_GPU_KONA_XMAP_REGS_H */
+#endif /* HW_KONA_XMAP_REGS_H */

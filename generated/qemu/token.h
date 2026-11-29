@@ -1,12 +1,12 @@
 /* generated from formats/token/format.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376 */
 /* host command tokens of the InfiniteReality2 pipe (all but queries) */
 /* Names are KONA_TOKEN_*; name source: ours. */
-#ifndef HW_SGI_GPU_KONA_TOKEN_REGS_H
-#define HW_SGI_GPU_KONA_TOKEN_REGS_H
+#ifndef HW_KONA_TOKEN_REGS_H
+#define HW_KONA_TOKEN_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -508,4 +508,4 @@
 #define KONA_TOKEN_WRITE_GATHER_FLUSH_1FF 0x1ffu /* established */
 #define KONA_TOKEN_WRITE_ONE_RASTER_BUS_WORD 0xe2u /* established */
 
-#endif /* HW_SGI_GPU_KONA_TOKEN_REGS_H */
+#endif /* HW_KONA_TOKEN_REGS_H */

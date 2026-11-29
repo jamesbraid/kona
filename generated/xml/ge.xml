@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/ge/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
-<!-- defs-gen 4 -->
+<!-- defs-gen 5 -->
 <!-- input sha256 c6032467166a6a4df8140345d3dcd59958667bb87a9995bcc887ddf2b9927429 -->
 <genxml unit="ge" prefix="GE" title="GE11 geometry-engine diagnostic and special registers of the InfiniteReality pipe">
   <doc>Two register sets of the geometry engine (GE11): the control and status registers the pipe-monitor diagnostic dumps (offsets are bytes from the block base, GE_DIAG_BASE), and the numbered special registers that engine microcode reaches (the ge_special space, offset = special register number). Which bus the diagnostic registers are on, and how the host reaches them, is unknown; the firmware stores them through the engine's own register path, and the diagnostic reaches them through a register-write call. Names, numbers and masks are from the diagnostic's tables; roles are marked inferred where only the names or the writers' use show them. Reset values are not given: no shipped software or published source depends on them.</doc>

@@ -1,6 +1,6 @@
 <!-- generated from devices/dg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
-<!-- defs-gen 4 -->
+<!-- defs-gen 5 -->
 <!-- input sha256 781fda70c11d5a1d21ae0199e6358d3224b813d889cc66853234b69ec7000617 -->
 
 # display generator display-bus map of the InfiniteReality pipe

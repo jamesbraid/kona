@@ -1,0 +1,242 @@
+{"count":1,"name":"Execution Control Register","offset":"0x40000","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"Breakpoint Address Register","offset":"0x40004","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"RAMscan Control Register (trashed)","offset":"0x40008","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"Write/Sync FIFO Register","offset":"0x4000c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"Diag Sel Register","offset":"0x40010","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"Enable Mask Register","offset":"0x40014","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"CM/Ofifo TAG Register","offset":"0x40018","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"Ucode Error register","offset":"0x4001c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO0 A Status Register","offset":"0x40020","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO0 B Status Register","offset":"0x40024","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO1 A Status Register","offset":"0x40028","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO1 B Status Register","offset":"0x4002c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO2 A Status Register","offset":"0x40030","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO2 B Status Register","offset":"0x40034","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"OFIFO Control Register (trashed)","offset":"0x40038","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"geometry engine","width":32,"window":"ge"}
+{"count":1,"name":"HIP1_HH_GFIFO","offset":"0x800000","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_SWITCH","offset":"0x800100","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_GINTR_INFO","offset":"0x800108","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_GINTR_INFO","offset":"0x800108","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_NOP","offset":"0x8001f8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_RTC","offset":"0x800200","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_GFIFO_LEVEL","offset":"0x800208","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_GFIFO_LEVEL","offset":"0x800208","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_GFIFO_HI","offset":"0x800210","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_GFIFO_LO","offset":"0x800218","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_INTR_INFO","offset":"0x800220","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_INTR_INFO","offset":"0x800220","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_INTR_ACK","offset":"0x800228","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_INTR_ENABLE","offset":"0x800230","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_INTR_ENABLE","offset":"0x800230","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_INTR_STATUS","offset":"0x800238","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_INTR_STATUS","offset":"0x800238","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_MBOX","offset":"0x800240","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_SEQID","offset":"0x800248","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_CHANNEL","offset":"0x800250","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_PACK_MODE","offset":"0x800258","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_PNUM","offset":"0x800260","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_ODMA_POFF","offset":"0x800268","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_ODMA_POFF","offset":"0x800268","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_LEN","offset":"0x800270","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_TOTAL","offset":"0x800278","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_OVER","offset":"0x800280","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_LLEN","offset":"0x800288","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_STRIDE","offset":"0x800290","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA_FLUSH","offset":"0x800298","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA2_PNUM","offset":"0x8002a0","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_ODMA2_POFF","offset":"0x8002a8","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_ODMA2_POFF","offset":"0x8002a8","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA2_LEN","offset":"0x8002b0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA2_TOTAL","offset":"0x8002b8","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ODMA2_OVER","offset":"0x8002c0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_PIO_HI","offset":"0x8002c8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_RESET","offset":"0x800300","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_CTRL","offset":"0x800308","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_STATUS","offset":"0x800310","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_STALL","offset":"0x800320","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_UNSTALL","offset":"0x800328","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_STEP","offset":"0x800330","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_CURR_ADDR","offset":"0x800338","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_CURR_DATA_FM_ARM","offset":"0x800340","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_CURR_DATA_TO_ARM","offset":"0x800348","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_JTAG_DATA","offset":"0x800350","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_JTAG_TMS","offset":"0x800358","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_JTAG_CTRL","offset":"0x800360","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_JTAG_STATUS","offset":"0x800368","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_JTAG_ACCESS","offset":"0x800370","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_JTAG_RESET","offset":"0x800378","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_FCI_OVERLAP","offset":"0x800380","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_FCI_LOOPBACK","offset":"0x800388","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_FCI_ERR_STAT1","offset":"0x800390","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_GV_ERR_STAT1","offset":"0x800390","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_FCI_ERR_STAT2","offset":"0x800398","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_GV_ERR_STAT2","offset":"0x800398","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP1_HH_FCI_PIO_STATUS","offset":"0x8003a0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_GV_OVERLAP","offset":"0x8003a0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_TBUS_STATUS","offset":"0x8003a8","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_TFIFO_HI","offset":"0x8003b0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HIP2_HH_IDMA_HI","offset":"0x8003b8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_VC_ADDRESS","offset":"0x8003c0","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_VC_FREADY","offset":"0x8003c8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_VC_DATA","offset":"0x8003d0","page":"","reached_in_code":1,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_VC_DATA_INCR","offset":"0x8003d8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_GFIFO_WAIT","offset":"0x8003e0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_ADDRESS","offset":"0x8003e8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_DATA","offset":"0x8003f0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"HH_ARM_DATA_INCR","offset":"0x8003f8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"host interface","width":32,"window":"hip"}
+{"count":1,"name":"BEF_DUMP","offset":"0x1","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_PERF_COUNTALL","offset":"0x2","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_PERF_COUNTDRAW","offset":"0x3","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_PERF_COUNTLOAD","offset":"0x4","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_PERF_COUNTEMPTY","offset":"0x5","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_MAILBOX","offset":"0x6","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_REGSHADOW_BMASK","offset":"0x7","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_REGSHADOW","offset":"0x100","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_REGSHADOW_READ","offset":"0x200","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"BEF_REGSHADOW_WRITE","offset":"0x300","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_GENERAL","offset":"0x800","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_QCOLOR","offset":"0x801","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_BLOAT","offset":"0x804","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_Z_OFF","offset":"0x805","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_MSK","offset":"0x806","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_WIN_OFFSET_X","offset":"0x807","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_WIN_OFFSET_Y","offset":"0x808","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_SMASK","offset":"0x809","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_STIPPLE","offset":"0x80a","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_PSPEC","offset":"0x80f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_PRU","offset":"0x810","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_NOP","offset":"0x87f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PG_PRAM","offset":"0x880","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TG_DNOP","offset":"0xc00","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TG_FIFOLAT","offset":"0xc01","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TG_MISC","offset":"0xc02","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TG_MAP_LEVEL","offset":"0xc04","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TG_LOD_SCALEST","offset":"0xc05","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TG_LOD_SCALER","offset":"0xc06","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_MEMCONF","offset":"0x1000","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_REFCTR","offset":"0x1001","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_SYNC_WAITLOAD","offset":"0x1002","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_SYNC_IDDRAW","offset":"0x1003","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_0_1","offset":"0x1004","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_2_3","offset":"0x1005","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_4_5","offset":"0x1006","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_6_7","offset":"0x1007","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_8_9","offset":"0x1008","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_10_11","offset":"0x1009","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_12_13","offset":"0x100a","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_14_15","offset":"0x100b","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_0","offset":"0x100c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_1","offset":"0x100d","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_2","offset":"0x100e","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_3","offset":"0x100f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_4","offset":"0x1010","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_5","offset":"0x1011","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_6","offset":"0x1012","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_7","offset":"0x1013","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_8","offset":"0x1014","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_TEXMAP_3DM_9","offset":"0x1015","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_CUBEMAP_FAR","offset":"0x1016","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_CUBEMAP_LFTRGHT","offset":"0x1017","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_CUBEMAP_TOPBOT","offset":"0x1018","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_DETAILMAP","offset":"0x1019","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_GLOBALOFFSET","offset":"0x101a","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_RDBK_STRSTART","offset":"0x101b","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_RDBK_STEND","offset":"0x101c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_RDBK_END","offset":"0x101d","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_SHA_AMBIENT","offset":"0x101e","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_REDUNDANCY","offset":"0x101f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_CLIP_OFFSET","offset":"0x1020","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DRAW_CLIP_BKPT","offset":"0x1021","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_TEXBIND_START","offset":"0x1022","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_TM1A_COMPAT","offset":"0x1023","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_DNOP","offset":"0x102f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TM_TEX_SIZE","offset":"0x13d5","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_TEV","offset":"0x1401","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_TEV_CC","offset":"0x1402","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FOG","offset":"0x1403","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FOG_CC","offset":"0x1404","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FOG_DATA","offset":"0x1405","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FOG_OFFSET","offset":"0x1406","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_AFUNC","offset":"0x1407","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_AMASK","offset":"0x1408","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_A2M_LUT0","offset":"0x1409","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_A2M_LUT1","offset":"0x140a","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FADE_MASK_LUT","offset":"0x140b","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_AE_RANGE","offset":"0x140d","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_AC","offset":"0x140e","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_COLOR_FMT","offset":"0x140f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_PIX_FMT","offset":"0x1410","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_NOP","offset":"0x1411","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FAKE","offset":"0x1412","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_TEV_CC1","offset":"0x1413","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_FOG_CC1","offset":"0x1414","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_TEXRB_CLR","offset":"0x1415","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_TEX","offset":"0x1500","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_AE","offset":"0x150c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_PASSR","offset":"0x153e","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFP_TEXRB","offset":"0x153f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_EXTRAP","offset":"0x1800","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_DETAILTEX","offset":"0x1810","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_BICUBIC","offset":"0x1820","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_SBIAS_EN","offset":"0x1850","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_SCALE","offset":"0x1851","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_BIAS","offset":"0x1852","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_TLUT","offset":"0x1853","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_TLUT_DATA","offset":"0x1854","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_TEXRB","offset":"0x1855","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_NOP","offset":"0x1856","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_FAKE","offset":"0x1857","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TFT_EOR","offset":"0x1858","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_CONFIG","offset":"0x1c00","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_OP","offset":"0x1c02","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_MS","offset":"0x1c03","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_CLIP","offset":"0x1c06","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_SZ0","offset":"0x1c07","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_SZ1","offset":"0x1c08","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_DEPTH_CLEAR","offset":"0x1c09","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_TAG_CLEAR","offset":"0x1c0a","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_ADDR","offset":"0x1c0b","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_BL","offset":"0x1c0d","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_ACCUM","offset":"0x1c0e","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_FLAG","offset":"0x1c0f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_USER_COLOR","offset":"0x1c10","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_CLEAR_COLOR","offset":"0x1c12","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_WMASK_BIT","offset":"0x1c14","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_NOP","offset":"0x1c3a","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_FAKE_SIMPLE_FB_SIZE","offset":"0x1c3b","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_FAKE_SIMPLE_FB_ORIGIN","offset":"0x1c3c","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_FAKE_DRAWMODE","offset":"0x1c3d","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_FAKE_DRAW_OFFSET","offset":"0x1c3e","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"IMP_RAMSYNC","offset":"0x1c3f","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PGTFPIMP_MSLOC","offset":"0x3be0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PGTG_SCIS","offset":"0x3fc2","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PGTG_ZRECT","offset":"0x3fc4","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PGTG_DRECT","offset":"0x3fcc","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PGTG_SIZE","offset":"0x3fcf","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"PGTG_ENABLES","offset":"0x3fd3","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTMTFT","offset":"0x3fd4","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTM_TEX_SIZE","offset":"0x3fd5","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTM_DCTEX_SIZE","offset":"0x3fd6","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTM_TEX_SCENTER","offset":"0x3fd7","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTM_TEX_TCENTER","offset":"0x3fd8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_VERBOSE","offset":"0x3ff0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_PFLUSH","offset":"0x3ff1","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_PSTART","offset":"0x3ff3","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_PSTOP","offset":"0x3ff4","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_FB","offset":"0x3ff5","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_PRIMID","offset":"0x3ff6","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_STALL","offset":"0x3ff7","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"COMMON_IFMT","offset":"0x3ff8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"HTL_LOAD_STALL","offset":"0x44a8","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TML_TEXLD_BASEADDR","offset":"0x5000","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TML_TEXLD_GLOBALOFFSET","offset":"0x5001","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TML_SYNC_WAITDRAW","offset":"0x5002","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TML_SYNC_IDLOAD","offset":"0x5003","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TML_TM1A_COMPAT","offset":"0x5004","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TML_RAMSYNC","offset":"0x53ff","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTML_NOP","offset":"0x7fc0","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTML_TEXLD_SIZE","offset":"0x7fc1","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTML_TEXLD_STSTART","offset":"0x7fc2","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTML_TEXLD_S1ST_RSTART","offset":"0x7fc3","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTML_TEXLD_STEND","offset":"0x7fc4","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}
+{"count":1,"name":"TGTML_TEXLD_MISC","offset":"0x7fc5","page":"","reached_in_code":0,"rw":"","spec":"kpm register tables","stride":0,"table":"raster","width":32,"window":"raster-index"}

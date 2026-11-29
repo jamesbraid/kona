@@ -1,6 +1,6 @@
 """generated from devices/xg/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
-defs-gen 4
+defs-gen 5
 input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25
 XG crosstalk widget registers of the InfiniteReality pipe"""
 

@@ -1,6 +1,6 @@
 """generated from devices/ge/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
-defs-gen 4
+defs-gen 5
 input sha256 c6032467166a6a4df8140345d3dcd59958667bb87a9995bcc887ddf2b9927429
 GE11 geometry-engine diagnostic and special registers of the InfiniteReality pipe"""
 

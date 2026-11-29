@@ -6,7 +6,7 @@ Sources: the N32 `libGLcore.so` of IRIX 6.5.30m for the Kona (InfiniteReality) p
 
 ## The gl entry stubs
 
-Most of the `gl*` entry points are one 12-byte stub each. The stubs differ in one field, so they are described once as a family and credited member by member: the inventory reads each one's own bytes against the pattern below and records its slot in [families.tsv](../../generated/inventory/families.tsv). A `gl*` function of 12 bytes whose bytes do not match the pattern is listed there as a mismatch and gets no credit from this entry. The O32 and N32 builds load the pointer with a 32-bit load and the 64-bit builds with a 64-bit load.
+Most of the `gl*` entry points are one 12-byte stub each. The stubs differ in one field, so they are described once as a family and credited member by member: the inventory reads each one's own bytes against the pattern below and records its slot in [families.jsonl](../../generated/inventory/families.jsonl). A `gl*` function of 12 bytes whose bytes do not match the pattern is listed there as a mismatch and gets no credit from this entry. The O32 and N32 builds load the pointer with a 32-bit load and the 64-bit builds with a 64-bit load.
 
 ```family
 binaries: usr/gfx/arch/IP27KONA/libGLcore.so, usr/gfx/arch/IP35KONA/libGLcore.so, usr/gfx/arch/IP27KONA32/libGLcore.so, usr/gfx/arch/IP35KONA32/libGLcore.so

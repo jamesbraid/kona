@@ -1,14 +1,13 @@
 /* generated from devices/hip/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 dcce6a52f9cfe35eb46b1d30b314bef85e1228becc0c56750a4ccf9b965e5a7d */
 /* host-interface registers */
 /* Names are KONA_HIP_*; name source: ours. */
-/* Offsets are bytes; registers of a register-indexed space are written as index
- * * size. */
-#ifndef HW_SGI_GPU_KONA_HIP_REGS_H
-#define HW_SGI_GPU_KONA_HIP_REGS_H
+/* A register-indexed space has _INDEX numbers, not byte offsets. */
+#ifndef HW_KONA_HIP_REGS_H
+#define HW_KONA_HIP_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -151,9 +150,9 @@ REG32(KONA_HIP_CMD_OPERAND, 0x840) /* established */
 
 REG32(KONA_HIP_CMD_DATA, 0x8c0) /* established */
 
-REG32(KONA_HIP_RBUS_ODMA2_DATA, 0x11d8) /* established */
+#define KONA_HIP_RBUS_ODMA2_DATA_INDEX 1142 /* established */
 
-REG32(KONA_HIP_RBUS_ODMA2_FLUSH, 0x11dc) /* inferred */
+#define KONA_HIP_RBUS_ODMA2_FLUSH_INDEX 1143 /* inferred */
 
 REG32(KONA_HIP_WIDGET_CONFIG, 0x64) /* established */
 FIELD(KONA_HIP_WIDGET_CONFIG, MAPRAM_TYPE, 6, 2) /* established */
@@ -170,4 +169,4 @@ FIELD(KONA_HIP_WIDGET_ERR_STATUS, MAPRAM_PARITY, 12, 1) /* established */
 FIELD(KONA_HIP_WIDGET_ERR_STATUS, RESPONSE, 9, 1) /* established */
 FIELD(KONA_HIP_WIDGET_ERR_STATUS, READ_REQ_TIMEOUT, 8, 1) /* established */
 
-#endif /* HW_SGI_GPU_KONA_HIP_REGS_H */
+#endif /* HW_KONA_HIP_REGS_H */

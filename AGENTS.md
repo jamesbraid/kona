@@ -80,7 +80,7 @@ There is no `evidence/` directory. File each page by what it is about:
 - `references/`: what we hold and cite: binary, PROM and firmware lists with checksums, scope lists, source lists.
   Code submodules stay under `references/code/`.
 - `generated/`: tool output that is regenerated and never hand-edited (`generated/inventory/`, diff tables, symbol
-  tables, register output). Hand-kept audit tables sit in `generated/inventory/audits.tsv` by exception.
+  tables, register output). Hand-kept audit tables sit in `generated/inventory/audits.jsonl` by exception.
 - `COVERAGE.md` at the root: progress tallies. The inventory block in it is rewritten by `retools/tools/inventory.py`.
 - `questions/`: open questions.
 
@@ -93,7 +93,28 @@ A coverage row is done when every inventory entry in its area (`generated/invent
 ## Working rules
 
 - Readers pick work from the rows below `understood` in `generated/inventory/`, starting from the Priority list in `COVERAGE.md`. Take a cluster of related rows (a function family, register block, token group or ioctl) to `understood`, then work through `undocumented`, `named-only` and `located` rows by block. Hand off only when your area meets the definition above or you must stop; then say in `questions/README.md` where you stopped and what comes next.
-- In the same commit as a finding, regenerate the inventory (`retools/tools/re-run python3 retools/tools/inventory.py`; it needs the MIPS binutils and `pyelftools`) and commit `generated/inventory/` and the totals in `COVERAGE.md`.
+- In the same commit as a finding, run `retools/tools/re-run python3 retools/tools/inventory.py status` and commit what it changes (see Inventory status below).
 - A row becomes `understood` only through an entry whose subject it is: a table row whose first column is the item, a list item or heading that starts with it, or a header comment on it. The citation must be specific to the item (offset, address, callee, archive member), not just a release. A function is understood only in the binary the entry cites, plus builds with identical code. When more than five entries share one sentence pattern they count as `located`, so write each item's own sentence. [generated/inventory/README.md](generated/inventory/README.md) gives the exact rule.
 - Write names exactly as the binary spells them and put the explanation under a heading, so the row cites the right section. If the script mis-detects a row, fix `tools/config/inventory-config.json` and say why in the commit. `retools/tools/inventory.py` is shared byte for byte with the other graphics workspaces; what belongs to this family is in that config.
 - Commit small and often, straight to `main`. Subjects are lowercase, component-prefixed imperatives (`kernel: label the flow-control register`); bodies say why. Do not wait to batch work.
+
+## Inventory status
+
+- Never edit anything under `generated/inventory/`, nor the `inventory:` and `re-status:` blocks of
+  `COVERAGE.md` and `README.md`. They are generated. Fix the page or header, then regenerate.
+- Before pushing a change to a page or header, run `retools/tools/re-run python3 retools/tools/inventory.py
+  status` (no `root/` needed) and commit what it changes in the same commit as the page.
+- Rebuild the checklist with `retools/tools/re-run python3 retools/tools/inventory.py checklist` (needs
+  `root/`) only when `inventory.py checklist --check` says it is stale: you changed the binaries, the inventory
+  config, a header or table the config names, a family block's pattern, or retools' `inventory.py`.
+  Commit the rebuilt files with that change.
+- To do: no entry explains the row, or an entry only names it. Partial: an entry says where it is but not
+  what it does. Done: an entry states its role and effect with a derivation of its own, or says no shipped
+  software depends on it.
+- The README block is produced by `inventory.py status` from `generated/inventory/summary.json`, between
+  `<!-- re-status:begin -->` and `<!-- re-status:end -->`. If a README has no markers, status inserts them after
+  the first paragraph.
+- When CI fails the status check: run `inventory.py status` locally and commit the result. If it says the
+  checklist is stale, run `inventory.py checklist --check` to see which part changed and rebuild the checklist.
+  If a sibling pin has no `roles.json`, run `inventory.py status --update-pins` after the sibling has landed
+  one. Never rebase around a generated file: take either side and regenerate.

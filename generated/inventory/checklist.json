@@ -1,0 +1,50 @@
+{
+  "elf_images": 102,
+  "families": {
+    "10ad58aa2b302c01": 32,
+    "45c71b2d8b63d8c3": 876,
+    "5bb574cea31fc74c": 1752,
+    "5d8b81efd5501a3c": 342,
+    "7164ac9a056207e4": 32,
+    "c1d041d51f21491e": 32
+  },
+  "images": 599,
+  "key": "5df1b87d2a5906edc912bca0f7917f32535624eba0ea387f6d205ce800aa2b75",
+  "parts": {
+    "config": "f36814ce40691a477eb395bd9a5a31b86e5906fa885c1bd2c9397f2f95e9be1d",
+    "families": "455f7324b83d6d38defadf957b5ecd07eada1ed062ada3298c2068e2109336c6",
+    "inputs": "7c719995dfc079079a0d875c18541afd706ee319313ba5705ae09fa9f452d755",
+    "manifest": "6d50c95c1a1e6021329d9f053d60b24f024214336d25b07f1250a1343beb8571",
+    "schema": 1,
+    "tool": "6f2aa38a106f5a71e9f68be81924f71d37f7a9f545639614e173396318cb5819",
+    "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32"
+  },
+  "resolved_sites": 18372,
+  "root_files": 545,
+  "rows": {
+    "binaries": 599,
+    "functions": 54309,
+    "ioctls": 55,
+    "mmio": 53,
+    "spec-registers": 242,
+    "tokens": 617,
+    "ucode": 4411
+  },
+  "schema": 1,
+  "scope_report": [],
+  "sha256": {
+    "binaries.jsonl": "232be53b459e7377437243d7e97a27c0c1f89ee56e17cf0ab595bbf4b1ede9d1",
+    "families-check.jsonl": "3496339637b0d5ac01c984d48e90e6942d0da575f7051c7bbab4a72a026495c1",
+    "functions.jsonl": "39295be05d12a5fdb35d9f406dcf11b1b292bcb898e0597aedce40aaccd47091",
+    "ioctls.jsonl": "99e31ed40304711f8a89fc19d7fb1486f4df5db9e679930ff40d9f3f621e949d",
+    "mmio.jsonl": "f1072f9ad82bbfc1301bf89a9aa65d11c071dc6cbf52735d9e97f59b1a08609a",
+    "spec-registers.jsonl": "801884b17d3dcfa826ca5b4287630876273b64140c6099a8e55a28694c3d1b15",
+    "tokens.jsonl": "c7fd3fe8b2712ca7012d11a5ae525f5bc84eb698c207d586b107727ecc27b1a7",
+    "ucode.jsonl": "3c70b2a69f87736a2a12a5c9227004495c9d32f8bd5286001f1a1e67a0881f94"
+  },
+  "truncated": [],
+  "unresolved_by_window": {
+    "pipe": 8
+  },
+  "unresolved_sites": 8
+}

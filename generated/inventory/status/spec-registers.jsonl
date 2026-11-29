@@ -1,0 +1,242 @@
+{"doc":"devices/ge/GE.h:9262","grade":"understood","row":0,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9278","grade":"understood","row":1,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9286","grade":"understood","row":2,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9294","grade":"understood","row":3,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9305","grade":"understood","row":4,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9315","grade":"no-software-dependency","row":5,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9327","grade":"understood","row":6,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9340","grade":"understood","row":7,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9367","grade":"understood","row":8,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9381","grade":"understood","row":9,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9391","grade":"understood","row":10,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9402","grade":"understood","row":11,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9411","grade":"understood","row":12,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9420","grade":"understood","row":13,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:9433","grade":"understood","row":14,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:41","grade":"understood","row":15,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:305","grade":"no-software-dependency","row":16,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:316","grade":"understood","row":17,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:316","grade":"understood","row":18,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:328","grade":"no-software-dependency","row":19,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:337","grade":"understood","row":20,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:348","grade":"understood","row":21,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:348","grade":"understood","row":22,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:359","grade":"understood","row":23,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:370","grade":"understood","row":24,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:382","grade":"understood","row":25,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:382","grade":"understood","row":26,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:394","grade":"understood","row":27,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:404","grade":"understood","row":28,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:404","grade":"understood","row":29,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:415","grade":"understood","row":30,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:415","grade":"understood","row":31,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:452","grade":"understood","row":32,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:462","grade":"understood","row":33,"section":"","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":34,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":35,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":36,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":37,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":38,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":39,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":40,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":41,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":42,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":43,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/HIP.h:539","grade":"understood","row":44,"section":"","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":45,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":46,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":47,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":48,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":49,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":50,"section":"Output-DMA registers as the host programs them","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"no-software-dependency","row":51,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/HIP.h:590","grade":"no-software-dependency","row":52,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:602","grade":"understood","row":53,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:611","grade":"understood","row":54,"section":"","state":"Done"}
+{"doc":"devices/hip/README.md#stalling-and-unstalling-the-arm","grade":"understood","row":55,"section":"Stalling and unstalling the ARM","state":"Done"}
+{"doc":"devices/hip/README.md#stalling-and-unstalling-the-arm","grade":"understood","row":56,"section":"Stalling and unstalling the ARM","state":"Done"}
+{"doc":"devices/hip/HIP.h:644","grade":"no-software-dependency","row":57,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:652","grade":"understood","row":58,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:662","grade":"no-software-dependency","row":59,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:670","grade":"no-software-dependency","row":60,"section":"","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":61,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":62,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":63,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":64,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":65,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/HIP.h:711","grade":"no-software-dependency","row":66,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:718","grade":"understood","row":67,"section":"","state":"Done"}
+{"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"no-software-dependency","row":68,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
+{"doc":"devices/hip/HIP.h:737","grade":"understood","row":69,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:737","grade":"understood","row":70,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:747","grade":"understood","row":71,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:747","grade":"understood","row":72,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:767","grade":"understood","row":73,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:767","grade":"understood","row":74,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:784","grade":"understood","row":75,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:797","grade":"no-software-dependency","row":76,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:935","grade":"no-software-dependency","row":77,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:808","grade":"understood","row":78,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:819","grade":"no-software-dependency","row":79,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:828","grade":"understood","row":80,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:836","grade":"understood","row":81,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:844","grade":"no-software-dependency","row":82,"section":"","state":"Done"}
+{"doc":"devices/hip/README.md#stalling-and-unstalling-the-arm","grade":"understood","row":83,"section":"Stalling and unstalling the ARM","state":"Done"}
+{"doc":"devices/hip/HIP.h:861","grade":"understood","row":84,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:869","grade":"understood","row":85,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:416","grade":"understood","row":86,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:431","grade":"understood","row":87,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:443","grade":"understood","row":88,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:453","grade":"no-software-dependency","row":89,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:463","grade":"no-software-dependency","row":90,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:472","grade":"understood","row":91,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:481","grade":"understood","row":92,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:490","grade":"understood","row":93,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:499","grade":"understood","row":94,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:508","grade":"understood","row":95,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2262","grade":"understood","row":96,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2276","grade":"understood","row":97,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2311","grade":"no-software-dependency","row":98,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2327","grade":"no-software-dependency","row":99,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2336","grade":"understood","row":100,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2391","grade":"understood","row":101,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2403","grade":"understood","row":102,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2417","grade":"no-software-dependency","row":103,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2425","grade":"understood","row":104,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2297","grade":"understood","row":105,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2445","grade":"understood","row":106,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2469","grade":"understood","row":107,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2457","grade":"understood","row":108,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:526","grade":"no-software-dependency","row":109,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:534","grade":"understood","row":110,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:543","grade":"understood","row":111,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:555","grade":"understood","row":112,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:565","grade":"understood","row":113,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:575","grade":"understood","row":114,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:582","grade":"understood","row":115,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:592","grade":"understood","row":116,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:605","grade":"understood","row":117,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:615","grade":"understood","row":118,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:625","grade":"understood","row":119,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:638","grade":"understood","row":120,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:650","grade":"understood","row":121,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:662","grade":"understood","row":122,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:674","grade":"understood","row":123,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:686","grade":"understood","row":124,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:698","grade":"understood","row":125,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:710","grade":"understood","row":126,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:721","grade":"understood","row":127,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:732","grade":"understood","row":128,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:744","grade":"understood","row":129,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:756","grade":"understood","row":130,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:768","grade":"understood","row":131,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:780","grade":"understood","row":132,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:792","grade":"understood","row":133,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:803","grade":"understood","row":134,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:815","grade":"understood","row":135,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:827","grade":"understood","row":136,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:837","grade":"understood","row":137,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:847","grade":"understood","row":138,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:859","grade":"understood","row":139,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:871","grade":"understood","row":140,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:879","grade":"understood","row":141,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:890","grade":"understood","row":142,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:905","grade":"understood","row":143,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:918","grade":"understood","row":144,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:926","grade":"understood","row":145,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:936","grade":"understood","row":146,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:946","grade":"understood","row":147,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:956","grade":"understood","row":148,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:965","grade":"understood","row":149,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:973","grade":"understood","row":150,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:983","grade":"understood","row":151,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:991","grade":"understood","row":152,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1105","grade":"understood","row":153,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1129","grade":"understood","row":154,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1149","grade":"understood","row":155,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1165","grade":"understood","row":156,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1182","grade":"understood","row":157,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1194","grade":"understood","row":158,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1203","grade":"understood","row":159,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1222","grade":"understood","row":160,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1233","grade":"understood","row":161,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1245","grade":"understood","row":162,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1258","grade":"understood","row":163,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1291","grade":"understood","row":164,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1303","grade":"understood","row":165,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1313","grade":"understood","row":166,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1322","grade":"understood","row":167,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1335","grade":"understood","row":168,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1347","grade":"no-software-dependency","row":169,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1139","grade":"understood","row":170,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1175","grade":"understood","row":171,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1097","grade":"understood","row":172,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1069","grade":"understood","row":173,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1271","grade":"understood","row":174,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1078","grade":"understood","row":175,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1087","grade":"understood","row":176,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1360","grade":"understood","row":177,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1375","grade":"understood","row":178,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1387","grade":"understood","row":179,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1403","grade":"understood","row":180,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1415","grade":"understood","row":181,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1427","grade":"understood","row":182,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1439","grade":"understood","row":183,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1451","grade":"understood","row":184,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1463","grade":"understood","row":185,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1471","grade":"no-software-dependency","row":186,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1481","grade":"no-software-dependency","row":187,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1490","grade":"no-software-dependency","row":188,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1499","grade":"understood","row":189,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1540","grade":"understood","row":190,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1583","grade":"understood","row":191,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1604","grade":"understood","row":192,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1616","grade":"understood","row":193,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1641","grade":"understood","row":194,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1670","grade":"understood","row":195,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1680","grade":"no-software-dependency","row":196,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1689","grade":"understood","row":197,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1706","grade":"understood","row":198,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1726","grade":"understood","row":199,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1745","grade":"understood","row":200,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1754","grade":"understood","row":201,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1767","grade":"understood","row":202,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1779","grade":"understood","row":203,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1849","grade":"understood","row":204,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1841","grade":"understood","row":205,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1831","grade":"understood","row":206,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1813","grade":"understood","row":207,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1804","grade":"no-software-dependency","row":208,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1794","grade":"no-software-dependency","row":209,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1858","grade":"understood","row":210,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1883","grade":"understood","row":211,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1896","grade":"understood","row":212,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1913","grade":"understood","row":213,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1942","grade":"understood","row":214,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1956","grade":"understood","row":215,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1977","grade":"understood","row":216,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2059","grade":"understood","row":217,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2073","grade":"understood","row":218,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2086","grade":"understood","row":219,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2095","grade":"understood","row":220,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2106","grade":"no-software-dependency","row":221,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2112","grade":"understood","row":222,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2122","grade":"no-software-dependency","row":223,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2132","grade":"no-software-dependency","row":224,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2140","grade":"understood","row":225,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2153","grade":"no-software-dependency","row":226,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2162","grade":"no-software-dependency","row":227,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2171","grade":"understood","row":228,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:516","grade":"no-software-dependency","row":229,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1006","grade":"understood","row":230,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1019","grade":"understood","row":231,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1029","grade":"understood","row":232,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1039","grade":"understood","row":233,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1048","grade":"understood","row":234,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:1058","grade":"no-software-dependency","row":235,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2193","grade":"understood","row":236,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2201","grade":"understood","row":237,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2212","grade":"understood","row":238,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2222","grade":"understood","row":239,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2232","grade":"understood","row":240,"section":"","state":"Done"}
+{"doc":"devices/rm/RM.h:2242","grade":"understood","row":241,"section":"","state":"Done"}

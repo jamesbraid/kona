@@ -1,0 +1,597 @@
+{"doc":"software/userland/install-tools.md#setup-and-video-configuration-programs","grade":"understood","row":0,"section":"Setup and video-configuration programs","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":1,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":2,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":3,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":4,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":5,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":6,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":7,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":8,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":9,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":10,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":11,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":12,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":13,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":14,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":15,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":16,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":17,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":18,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":19,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":20,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/ip27/readings/kona.a-kona_ioctl.o.md#readings-usrcpusysgenip27bootkonaakona_ioctlo","grade":"named-only","row":21,"section":"Readings: `usr/cpu/sysgen/IP27boot/kona.a(kona_ioctl.o)`","state":"To do"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":22,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":23,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":24,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":25,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":26,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":27,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":28,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":29,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":30,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":31,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":32,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":33,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#konaa-members-ip27-build","grade":"understood","row":34,"section":"`kona.a` members, IP27 build","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#generic-layer-and-resource-manager","grade":"understood","row":35,"section":"Generic layer and resource manager","state":"Done"}
+{"doc":"software/kernel/kernel.md#generic-textport-driver-ip27-tporta","grade":"understood","row":36,"section":"Generic textport driver (IP27 `tport.a`)","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":37,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":38,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":39,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":40,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":41,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":42,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":43,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":44,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":45,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":46,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":47,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":48,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":49,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":50,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":51,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":52,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":53,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":54,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":55,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":56,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":57,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":58,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":59,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":60,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":61,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":62,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":63,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":64,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":65,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":66,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":67,"section":"IP35 builds","state":"Done"}
+{"doc":"software/kernel/kernel-objects.md#ip35-builds","grade":"understood","row":68,"section":"IP35 builds","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":69,"section":"Scripts and kernel configuration","state":"Done"}
+{"doc":"software/userland/install-tools.md#programs-that-reach-the-pipe","grade":"understood","row":70,"section":"Programs that reach the pipe","state":"Done"}
+{"doc":"devices/hip/README.md#what-the-ir-diagnostic-shows-of-the-host-interface","grade":"understood","row":71,"section":"What the IR diagnostic shows of the host interface","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":72,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":73,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":74,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":75,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":76,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":77,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":78,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":79,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":80,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":81,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":82,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":83,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":84,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":85,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":86,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":87,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":88,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":89,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":90,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":91,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":92,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":93,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":94,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":95,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":96,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":97,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":98,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":99,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":100,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":101,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":102,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":103,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":104,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":105,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":106,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":107,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":108,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":109,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":110,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":111,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":112,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":113,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":114,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":115,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":116,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":117,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":118,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":119,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":120,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":121,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":122,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":123,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":124,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":125,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":126,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":127,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":128,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":129,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":130,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":131,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":132,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":133,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":134,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":135,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":136,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":137,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":138,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":139,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":140,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":141,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":142,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":143,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":144,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":145,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":146,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":147,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":148,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":149,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":150,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":151,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":152,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":153,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":154,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":155,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":156,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":157,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":158,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":159,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":160,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":161,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":162,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":163,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":164,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":165,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":166,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":167,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":168,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":169,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":170,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":171,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":172,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":173,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":174,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":175,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":176,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":177,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":178,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":179,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":180,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":181,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":182,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":183,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":184,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":185,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":186,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":187,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":188,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":189,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":190,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":191,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":192,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":193,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":194,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":195,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":196,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":197,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":198,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":199,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":200,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":201,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":202,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":203,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":204,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":205,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":206,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":207,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":208,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":209,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":210,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":211,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":212,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":213,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":214,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":215,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":216,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":217,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":218,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":219,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":220,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":221,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":222,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":223,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":224,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":225,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":226,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":227,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":228,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":229,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":230,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":231,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":232,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":233,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":234,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":235,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":236,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":237,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":238,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":239,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":240,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":241,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":242,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":243,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":244,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":245,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":246,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":247,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":248,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":249,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":250,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":251,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":252,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":253,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":254,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":255,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":256,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":257,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":258,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":259,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":260,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":261,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":262,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":263,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":264,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":265,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":266,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":267,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":268,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":269,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":270,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":271,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":272,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":273,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":274,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":275,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":276,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":277,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":278,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":279,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":280,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":281,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":282,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":283,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":284,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":285,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":286,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":287,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":288,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":289,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":290,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":291,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":292,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":293,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":294,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":295,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":296,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":297,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":298,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":299,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":300,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":301,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":302,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":303,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":304,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":305,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":306,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":307,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":308,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":309,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":310,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":311,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":312,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":313,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":314,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":315,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":316,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"located","row":317,"section":"Scan-chain net maps","state":"Partial"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":318,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":319,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":320,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":321,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":322,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":323,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":324,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":325,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":326,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":327,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":328,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":329,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":330,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":331,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":332,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":333,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":334,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":335,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":336,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":337,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":338,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":339,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":340,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":341,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":342,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":343,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":344,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"located","row":345,"section":"Shorts vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"located","row":346,"section":"Stuck-at vectors","state":"Partial"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":347,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":348,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":349,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":350,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":351,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":352,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":353,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":354,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":355,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":356,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":357,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":360,"section":"Gold CRC logs","state":"Done"}
+{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":361,"section":"Gold CRC logs","state":"Done"}
+{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":362,"section":"Gold CRC logs","state":"Done"}
+{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":363,"section":"Gold CRC logs","state":"Done"}
+{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":364,"section":"Gold CRC logs","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":365,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"devices/rm/README.md#the-diagnostic-data-files","grade":"understood","row":366,"section":"The diagnostic data files","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":367,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":368,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":369,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":370,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":371,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":372,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":373,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":374,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"devices/rm/README.md#the-diagnostic-data-files","grade":"understood","row":375,"section":"The diagnostic data files","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":376,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":377,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":378,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":379,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":380,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":381,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":382,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":383,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":384,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":385,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":386,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":387,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":388,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":389,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":390,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":391,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":392,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"devices/rm/README.md#the-diagnostic-data-files","grade":"understood","row":393,"section":"The diagnostic data files","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":394,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"devices/rm/README.md#the-diagnostic-data-files","grade":"understood","row":395,"section":"The diagnostic data files","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":396,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":397,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":398,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":399,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"devices/rm/README.md#the-diagnostic-data-files","grade":"understood","row":400,"section":"The diagnostic data files","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":401,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":402,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":403,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":404,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":405,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":406,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":407,"section":"SDRAM bit lists","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":408,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":409,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":410,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":411,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#scan-chain-net-maps","grade":"understood","row":412,"section":"Scan-chain net maps","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":413,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#shorts-vectors","grade":"understood","row":414,"section":"Shorts vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":415,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#stuck-at-vectors","grade":"understood","row":416,"section":"Stuck-at vectors","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":417,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":418,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":419,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":420,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":421,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":422,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":423,"section":"Built-in self-test lists","state":"Done"}
+{"doc":"software/diags/data-files.md#listings-of-the-diagnostic-program","grade":"understood","row":424,"section":"Listings of the diagnostic program","state":"Done"}
+{"doc":"software/diags/data-files.md#listings-of-the-diagnostic-program","grade":"understood","row":425,"section":"Listings of the diagnostic program","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":426,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/diags/data-files.md#installed-tools-scripts-and-configuration","grade":"located","row":427,"section":"Installed tools, scripts and configuration","state":"Partial"}
+{"doc":"software/diags/data-files.md#option-board-xilinx-image","grade":"understood","row":428,"section":"Option-board Xilinx image","state":"Done"}
+{"doc":"software/diags/data-files.md#installed-tools-scripts-and-configuration","grade":"understood","row":429,"section":"Installed tools, scripts and configuration","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":430,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":431,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/ucode/ge_isa.md#the-program-files","grade":"understood","row":432,"section":"The program files","state":"Done"}
+{"doc":"software/ucode/ge_isa.md#the-program-files","grade":"located","row":433,"section":"The program files","state":"Partial"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":434,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"platforms/ir/architecture.md#4-display","grade":"named-only","row":435,"section":"4. Display","state":"To do"}
+{"doc":"software/diags/data-files.md#installed-tools-scripts-and-configuration","grade":"understood","row":436,"section":"Installed tools, scripts and configuration","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":437,"section":"Scripts and kernel configuration","state":"Done"}
+{"doc":"software/userland/shared-libraries.md#shared-libraries-and-servers-that-carry-the-kona-pipe","grade":"understood","row":438,"section":"Shared libraries and servers that carry the Kona pipe","state":"Done"}
+{"doc":"software/userland/shared-libraries.md#shared-libraries-and-servers-that-carry-the-kona-pipe","grade":"understood","row":439,"section":"Shared libraries and servers that carry the Kona pipe","state":"Done"}
+{"doc":"software/userland/shared-libraries.md#shared-libraries-and-servers-that-carry-the-kona-pipe","grade":"understood","row":440,"section":"Shared libraries and servers that carry the Kona pipe","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libgl-builds","grade":"understood","row":441,"section":"The libGL builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libglcore-builds","grade":"understood","row":442,"section":"The libGLcore builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libgl-builds","grade":"understood","row":443,"section":"The libGL builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libglcore-builds","grade":"understood","row":444,"section":"The libGLcore builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libgl-builds","grade":"understood","row":445,"section":"The libGL builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libglcore-builds","grade":"understood","row":446,"section":"The libGLcore builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libgl-builds","grade":"understood","row":447,"section":"The libGL builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libglcore-builds","grade":"understood","row":448,"section":"The libGLcore builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libgl-builds","grade":"understood","row":449,"section":"The libGL builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libglcore-builds","grade":"understood","row":450,"section":"The libGLcore builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libgl-builds","grade":"understood","row":451,"section":"The libGL builds","state":"Done"}
+{"doc":"software/opengl/libraries.md#the-libglcore-builds","grade":"understood","row":452,"section":"The libGLcore builds","state":"Done"}
+{"doc":"software/userland/install-tools.md#setup-and-video-configuration-programs","grade":"understood","row":453,"section":"Setup and video-configuration programs","state":"Done"}
+{"doc":"software/userland/install-tools.md#setup-and-video-configuration-programs","grade":"understood","row":454,"section":"Setup and video-configuration programs","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":455,"section":"Scripts and kernel configuration","state":"Done"}
+{"doc":"software/userland/install-tools.md#programs-that-reach-the-pipe","grade":"understood","row":456,"section":"Programs that reach the pipe","state":"Done"}
+{"doc":"software/userland/install-tools.md#setup-and-video-configuration-programs","grade":"understood","row":457,"section":"Setup and video-configuration programs","state":"Done"}
+{"doc":"software/video/display-formats.md#what-setmon-does-with-a-stereo-format","grade":"understood","row":458,"section":"What `setmon` does with a stereo format","state":"Done"}
+{"doc":"software/userland/install-tools.md#setup-and-video-configuration-programs","grade":"understood","row":459,"section":"Setup and video-configuration programs","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":460,"section":"Scripts and kernel configuration","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":461,"section":"Scripts and kernel configuration","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":462,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":463,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":464,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":465,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":466,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":467,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":468,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":469,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":470,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":471,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":472,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":473,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":474,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":475,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":476,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":477,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":478,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":479,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":480,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":481,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":482,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":483,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":484,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":485,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":486,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":487,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":488,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#combinations-of-formats","grade":"understood","row":489,"section":"Combinations of formats","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":490,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":491,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":492,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":493,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":494,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":495,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":496,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":497,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":498,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":499,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":500,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":501,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":502,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":503,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":504,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":505,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":506,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":507,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":508,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":509,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":510,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":511,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":512,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":513,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":514,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":515,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":516,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":517,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":518,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":519,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":520,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":521,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":522,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":523,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":524,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":525,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":526,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":527,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":528,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":529,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":530,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":531,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":532,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":533,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":534,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":535,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":536,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":537,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":538,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":539,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":540,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":541,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":542,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":543,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":544,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":545,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":546,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":547,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":548,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":549,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":550,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":551,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":552,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":553,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":554,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":555,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":556,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":557,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":558,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":559,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":560,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":561,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":562,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/video/display-formats.md#video-formats-of-the-display-generator","grade":"understood","row":563,"section":"Video formats of the display generator","state":"Done"}
+{"doc":"software/ucode/dg.md#the-listing-and-the-per-file-values-dg4vfo","grade":"understood","row":564,"section":"The listing and the per-file values (`dg4/vfo/`)","state":"Done"}
+{"doc":"software/ucode/dg.md#entry-for-the-option-board-image-dgo1","grade":"understood","row":565,"section":"Entry for the option-board image (`dgo1/`)","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":566,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":567,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/ucode/ge_isa.md#the-program-files","grade":"understood","row":568,"section":"The program files","state":"Done"}
+{"doc":"software/ucode/ge.md#one-program-three-encodings","grade":"understood","row":569,"section":"One program, three encodings","state":"Done"}
+{"doc":"software/ucode/ge_isa.md#the-program-files","grade":"understood","row":570,"section":"The program files","state":"Done"}
+{"doc":"software/ucode/ge_isa.md#the-program-files","grade":"understood","row":571,"section":"The program files","state":"Done"}
+{"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":572,"section":"Microcode and ARM images","state":"Done"}
+{"doc":"software/ucode/tport.md#what-it-is","grade":"understood","row":573,"section":"What it is","state":"Done"}
+{"doc":"software/video/display-formats.md#monitor-sources","grade":"understood","row":574,"section":"Monitor sources","state":"Done"}
+{"doc":"software/video/display-formats.md#output-format-sources","grade":"understood","row":575,"section":"Output-format sources","state":"Done"}
+{"doc":"software/video/display-formats.md#monitor-sources","grade":"understood","row":576,"section":"Monitor sources","state":"Done"}
+{"doc":"software/video/display-formats.md#output-format-sources","grade":"understood","row":577,"section":"Output-format sources","state":"Done"}
+{"doc":"software/video/display-formats.md#monitor-sources","grade":"understood","row":578,"section":"Monitor sources","state":"Done"}
+{"doc":"software/video/display-formats.md#monitor-sources","grade":"understood","row":579,"section":"Monitor sources","state":"Done"}
+{"doc":"software/video/display-formats.md#output-format-sources","grade":"understood","row":580,"section":"Output-format sources","state":"Done"}
+{"doc":"software/ucode/dg.md#format-compiler-rules-usrgfxucodevfcrules","grade":"understood","row":581,"section":"Format-compiler rules (`usr/gfx/ucode/vfc/rules/`)","state":"Done"}
+{"doc":"software/ucode/dg.md#format-compiler-rules-usrgfxucodevfcrules","grade":"understood","row":582,"section":"Format-compiler rules (`usr/gfx/ucode/vfc/rules/`)","state":"Done"}
+{"doc":"software/ucode/dg.md#format-compiler-rules-usrgfxucodevfcrules","grade":"understood","row":583,"section":"Format-compiler rules (`usr/gfx/ucode/vfc/rules/`)","state":"Done"}
+{"doc":"software/ucode/dg.md#format-compiler-rules-usrgfxucodevfcrules","grade":"understood","row":584,"section":"Format-compiler rules (`usr/gfx/ucode/vfc/rules/`)","state":"Done"}
+{"doc":"software/userland/install-tools.md#programs-that-reach-the-pipe","grade":"understood","row":585,"section":"Programs that reach the pipe","state":"Done"}
+{"doc":"software/userland/install-tools.md#x-resource-files","grade":"understood","row":586,"section":"X resource files","state":"Done"}
+{"doc":"software/userland/install-tools.md#x-resource-files","grade":"understood","row":587,"section":"X resource files","state":"Done"}
+{"doc":"software/userland/install-tools.md#x-resource-files","grade":"understood","row":588,"section":"X resource files","state":"Done"}
+{"doc":"software/userland/shared-libraries.md#shared-libraries-and-servers-that-carry-the-kona-pipe","grade":"understood","row":589,"section":"Shared libraries and servers that carry the Kona pipe","state":"Done"}
+{"doc":"formats/token/command-table.md#78-x-graphics-context-load-token-0x129-thirteen-words-and-its-companion-loads","grade":"understood","row":590,"section":"7.8 X graphics-context load (token 0x129, thirteen words) and its companion loads","state":"Done"}
+{"doc":"software/xsgi/kona-ddx.md#the-x-module-files","grade":"understood","row":591,"section":"The X module files","state":"Done"}
+{"doc":"devices/dg/README.md#the-screen-record-and-the-option-channels-konalso-builds","grade":"understood","row":592,"section":"The screen record and the option channels `konal.so` builds","state":"Done"}
+{"doc":"software/xsgi/kona-ddx.md#the-x-module-files","grade":"understood","row":593,"section":"The X module files","state":"Done"}
+{"doc":"software/xsgi/kona-ddx.md#the-x-module-files","grade":"understood","row":594,"section":"The X module files","state":"Done"}
+{"doc":"software/userland/shared-libraries.md#shared-libraries-and-servers-that-carry-the-kona-pipe","grade":"understood","row":595,"section":"Shared libraries and servers that carry the Kona pipe","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":596,"section":"Scripts and kernel configuration","state":"Done"}
+{"doc":"software/diags/data-files.md#test-bus-and-video-format-files","grade":"understood","row":597,"section":"Test-bus and video format files","state":"Done"}
+{"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":598,"section":"Scripts and kernel configuration","state":"Done"}

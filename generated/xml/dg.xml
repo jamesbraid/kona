@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/dg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
-<!-- defs-gen 4 -->
+<!-- defs-gen 5 -->
 <!-- input sha256 781fda70c11d5a1d21ae0199e6358d3224b813d889cc66853234b69ec7000617 -->
 <genxml unit="dg" prefix="DG" title="display generator display-bus map of the InfiniteReality pipe">
   <doc>The display generator's bus address map and the display-bus registers no other unit describes. The host kernel reaches the bus through an address port and a data port in the host interface (hip: host_vc_address and host_vc_data); the firmware reaches it through a window in its own address space, one 32-bit word per bus address. Offsets in the dg_bus space are bus addresses. The XMAP, video-output, DAC, frame-manager and host-interface registers on this bus are in the xmap, voc, dac, dacidx, fm and hip units; this unit adds the block map, the display-id mode table and the XMAP clock select, and records the addresses of the alternate clock select and the attach probe word as constants. Option-board blocks above the base board's are known only as the addresses the firmware writes and are not described. Reset values are not given.</doc>
