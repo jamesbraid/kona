@@ -22,7 +22,7 @@ The kernel never programs a DMA engine by register. It sends a command in the pr
 
 ### Host to pipe: `kona_dmawrite`, `kona_idma`
 
-**Established.** The ioctl (the DMA-write Kona driver request) takes the 6.5.5 `kona_dmawrite_args`: a table of `tlen` vector descriptors (24 bytes each: base pointer, total length, line length, stride, 4 bytes padding), then up to 32 words of caller commands and a count. For each vector:
+**Established.** The ioctl (`KONA_DMAWRITE`) takes the 6.5.5 `kona_dmawrite_args`: a table of `tlen` vector descriptors (24 bytes each: base pointer, total length, line length, stride, 4 bytes padding), then up to 32 words of caller commands and a count. For each vector:
 
 1. `lock_dmavec`: a zero line length means "same as the total length". The span is `total` for a flat vector, else `llen + (total/llen - 1) * (llen + stride)`. A zero span returns EINVAL (22). The page count of `(base & 0x3fff) + span` in 16 KB units must fit in 32 bits (E2BIG, 7, otherwise). Locks the user pages (`userdma`).
 2. `alloc_gfx_io_space` maps them (above).
@@ -31,7 +31,7 @@ Then the caller commands are written to the command port, then for each vector `
 
 `DO_IDMA` (token 0x1eb) with six payload words: `A_hi`, `A_lo`, `len`, `llen`, `stride`, `flags`. `flags` is 256 when the caller waits for completion (`kona_idma` arms a software timeout and the ioctl sleeps on the semaphore at `P+5176`) and 0 otherwise. The units of `len`, `llen` and `stride` are bytes. Established: `kona_idma` was re-read in full. After the token it sends the six words in this order: the address shifted right by 12, the low 12 bits of the address or-ed with 0x9000, the length, the line length, the stride and the flags. The flags word is 256 when the caller asked to wait (any nonzero argument is replaced by 256, and the timeout is armed first) and 0 otherwise; the units were not derived from this routine. The vector is then unlocked and its pipe-space range freed.
 
-The caller commands are a list of groups, each one a token word, a count word n and n payload words; only the token and the n payload words are written, the count is not. The same format is used by the DMA-read Kona driver request. **Established** (`kona_dmaread` loop, `kona_dmawrite` loop).
+The caller commands are a list of groups, each one a token word, a count word n and n payload words; only the token and the n payload words are written, the count is not. The same format is used by `KONA_DMAREAD`. **Established** (`kona_dmaread` loop, `kona_dmawrite` loop).
 
 **Established, and odd.** The loop that maps the vectors keeps one address and one page shift, those of the last vector, and the loop that sends them reuses that address and frees it once per vector. With one vector (the normal case) this is consistent; with `tlen > 1` the descriptors after the first would all use the last mapping. **Established** (6.5.30m): no shipped sender passes more than one vector. `libGLcore`'s two senders (the Kona GL driver display-list assembly unit and the Kona GL driver pixel assembly unit) and `kona.so`'s two (`konDrawImage`, `konWriteFBSubBlock`) all store a count of 1 in the 32-bit argument block, so the multi-vector path is never taken.
 
@@ -39,7 +39,7 @@ The caller commands are a list of groups, each one a token word, a count word n 
 
 ### Pipe to host: select feedback, `kona_dmaread`
 
-**Established.** the DMA-read Kona driver request (and the pair the start select-feed Kona driver request / the finish select-feed Kona driver request that it wraps) reads data back from the pipe:
+**Established.** `KONA_DMAREAD` (and the pair the start select-feed Kona driver request / the finish select-feed Kona driver request that it wraps) reads data back from the pipe:
 
 1. `kona_start_selectfeed` refuses if the context already has a feed in flight (EBUSY, 16). It copies base, total length, line length, stride and the `snapshot` word into the context's feed record, locks the buffer with `lock_dmavec` when the length is nonzero, maps it, and sends `START_SELECTFEED` (token 0x1f5) with six payload words: `A_hi`, `A_lo`, `len`, `llen`, `stride`, `snapshot`. With a zero length the lock and mapping are skipped and the address words are whatever the record already holds.
 2. `kona_dmaread` then writes the caller's command groups (format above) to the command port. These are the commands that make the pipe produce the data.
@@ -52,7 +52,7 @@ The caller commands are a list of groups, each one a token word, a count word n 
 
 ### DMA pools
 
-**Established.** the DMA-pool Kona driver request (`kona_dmapool`) registers a user buffer the pipe can DMA from at will. The 6.5.5 `kona_dmapool_args` is `{addr, len, type, share}`; `type` must be 0 (any other value returns 2) and both `addr` and `len` must be multiples of 16 KB (EINVAL otherwise). A zero `len` releases the pool. The pool record is the per-context one, or the shared one when `share` is nonzero. The call returns 34 (ERANGE) for some already-populated combination of the per-context and shared slots (the exact test is not decoded). Otherwise the pages are locked and mapped, and `kona_dmapool_update_pipe` sends `DMAPOOL_SETUP` (token 0x1ed) with three payload words `A_hi`, `A_lo` and the pool length, followed by `GED_NOP` (0x172) and a 0 word. `kona_dmapool_update` resends the setup for a pool record and `kona_dmapool_destroy` unlocks and unmaps one; their callers are outside this file and were not read.
+**Established.** `KONA_DMAPOOL` (`kona_dmapool`) registers a user buffer the pipe can DMA from at will. The 6.5.5 `kona_dmapool_args` is `{addr, len, type, share}`; `type` must be 0 (any other value returns 2) and both `addr` and `len` must be multiples of 16 KB (EINVAL otherwise). A zero `len` releases the pool. The pool record is the per-context one, or the shared one when `share` is nonzero. The call returns 34 (ERANGE) for some already-populated combination of the per-context and shared slots (the exact test is not decoded). Otherwise the pages are locked and mapped, and `kona_dmapool_update_pipe` sends `DMAPOOL_SETUP` (token 0x1ed) with three payload words `A_hi`, `A_lo` and the pool length, followed by `GED_NOP` (0x172) and a 0 word. `kona_dmapool_update` resends the setup for a pool record and `kona_dmapool_destroy` unlocks and unmaps one; their callers are outside this file and were not read.
 
 **Established** (firmware, `arm1.u` 6.5.30m). `arm_dmapool_setup` (token 0x1ed) refuses the command unless it came through the privileged stream (it tests bit 2 of 0x200060 and prints "Command privilege violation."), then keeps `A_hi`, `A_lo` with its low 12 bits cleared, and the length in its data block (r8 + 0xcdc, 0xce0, 0xce4). Only three handlers read those words: `arm_execlist_idma` (token 0x16e `EXECLIST_IDMA`), `arm_execlist_idma_n` (0x171) and `arm_usercopylist_ldma` (0x167 `USERCOPYLIST_LDMA`). `arm_execlist_idma` takes a byte offset and a word count, prints a message when offset + 4 x count passes the pool length (and goes on), and programs the host-to-pipe DMA registers from the pool: 0x200010 = `A_hi` + (offset >> 12), 0x200014 = (offset & 0xfff) + (`A_lo` & ~0xfff), 0x200018 = 4 x count, 0x200020 = 2. So the pool is the host buffer from which the pipe fetches command lists by DMA, at an offset the command names. libGLcore registers it from its display-list code (the Kona GL driver display-list assembly unit, [opengl.md](../../software/opengl/opengl.md)). **Inferred:** the pool holds compiled display lists that the pipe executes without the host copying them through the FIFO.
 
@@ -62,7 +62,7 @@ The caller commands are a list of groups, each one a token word, a count word n 
 
 ## Where the rest of the DMA path is
 
-The XG-side response errors are in [where a failed host DMA is reported](#where-a-failed-host-dma-is-reported) and [XG.h](../xg/XG.h); the diagnostic mapping (the diagnostic map Kona driver request) is in [kernel.md](../../software/kernel/kernel.md#diagnostic-map-kona_diag_map); the firmware's programming of the input-DMA registers 0x200010-0x200020 is in [DMA pools](#dma-pools) and [software/ucode/arm1_firmware.md](../../software/ucode/arm1_firmware.md).
+The XG-side response errors are in [where a failed host DMA is reported](#where-a-failed-host-dma-is-reported) and [XG.h](../xg/XG.h); the diagnostic mapping (`KONA_DIAG_MAP`) is in [kernel.md](../../software/kernel/kernel.md#diagnostic-map-kona_diag_map); the firmware's programming of the input-DMA registers 0x200010-0x200020 is in [DMA pools](#dma-pools) and [software/ucode/arm1_firmware.md](../../software/ucode/arm1_firmware.md).
 
 **Established** (`kona_nclops.o`, 6.5.30m; its listing has no reference to the DMA code): the multi-pipe network code has no DMA path of its own, it works through display-port writes ([kernel.md](../../software/kernel/kernel.md#multi-pipe-dplex-display-port-writes)).
 

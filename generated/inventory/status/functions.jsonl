@@ -50487,7 +50487,7 @@
 {"doc":"software/xsgi/kona-ddx.md#colour-frame-buffer-set-up-graphics-context-and-pixmaps","grade":"understood","row":50486,"section":"Colour frame-buffer: set-up, graphics context and pixmaps","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#colour-frame-buffer-tiles-and-stipples","grade":"understood","row":50487,"section":"Colour frame-buffer: tiles and stipples","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#monochrome-frame-buffer-routines","grade":"understood","row":50488,"section":"Monochrome frame-buffer routines","state":"Done"}
-{"doc":"software/opengl/opengl.md#display-modes-x_loadxmap_did-and-the-load-display-mode-resource-manager-request-1017","grade":"understood","row":50489,"section":"Display modes: `X_LOADXMAP_DID` and the load-display-mode resource-manager request (1017)","state":"Done"}
+{"doc":"software/opengl/opengl.md#display-modes-x_loadxmap_did-and-rrm_loaddisplaymode-1017","grade":"understood","row":50489,"section":"Display modes: `X_LOADXMAP_DID` and `RRM_LOADDISPLAYMODE` (1017)","state":"Done"}
 {"doc":"software/opengl/opengl.md#the-display-id-allocator","grade":"understood","row":50490,"section":"The display-id allocator","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#hardware-facing-routines-read-in-full","grade":"understood","row":50491,"section":"Hardware-facing routines read in full","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#frame-buffer-layer-windows-and-colormaps","grade":"understood","row":50492,"section":"Frame-buffer layer: windows and colormaps","state":"Done"}
@@ -50522,7 +50522,7 @@
 {"doc":"software/xsgi/kona-ddx.md#colour-frame-buffer-set-up-graphics-context-and-pixmaps","grade":"understood","row":50521,"section":"Colour frame-buffer: set-up, graphics context and pixmaps","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#machine-independent-routines-spans-and-lines","grade":"understood","row":50522,"section":"Machine-independent routines: spans and lines","state":"Done"}
 {"doc":"software/opengl/opengl.md#the-rrm-descriptor-and-its-hooks","grade":"understood","row":50523,"section":"The rrm descriptor and its hooks","state":"Done"}
-{"doc":"software/opengl/opengl.md#clips-the-validate-clip-resource-manager-request-1011","grade":"understood","row":50524,"section":"Clips: the validate-clip resource-manager request (1011)","state":"Done"}
+{"doc":"software/opengl/opengl.md#clips-rrm_validateclip-1011","grade":"understood","row":50524,"section":"Clips: `RRM_VALIDATECLIP` (1011)","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#text-and-images","grade":"understood","row":50525,"section":"Text and images","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#frame-buffer-layer-stereo-wrappers","grade":"understood","row":50526,"section":"Frame-buffer layer: stereo wrappers","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#colour-frame-buffer-set-up-graphics-context-and-pixmaps","grade":"understood","row":50527,"section":"Colour frame-buffer: set-up, graphics context and pixmaps","state":"Done"}
@@ -50988,7 +50988,7 @@
 {"doc":"software/xsgi/kona-ddx.md#colour-frame-buffer-copies-images-glyphs-and-pixmap-helpers-cfb-cfb16-cfb32","grade":"understood","row":50987,"section":"Colour frame-buffer copies, images, glyphs and pixmap helpers (`cfb*`, `cfb16*`, `cfb32*`)","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#colour-frame-buffer-copies-images-glyphs-and-pixmap-helpers-cfb-cfb16-cfb32","grade":"understood","row":50988,"section":"Colour frame-buffer copies, images, glyphs and pixmap helpers (`cfb*`, `cfb16*`, `cfb32*`)","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#drawing-validation-and-window-hooks","grade":"understood","row":50989,"section":"Drawing, validation and window hooks","state":"Done"}
-{"doc":"software/opengl/opengl.md#cursor-the-select-cursor-kona-driver-request-10005-x_loadcursor-x_loadcursorcolor","grade":"understood","row":50990,"section":"Cursor: the select cursor Kona driver request (10005), `X_LOADCURSOR`, `X_LOADCURSORCOLOR`","state":"Done"}
+{"doc":"software/opengl/opengl.md#cursor-kona_select_cursor-10005-x_loadcursor-x_loadcursorcolor","grade":"understood","row":50990,"section":"Cursor: `KONA_SELECT_CURSOR` (10005), `X_LOADCURSOR`, `X_LOADCURSORCOLOR`","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#monochrome-frame-buffer-layer-mfb","grade":"understood","row":50991,"section":"Monochrome frame-buffer layer (`mfb*`)","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#kona-drawing-glyph-copy-and-image-routines-kon","grade":"understood","row":50992,"section":"Kona drawing, glyph, copy and image routines (`kon*`)","state":"Done"}
 {"doc":"software/xsgi/kona-ddx.md#kona-graphics-context-loading-and-caches-kon_load-kon_stipple-konvalidate","grade":"understood","row":50993,"section":"Kona graphics-context loading and caches (`kon_load*`, `kon_*Stipple`, `konValidate*`)","state":"Done"}
