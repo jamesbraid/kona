@@ -2003,17 +2003,17 @@
     },
     {
       "address_unknown": 0,
-      "done": 1981,
+      "done": 1980,
       "grades": {
-        "located": 978,
+        "located": 979,
         "named-only": 1948,
         "no-software-dependency": 0,
-        "understood": 1981,
+        "understood": 1980,
         "undocumented": 0
       },
       "multi_unit": 21,
       "out_of_scope": 0,
-      "partial": 978,
+      "partial": 979,
       "pct_done": "40.4",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "60.3",
@@ -2023,7 +2023,7 @@
       "table": "functions in usr/gfx/arch/IP27KONA64/libGLcore.so",
       "templated": 750,
       "to_do": 1948,
-      "understood_distinct": 1454,
+      "understood_distinct": 1453,
       "understood_with_open": 177
     },
     {
@@ -2153,17 +2153,17 @@
     },
     {
       "address_unknown": 0,
-      "done": 1981,
+      "done": 1980,
       "grades": {
-        "located": 978,
+        "located": 979,
         "named-only": 1948,
         "no-software-dependency": 0,
-        "understood": 1981,
+        "understood": 1980,
         "undocumented": 0
       },
       "multi_unit": 21,
       "out_of_scope": 0,
-      "partial": 978,
+      "partial": 979,
       "pct_done": "40.4",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "60.3",
@@ -2173,7 +2173,7 @@
       "table": "functions in usr/gfx/arch/IP35KONA64/libGLcore.so",
       "templated": 761,
       "to_do": 1948,
-      "understood_distinct": 1454,
+      "understood_distinct": 1453,
       "understood_with_open": 177
     },
     {
@@ -2508,8 +2508,8 @@
       "sha256": "6d50c95c1a1e6021329d9f053d60b24f024214336d25b07f1250a1343beb8571"
     },
     "siblings": {
-      "crime": "skipped",
-      "odsy": "skipped"
+      "crime": "c7dde701b41d5b1c6ed0b93bd7ffe7d3d1f71fde",
+      "odsy": "81fd01049e3dd97d0297151468a4bf30ed48a481"
     }
   },
   "schema": 1,
@@ -2544,17 +2544,17 @@
       "audited_date": "2026-11-02",
       "audited_real_pct": "90.0",
       "audited_sample": 20,
-      "done": 18783,
+      "done": 18781,
       "grades": {
-        "located": 31280,
+        "located": 31282,
         "named-only": 4246,
         "no-software-dependency": 8,
-        "understood": 18775,
+        "understood": 18773,
         "undocumented": 0
       },
       "multi_unit": 126,
       "out_of_scope": 0,
-      "partial": 31280,
+      "partial": 31282,
       "pct_done": "34.6",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "92.2",
@@ -2564,7 +2564,7 @@
       "table": "functions",
       "templated": 29966,
       "to_do": 4246,
-      "understood_distinct": 7890,
+      "understood_distinct": 7889,
       "understood_with_open": 1321
     },
     {
