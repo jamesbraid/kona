@@ -4,7 +4,7 @@ What the 6.5.30m kernel driver does about video: the cursor, the buffer swap and
 
 The graded register map is in [registers.toml](registers.toml), with the generated page [registers.md](registers.md).
 
-Sources: `software/kernel/disasm/kona_video/kona_video.text.s` (all function names below), the Kona kernel driver assembly unit 1, the Kona kernel driver genlock assembly unit, and the 6.5.5 installed header the Kona stack header 6 for the ioctl structures.
+Sources: `software/kernel/disasm/kona_video/kona_video.text.s` (all function names below), the Kona kernel driver assembly unit 1, the Kona kernel driver genlock assembly unit, and the 6.5.5 header `sys/kona.h` (not installed; named in libGLcore.so) for the ioctl structures.
 
 Notation: `P` is the driver's per-pipe state. Offsets are the ones the code uses.
 
@@ -215,7 +215,7 @@ The combination record is the one `vfmtReadKonaCombination` fills (see [opengl.m
 
 The `ircombine` column is **established** from its channel-form handlers (`horizontalSync__5Form1`, `compositeSync__5Form1`, `rSync__5Form1`, `gSync__5Form1`, `bSync__5Form1`, `triLevelSync__5Form1`, `setup__5Form1`, `dither__5Form1`, `alphaChannel__5Form1`, `rgba10__5Form1`, `rgb12__5Form1`), each of which stores into the same offset of the same channel record.
 
-Each channel's description word (a record the module keeps per pipe channel, reached through word +500 of a 504-byte entry) decides some steps: bit 1 of its first word marks the channel that runs `SCHPhase`, **inferred** the encoder-capable channel; its word +24 is 1 on the path that prints the PAB pixel-mux messages, 3 and 4 elsewhere. **Inferred:** word +24 is the option-board channel type of the 6.5.5 the Kona kernel driver header 2 configuration record (none 0, PAB 1, VEG 2, DGO/GVO 3, DVP 4, DPLEX 5), from the value match and those messages.
+Each channel's description word (a record the module keeps per pipe channel, reached through word +500 of a 504-byte entry) decides some steps: bit 1 of its first word marks the channel that runs `SCHPhase`, **inferred** the encoder-capable channel; its word +24 is 1 on the path that prints the PAB pixel-mux messages, 3 and 4 elsewhere. **Inferred:** word +24 is the option-board channel type of the 6.5.5 `sys/kona_if.h` (not installed; named in libGLcore.so) configuration record (none 0, PAB 1, VEG 2, DGO/GVO 3, DVP 4, DPLEX 5), from the value match and those messages.
 
 The steps, in order (display-command numbers from [dg_dispatch.tsv](../../software/ucode/dg_dispatch.tsv), payloads as the module stores them):
 

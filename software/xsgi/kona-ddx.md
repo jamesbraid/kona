@@ -912,7 +912,7 @@ The IP27 kernel names the pipe KONAL and the X server loads `usr/lib/X11/dyDDX/k
   from the installed pipe. It takes (pipe, target), starts from `vfmtMinimalKonaTarget` and opens the
   graphics device. It asks the board count (ioctl 101, "GFX_GETNUM_BOARDS") and the board information (ioctl
   102, 1952 bytes), and refuses a board whose name is not `KONA`. It reads the configuration record at +40 of
-  that information, the `kona_config` of the 6.5.5 the Kona kernel driver header 2 header. Its `bdset` becomes the class: 0
+  that information, the `kona_config` of the 6.5.5 `sys/kona_if.h` (not installed; named in libGLcore.so). Its `bdset` becomes the class: 0
   stays 0, 2 stays 2, 6 becomes 3, others 1. It copies `numrms`, which must be 1, 2 or 4 (any other value
   prints a message and becomes 1). It copies `pixeldepth` (0-3) and the display generator's channel count,
   revision, option type and option revision. It returns 1, or 0 after printing why the pipe could not be

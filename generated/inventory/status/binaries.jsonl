@@ -356,7 +356,7 @@
 {"doc":"software/diags/data-files.md#built-in-self-test-lists","grade":"understood","row":355,"section":"Built-in self-test lists","state":"Done"}
 {"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":356,"section":"SDRAM bit lists","state":"Done"}
 {"doc":"software/diags/data-files.md#sdram-bit-lists","grade":"understood","row":357,"section":"SDRAM bit lists","state":"Done"}
-{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":358,"section":"Gold CRC logs","state":"Done"}
+{"doc":"software/diags/data-files.md#gold-crc-logs","grade":"named-only","row":358,"section":"Gold CRC logs","state":"To do"}
 {"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":359,"section":"Gold CRC logs","state":"Done"}
 {"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":360,"section":"Gold CRC logs","state":"Done"}
 {"doc":"software/diags/data-files.md#gold-crc-logs","grade":"understood","row":361,"section":"Gold CRC logs","state":"Done"}

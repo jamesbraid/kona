@@ -173,7 +173,7 @@ The 383-word format request (`LoadFormat`) is built and sent by the X server mod
 
 ## X server module: display emission
 
-What `kona.so` (the X server module, `usr/lib/X11/dyDDX/`, IRIX 6.5.30m, stripped, dynamic symbols only) sends to the kernel and to the pipe for the cursor, display modes, clips and buffer swaps. The module was disassembled from `software/xsgi/asm/kona/` with its GOT calls resolved by `retools/tools/kona/resolve_got.py`; static helpers that have no symbol are named by address. Labels as above. Structure names come from the 6.5.5 installed headers the Kona stack header 6 and `sys/rrm.h`; [software/xsgi/include/kona_ddx.h](../xsgi/include/kona_ddx.h) has the layouts.
+What `kona.so` (the X server module, `usr/lib/X11/dyDDX/`, IRIX 6.5.30m, stripped, dynamic symbols only) sends to the kernel and to the pipe for the cursor, display modes, clips and buffer swaps. The module was disassembled from `software/xsgi/asm/kona/` with its GOT calls resolved by `retools/tools/kona/resolve_got.py`; static helpers that have no symbol are named by address. Labels as above. Structure names come from the 6.5.5 headers `sys/kona.h` (not installed; named in libGLcore.so) and `sys/rrm.h`; [software/xsgi/include/kona_ddx.h](../xsgi/include/kona_ddx.h) has the layouts.
 
 ### How the module writes commands
 
@@ -962,7 +962,7 @@ It writes board-set class 0, one raster board, pixel depth 0, eight display-gene
 `vfmtActualHWToKonaTarget` at 0x428070 in `kona.so` (**established**) fills a target description from the installed pipe.
 It takes (pipe, target), starts from `vfmtMinimalKonaTarget` and opens the graphics device.
 It asks the board count (ioctl 101, "GFX_GETNUM_BOARDS") and the board information (ioctl 102, 1952 bytes), and refuses a board whose name is not `KONA`.
-It reads the configuration record at +40 of that information, the `kona_config` of the 6.5.5 the Kona kernel driver header 2 header.
+It reads the configuration record at +40 of that information, the `kona_config` of the 6.5.5 `sys/kona_if.h` (not installed; named in libGLcore.so).
 Its `bdset` becomes the class: 0 stays 0, 2 stays 2, 6 becomes 3, others 1.
 It copies `numrms`, which must be 1, 2 or 4 (any other value prints a message and becomes 1).
 It copies `pixeldepth` (0-3) and the display generator's channel count, revision, option type and option revision.

@@ -499,7 +499,7 @@ Routes tried: the engine output modules the geometry microcode assembly unit 4, 
 `tbTextureCoord`, `draw_tri` and every `tbVertex` caller in `irsaudit`; the line and point helpers above; the six tests
 in `tbusdata.Z` and `aaspoke.tbus`; the gold files; the `pg` pins and `pg2.tcbist`; the `PG_` and `PGTG_` register
 comments of [RM.h](RM.h); the firmware's `init_pg`, `init_tg`, `prim_init` and `x_initregs`; the 6.5.5 installed headers
-(the Kona stack header 6, the Kona kernel driver header 2 and the Kona kernel driver header 1), which carry no raster set-up; and a search of
+(`sys/kona.h`, `sys/kona_if.h` and the Kona kernel driver header 1; the first two are not installed and named in libGLcore.so), which carry no raster set-up; and a search of
 the SGI manuals and web mirrors for InfiniteReality sub-pixel and multisample text; the full text of
 *OpenGL Performer Programmer's Guide* 007-1680-100 (its RealityEngine and InfiniteReality tuning notes and pfWindow
 set-up say only that "subpixel vertex positioning" is enabled), of *OpenGL on Silicon Graphics Systems* 007-2392-003

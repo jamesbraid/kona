@@ -1,6 +1,6 @@
 # Kernel driver: DMA ioctl structures
 
-Driver-side view of the 6.5.30m kernel graphics driver. The hardware-visible half is in [hip.md](../../devices/hip/README.md). Facts are labelled **established** (disassembly or the 6.5.5 installed header the Kona stack header 6), **inferred** or **unknown**.
+Driver-side view of the 6.5.30m kernel graphics driver. The hardware-visible half is in [hip.md](../../devices/hip/README.md). Facts are labelled **established** (disassembly or the 6.5.5 header `sys/kona.h` [not installed; named in libGLcore.so]), **inferred** or **unknown**.
 
 ## DMA ioctls
 
@@ -72,7 +72,7 @@ The generic board record (+8 above) has at +8 the connection that manages the bo
 
 ## Private ioctls
 
-**Established** (`KONAprivate` in `kona_ioctl.o`, 6.5.30m; numbers and argument shapes from the 6.5.5 installed header the Kona stack header 6, checked against the sizes the 6.5.30m code copies in). `KONAprivate` subtracts 10000 from the command and indexes a 103-entry jump table (the Kona kernel driver request-dispatch assembly unit); any other command, and every table slot not listed below, logs a message and returns EINVAL (22). A failed copy returns EFAULT (14). Argument bytes are what the code copies in or out, from the `li $a2,N` before each `copyin`/`copyin_xlate`/`copyout`.
+**Established** (`KONAprivate` in `kona_ioctl.o`, 6.5.30m; numbers and argument shapes from the 6.5.5 header `sys/kona.h`, checked against the sizes the 6.5.30m code copies in). `KONAprivate` subtracts 10000 from the command and indexes a 103-entry jump table (the Kona kernel driver request-dispatch assembly unit); any other command, and every table slot not listed below, logs a message and returns EINVAL (22). A failed copy returns EFAULT (14). Argument bytes are what the code copies in or out, from the `li $a2,N` before each `copyin`/`copyin_xlate`/`copyout`.
 
 | Number | Header name | In 6.5.30m | Copied in | Handler |
 |---|---|---|---|---|
@@ -484,7 +484,7 @@ The topology record (`kmem_zalloc` 3336 bytes, pointer at pipe state +5480, shar
 
 **Configure, bind, swap and destroy** (**established**). `kona_nclops_configure` (0x11d8) checks the network id and pipe indexes, fills the per-pipe words, and on each member writes 0x8400 = 0xf000, 0x80 = 0, 0xe500 = 0; pipes leaving a network get 0xe300 = 0 and +5500 = -1. `kona_nclops_bind` (0x16f8) counts binds; when the bound count reaches the member count it writes 0xe300 = 1 on the network's current master pipe (record +8). `kona_nclops_swapped` (0x1968), called from `kona_video_intr` on every video interrupt, counts swaps; when every member has swapped, the master writes 0xe300 = 0 and 0xe500 = 0, its next pipe in the ring writes 0xe300 = 1 and becomes the master. `kona_nclops_destroy` (0x1b58) waits for bit 1 of 0xe200 on the master and returns each member to standalone: 0x80 = 1, 0x8400 = 0x7000, 0xe300 = 1, 0xe500 = 1. **Inferred:** 0xe300 = 1 on one pipe at a time passes a swap token around the ring, and 0x8400 bit 15 and 0x80 switch a pipe between local and networked swap.
 
-**Register names, established** from the IR diagnostic `irsaudit` (6.5.30m, `/usr/diags/IR/bin/irsaudit`): its DPLEX controller test `TEST_ddo3_ctrlreg` (0x1013022c) and loopback test `TEST_ddo3_autoconfig_loopback` (0x101305d8) access the same display-port addresses through `vcWrite` and `vcRead` and name them in their messages. The DPLEX board is the `DDO3` option (option-channel type 5, `KONA_DGOPT_DPLEX` in the 6.5.5 the Kona kernel driver header 2).
+**Register names, established** from the IR diagnostic `irsaudit` (6.5.30m, `/usr/diags/IR/bin/irsaudit`): its DPLEX controller test `TEST_ddo3_ctrlreg` (0x1013022c) and loopback test `TEST_ddo3_autoconfig_loopback` (0x101305d8) access the same display-port addresses through `vcWrite` and `vcRead` and name them in their messages. The DPLEX board is the `DDO3` option (option-channel type 5, `KONA_DGOPT_DPLEX` in the 6.5.5 `sys/kona_if.h` [not installed; named in libGLcore.so]).
 
 | VC address | irsaudit's name | Bits named or exercised |
 |---|---|---|
@@ -534,7 +534,7 @@ The payloads of the context, validate and DMA tokens are in `kona_kern.h` and [h
 
 ## The configuration record and its identity words
 
-**Established.** `KONA_SETCONFIGINFO` (10006) copies 1912 bytes from the caller into the pipe state at +244 (`KONAprivate`, [above](#private-ioctls)). The 6.5.5 installed header the Kona kernel driver header 2 declares `kona_config`; its size under the header's declarations is exactly 1912 bytes (the identity block of 924 bytes, plus thirteen 76-byte NIC records, one per board: the record is a flag word, a serial number, and two 32-byte pages), so the 6.5.30m record has that layout. Offsets from the start of the record (add 244 for the pipe state):
+**Established.** `KONA_SETCONFIGINFO` (10006) copies 1912 bytes from the caller into the pipe state at +244 (`KONAprivate`, [above](#private-ioctls)). The 6.5.5 header `sys/kona_if.h` declares `kona_config`; its size under the header's declarations is exactly 1912 bytes (the identity block of 924 bytes, plus thirteen 76-byte NIC records, one per board: the record is a flag word, a serial number, and two 32-byte pages), so the 6.5.30m record has that layout. Offsets from the start of the record (add 244 for the pipe state):
 
 | Offset | Field |
 |---|---|
