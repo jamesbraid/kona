@@ -731,14 +731,14 @@
 {"doc":"software/ucode/arm1_functions.md#transform-matrices-and-clipping","grade":"understood","row":730,"section":"Transform, matrices and clipping","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":731,"section":"Enable and disable","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":732,"section":"Enable and disable","state":"Done"}
-{"doc":"questions/README.md#arm-firmware","grade":"named-only","row":733,"section":"ARM firmware","state":"To do"}
+{"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":733,"section":"GL state handlers","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":734,"section":"GL state handlers","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":735,"section":"GL state handlers","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":736,"section":"GL state handlers","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":737,"section":"Enable and disable","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":738,"section":"Enable and disable","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":739,"section":"GL state handlers","state":"Done"}
-{"doc":"questions/README.md#arm-firmware","grade":"named-only","row":740,"section":"ARM firmware","state":"To do"}
+{"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":740,"section":"GL state handlers","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#gl-state-handlers","grade":"understood","row":741,"section":"GL state handlers","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#context-switch-saved-state-and-memory","grade":"understood","row":742,"section":"Context switch, saved state and memory","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#context-switch-saved-state-and-memory","grade":"understood","row":743,"section":"Context switch, saved state and memory","state":"Done"}
@@ -1567,7 +1567,7 @@
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":1566,"section":"Enable and disable","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":1567,"section":"Enable and disable","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#enable-and-disable","grade":"understood","row":1568,"section":"Enable and disable","state":"Done"}
-{"doc":"questions/README.md#arm-firmware","grade":"named-only","row":1569,"section":"ARM firmware","state":"To do"}
+{"doc":"software/ucode/arm1_functions.md#lines-points-polygons-and-raster-set-up","grade":"understood","row":1569,"section":"Lines, points, polygons and raster set-up","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#linker-marks-and-other-data","grade":"understood","row":1570,"section":"Linker marks and other data","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-parameter-and-format-tables","grade":"understood","row":1571,"section":"Pixel path: parameter and format tables","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#linker-marks-and-other-data","grade":"understood","row":1572,"section":"Linker marks and other data","state":"Done"}

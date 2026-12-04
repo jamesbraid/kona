@@ -224,7 +224,7 @@
 {"doc":"devices/ge/ge-routed-tokens.md#matrix-tokens","grade":"understood","row":223,"section":"Matrix tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":224,"section":"Other routed tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":225,"section":"Other routed tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:3633","grade":"understood","row":226,"section":"","state":"Done"}
+{"doc":"software/kernel/kernel.md#commands-the-driver-sends","grade":"understood","row":226,"section":"Commands the driver sends","state":"Done"}
 {"doc":"devices/ge/GE.h:3647","grade":"understood","row":227,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:3661","grade":"understood","row":228,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:3674","grade":"understood","row":229,"section":"","state":"Done"}
@@ -327,7 +327,7 @@
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":326,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":327,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":328,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:5235","grade":"understood","row":329,"section":"","state":"Done"}
+{"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":329,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":330,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":331,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":332,"section":"X server drawing tokens","state":"Done"}
@@ -365,7 +365,7 @@
 {"doc":"devices/ge/GE.h:5801","grade":"understood","row":364,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:5814","grade":"understood","row":365,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:5826","grade":"understood","row":366,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5850","grade":"understood","row":367,"section":"","state":"Done"}
+{"doc":"devices/ge/README.md#display-lists-the-list-commands","grade":"understood","row":367,"section":"Display lists: the `*LIST*` commands","state":"Done"}
 {"doc":"devices/ge/GE.h:5861","grade":"understood","row":368,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:5872","grade":"understood","row":369,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:5888","grade":"understood","row":370,"section":"","state":"Done"}
