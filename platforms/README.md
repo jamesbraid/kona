@@ -7,6 +7,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [architecture.md](ir/architecture.md) | InfiniteReality (KONA) architecture overview | A map of the whole pipe, written from the chapters of this repository so that a reader can see how the blocks... |
+| [box-edge-rule.md](ir/box-edge-rule.md) | Which pixels `X_BOX` and `X_RECT` cover at their edges | Whether the high corner of an X box or rectangle is inside or outside the filled area, which corner is the first... |
 | [command-cut-short.md](ir/command-cut-short.md) | What the pipe does when a host command is cut short | A command cut short by a bug check swallows the words that follow it, and only an exact zero pad or a forced... |
 | [desktop-startup-packets.md](ir/desktop-startup-packets.md) | From a started ARM to the first desktop fill: the packets in order | The packets a driver that is not IRIX sends, in order, from a started ARM to the first fill on the desktop, with the... |
 | [display-id-painting.md](ir/display-id-painting.md) | Painting a window's display-id planes, and the per-pixel window test | What a driver must send to mark the pixels a window owns, and what the pipe compares per pixel afterwards. |

@@ -1,0 +1,39 @@
+# Which pixels `X_BOX` and `X_RECT` cover at their edges
+
+Whether the high corner of an X box or rectangle is inside or outside the filled area, which corner is the first pixel, and which of the pipe's own conventions the X server's two box senders agree with. IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host. Nothing was run on a pipe.
+
+Labels are **established** (read in full, with address), **software expectation** (what the shipped sender relies on, not a hardware measurement), **inferred** (reasoning given) or **unknown**.
+
+Exposure: no IRIX source was read for this page. Everything is from the shipped `kona.so` and `konal.so`, the geometry-engine program `ge.u` and its committed listings, and pages already in this repository.
+
+## Answer first
+
+| Question | Answer | Rating |
+|---|---|---|
+| What the box words are | `X_BOX` (0x154) carries two corners as halfword pairs, (x1, y1) then (x2, y2); `X_RECT` (0x152) carries (x, y) then (width, height). The `X_BOX6` and `X_RECT6` forms send six of them | established ([opengl.md](../../software/opengl/opengl.md#x-server-module-drawing-commands)) |
+| Edge rule the fill path relies on | the high corner is outside: a box fills columns x1 to x2 - 1 and rows y1 to y2 - 1, the X protocol's own rule for a rectangle. The rectangle fills send X server boxes with no adjustment: `nfbPolyFillRect` (`kona.so` 0x44f490) builds each box as (x + origin x, y + origin y) to (that plus width, that plus height) with no subtraction, and `konSolidFillRects` (`kona.so` 0x4aa9b0, `konal.so` 0x1432c90) copies the box words to the FIFO unchanged. A pipe that treated the high corner as inside would make every X rectangle one pixel too wide and too tall | software expectation |
+| Top-left convention | the operands are in the X server's screen space: origin at the top left, x to the right, y downward. The first pixel of a box is the pixel at its low corner (x1, y1). No sender flips y; the engine adds the drawable origin from `X_LOADPOS` to every operand | established for the senders and the engine's add ([non-irix-driver.md](non-irix-driver.md#3-x-pixel-grammar)); the flip to the pipe's bottom-up rows is inferred |
+| What the engine does to the corners | for a box, `mgesi_XBox` (`ge.u` 0x520c) and for a rectangle `mgesi_XRect` (0x5223) add the origin as integers, convert to float and hand the result to the clip-and-draw module `mmo_XclipDrawRects` (0x508b), which clamps each corner against the clip rectangles with `fmax` and `fmin` and subtracts to get the extents. No one-pixel adjustment of a high corner is read in that module. Clip rectangles are sent as plain X boxes too (the full-screen clip is 0, 0, width, height, not width - 1), so box and clip are the same kind of half-open interval | inferred (the engine readings in [ge_compute.md](../../software/ucode/ge_compute.md) are graded inferred; the absence of an add-one step is a negative over the listing) |
+| Why the engine says the corners are pixel edges | the point and line drawers add 0.5 to their coordinates (the constant 0x3f000000, `mmo_XclipDrawLines` 0x4eba and `mmo_XclipDrawPoints` 0x5132 in [xclipdraw.S.lst](../../software/ucode/ge_listing/xclipdraw.S.lst)); the rectangle drawer reads no such constant. Points and lines are therefore placed at pixel centres and rectangle corners at pixel edges, which is what a half-open box on whole-number corners needs | established (the constant and its sites); the reading of its purpose is inferred |
+| The display-id painter | the other box sender takes a window's clip boxes and sends each as x1, y1 + offset, x2 - 1, y2 + offset - 1 (`konValidateClip` 0x46d3f0, the two loops at 0x46d6ac and 0x46d7b4 in `kona.so`; the offset is the stereo eye offset, halfword +226 of the screen's device record). It sends the same tokens, through the same engine entry, as the fill path. If the rule above holds, every painted id region is a column and a row smaller than its window | established for the subtraction; its reason is unknown |
+| The pipe's own low-level convention, for comparison | the textport's box command lowers the left x and the bottom y by one before sending whole-pixel corners as triangle vertices, and the same corners then light columns x1 + 1 to x2 and rows y1 + 1 to y2 (right and top owned). That is a different path (ARM-run textport code and raw vertices, no 0.5 bias), and its evidence is in [rm README](../../devices/rm/README.md#set-up-arithmetic-what-the-software-fixes) | established for the senders, inferred for the rule |
+
+## Where the evidence disagrees
+
+Two senders of the same token with the same fill path disagree by one pixel, and one of them has to be the odd one out.
+
+- **Fill path.** Sends X boxes whose high corner is x + width, unchanged. If the high corner were inside the filled area, every X rectangle would come out one pixel too wide and too tall. One glyph-background sender (`konImageGlyphBltTE8`) also copies a box record to the FIFO unchanged; where that record comes from was not traced.
+- **Painter.** Sends boxes one smaller on each high edge. Two readings fit and the software cannot choose between them: the pipe's box rule is inclusive and the fill senders are the ones that are wrong by one, or the painter's id regions are one column and one row short. The second would leave the last column and row of an obscured window failing the window-id test ([display-id-painting.md](display-id-painting.md)), so those pixels would show the neighbour's id. That is a small, easy-to-miss defect, and nothing read says whether it exists.
+
+The first reading needs every fill sender to be wrong, so it is the less likely. This page rates the exclusive high corner as the software expectation and the painter's subtraction as unexplained.
+
+## What a driver should do
+
+Send X's own boxes unchanged. For a pipe model, treat `X_BOX` and `X_RECT` as half-open intervals on whole-number corners. If a first test shows one extra row and column on the right and bottom, subtract one from the high corner of fills (and a painter-style region test will then agree with the fill); the decision costs one constant.
+
+## Still unknown, and what would settle it
+
+- **The silicon rule.** Whether the raster stage covers x1 to x2 - 1 for whole-number corners given by the engine's floats, and which polygon owns a sample exactly on an edge. Unknown: no shipped software or published source depends on it beyond the senders above. Routes tried: both box senders, `nfbPolyFillRect`, `mmo_XclipDrawRects`, `mgesi_XBox`, `mgesi_XRect` and `mgebi_XLoadPosition` (listings), the raster rules page ([raster-rules.md](../../devices/rm/raster-rules.md), tie owner and sample origin both unknown), the SIGGRAPH 97 paper and the two technical reports (8 x 8 sub-pixel accuracy and nothing on edge ownership). What would settle it: a description of the pixel generator, or the diagnostic's rectangle test (`crc_imptest1`) with its gold value decoded.
+- **What `mmo_XclipDrawRects` sends to the raster bus** as its four words per piece (the stores at 0x50c6, 0x50cb, 0x50f9 and 0x50fb). The listing shows the clamp and the subtraction but the words' meaning (low corner and extent, or two corners) was not decoded. What would settle it: the raster bus's rectangle set-up register layout (`PGTG_ZRECT` words in [RM.h](../../devices/rm/RM.h)) matched against the four stores.
+- **Why the painter subtracts one.** Unknown. Routes tried: both loops of `konValidateClip`, the full-screen clip it loads first, the stereo offset. What would settle it: a window-id test of the last column and row of a window, which no shipped software performs.
+- **The y flip.** Where the top-down operand becomes a bottom-up row: inferred to sit in the raster window offsets that `mgebi_XLoadPosition` (0x4d7c) sends from the width and height of `X_LOADPOS`, not read to the raster registers.
