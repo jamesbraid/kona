@@ -74,6 +74,6 @@ If the emulated ARM never executes the tokens (not started, or stalled), all thr
 | Question | Routes tried | What would settle it |
 |---|---|---|
 | What raises `HH_INTR_STATUS` bit 5 after the event-page transfer | the kernel handlers, `start_kcomm`/`finish_kcomm`, `kpm` and `irsaudit` register tables | a published host-interface register description |
-| Byte layout of the return page (data at +8, value 1 at +0) | `start_rdata`, `finish_rdata`, the client waits in `libGLcore` | the channel's packing rule, or one captured reply |
+| Count at +4 and data at +8 of the return page (value 1 at +0). **Inferred** from the ARM stream order (the start's 0, then the count, then the data) and the length 4 that `finish_rdata` sets; the count-first order holds in the three routines read (`arm_getconfig`, `arm_getlightfv`, `arm_getminmax`), and `arm_slop` was not resolved. The element width is not shown by any read routine | `start_rdata`, `finish_rdata`, the stream order above; the host reader in `libGLcore` was not read | the channel's packing rule, a host reader's offsets, or one captured reply |
 | The connection-flag bit 2 the mopup sets for its duration | `KONAdestroyddrn` read in full; no other site in `kona.a` tests it in the paths read here | a full cross-reference of flag +4 bit 1 |
 | Offset the command helper at 0x1000a108 stores to for a Kona pipe | the helper's four branches; the family code from `getinvent` was not mapped to a branch | map the inventory state of a Kona board to the branch |
