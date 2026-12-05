@@ -166,7 +166,7 @@ So the managed area, depth class, RM count, texture memory and channel count are
 | Bit meanings of the 13 GC and 7 set-up words | answered for the 8-bit and 24-bit visuals in [x-state-words.md](x-state-words.md); what stays open there is a handful of raster-register bit roles |
 | Map RAM parity rule, and what the chip does with the page-size code | a published XG description |
 | The PROM's per-character command order | following the PROM's graphics console layer from its function table at 0xae860 |
-| Byte order on a little-endian host ([the XG page](../../devices/xg/README.md#byte-order-and-sys_end)) | none shipped; a published XG description, or the textport's alive command run under both settings of `SYS_END` |
+| Byte order on a little-endian host ([the XG page](../../devices/xg/README.md#byte-order-lanes-and-sys_end)) | none shipped; a published XG description, or the textport's alive command run under both settings of `SYS_END` |
 | High-edge rule of `X_BOX` and `X_RECT`, and why the display-id painter shrinks its boxes by one | the rectangle path of `xclipdraw.S` read against the raster-bus words, or a capture of a fill and a painted window |
 | How a colormap gets its colour-map base, and which display id the root window takes | the hardware-colormap slot allocator behind `nfbInstallHWColormap` and `FindBestID` |
 | What `X_PIX_WRITE`'s two header words mean to the engine | the pixel-output routine in `mpixout.S` read against the words `arm_x_pix_write` hands it |
