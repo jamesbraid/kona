@@ -479,7 +479,7 @@ The nine display requests whose handlers run to hundreds of instructions. Each e
   board-type block at 0x04067edc, it clears G+0x36d0, writes 0xff to 0x605c44 (bus word 0x1711), sets G+0x36c0 to 2
   and G+0x36cc to 0, clears bit 27 of G+0x36c8, calls `dgSetNumRMs` with 0 and clears bit 29 of the same word. It
   writes 0x20 to bus words 0-0x3f and 0 to bus words 0x40-0x5f, and for n = 0, 1, 2 writes n << 12 to bus word 0x118
-  and then 0 to bus word 0x11b 4096 times, each access between delay loops, then calls `dgMakeXmapFetal`. It points
+  and then the counter 0 up to 4095 to bus word 0x11b (the counter register is zeroed at 0x0c008e6c, stored at 0x0c008e90 and incremented at 0x0c008eb4), each access between delay loops, then calls `dgMakeXmapFetal`. It points
   all 254 channel record slots (G+0x3294 + 4 x id, ids 0-0xfd) at the default record G+0xc. The expected VOC mask is 3
   when B+0x14 is 2 and 0xff when it is 8; any other value prints "illegal jtag channel count" with the word at B+0x44
   (not B+0x14) and gives 0. For VOCs 0-7 it calls `dgIsVocPresent`: a missing expected VOC prints "voc %d not
