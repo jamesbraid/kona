@@ -18,8 +18,7 @@ DEPTHS = ['Small', 'Medium', 'Large', 'XLarge']
 class Image:
     def __init__(self, path):
         self.d = open(path, 'rb').read()
-        # LOAD segments of the shared object: file offset == vaddr - 0x400000 for the first
-        # and vaddr - 0x400000 + 0x18000 - 0x18000 for the second (0x418000 at 0x18000).
+        # The two LOAD segments: (vaddr, file offset, size).
         self.segs = [(0x400000, 0, 0x153b8), (0x418000, 0x18000, 0x38938)]
 
     def off(self, va):

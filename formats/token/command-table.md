@@ -2189,7 +2189,7 @@ Offsets from the register window base (host address 0x800000 + offset).
 
 | Offset | Role | Grade | Evidence |
 |---|---|---|---|
-| 0x210, 0x218 | `HH_GFIFO_HI` and `HH_GFIFO_LO`: the command FIFO's high-water and low-water marks, not write ports (the kernel writes 0x700 to the first; [HIP.h](../../devices/hip/HIP.h)). The FIFO itself is the page at window offset 0xc10000; a 64-bit store to it is two words, the lower address first | established | S16 |
+| 0x210, 0x218 | `HH_GFIFO_HI` and `HH_GFIFO_LO`: the command FIFO's high-water and low-water marks, not write ports (the kernel writes 0x700 to the first in `kona_flow_init`; no write to the second was found in a binary, so its low-water role rests on the header name; [HIP.h](../../devices/hip/HIP.h)). The FIFO itself is the page at window offset 0xc10000; a 64-bit store to it is two words, the lower address first | established | S16 |
 | 0x228 | interrupt acknowledge | established | S16 |
 | 0x240 | ARM mailbox (event word per interrupt) | established | S16 |
 | 0x248 | sequence-number readback (video interrupt handler) | established | S17 |
