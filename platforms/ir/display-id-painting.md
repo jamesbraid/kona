@@ -11,7 +11,7 @@ Labels are **established** (read in full from a binary, with address), **inferre
 | What is painted | each window's display id, written into the framebuffer planes that hold it, through an ordinary X fill: a full-screen clip load, a full-screen position load, one 13-word graphics-context load, then boxes | established |
 | The graphics-context words | words 6 to 12 are fixed: `0x8`, `0x1`, `0x0`, `0x6`, `0x0`, `0x1`, `0x1`. Words 2 and 3 (background) are zero. Words 0, 1, 4 and 5 carry the id and the plane write mask in one of two layouts ([table](#the-thirteen-words)) | established |
 | The plane write mask | only the id planes are writable: mask value `0xfc` for a main-plane window, `0x1f00` for an overlay or popup group, repacked into words 4 and 5 by the formulas below | established |
-| Which layout | bit 2 of the word at +148 of the pipe record the X module finds through its screen record. That the bit follows the board's pixel depth is inferred; what sets it was not read here | established that the bit chooses; inferred what it means |
+| Which layout | bit 2 (0x4) of the word at +148 of the X module's screen private record chooses: set is layout A, clear is layout B. `konInit` sets it only for the `imp9` visual set, which board set 2 (Reality, IR and IR2) picks; every other board set, IR3 and IR4 included, gets layout B ([below](#what-sets-bit-2)) | established that the bit chooses and where it is set; inferred which block is the `imp9` one |
 | Id width | main-plane ids 0 to 62, popup 63, overlay and underlay groups 64 to 95: 96 ids. The painter refuses an id of 96 or more | established |
 | What the pipe tests per pixel | with the enable bit of the window-id test register (raster index `0x1c06`) set, a fragment is kept only if the pixel's id field equals the reference under the mask | established that the register exists and how the host builds it; the comparison itself inferred |
 | When the test is on | the kernel sets the enable bit only for a window whose clip is not one rectangle equal to the window or the screen (the "obscured" flag). A plain window is confined by the scissor alone | established |
@@ -75,13 +75,18 @@ One existing claim does not fit this routine. [Section 7.8](../../formats/token/
 
 **Unknown:** the comparison is made inside the image-processor chip, which has no program, and no shipped software, published paper or board netlist states its bit positions. What would settle it: that chip's netlist, or a capture that writes `0x1c06` one bit at a time over pixels painted as a main window, an overlay and a popup. A driver does not need the answer to paint and to send clips as IRIX does; it needs it only to model the test.
 
+## What sets bit 2
+
+**Established** (`kona.so` `konInit`, 0x56ed50; addresses counted from the committed listing, one instruction per line, which the listing's own branch targets confirm), with the visual-set choice itself read in [ir4-against-ir3.md](ir4-against-ir3.md#1-the-board-set-number-and-who-reads-it) (jump table not re-read here). After the screen's visual tables are chosen, `konInit` switches on the board-set word it keeps in the pipe record (+40). Each arm ORs one flag into the screen private word at +148: 0x1 at 0x56f2d0, 0x2 at 0x56f30c and 0x4 at 0x56f348, and set 4 takes a test at 0x56f370 (are all twenty image-processor ids of every RM of generation 5?) that ORs 0x2 if so and 0x1 if not. That test is the one [ir4-against-ir3.md](ir4-against-ir3.md#1-the-board-set-number-and-who-reads-it) gives as choosing `imp8c` over `imp8`, so 0x2 is the `imp8c` flag and 0x1 the `imp8` flag, and by elimination 0x4 is the `imp9` flag: **inferred** (the three name strings the arms pass to a call were not read, only their offsets 9512, 9536 and 9560 in the module's read-only data). `kon_drawDid` tests 0x4. So layout A (the id in the 64-bit foreground's high word) applies to a pipe whose board set is 2, the Reality board set of the first configuration. An IR3 (set 5) or IR4 (set 6) pipe gets layout B, whatever its pixel depth, and so do sets 0, 1, 3 and 4. This replaces the earlier reading that the layout follows the pixel depth.
+
+The `X_LOADGC` words of this page's table use layout A for words 0 and 4 and layout B for words 1 and 5; a driver for an IR3 sends the layout B values.
+
 ## What a driver sends
 
 For a GL window: paint the window's id planes (clip, position, graphics context, boxes), load the id's entry in the display-id table (`X_LOADXMAP_DID`, [section 7.1](../../formats/token/command-table.md#71-display-id-table-entry-xmap-indirect-memory-data-at-0x11c-address--id-in-0x118)), send the window-and-clip request with the id and the obscured flag, and from then on every GL draw is tested against `0x1c06` when the flag was set. A window that is one unobscured rectangle needs no test: the scissor registers derived from the same request confine the draw.
 
 | Open question | What would settle it |
 |---|---|
-| What sets bit 2 at +148 of the pipe record, and so which layout a given board and depth uses | the store to that field in the module's screen set-up (`konInit`, `kona.so` 0x56ed50) and the visual-set choice it follows |
 | What `konValidateVisual` (`kona.so` 0x52cc30) repaints and with which ids | a read of the whole function and of the routine at 0x4b1cf0, whose five call sites were not read |
 | Whether painting is safe while a GL context is current | [x-tokens-and-gl-contexts.md](x-tokens-and-gl-contexts.md) |
 | Bit positions of the per-pixel compare | the image-processor netlist, or the one-bit capture above |

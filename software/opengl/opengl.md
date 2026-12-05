@@ -336,7 +336,7 @@ Moved from the open-questions file (display back-end question 2). Correction fou
 
 The complete set the X server can create, from every visual set in `konavis.so` (small, medium and large, all three pixel-depth revisions): main-plane colour index at 8 and 12 planes (also 15- and 16-plane luminance/grey), direct colour and true colour at 8, 12, 24 and 30 planes, stereo variants, the popup (2-plane colour index, fixed id 63), overlay colour index at 2, 4 and 8 planes in transparent and opaque forms (ids 64 and 65), and a 15-bit RGB overlay in both forms (ids 66 and 67); overlay window ids run 64-95 and main-plane ids 0-62 (`konInitDIDState`). No shipped visual is an underlay although the code handles one. Id values therefore fit in 7 bits.
 
-*Where the id sits in the pixel: established, two layouts.* `kon_drawDid` (0x4715c0) builds the 64-bit foreground that paints an id into the framebuffer from the id split as low nibble and the rest. With the larger ("imp9") pixel layout the nibble goes to bits 6:3 of the high word and the remaining 12 bits to bits 19:8 of the high word, plane mask likewise; with the "imp8"/"imp8c" layout it goes to bits 12:9 and 25:14 of the low word. The layout follows the board's pixel depth (the visual set chosen at screen start). This split (nibble plus a 12-bit part at bit 4 up) may be what an earlier reading's "bits 15:4" shows.
+*Where the id sits in the pixel: established, two layouts.* `kon_drawDid` (0x4715c0) builds the 64-bit foreground that paints an id into the framebuffer from the id split as low nibble and the rest. With the larger ("imp9") pixel layout the nibble goes to bits 6:3 of the high word and the remaining 12 bits to bits 19:8 of the high word, plane mask likewise; with the "imp8"/"imp8c" layout it goes to bits 12:9 and 25:14 of the low word. The layout follows the board's visual set chosen at screen start, `imp9` for board set 2 ([display-id-painting.md](../../platforms/ir/display-id-painting.md#what-sets-bit-2)). This split (nibble plus a 12-bit part at bit 4 up) may be what an earlier reading's "bits 15:4" shows.
 *Where a CI8 index sits: unknown.* The X server hands the 8-bit pixel value to the pipe as the plain foreground (masked to the depth); nothing translates it, and the placement inside the framebuffer pixel is done by the raster hardware. What is known is that the id table's index-width field is 7 for an 8-plane visual and 11 for a 12-plane one. Note that a 24-plane RGB visual also gives 7 (23 and 15 = 7) unless the per-screen cap applies, so the width field alone does not tell colour index from RGB; the mode byte does.
 
 ### Display functions: cursor records, display ids, colour maps, gamma
@@ -403,7 +403,7 @@ Those words are: foreground = the id placed in the display-id bit field, write m
 Two placements exist, chosen by bit 2 of screen private +148.
 In one the id's low four bits go to bit 3 and its next twelve to bit 8 of `fg_h`, with mask `wmask0`.
 In the other they go to bit 9 and to bit 14 of `fg_l`, with mask `wmask1`.
-**Inferred:** the two layouts are the display-id field's position in two pixel depths; the callers then send the boxes.
+The bit is set by `konInit` for the `imp9` visual set only, which board set 2 (Reality) picks: the layouts follow the board's visual set, not a pixel depth within one board ([display-id-painting.md](../../platforms/ir/display-id-painting.md#what-sets-bit-2), **inferred** for which arm is `imp9`). The callers then send the boxes.
 
 #### `konTempBlankAllChannels`
 
