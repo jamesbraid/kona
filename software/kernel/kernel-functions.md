@@ -136,7 +136,7 @@ The graphics FIFO fill level is read from the host-interface level register at w
 - `kona_inventory_board` (`kona_edtinit.o` +0x2ec, 48 bytes): **Established.** Adds the pipe to the system hardware inventory: calls
   `add_to_inventory` with class 7 and three words from the state (+2188, +2192, +2196) and the board number (+2184).
 - `kona_init_board_mapping` (`kona_edtinit.o` +0x31c, 100 bytes): **Established.** Sets up the pipe-space allocator for the board and tests the map RAM: it builds a descriptor (the size from +2312 and four operation pointers from the module's data), calls
-  `init_gfx_io_space` for the board number, then `kona_mapram_init`.
+  `init_gfx_io_space` for the board number, then `kona_mapram_init`. It ignores that call's result and returns the state pointer, so a failed map RAM test does not stop `kona_attach`, which goes on to `kona_inventory_board` (IP27 objects, `kona_attach` +0x124c-0x1254).
 
 ## Map RAM: `kona_mapram_hip2.o`
 
@@ -144,7 +144,7 @@ The map RAM is an array of 32-bit entries at window offset 0x100000 (stride 4), 
 
 - `kona_mapram_pagesizeshiftof` (`IP27boot/kona.a(kona_mapram_hip2.o)` +0x0, 8 bytes; the `IP35boot/kona.a(kona_mapram_hip2.o)` copy matches it instruction for instruction): **Established.** Returns the constant 14, the page-size shift: the map RAM pages are 16 KB.
 - `kona_mapram_init` (`kona_mapram_hip2.o` +0x8, 192 bytes): **Established.** Tests that the map RAM is present and fills it with a known pattern. For each entry index k below the entry count (state +2312) it writes 0x10000000 | k to window offset 0x100000 + 4k and reads it back; the first mismatch logs tag 2111 and kills the pipe with
-  `kona_die` reason 21.
+  `kona_die` reason 21. The comparison is exact on all 32 bits (+0x64) and a count of 0 skips the loop (+0x30). `kona_die` returns, and the routine returns right after it (+0xb8-0xc0, `jr ra` at +0x9c), so the entries after the first bad one are untested and the pipe stays marked dead (+2172 = 21) until `KONAinitialize` clears it. It is called from `KONAinitialize` and, at attach, from `kona_init_board_mapping` (checked in the IP27 objects only).
 - `kona_mapram_map` (`kona_mapram_hip2.o` +0xc8, 328 bytes): **Established.** Points consecutive map RAM entries at the physical pages of a host buffer so the pipe can DMA to it. It builds the page list of the buffer with
   `uvaddr_to_alenlist` (user address) or `kvaddr_to_alenlist` (kernel address), takes it in pieces of 16 KB with `alenlist_get`, and for each piece writes 0x20000000 | ((physical address >> 14) << 2) to the entry at window offset 0x100000 + 4 x (first index + n). A failed `alenlist_get` logs and kills the pipe with reason 21. Returns the first index in the high word and the page count in the low word.
 - `kona_mapram_unmap` (`kona_mapram_hip2.o` +0x210, 8 bytes): **Established.** Does nothing: entries are never cleared, only overwritten by the next map.
