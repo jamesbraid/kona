@@ -139,7 +139,7 @@ The values are the 6.5.5 `KONA_ARM_*` events (HIP.h). The mailbox is read as a p
 |---|---|
 | 0 | text print: the arguments are a print request that `kona_geprint` formats into a 512-byte buffer (truncated with a message if too long); printed at level 6 |
 | 0x100 | select feedback done (`hip.md` DMA): arguments are the context slot ("rnid"), remaining bytes and a status word; stored in the context's feed record, then wake it and cancel its timeout |
-| 0x101 | context deactivate done: wake `P+5272` (`KONApcxswap` waits on it), cancel the timeout at `P+5288` |
+| 0x101 | context deactivate done: under the lock at `P+2576`, and only if the timeout handle at `P+5288` is set (otherwise the code is consumed and ignored), wake `P+5272` (`KONApcxswap` waits on it), cancel the timeout and clear the handle (`kona_intr.o` +0x380-0x3c8) |
 | 0x102 | `kona_mem_swapout_complete(P, 0, 0)` |
 | 0x103 | `kona_mopup_complete(P, 0)` |
 | 0x104 | `kona_mem_suspend_complete(P, 0, &word1)` |

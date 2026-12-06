@@ -255,7 +255,7 @@ A rendering node's driver-private record is 256 bytes (the layout is in [kona_ke
 ## Context switching and clip validation: `kona_context.o`
 
 - `kona_deact_timeout` (`kona_context.o` +0x9c, 136 bytes): **Established.** Timeout handler for a context deactivation the pipe never reported: under the state lock, if the deactivate timeout record (+5288) is still set, it logs tag 2125, kills the pipe with
-  `kona_die` reason 2, and signals the semaphore at +5272 the switch is sleeping on, clearing the record.
+  `kona_die` reason 2, and signals the semaphore at +5272 the switch is sleeping on, clearing the record. `KONApcxswap` arms it with `kona_deact_timeout_value`, the first `.sdata` word of `kona_context.o`, which is 0xb4 = 180 ticks of the 500000 us software tick, 90 s (IP27 object; the +0xbd0 load, the handle stored at +0xbec). The deactivate packet is not closed before the sleep: the switch writes kick 0x30000, token 0x1fc, kick 0x10000 and one word, the context's index in the rendering-node table `RRMrn` (outgoing record minus the table base, divided by 176, +0xca0-0xcb8), flushes and sleeps (+0xcc0-0xccc); the closing kick 0 comes on the common exit after the incoming context has been activated.
 - `KONApcxswap` (`kona_context.o` +0x680, 2068 bytes):
   **Established.** The context-switch operation: it makes a rendering node's context the one the pipe runs.
   It returns at once if the pipe is dead (+2172).
