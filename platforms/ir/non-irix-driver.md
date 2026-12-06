@@ -50,6 +50,26 @@ The wire format and the kernel's senders are in [textport.md](textport.md); the 
 
 **How the PROM drives the port** (**established**, `io6prom` segment, board function table at image offset 0xae860, address 0x11cae860, senders 0x11c27a70-0x11c28014; the IP35 PROM's console code was not read). Every command is written by plain 32-bit uncached stores to window offset 0xc10000, one store per word. Before each command the PROM polls `HH_GFIFO_LEVEL` (0x800208), masks it with 0x7fe and repeats while it is nonzero, at most about 5000 reads (the bound is 0x1388 and the counter steps once per read) with no delay between them; it then sends the command whether or not the FIFO drained. It does not attach hub flow control, kick 0xc00108, or poll for a reply: no sender waits on anything after a command. The commands it sends are the same words as the kernel's: 1,1,flag (blank); 1,2,colour; 1,3,index,r<<2,g<<2,b<<2; 1,4,x,y; 1,5 with the same low-edge minus one and clamp; 1,6,x,y; 1,8,xsize,ysize; 1,10 with the six header words and bitmap words packed as the kernel packs them. **The PROM also sends sub-command 7 (cursor move) with both coordinates rounded down to a multiple of 4** (0x11c27d88), a command no kernel routine sends. The board function table has no sender for sub-command 9 (alive) or 12 (configuration report). Which of these the PROM's character cell routine issues per character, and in what order, was not traced (the generic console layer that calls the board table was not followed): **unknown**.
 
+**The PROM's drawing vector** (**established**, `io6prom` image offset 0xae868, address 0x11cae868; read as ten 8-byte slots, each routine disassembled in full). The slots, in order, and the packet each routine sends after its fill-level poll:
+
+| Slot | Routine | Packet |
+|---|---|---|
+| +0x00 | 0x11c27df8 | `1, 1, flag` (blank or unblank, [tport.md](../../software/ucode/tport.md)) |
+| +0x08 | 0x11c27fb8 | `1, 2, index` |
+| +0x10 | 0x11c27f40 | `1, 3, index, r<<2, g<<2, b<<2` |
+| +0x18 | 0x11c27e54 | `1, 5, max(x0-1,0), max(y0-1,0), x1, y1` |
+| +0x20 | 0x11c27edc | `1, 6, x, y` |
+| +0x28 | 0x11c27d24 | `1, 4, x, y` (text position, the pipe's `tp_draw_glyph` origin) |
+| +0x30 | 0x11c27b00 | `1, 10`, six header halfwords copied from the caller's record, then the packed bitmap words |
+| +0x38 | none (null) | |
+| +0x40 | 0x11c27a70 | `1, 8, width, height` (width and height come from two PROM variables, which it also returns through the caller's two pointers) |
+| +0x48 | 0x11c27d88 | `1, 7, x & ~3, y & ~3` |
+
+Callers above the vector: the routine at 0x11c140ac builds a bitmap header of the given width and height with all four origin and advance words zero and calls slot +0x30 (the icon and button layers go through it); the glyph routine at 0x11c13db0 takes a glyph record (bitmap offset, byte width, byte height, signed byte x and y offsets, halfword advance), sends width and height, the two offsets negated, the advance in the x-advance word and 0 in the y-advance word through the same slot. **Established** (both read in full). The pipe subtracts the origin words from the text position and adds the advances afterwards ([tport.md](../../software/ucode/tport.md), `tp_draw_glyph`), so the negated offsets place the glyph's own baseline. The PROM's callers of the vector above these two routines (the graphical menu's button, label and pointer code) were not followed: **unknown**.
+
+**The PROM does send sub-commands 9 and 12, outside the vector** (**established**, read in full: 0x11c2bc84 and 0x11c2bb70). Both poll the fill level as above, then write their packet. The alive routine (0x11c2bc84) sends `1, 9, 0`, waits through the reply reader at 0x11c2ba4c for one reply word (after a 10-unit delay) and succeeds only for `0x1234abcd`. The configuration routine (0x11c2bb70) sends `1, 12, 0`, waits 200 units, reads five reply words, and then stores word 3 as the width (1280 when negative) and word 4 as the height (1024 when negative) in two PROM variables at 0x11cb1658 and 0x11cb165c, which the vector's `1, 8` routine reuses; on no reply neither variable is written. This matches the kernel's `get_graphics_info`. The board function table named above has no slot for either; the PROM reaches them from its install path instead.
+
+
 **The kernel's cell sequence** (**established**, IP27 `unix` 0xc0000000000f3b20 and neighbours, the character drawing in `htp_write`): the cell is cleared first. It calls the board's colour function with the cell's background colour, then the box function over the whole cell, then the move function, then the colour function with the foreground colour, then draws glyph and any underline. So IRIX never relies on the glyph command for the background.
 
 **Glyph background: transparent.** **Inferred**: `tport.bin`'s `tp_blit_bitmap` (0x0c00f224) expands each glyph bit into the top bit of a 16-bit pixel slot and sends the slots to the raster path under a write-enable set up first; a clear bit is a slot with no enable. That is a mask, not a two-colour fill. What the raster board does with a clear slot is not documented; the kernel's fill-then-draw order is consistent with transparency and does not prove it. **A driver should fill the cell with a box first, as IRIX does.**
