@@ -25746,7 +25746,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA-libGLcore.so.md#readings-usrgfxarchip27konalibglcoreso","grade":"named-only","row":25745,"section":"Readings: `usr/gfx/arch/IP27KONA/libGLcore.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA-libGLcore.so.md#readings-usrgfxarchip27konalibglcoreso","grade":"named-only","row":25746,"section":"Readings: `usr/gfx/arch/IP27KONA/libGLcore.so`","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#o32-routines-read-in-full","grade":"named-only","row":25747,"section":"O32 routines read in full","state":"To do"}
-{"doc":"software/opengl/libglcore.md#texture-management","grade":"named-only","row":25748,"section":"Texture management","state":"To do"}
+{"doc":"formats/token/command-table.md#211-texture","grade":"named-only","row":25748,"section":"2.11 Texture","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#target-build-readings","grade":"named-only","row":25749,"section":"Target-build readings","state":"To do"}
 {"doc":"software/opengl/opengl.md#64-bit-texture-routines-read-in-full","grade":"understood","row":25750,"section":"64-bit texture routines read in full","state":"Done"}
 {"doc":"software/opengl/opengl.md#64-bit-texture-routines-read-in-full","grade":"understood","row":25751,"section":"64-bit texture routines read in full","state":"Done"}
@@ -42445,7 +42445,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA-libGLcore.so.md#readings-usrgfxarchip27konalibglcoreso","grade":"named-only","row":42444,"section":"Readings: `usr/gfx/arch/IP27KONA/libGLcore.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA-libGLcore.so.md#readings-usrgfxarchip27konalibglcoreso","grade":"named-only","row":42445,"section":"Readings: `usr/gfx/arch/IP27KONA/libGLcore.so`","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#o32-routines-read-in-full","grade":"named-only","row":42446,"section":"O32 routines read in full","state":"To do"}
-{"doc":"software/opengl/libglcore.md#texture-management","grade":"named-only","row":42447,"section":"Texture management","state":"To do"}
+{"doc":"formats/token/command-table.md#211-texture","grade":"named-only","row":42447,"section":"2.11 Texture","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#target-build-readings","grade":"named-only","row":42448,"section":"Target-build readings","state":"To do"}
 {"doc":"software/opengl/opengl.md#64-bit-texture-routines-read-in-full","grade":"understood","row":42449,"section":"64-bit texture routines read in full","state":"Done"}
 {"doc":"software/opengl/opengl.md#64-bit-texture-routines-read-in-full","grade":"understood","row":42450,"section":"64-bit texture routines read in full","state":"Done"}
