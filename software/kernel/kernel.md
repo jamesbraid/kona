@@ -551,6 +551,22 @@ The identity words are 32-bit values, one per chip, whose test macros in the hea
 
 **Established.** The driver reads exactly one of these words: `kona_video_intr` loads the word at pipe state +1088 (the Kona kernel driver video assembly unit, line 1784, the cursor-position code in [dg.md](../../devices/dg/README.md#cursor)). 1088 - 244 = 844 is `id.dg.xmap[0]`, the identity word of the first display-generator XMAP chip. It is not a host-interface register and the kernel never reads one: the word comes from the configuration the caller supplied. A zero top nibble (XMAP8A) clears the two low bits of the cursor x field.
 
+### Pipe memory pools and their descriptors
+
+**Established** (reads in `kona_mem.o`, 6.5.30m `IP27boot/kona.a`; names inferred where marked). The four memory-type records of the configuration record start at record offset 0x90 and are 0x1c bytes each, so class i is at 0x90 + 0x1c x i (pipe state +388 + 28 x i; `kona_mem_init` points the pool records at them). `KONA_SETCONFIGINFO` copies the whole record in, and the stores in `kona_mem.o` go to block and pool records, none to a descriptor word (**inferred**: its stores were listed and read, not traced by data flow), so the caller's copy of the pipe's answer to the configuration request (`0x1e9`) supplies them. Each record is seven 32-bit words:
+
+| Word | Meaning | Read at |
+|---|---|---|
+| +0x00 | largest block id accepted | `kona_mem_alloc` +0x224c; an id above it fails with 6 |
+| +0x04 | largest alignment in bytes | `kona_mem_alloc` +0x21d4 |
+| +0x08 | copy count: how many times a block with flag bit 0 is multiplied in the host copy and in swap packets (**inferred** name) | `kona_mem_swapin` +0x1a60, the swap packets |
+| +0x0c | shared flag: non-zero puts the class's blocks in the node's share group and refuses aligned requests (**inferred** name) | `kona_mem_alloc` +0x21e4, +0x22d0 |
+| +0x10 | copy-down flag: non-zero lets `kona_mem_reserve` call `kona_mem_compress` before it evicts (**inferred** name) | `kona_mem_reserve` +0x16f8 |
+| +0x14 | granule in bytes; a zero granule traps on the divide at `kona_mem_alloc` +0x225c | `kona_mem_alloc` +0x21bc, the swap and free arithmetic |
+| +0x18 | capacity in granules | `kona_mem_alloc` +0x2404, `kona_mem_reserve` +0x16e4 |
+
+The pool's size is granule x capacity. The OpenGL library's board-information routine reads class 3's granule and capacity back (information offsets 0x120 and 0x124, that is record offsets 0xf8 and 0xfc) and multiplies them ([opengl.md](../opengl/opengl.md)); **inferred** from that use that class 3 is texture memory. The `kona_mem_alloc` request layout and its error codes are in [kernel-functions.md](kernel-functions.md).
+
 ## Function reference
 
 One entry per `kona.a` function, with its role, hardware effect and where it was read, is in [kernel-functions.md](kernel-functions.md). The sections below are the longer treatment.
