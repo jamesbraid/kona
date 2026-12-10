@@ -50,6 +50,8 @@ with bytes per pixel 1, 2, 4, 8 for set-up word 1 = 0, 1, 2, 3, and width, heigh
 
 ## 3. A pipe reset short of restarting the ARM
 
+The reset operations side by side, and the recovery after a hang, are in [reset-and-interrupts.md](reset-and-interrupts.md).
+
 `HH_RESET` (host offset 0x300) bit 0 is the host-interface reset; the kernel pulses it 1 then 0 at attach (`KONAinitialize`) and in the credit-recovery path `kona_flow_await_returned_credits`, and `init_graphics` (`kona_tport.o`) writes 3 then 2 to start the ARM from the EEPROM ([xg README](../../devices/xg/README.md#pipe-reset-konainitialize-and-the-credit-wait-path)). **Established** for the writes. After each pulse the kernel rewrites every register it relies on and the firmware is not restarted, so nothing shows that the pulse clears the parser, the FIFO or an ARM blocked in a handler. Overflow, parity and other pipe errors only call `kona_die` and mark the pipe dead. **Unknown** what a pulse does to a half-received command; do not use it as a resync. Restarting the ARM also reloads the token map and tables and so needs the EEPROM program; the textport answer in [non-irix-driver.md](non-irix-driver.md#1-loading-the-arm-firmware) explains why our emulators cannot do that.
 
 There are no abort or resync tokens in the plain stream. The only token that makes the parser forget a half command is `CONTEXT_MOPUP`, and it can only be recognised as a token because of the force kick.

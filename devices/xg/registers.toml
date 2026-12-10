@@ -17,6 +17,10 @@ MAP_RAM_INVALID_INIT = { value = 268435456, grade = "established", doc = "Value 
 CTRL_RESET_VALUE = { value = 2359808, grade = "established", doc = "Base of the control word the adaptor reset writes: map RAM parity and Guava-bus parity enabled, big-endian system, with the interrupt target, crossbar credit count (4, or 3 for an early crossbar revision) and widget number or-ed in. INTERRUPT_ENA is set by a later write." }
 ODMA_WATERMARKS_VALUE = { value = 16192, grade = "established", doc = "Output-DMA water marks the reset writes into hi_lo_water: low mark 0x40, high mark 0x3f. The command marks keep whatever the chip held." }
 GFX_DET_TNUM = { value = 17, grade = "established", doc = "Credit transaction number the flow layer uses when a sender attaches to the graphics FIFO; the attach value is that number shifted left by one." }
+TPORT_CTRL_BASE_TARGET_9 = { value = 0x02640200, grade = "established", doc = "Textport control word base with target number 9 (bits 25:22): written by the kernel textport reset (kona_tport_reset_adaptor, build that selects by link-9 status) when bit 31 of the crossbar link-9 status word reads 1. The widget number and credit count are or-ed in; the bits are those of CTRL_RESET_VALUE with the interrupt-enable bit left clear." }
+TPORT_CTRL_BASE_TARGET_10 = { value = 0x02a40200, grade = "established", doc = "Textport control word base with target number 10: chosen by the link-9 selector bit reading 0 in one kernel build, and by the pipe widget number being 10 in the other." }
+TPORT_CTRL_BASE_TARGET_11 = { value = 0x02e40200, grade = "established", doc = "Textport control word base with target number 11, used by the kernel build that selects by widget number, for every widget number except 10." }
+TPORT_ERR_STAT_WRITE = { value = 0x00800000, grade = "established", doc = "Constant the textport reset writes to the error status register after the control word: bit 23 only. Consistent with write-one-to-clear; what sets bit 23 across a link reset is unknown." }
 
 [registers.widget_id]
 offset = 0x4

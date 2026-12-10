@@ -17,6 +17,7 @@
 | [konagl-scope.md](ir/konagl-scope.md) | What an OpenGL driver for the pipe needs: a scope list for `konagl.dll` | A list of what a Windows OpenGL client driver for an InfiniteReality pipe has to supply, judged from what IRIX... |
 | [microcode-load.md](ir/microcode-load.md) | Microcode files and the host load | The shipped microcode files, their formats, and exactly what the host does to put them into the pipe, for a driver... |
 | [non-irix-driver.md](ir/non-irix-driver.md) | Driving an InfiniteReality pipe without IRIX | What a driver that is not IRIX has to do to load the pipe's firmware, draw text, write images, keep the command FIFO... |
+| [reset-and-interrupts.md](ir/reset-and-interrupts.md) | Reset and interrupt semantics a miniport needs | What the shipped IRIX 6.5.30m software does to reset the pipe, to take its interrupts and to recover it after a... |
 | [startup-failures.md](ir/startup-failures.md) | Start-up failures: "mopup timeout", death_reason 17, "bad state (0x11)" and "return area did not go valid" | What each of four messages from an IRIX 6.5.30m InfiniteReality pipe means in the shipped software: what the kernel... |
 | [swap-and-retrace-completion.md](ir/swap-and-retrace-completion.md) | How a buffer swap completes, and what IRIX waits on | What an emulated pipe has to deliver for an IRIX 6.5.30m kernel to treat a buffer swap as done: whether the pipe... |
 | [textport.md](ir/textport.md) | Textport: the command port | The textport is the console path the pipe uses before any X server or GL client runs. |

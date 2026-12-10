@@ -1,7 +1,7 @@
 // @generated from devices/xg/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25
+// input sha256 3276bc4dd4b50a2305dfe82dd08a359b74073a5555c62ce9a794938e702f9304
 // XG crosstalk widget registers of the InfiniteReality pipe
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -999,5 +999,9 @@ pub const MAP_RAM_BASE: u32 = 0x100000; // established
 pub const MAP_RAM_END: u32 = 0x200000; // established
 pub const MAP_RAM_INVALID_INIT: u32 = 0x10000000; // established
 pub const ODMA_WATERMARKS_VALUE: u32 = 0x3f40; // established
+pub const TPORT_CTRL_BASE_TARGET_10: u32 = 0x2a40200; // established
+pub const TPORT_CTRL_BASE_TARGET_11: u32 = 0x2e40200; // established
+pub const TPORT_CTRL_BASE_TARGET_9: u32 = 0x2640200; // established
+pub const TPORT_ERR_STAT_WRITE: u32 = 0x800000; // established
 pub const WIDGET_MFR: u32 = 0x2aa; // established
 pub const WIDGET_PART: u32 = 0xc102; // established

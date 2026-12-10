@@ -2,7 +2,7 @@
 <!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25 -->
+<!-- input sha256 3276bc4dd4b50a2305dfe82dd08a359b74073a5555c62ce9a794938e702f9304 -->
 <genxml unit="xg" prefix="XG" title="XG crosstalk widget registers of the InfiniteReality pipe">
   <doc>Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). hip also names the config and error-status words at their offsets as widget_config and widget_err_status; they are described here with their full field lists. Reset values are not given: no shipped software or published source depends on them.</doc>
   <enum name="mapram_pagesize">
@@ -198,6 +198,10 @@
   <constant name="MAP_RAM_END" value="0x200000" grade="established"/>
   <constant name="MAP_RAM_INVALID_INIT" value="0x10000000" grade="established"/>
   <constant name="ODMA_WATERMARKS_VALUE" value="0x3f40" grade="established"/>
+  <constant name="TPORT_CTRL_BASE_TARGET_10" value="0x2a40200" grade="established"/>
+  <constant name="TPORT_CTRL_BASE_TARGET_11" value="0x2e40200" grade="established"/>
+  <constant name="TPORT_CTRL_BASE_TARGET_9" value="0x2640200" grade="established"/>
+  <constant name="TPORT_ERR_STAT_WRITE" value="0x800000" grade="established"/>
   <constant name="WIDGET_MFR" value="0x2aa" grade="established"/>
   <constant name="WIDGET_PART" value="0xc102" grade="established"/>
 </genxml>

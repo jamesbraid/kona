@@ -1,7 +1,7 @@
 <!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 344168f55fe3d88d9425cc02dd86f9335db1f71557423b068f62c9e129e2ba25 -->
+<!-- input sha256 3276bc4dd4b50a2305dfe82dd08a359b74073a5555c62ce9a794938e702f9304 -->
 
 # XG crosstalk widget registers of the InfiniteReality pipe
 
@@ -263,6 +263,10 @@ Page-size codes the 6.5-base driver maps shifts 12, 14, 16 and 20 to, as that dr
 | `MAP_RAM_END` | 0x200000 | established |  | End of the page map RAM window (the base plus 0x40000 entries); the fitted size is set by the config register's map RAM size code. |
 | `MAP_RAM_INVALID_INIT` | 0x10000000 | established |  | Value or-ed with the entry number that the driver writes to every map RAM entry at start-up and reads back, declaring the pipe dead on a mismatch. |
 | `ODMA_WATERMARKS_VALUE` | 0x3f40 | established |  | Output-DMA water marks the reset writes into hi_lo_water: low mark 0x40, high mark 0x3f. The command marks keep whatever the chip held. |
+| `TPORT_CTRL_BASE_TARGET_10` | 0x2a40200 | established |  | Textport control word base with target number 10: chosen by the link-9 selector bit reading 0 in one kernel build, and by the pipe widget number being 10 in the other. |
+| `TPORT_CTRL_BASE_TARGET_11` | 0x2e40200 | established |  | Textport control word base with target number 11, used by the kernel build that selects by widget number, for every widget number except 10. |
+| `TPORT_CTRL_BASE_TARGET_9` | 0x2640200 | established |  | Textport control word base with target number 9 (bits 25:22): written by the kernel textport reset (kona_tport_reset_adaptor, build that selects by link-9 status) when bit 31 of the crossbar link-9 status word reads 1. The widget number and credit count are or-ed in; the bits are those of CTRL_RESET_VALUE with the interrupt-enable bit left clear. |
+| `TPORT_ERR_STAT_WRITE` | 0x800000 | established |  | Constant the textport reset writes to the error status register after the control word: bit 23 only. Consistent with write-one-to-clear; what sets bit 23 across a link reset is unknown. |
 | `WIDGET_MFR` | 0x2aa | established |  | Crosstalk manufacturer number the driver registers for. |
 | `WIDGET_PART` | 0xc102 | established |  | Crosstalk part number the driver registers for; the same value Linux lists for the KONA widget. |
 
