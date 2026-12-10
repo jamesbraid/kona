@@ -35,7 +35,7 @@ Cross-workspace role check: compared 3878 entries with the entries of crime and 
 
 Family entries: 6. 3066 candidate function rows match their entry's byte pattern and are understood by it; 0 do not and keep the status the documents give them ([families.jsonl](generated/inventory/families.jsonl)).
 
-Inputs (also in [summary.json](generated/inventory/summary.json)): root manifest 6d50c95c1a1e6021, 545 files; sibling crime c7dde701b41d; sibling odsy 81fd01049e3d.
+Inputs (also in [summary.json](generated/inventory/summary.json)): root manifest 6d50c95c1a1e6021, 545 files; sibling crime c7dde701b41d; sibling odsy ce5b83267575.
 
 Function rows rejected as ambiguous, at most To do: 126 whose name is defined in several compilation units, 2668 whose address another name shares (a row can be in both).
 
