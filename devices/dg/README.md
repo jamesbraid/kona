@@ -138,7 +138,7 @@ The kernel's own accesses ([above](#what-the-driver-can-reach)) land in the same
 - 0x0a and 0x0b: the selected line type's two words (edge mask for edges 0-31; length minus 3 in bits 30-18 and the edge mask for edges 32-49 in bits 17-0).
 - 0x0c-0x13: edge slots of the selected signal. The firmware walks `EdgeDescArray` (0x0c00d140: 14 {name, slot count} pairs with counts 4, 4, 8, 6, 6, 2, 2, 2, 6, 2, 2, 2, 2, 2) and writes each signal's slots to 0x0c + slot. A slot word holds the edge position in bits 12-0, or 0x1fff when unused.
 
-Option-board VOCs use ids above 7: `DoDGRqstLoadFormat` loads a format into the partners of ids 0x1e/0x1f, 0x2e/0x2f/0x30, 0x5e/0x5f/0x60, 0xc6/0xc7 and 0xc9/0xca by calling itself with the partner id. **Unknown: no shipped software or published source depends on it:** which option board each id pair belongs to beyond the function names (`dgConfigureHDGVO` for 0x5e). Routes tried: the firmware's request code and the X module's channel table.
+Option-board VOCs use ids above 7: `DoDGRqstLoadFormat` loads a format into the partners of ids 0x1e/0x1f, 0x2e/0x2f/0x30, 0x5e/0x5f/0x60, 0xc6/0xc7 and 0xc9/0xca by calling itself with the partner id. **Established** (the `OptVocAddress` table, [tvo-option.md](tvo-option.md)): board type 3, the TVO, owns ids 0x5e, 0x5f and 0x60; the GVO owns 0xc6, 0xc7 and 0xe6 ([gvo-option.md](gvo-option.md)). **Unknown: no shipped software or published source depends on it:** which option board ids 0x2e-0x31 (type 1) and 0xc9, 0xca and 0xd9 (type 5) belong to beyond the board-type numbers. Routes tried: the firmware's request code and the X module's channel table.
 
 ## The LoadFormat request (383 words)
 
