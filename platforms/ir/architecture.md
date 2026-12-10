@@ -127,6 +127,24 @@ The Onyx2 deskside (published, `rm.md` "Board sets and pipe configurations"): on
 - **X desktop.** The tokens of section 6, the display requests (`LoadFormat` 383 words, channel enable, cursor, gamma, blanking, video initialisation), `DISPMODE`, `RETRACE_SEQID`, the video interrupt, `GE_INTR` events 0x100 and 0x105, DMA readback for large reads, clip and buffer validation, context switches between server and clients, and the watchdog bit.
 - **OpenGL.** Everything above plus the GL token families, texture download and bind tokens, pixel paths, display lists with DMA, vertex arrays, queries by readback (`RDATA_SETUP`), select and feedback, and the raster registers of section 3.
 
+### Published unit names against the names in the software
+
+Two published papers name the units, and the netlists and firmware use a third set. The first two agree on the host interface and disagree on wording elsewhere, and no source maps one paper's units to the other's chips.
+
+| Unit | Montrym et al., SIGGRAPH 97 | Kilgard and Kirk, GH 97 (section 3) | Netlist and firmware name | Grade of the correspondence |
+|---|---|---|---|---|
+| host interface | Host Interface Processor (2.1) | HIP | `hip` | established: the same acronym in both papers and the netlists |
+| command distributor | Geometry Distributor (2.2) | Transform Engine Distributor, TED | `ged`, `ged1b.u` | inferred from role; the papers do not give `ged` |
+| geometry processor | Geometry Engine (2.3) | Transform Engine, TE | `ge`, `ge11.u` | inferred from role |
+| output FIFO | Geometry-Raster FIFO of 65,536 vertices (2.4) | Back End FIFO, BEF (a 4 MB FIFO) | `bef` | inferred: same position, same role; Montrym's capacity and Kilgard's size are not tied together by any source |
+| raster board | Raster Memory board with one Fragment Generator and 80 Image Engines | Raster Manager with PG, TG, TM, TF and IMP chips | `rm6` to `rm11` board netlists | established for the board; the chip-to-unit mapping below is inferred |
+| triangle assembly and slopes | inside the Fragment Generator (2.5-2.6) | Pixel Generator, PG | `pg` | inferred: Montrym places set-up in the fragment generators, Kilgard names the PG as the scan converter and does not mention set-up |
+| texture | in the Fragment Generator and its texture memory (2.6) | Texture Generator TG, Texture Memory TM, Texture Fragment TF | `tg`, `tm`, `tf` | inferred |
+| framebuffer chip | Image Engine | Image Memory Processor, IMP | `imp` | inferred from role |
+| display | Display Generator | Display Generator | `dg*` boards | established |
+
+Board names come from the 1998 Onyx2 InfiniteReality2 technical report, section 1.1: the GE14 and RM7 boards of InfiniteReality and the GE16 and RM9 boards of InfiniteReality2, with a DG5 display generator. That report's product split is one step off the shipped `hinv` text, which prints InfiniteReality2 for a GE14 and RM7 pipe and InfiniteReality2E for a GE16 and RM9 pipe ([the product table](../../formats/token/command-table.md#12-product-and-board-identity)); both are published, and this repository follows `hinv`. **Not published anywhere read:** the name `GED` as a chip name (only as the firmware file `ged1b.u` and the netlist `ged`), the netlist suffixes (`imp8dc`, `tm1cc` and the like), and which Kilgard chips make up Montrym's fragment generator.
+
 ## 9. Open questions that shape any reconstruction
 
 Set-up arithmetic and the strip or fan bit of vertex words; packet boundaries of bus modes 2 and 3 and the meaning of tag bits 16-17; pixel to image-processor mapping and memory address maps (no software depends on them); register and memory contents of the raster chips after reset; host-interface internals (split of a 64-bit store, the divert path, reset value of the low-water mark); engine details if the microcode were interpreted (unit-2 codes 0x2f and 0x3f, input-FIFO operation, register-write latency, the distributor's engine selection rule); IR2E, IR3 and IR4 chip lists and registers; display `hwd_mode` bits 2-4, clock chip PLL codes, wire bit order, cursor channels above 7; names of the textport sub-commands. The routes already tried are in `open-questions.md`, in the sections "Geometry engine program", "Raster and texture boards (RM, TM)", "Display generator (DG)", "Host interface (HIP)" and "ARM firmware".
