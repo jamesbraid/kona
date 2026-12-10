@@ -1,6 +1,6 @@
 # XG: how the node PROM classifies the widget and reads its one-wire part
 
-How the 6.5.30 IP27 node PROM turns the XG widget into a board record, what it does with the link credits, and how it reads the one-wire part at widget offset `+0x98`. The facts are **established** software expectations from shipped firmware: they say what the PROM does, not what a pipe does. The image is `ip27prom.payload.bin` (SHA-256 `c2c69bf3`, 908,752 bytes), the payload at offset 0x1000 of `ip27prom.img` (SHA-256 `0dbd5d5f`), loaded at `0x1fc00000`. All addresses are PROM load addresses. The summary of the widget and its board type is in [README.md](README.md#widget-identity-and-board-type); this page holds the details.
+How the 6.5.30 IP27 node PROM turns the XG widget into a board record, what it does with the link credits, and how it reads the one-wire part at widget offset `+0x98`. The facts are **established** software expectations from shipped firmware: they say what the PROM does, not what a pipe does. The image is `ip27prom.payload.bin` (SHA-256 `c2c69bf3`, 908,752 bytes), the payload at image offset `0x1000` of `ip27prom.img` (SHA-256 `0dbd5d5f`). The load base `0x1fc00000` comes from that image layout. All addresses are PROM load addresses. The summary of the widget and its board type is in [README.md](README.md#widget-identity-and-board-type); this page holds the details.
 
 ## The part number picks the board type
 
@@ -11,7 +11,9 @@ How the 6.5.30 IP27 node PROM turns the XG widget into a board record, what it d
 | `0xc102` (XG) | `0x51` | `kona` | `0x1fc4297c`, `0x1fc42b08`, `0x1fc42b30` |
 | `0xc003` | `0x53` | `mgras` | `0x1fc42988`, `0x1fc4298c`, `0x1fc42a70` |
 | `0xc013` | `0x54` | `odsy` | `0x1fc42994`, `0x1fc42998`, `0x1fc42ab4` |
-| anything else | `0x50` | `unknown_gfx` | `0x1fc4299c`, `0x1fc429b4` |
+| anything else | `0x50` | `unknown_gfx` | `0x1fc4299c` |
+
+The `li` instructions that load the type are at `0x1fc4298c` (`0x53`), `0x1fc42998` (`0x54`), `0x1fc4299c` (`0x50`) and `0x1fc42b08` (`0x51`). `0x1fc429b4` is a name-pointer add, not a type store.
 
 `0xc102` alone does not make a record. The branch first reads the aperture's `+0x64` word and needs its low three bits to be zero (`0x1fc42a30` to `0x1fc42a38`). A nonzero low field returns with no record.
 
@@ -58,7 +60,9 @@ Two consumers use it:
 - `0x1fc43530` writes the credits into a register at `+0x10c` of the far side's per-port block (stride `0x40`), under the mask `0x7c0000` shifted by 18. On a miss it prints `WARNING: Using default link credit counts for UNKNOWN widget type` and uses 2.
 - `0x1fc4363c` places the credit value into the widget's own `WIDGET_CONTROL` at `+0x24`, using the record's mask and shift.
 
-The classifier first rewrites `+0x24` as `(old & ~0xf00f) | ((aperture >> 24) & 0xf) | 0x3000` (`0x1fc42944` to `0x1fc42980`). That plants 3 in bits 12 to 15, the field the table gives the XG.
+The classifier first rewrites `+0x24` as `(old & ~0xf00f) | ((aperture >> 24) & 0xf) | 0x3000` (`0x1fc42944` to `0x1fc42980`). That plants 3 in bits 12 to 15, the field the table gives the XG. The store at `0x1fc42980` is in the delay slot of the `beq` at `0x1fc4297c`, so it runs on both branch paths.
+
+A sibling function at `0x1fc42b64` also writes 3 into the field (`ori` at `0x1fc42b9c`, `sw` at `0x1fc42ba0`). Its caller is untraced.
 
 **Unresolved.** For `0xc102` the table gives 4 and the classifier writes 3, both into the same field. The page that this summary draws on says they agree on the field and not the value. Which value the link uses is unknown: no shipped software or published source settles it.
 
@@ -100,7 +104,7 @@ The slots the firmware issues:
 1. `0x1fc41990` binds the accessor and calls `0x1fc3a980`.
 2. `0x1fc3a980` clears the output buffer. The context built at `0x1fc3e054` gets a bus reset at `0x1fc1ad18`. A negative return ends the call.
 3. `0x1fc1b180` is called in a loop, adding one device's description per pass, until it returns nonzero.
-4. `0x1fc18b08` resets the bus and sends `SEARCH ROM` (`0xf0`, loaded at `0x1fc18b48`).
+4. `0x1fc18b08` resets the bus and returns codes; it sends nothing. The `li` of `0xf0` at `0x1fc18b48` sits on its reset-failure return. `SEARCH ROM` (`0xf0`) is sent by the byte writer `0x1fc3de5c`, called at `0x1fc3e1bc` with `0xf0` loaded at `0x1fc3e1b8`. The entry of the function that encloses that call was not found.
 5. `0x1fc3ded8` runs the search: 64 iterations (`0x40` loaded at `0x1fc3df18`), each shifting out one bit of the 64-bit identity, LSB first within each byte through `0x1fc3de5c` and the bit primitive `0x1fc18ac8`.
 6. To address one part, `MATCH ROM` (`0x55`) is sent, then the eight identity bytes from the stored record.
 7. The search result picks one of seven handlers through a jump table (`sltiu` at `0x1fc1b1e4`). Family bytes `0x9` and `0xb` take the memory-read path at `0x1fc1b80c`. Identity bytes are printed as hex text six at a time by `0x1fc1b008`.
