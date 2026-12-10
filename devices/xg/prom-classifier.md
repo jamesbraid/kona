@@ -6,7 +6,7 @@ How the 6.5.30 IP27 node PROM turns the XG widget into a board record, what it d
 
 **Established.** The classifier at `0x1fc4291c` gets the part number (widget ID bits 12 to 27) as its second argument. It stores the board-type byte at the board record's `+0x5`; the store is the delay slot of the call at `0x1fc42a08`, at `0x1fc42a0c`.
 
-| Part | Type byte | Name copied into the record | Sites |
+| Part | Type byte | Name copied into the record | Sites (part compare `beq`, type load `li`, name pointer `daddiu`) |
 |---|---|---|---|
 | `0xc102` (XG) | `0x51` | `kona` | `0x1fc4297c`, `0x1fc42b08`, `0x1fc42b30` |
 | `0xc003` | `0x53` | `mgras` | `0x1fc42988`, `0x1fc4298c`, `0x1fc42a70` |
