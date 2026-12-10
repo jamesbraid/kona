@@ -31,7 +31,7 @@ Read from the 6.5.30m N32 programs `usr/gfx/KONA/bin/ireeprom` and `usr/diags/IR
 - `set_rdata` (`usr/gfx/KONA/bin/ireeprom` 0x10002778, 28 bytes): **Established.** Clears the reply flag before a request: it loads the
   `r_area` pointer, follows it and stores zero in the first word of the read-back area, with no other effect and no result value. Every sequence of tokens that expects an answer starts with this call, so `get_rdata` sees only the next reply.
 - `KonWGWrite` (`usr/gfx/KONA/bin/ireeprom` 0x10002a4c, 400 bytes): **Established.** Writes one word into the write-gather window. It first reads the word at offset 16904 (0x4208) of the mapped window
-  (`gfxvaddr` points at it), masks it with 0xffe and, while the result exceeds 1500, calls `sginap(1)` and reads again; when the round counter (it starts at 1) has reached 1000 it prints "ireeprom: Gfx Fifo write error" on stderr and calls `exit(1)`. The word then goes to window offset 12 when the cached board class is 1 and to offset 0 when the class is 2, 3 or
+  (`gfxvaddr` points at it), masks it with 0xffe and, while the result exceeds 1500, calls `sginap(1)` and reads again; when the round counter (it starts at 1) has reached 1000 it prints "ireeprom: Gfx Fifo write error" on stderr and calls a routine with a0 = 1 whose name is unidentified. The word then goes to window offset 12 when the cached board class is 1 and to offset 0 when the class is 2, 3 or
   4. A class of zero in the cache is first filled in by the routine at 0x10002960, which opens the inventory with `setinvent`, walks `getinvent` records until one has class 1 and type 1 (+4 and +8), maps its word at +20 from 11,
   15, 19, 22 to 1,
   2, 3, 4, closes with
