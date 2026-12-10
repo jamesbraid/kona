@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<!-- generated from formats/ucode/format.toml by defs-gen - do not edit, change the source -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
+<!-- input sha256 67f00b40dbf7adf8fddb2c308a732b9052cd36aef0a0846621fa5d7f36a77a6f -->
+<genxml unit="ucode" prefix="UCODE" title="microcode file headers and the host load of the pipe's ARM memory">
+  <doc>Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section directory the loader writes after the files, and the host-interface values of the load sequence. Software expectation from the shipped graphics loader and the parsed files: what the loader writes, not what the silicon does with it.</doc>
+  <struct name="CONTAINER_WORD0" size="4" grade="established">
+    <doc>Word 0 of ged1b.u, ge11.u and ge.u.</doc>
+    <field name="tag" start="16" size="16" type="uint" grade="established"/>
+    <field name="version" start="0" size="16" type="uint" grade="established"/>
+    <test value="0x45930003" kind="example">
+      <expect field="tag" value="17811"/>
+      <expect field="version" value="3"/>
+    </test>
+  </struct>
+  <struct name="DIRECTORY_FLAGS" size="4" grade="established">
+    <doc>Directory header word +12. The ARM tests bit 5 to set or clear a byte of its own state; no other bit has a reader.</doc>
+    <field name="leather" start="5" size="1" type="uint" grade="established"/>
+    <test value="0x82" kind="example">
+      <expect field="leather" value="0"/>
+    </test>
+  </struct>
+  <constant name="AIF_HEADER_BYTES" value="0x80" grade="established"/>
+  <constant name="AIF_RO_LOAD_BIAS" value="0xf8000000" grade="established"/>
+  <constant name="AIF_WORD_DEBUG_SIZE" value="0x7" grade="established"/>
+  <constant name="AIF_WORD_ENTRY_OFFSET" value="0x3" grade="established"/>
+  <constant name="AIF_WORD_IMAGE_BASE" value="0xa" grade="established"/>
+  <constant name="AIF_WORD_RO_SIZE" value="0x5" grade="established"/>
+  <constant name="AIF_WORD_RW_BASE" value="0xd" grade="established"/>
+  <constant name="AIF_WORD_RW_SIZE" value="0x6" grade="established"/>
+  <constant name="AIF_WORD_ZERO_SIZE" value="0x8" grade="established"/>
+  <constant name="CHUNK_HEADER_BYTES" value="0x8" grade="established"/>
+  <constant name="CONTAINER_CODE_OFFSET_WORD" value="0x3" grade="established"/>
+  <constant name="CONTAINER_HEADER_BYTES" value="0x2c" grade="established"/>
+  <constant name="DIRECTORY_BYTES" value="0xe0" grade="established"/>
+  <constant name="DIRECTORY_FLAGS_DEFAULT" value="0x82" grade="established"/>
+  <constant name="DIRECTORY_OCCMASK_DEFAULT" value="0xf" grade="established"/>
+  <constant name="DIRECTORY_RECORDS_MAX" value="0xa" grade="established"/>
+  <constant name="LOAD_ARM_ICU_CTRL" value="0x200050" grade="established"/>
+  <constant name="LOAD_DIRECTORY_ARM_ADDR" value="0x40953d8" grade="established"/>
+  <constant name="LOAD_END_ARM_ADDR" value="0x414e630" grade="established"/>
+  <constant name="LOAD_GEIF_ARM_ADDR" value="0x40954b8" grade="established"/>
+  <constant name="LOAD_ORDER_ARM1" value="0x1" grade="established"/>
+  <constant name="LOAD_ORDER_GE11" value="0x4" grade="established"/>
+  <constant name="LOAD_ORDER_GED1B" value="0x3" grade="established"/>
+  <constant name="LOAD_ORDER_GEIF" value="0x2" grade="established"/>
+  <constant name="LOAD_RO_ARM_ADDR" value="0x4000000" grade="established"/>
+  <constant name="LOAD_RW_ARM_ADDR" value="0x4040260" grade="established"/>
+  <constant name="LOAD_TFIFO_HI" value="0x5" grade="established"/>
+  <constant name="LOAD_VERIFY_RETRIES" value="0x4" grade="established"/>
+  <constant name="LOAD_ZERO_ARM_ADDR" value="0x4067edc" grade="established"/>
+  <constant name="TAG_DIAG_ENGINE" value="0x4590" grade="established"/>
+  <constant name="TAG_DISTRIBUTOR" value="0x4591" grade="established"/>
+  <constant name="TAG_ENGINE" value="0x4593" grade="established"/>
+  <constant name="TAG_SLOT_TABLE" value="0x4592" grade="established"/>
+</genxml>

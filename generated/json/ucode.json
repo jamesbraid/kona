@@ -1,0 +1,312 @@
+{
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 5",
+ "input_sha256": "67f00b40dbf7adf8fddb2c308a732b9052cd36aef0a0846621fa5d7f36a77a6f",
+ "schema": "defs-flat/1",
+ "source": "formats/ucode/format.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "ucode",
+   "kind": "word",
+   "name": "CONTAINER_WORD0",
+   "width": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "field",
+   "name": "CONTAINER_WORD0.tag",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "field",
+   "name": "CONTAINER_WORD0.version",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "word",
+   "name": "DIRECTORY_FLAGS",
+   "width": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "field",
+   "name": "DIRECTORY_FLAGS.leather",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_HEADER_BYTES",
+   "value": 128,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_RO_LOAD_BIAS",
+   "value": 4160749568,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_DEBUG_SIZE",
+   "value": 7,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_ENTRY_OFFSET",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_IMAGE_BASE",
+   "value": 10,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_RO_SIZE",
+   "value": 5,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_RW_BASE",
+   "value": 13,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_RW_SIZE",
+   "value": 6,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "AIF_WORD_ZERO_SIZE",
+   "value": 8,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "CHUNK_HEADER_BYTES",
+   "value": 8,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "CONTAINER_CODE_OFFSET_WORD",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "CONTAINER_HEADER_BYTES",
+   "value": 44,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "DIRECTORY_BYTES",
+   "value": 224,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "DIRECTORY_FLAGS_DEFAULT",
+   "value": 130,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "DIRECTORY_OCCMASK_DEFAULT",
+   "value": 15,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "DIRECTORY_RECORDS_MAX",
+   "value": 10,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_ARM_ICU_CTRL",
+   "value": 2097232,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_DIRECTORY_ARM_ADDR",
+   "value": 67720152,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_END_ARM_ADDR",
+   "value": 68478512,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_GEIF_ARM_ADDR",
+   "value": 67720376,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_ORDER_ARM1",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_ORDER_GE11",
+   "value": 4,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_ORDER_GED1B",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_ORDER_GEIF",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_RO_ARM_ADDR",
+   "value": 67108864,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_RW_ARM_ADDR",
+   "value": 67371616,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_TFIFO_HI",
+   "value": 5,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_VERIFY_RETRIES",
+   "value": 4,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "LOAD_ZERO_ARM_ADDR",
+   "value": 67534556,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "TAG_DIAG_ENGINE",
+   "value": 17808,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "TAG_DISTRIBUTOR",
+   "value": 17809,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "TAG_ENGINE",
+   "value": 17811,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ucode",
+   "kind": "constant",
+   "name": "TAG_SLOT_TABLE",
+   "value": 17810,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}

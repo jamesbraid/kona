@@ -1,0 +1,67 @@
+unit = "ucode"
+prefix = "UCODE"
+title = "microcode file headers and the host load of the pipe's ARM memory"
+doc = "Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section directory the loader writes after the files, and the host-interface values of the load sequence. Software expectation from the shipped graphics loader and the parsed files: what the loader writes, not what the silicon does with it."
+from = "IRIX 6.5.30m usr/gfx/gfxinit kona_loaducode 0x1000ca5c and helpers 0x1000b414-0x1000c690; usr/gfx/ucode/KONA files parsed"
+
+[constants]
+TAG_DIAG_ENGINE = { value = 0x4590, grade = "established", doc = "Container tag of ge.u and the diagnostic engine files. The loader's container reader prints a notice and skips a chunk list with this tag." }
+TAG_DISTRIBUTOR = { value = 0x4591, grade = "established", doc = "Container tag of ged1b.u and the directory record tag of its two chunks." }
+TAG_SLOT_TABLE = { value = 0x4592, grade = "established", doc = "Directory record tag of geif.u. The file itself has no header." }
+TAG_ENGINE = { value = 0x4593, grade = "established", doc = "Container tag of ge11.u and the directory record tag of its two chunks." }
+CONTAINER_HEADER_BYTES = { value = 44, grade = "established", doc = "Eleven big-endian words. The loader requires its read of the header to return exactly this many bytes." }
+CONTAINER_CODE_OFFSET_WORD = { value = 3, grade = "established", doc = "Header word that holds the file offset of the first chunk; the loader seeks to it." }
+CHUNK_HEADER_BYTES = { value = 8, grade = "established", doc = "Each chunk is {A, byte count B, B bytes}; a chunk with B = 0 ends the list." }
+AIF_HEADER_BYTES = { value = 128, grade = "established", doc = "arm1.u and arm1_kpm.u start with a 128-byte AIF header that is not loaded." }
+AIF_WORD_ENTRY_OFFSET = { value = 3, grade = "established", doc = "AIF header word 3: entry offset, 0x2c. The loader also uses it as the byte length of the boot copy." }
+AIF_WORD_RO_SIZE = { value = 5, grade = "established" }
+AIF_WORD_RW_SIZE = { value = 6, grade = "established" }
+AIF_WORD_DEBUG_SIZE = { value = 7, grade = "established", doc = "Size of the debug table; never loaded." }
+AIF_WORD_ZERO_SIZE = { value = 8, grade = "established" }
+AIF_WORD_IMAGE_BASE = { value = 10, grade = "established", doc = "Link address of the read-only segment, 0x0c000000 in arm1.u." }
+AIF_WORD_RW_BASE = { value = 13, grade = "established", doc = "Link address of the read-write segment, 0x04040260 in arm1.u." }
+AIF_RO_LOAD_BIAS = { value = 0xf8000000, grade = "established", doc = "The loader adds this to the image base, modulo 2^32, to get the ARM address it stores the read-only segment at (0x0c000000 becomes 0x04000000)." }
+DIRECTORY_BYTES = { value = 224, grade = "established", doc = "A 16-word header and room for ten 4-word records." }
+DIRECTORY_RECORDS_MAX = { value = 10, grade = "established" }
+DIRECTORY_OCCMASK_DEFAULT = { value = 15, grade = "established", doc = "Header +4 unless KONA_OCCMASK says otherwise." }
+DIRECTORY_FLAGS_DEFAULT = { value = 0x82, grade = "established", doc = "Header +12 unless KONA_LEATHER says otherwise." }
+LOAD_ORDER_ARM1 = { value = 1, grade = "established" }
+LOAD_ORDER_GEIF = { value = 2, grade = "established" }
+LOAD_ORDER_GED1B = { value = 3, grade = "established" }
+LOAD_ORDER_GE11 = { value = 4, grade = "established" }
+LOAD_ARM_ICU_CTRL = { value = 0x200050, grade = "established", doc = "ARM register the loader sets to 1 first (host access, bit 0) and clears to 0 last." }
+LOAD_TFIFO_HI = { value = 5, grade = "established", doc = "Written to HH_TFIFO_HI (0x3b0) just before the final unstall." }
+LOAD_VERIFY_RETRIES = { value = 4, grade = "established", doc = "Verify pass: rewrites of one mismatching word before it reports failure." }
+LOAD_RO_ARM_ADDR = { value = 0x04000000, grade = "established", doc = "ARM address of arm1.u's read-only segment in the reference file." }
+LOAD_RW_ARM_ADDR = { value = 0x04040260, grade = "established" }
+LOAD_ZERO_ARM_ADDR = { value = 0x04067edc, grade = "established", doc = "Read-write address plus read-write size." }
+LOAD_DIRECTORY_ARM_ADDR = { value = 0x040953d8, grade = "established", doc = "Zero-init address plus zero-init size, for the reference arm1.u." }
+LOAD_GEIF_ARM_ADDR = { value = 0x040954b8, grade = "established", doc = "Directory address plus 224; each later file follows the previous one with no padding." }
+LOAD_END_ARM_ADDR = { value = 0x0414e630, grade = "established", doc = "End of the last ge11.u chunk for the reference files." }
+
+[words.CONTAINER_WORD0]
+width = 32
+grade = "established"
+doc = "Word 0 of ged1b.u, ge11.u and ge.u."
+
+[words.CONTAINER_WORD0.fields]
+version = { bits = [15, 0], grade = "established", doc = "3 in every file read; the loader never compares it." }
+tag = { bits = [31, 16], grade = "established", doc = "Selects the loader branch: 0x4590 skip, 0x4591 distributor, 0x4593 engine." }
+
+[[words.CONTAINER_WORD0.tests]]
+value = 0x45930003
+expect = { tag = 0x4593, version = 3 }
+kind = "example"
+
+[words.DIRECTORY_FLAGS]
+width = 32
+grade = "established"
+doc = "Directory header word +12. The ARM tests bit 5 to set or clear a byte of its own state; no other bit has a reader."
+
+[words.DIRECTORY_FLAGS.fields]
+leather = { bits = [5, 5], grade = "established", doc = "Copied by init_ged into the byte at ARM 0xcf9." }
+
+[[words.DIRECTORY_FLAGS.tests]]
+value = 0x82
+expect = { leather = 0 }
+kind = "example"

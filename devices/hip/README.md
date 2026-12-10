@@ -524,7 +524,7 @@ flowchart LR
 
 ## Firmware load into the pipe's memories
 
-**Established** (`usr/gfx/gfxinit`, `kona_loaducode` at 0x1000ca5c, which loads the four files in the order given in [setup-tools.md](../../software/userland/setup-tools.md)). The kernel does not load firmware: `KONAdownload` returns 0 and does nothing (`kona_stubs.o` at 0x37c). The loader writes the images through the indirect port: `HH_ARM_ADDRESS` (0x3e8) selects an address and `HH_ARM_DATA_INCR` (0x3f8) stores a word and advances by 4. Nothing reads the words back unless `KONA_VERIFYUCODE` is set, which is off by default. The loader reads no port and waits for nothing. The section directory's header words, the file containers and the rest of the sequence are in [the non-IRIX driver page](../../platforms/ir/non-irix-driver.md#1-loading-the-arm-firmware). When a section fails to load, it returns with host access on and the ARM stalled.
+**Established** (`usr/gfx/gfxinit`, `kona_loaducode` at 0x1000ca5c, which loads the four files in the order given in [setup-tools.md](../../software/userland/setup-tools.md)). The kernel does not load firmware: `KONAdownload` returns 0 and does nothing (`kona_stubs.o` at 0x37c). The loader writes the images through the indirect port: `HH_ARM_ADDRESS` (0x3e8) selects an address and `HH_ARM_DATA_INCR` (0x3f8) stores a word and advances by 4. Nothing reads the words back unless `KONA_VERIFYUCODE` is set, which is off by default. The loader reads no port and waits for nothing. The section directory's header words, the file containers and the rest of the sequence are in [the non-IRIX driver page](../../platforms/ir/non-irix-driver.md#1-loading-the-arm-firmware); the file inventory with hashes, the field-by-field container layouts, the store-by-store sequence and the verify pass are in [microcode-load.md](../../platforms/ir/microcode-load.md). When a section fails to load, it returns with host access on and the ARM stalled.
 
 The load is ten sections. The start addresses below follow from the file sizes, and each section ends where the next begins, so the table is internally consistent. The `arm1.u` sizes match its AIF header (read-only 0x40248, read-write 0x27c7c, zero-initialised 0x2d4fc; see [data-files.md](../../software/diags/data-files.md)).
 
@@ -533,7 +533,7 @@ The load is ten sections. The start addresses below follow from the file sizes, 
 | 1 | `arm1.u`, read-only image | 0x80-0x402c7 | ARM 0x4000000 | established (exact byte match) |
 | 2 | `arm1.u`, read-write data | 0x402c8-0x67f43 | ARM 0x4040260 | established (exact byte match) |
 | 3 | `arm1.u`, zero-initialised area | 0x2d4fc zero bytes | ARM 0x4067edc | established (size from header) |
-| 4 | `arm1.u`, first 0x2c bytes again | 0x0-0x2b | ARM 0x0 | established |
+| 4 | `arm1.u`, first 0x2c bytes of the read-only segment again | 0x80-0xab (the first 0x2c bytes after the AIF header; header word 3 gives the length) | ARM 0x0 | established ([microcode-load.md](../../platforms/ir/microcode-load.md#3-the-host-sequence-store-by-store)) |
 | 5 | `geif.u`, whole file | 2048 bytes | ARM 0x40954b8 | established |
 | 6 | `ged1b.u`, first chunk | 0x76-0xf01 | ARM 0x4095cb8 | established |
 | 7 | `ged1b.u`, second chunk | 0xf0a-0x1749 | ARM 0x4096b44 | established |

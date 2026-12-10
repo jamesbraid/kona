@@ -7,4 +7,5 @@
 | [dispreq/](dispreq/README.md) | dispreq | Display-generator request numbers. |
 | [query/](query/README.md) | query | Host query tokens of the InfiniteReality2 pipe. |
 | [token/](token/README.md) | token | Host command tokens of the InfiniteReality2 pipe (all but queries). |
+| [ucode/](ucode/format.md) | microcode file headers and the host load of the pipe's ARM memory | Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section... |
 | [words/](words/README.md) | words | Bit layouts of the multi-field words of the host command stream, and the engine command descriptor values. |

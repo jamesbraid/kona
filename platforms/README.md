@@ -15,6 +15,7 @@
 | [ir2e-ir3-products.md](ir/ir2e-ir3-products.md) | InfiniteReality2E and InfiniteReality3 product facts for the KONA command table | Worked 2026-11-10 against a shallow kona clone. |
 | [ir4-against-ir3.md](ir/ir4-against-ir3.md) | InfiniteReality4 against InfiniteReality3: what the shipped software does differently | Read 2026-11-28 against kona at fb7d66a5. |
 | [konagl-scope.md](ir/konagl-scope.md) | What an OpenGL driver for the pipe needs: a scope list for `konagl.dll` | A list of what a Windows OpenGL client driver for an InfiniteReality pipe has to supply, judged from what IRIX... |
+| [microcode-load.md](ir/microcode-load.md) | Microcode files and the host load | The shipped microcode files, their formats, and exactly what the host does to put them into the pipe, for a driver... |
 | [non-irix-driver.md](ir/non-irix-driver.md) | Driving an InfiniteReality pipe without IRIX | What a driver that is not IRIX has to do to load the pipe's firmware, draw text, write images, keep the command FIFO... |
 | [startup-failures.md](ir/startup-failures.md) | Start-up failures: "mopup timeout", death_reason 17, "bad state (0x11)" and "return area did not go valid" | What each of four messages from an IRIX 6.5.30m InfiniteReality pipe means in the shipped software: what the kernel... |
 | [swap-and-retrace-completion.md](ir/swap-and-retrace-completion.md) | How a buffer swap completes, and what IRIX waits on | What an emulated pipe has to deliver for an IRIX 6.5.30m kernel to treat a buffer swap as done: whether the pipe... |
