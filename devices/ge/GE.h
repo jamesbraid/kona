@@ -496,7 +496,15 @@ enum kona_hp_token {
      * Established: libGLcore.so `__glkonim_TexGend` stores 9 words after the
      * token. Sent by libGLcore.so __glkonim_TexGend, __glkonim_TexGenf,
      * __glkonim_TexGeni (kon_cfuncs.s), __glkonim_TexGenfv/dv/iv
-     * (kon_modes.s), all token 20. */
+     * (kon_modes.s), all token 20.
+     * Established (read in full, IP27KONA32 libGLcore.so): the mode word is
+     * always an integer. TexGeni (0xda66610) and the mode branch of TexGeniv
+     * (0xd94f1f0) store the caller's integer unchanged; TexGenf (0xda665d0),
+     * TexGend (0xda66590) and the mode branch of TexGenfv/TexGendv convert
+     * with trunc.w.s or trunc.w.d. Mode: 1 + 6 zeros after the coordinate and
+     * name. For names 0x2501, 0x2502, 0x81f4, 0x81f5 TexGeniv sends four
+     * integers through cvt.s.w (exact conversion, no scaling) and three
+     * zeros; for 0x81f6 and 0x81f7 seven integers the same way. */
     KONA_HP_TEXGENF                      = 0x014,
 
     /* Read at arm1.u arm_texgeni 0x0c024d94 (sub r0,pc; b _printf, same
@@ -617,7 +625,14 @@ enum kona_hp_token {
      * them in the state shadow for the next clear; nothing is sent to the
      * engines now. Payload 4: Colour clear value: red, green, blue, alpha as
      * floats. Established: the token map runs `arm_clearcolor` at arm1.u
-     * 0x0c012c00. Sent by libGLcore.so __glkonim_ClearColor (kon_attrib.s). */
+     * 0x0c012c00. Sent by libGLcore.so __glkonim_ClearColor (kon_attrib.s).
+     * Established (IP27KONA32 libGLcore.so 0xd95d6a0, read in full): the
+     * sender clamps each component to 0.0 up to the float at context +3544
+     * before storing it (a NaN fails both compares and goes through
+     * unchanged). The library has two stores to that field, both of the
+     * literal 1.0 (0x3f800000): 0xd949d4c in the hardware context set-up
+     * (kon_context.s) and 0xd9cc52c in `__glEarlyInitContext` (so_context.s).
+     * So the ceiling is 1.0, whatever the visual's depth. */
     KONA_HP_CLEARCOLOR                   = 0x01d,
 
     /* Read at arm1.u arm_clearstencil 0x0c0148b8 (descriptor 0x584fc800,
@@ -3763,7 +3778,10 @@ enum kona_hp_token {
      * Established: libGLcore.so `__glkonim_ColorTableParameterfvSGI` stores 6
      * words after the token. Sent by libGLcore.so
      * __glkonim_ColorTableParameterfvSGI, __glkonim_ColorTableParameterivSGI
-     * (kon_cfuncs.s, token 235). */
+     * (kon_cfuncs.s, token 235).
+     * Established (IP27KONA32 libGLcore.so 0xda66f20, read in full): the
+     * integer form sends the four integers through cvt.s.w, an exact
+     * conversion with no scaling or normalisation, in the same four words. */
     KONA_HP_COLORTABLEPARAMETERFV        = 0x0eb,
 
     /* Read at arm1.u arm_getcolortableparameterfv 0x0c03ee70. */
