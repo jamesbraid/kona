@@ -497,8 +497,9 @@ enum kona_hp_token {
      * token. Sent by libGLcore.so __glkonim_TexGend, __glkonim_TexGenf,
      * __glkonim_TexGeni (kon_cfuncs.s), __glkonim_TexGenfv/dv/iv
      * (kon_modes.s), all token 20.
-     * Established (read in full, IP27KONA32 libGLcore.so): the mode word is
-     * always an integer. TexGeni (0xda66610) and the mode branch of TexGeniv
+     * Established for the four routines named here (read in full, IP27KONA32
+     * libGLcore.so); for the vector forms inferred from the sibling code: the
+     * mode word is always an integer. TexGeni (0xda66610) and the mode branch of TexGeniv
      * (0xd94f1f0) store the caller's integer unchanged; TexGenf (0xda665d0),
      * TexGend (0xda66590) and the mode branch of TexGenfv/TexGendv convert
      * with trunc.w.s or trunc.w.d. Mode: 1 + 6 zeros after the coordinate and
@@ -632,7 +633,8 @@ enum kona_hp_token {
      * unchanged). The library has two stores to that field, both of the
      * literal 1.0 (0x3f800000): 0xd949d4c in the hardware context set-up
      * (kon_context.s) and 0xd9cc52c in `__glEarlyInitContext` (so_context.s).
-     * So the ceiling is 1.0, whatever the visual's depth. */
+     * So the ceiling is 1.0; that it does not depend on the visual is
+     * inferred from finding no other store. */
     KONA_HP_CLEARCOLOR                   = 0x01d,
 
     /* Read at arm1.u arm_clearstencil 0x0c0148b8 (descriptor 0x584fc800,
