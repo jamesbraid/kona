@@ -63,7 +63,7 @@ The words are the clip record `RRM_VALIDATECLIP` (1011) the X server filled in (
 | 0x3f | 0x800 | 0x800 |
 | 0x40 to 0x5f | (`wid` - 0x40) << 6 | 0x7c0 |
 | -1 (the null clip) | 0x3f | 0x3f |
-| anything else | 0x3f, after the message "arm_validate_clip called with bogus wid" | 0x3f |
+| above 0x5f, or below -1 | 0x3f, after the message "arm_validate_clip called with bogus wid = %d" | 0x3f |
 
 and writes the clip register `IMP_CLIP` (0x1c06) with `((id << 1) & 0x1ffe) | ((mask << 13) & 0x1ffe000)`, with bit 0 set when word 11 is nonzero. What the three ranges are on the display side (ordinary window ids, the one reserved id, and the 32 ids that select a group by mask) is **inferred** from the mask values; no shipped software names them. The null clip the kernel builds (`KONAsetnullclip`: size and origin 0, `wid` -1, `obscured` 1) therefore selects id 0x3f with the obscured bit.
 
