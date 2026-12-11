@@ -7869,12 +7869,12 @@ enum kona_hp_token {
      * `mges_TBUS_1`, `mgeb_CullFace`. Read at arm1.u arm_context_activate
      * 0x0c0209dc; ge.u mgeb_ContextLoadFlagRegs. */
 
-    /* `HP_CONTEXT_ACTIVATE` (0x1fa). Inferred: Requires the privileged
+    /* `HP_CONTEXT_ACTIVATE` (0x1fa). Established: Requires the privileged
      * stream, restores engine registers, the X or GL pixel state, private ARM
-     * state, the engine FIFO and the distributor from the loaded image, sends
-     * the event to the host and re-enables the host interface. Payload 1 (the
-     * event word); one more word is read in some saved states: a completion
-     * event code (sent to the host interrupt when above 0x100). Established:
+     * state, the engine FIFO and the distributor from the loaded image, posts
+     * the payload word to the host when it is above 0x100 and re-enables the
+     * host interface. Payload 1 (read through one of three ports, chosen by
+     * the saved parser state). Established:
      * the token map runs `arm_context_activate` at arm1.u 0x0c0209dc. No
      * sender found in the driver: kona_kern.h says the activate token is a
      * word the pipe writes into the saved image header, not a constant in any

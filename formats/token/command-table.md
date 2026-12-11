@@ -101,7 +101,7 @@ The names are role names in plain words, written for someone who transcribes the
 
 **Notation.** Bit ranges are `high:low`, counted from zero at the least significant bit. A "word" is 32 bits unless stated. The token map has 512 entries numbered 0x000-0x1ff; the host sends a token number and the payload words its entry describes.
 
-**Totals.** The table has 1408 graded entries: 778 established, 547 inferred and 83 unknown. Section 11 breaks these down and lists the unknown entries that matter most.
+**Totals.** The table has 1408 graded entries: 784 established, 541 inferred and 83 unknown. Section 11 breaks these down and lists the unknown entries that matter most.
 
 
 ## 2. Processor-run host tokens (306)
@@ -196,13 +196,13 @@ Tokens whose map entry has bit 0 clear run a routine on the pipe's own processor
 | 0x1f2 | set up output DMA for a host read | 3 | y | inferred | S3 |
 | 0x1f5 | start select/feedback return DMA (six words) | 6 | y | inferred | S3 |
 | 0x1f6 | finish select/feedback with an event code | 2 | y | inferred | S3 |
-| 0x1f7 | context destroy | 1 | y | inferred | S3 |
-| 0x1f8 | context clean-up with an event code | 1 | y | inferred | S3 |
-| 0x1f9 | context image load | 4 | y | inferred | S3 |
-| 0x1fa | context activate | 3 | y | inferred | S3 |
+| 0x1f7 | context destroy: overwrite the ARM-side context state with the payload word, then run the engine destroy routine with it; no reply, no sender in the driver | 1 | y | established | S3, S69 |
+| 0x1f8 | context clean-up: idle the parser and saved-context bookkeeping, then post the payload word to the host as an event | 1 | y | established | S3, S69 |
+| 0x1f9 | context image load: fetch the saved image (DMA, or from the stream when the address low word is all ones), check its length and end marker, restore state from it; a length mismatch hangs the ARM; no reply | 4 | y | established | S3, S69 |
+| 0x1fa | context activate: restore pixel, engine, distributor and parser state of a loaded context and resume an abandoned handler; a payload word above 0x100 is posted as an event; never sent as a constant (the kernel sends the token saved in the image header) | 3 (read sites; one word) | y | established | S3, S69 |
 | 0x1fb | context FIFO synchronise (by its name; the routine does nothing for a privileged sender and no sender was found) | 0 (a privileged sender returns at once; otherwise the routine prints the privilege-violation message and the bad-command message, then enters the bad-command routine, which reads 100 payload words and spins) | n | inferred | S3 |
-| 0x1fc | context deactivate | 1 | y | inferred | S3 |
-| 0x1fd | context initialise | 3 | y | inferred | S3 |
+| 0x1fc | context deactivate: save parser, engine, distributor and ARM state and run the engine finish routine with the slot index; the host's wake is GE event 0x101 | 1 | y | established | S3, S69 |
+| 0x1fd | context initialise: build the default state once, keep the three payload words and send them to the engines as ERAM words from 0xeae | 3 | y | established | S3, S69 |
 
 ### 2.3 Display generator and swap
 
@@ -2255,7 +2255,7 @@ Counts are of graded rows in the tables above, by the grade rule in section 1. T
 
 | Section | Established | Inferred | Unknown | Total |
 |---|---|---|---|---|
-| 2. Processor-run tokens | 112 | 194 | 0 | 306 |
+| 2. Processor-run tokens | 118 | 188 | 0 | 306 |
 | 3. Routed tokens | 65 | 139 | 2 | 206 |
 | 4. Map entry and descriptors | 26 | 7 | 1 | 34 |
 | 5. Display requests | 93 | 0 | 0 | 93 |
@@ -2265,7 +2265,7 @@ Counts are of graded rows in the tables above, by the grade rule in section 1. T
 | 9. Host window | 11 | 3 | 0 | 14 |
 | 10. Window id | 10 | 3 | 2 | 15 |
 | 12. Product and board identity | 20 | 2 | 5 | 27 |
-| **All** | **778** | **547** | **83** | **1408** |
+| **All** | **784** | **541** | **83** | **1408** |
 
 The unknown rows, by section: every row whose weakest grade is unknown, each with the start of its description; the row itself says what would settle it. An access to such a register has no established behaviour and should not be given an invented one. Rows graded with a mix, for example "established; the sign unknown", count as unknown.
 

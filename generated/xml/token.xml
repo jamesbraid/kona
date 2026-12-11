@@ -2,7 +2,7 @@
 <!-- generated from formats/token/format.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376 -->
+<!-- input sha256 6084cf78c206af5ef9b095f31558f043a2c970762bfe12d6c2fc6264fb5dfd50 -->
 <genxml unit="token" prefix="KONA_TOKEN" title="host command tokens of the InfiniteReality2 pipe (all but queries)">
   <doc>Each constant's note gives the name the same token has in the geometry-engine header under devices/ge (the KONA_HP_ constants), matched by value: all 486 values here have exactly one such name there and no value repeats, and the other 42 header names are 26 queries (query.rs) and 16 slots numbered 0x200 to 0x20f. kpm prints those as `**** 0x0`, so their names (KONA_HP_KPM_SPARE_0 to E and KONA_HP_KPM_PIXELS_STARTGEID) come from the geometry-engine header, not from kpm.</doc>
   <constant name="1D_TEXTURE_IMAGE_LOAD" value="0xf" grade="established"/>
@@ -46,13 +46,13 @@
   <constant name="CLEAR_SELECTION_NAME_STACK" value="0x10c" grade="inferred"/>
   <constant name="CONFIGURE_FRAME_BUFFER_LAYOUT" value="0x1" grade="inferred"/>
   <constant name="CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT" value="0x4" grade="inferred"/>
-  <constant name="CONTEXT_ACTIVATE" value="0x1fa" grade="inferred"/>
-  <constant name="CONTEXT_CLEAN_UP_EVENT_CODE" value="0x1f8" grade="inferred"/>
-  <constant name="CONTEXT_DEACTIVATE" value="0x1fc" grade="inferred"/>
-  <constant name="CONTEXT_DESTROY" value="0x1f7" grade="inferred"/>
+  <constant name="CONTEXT_ACTIVATE" value="0x1fa" grade="established"/>
+  <constant name="CONTEXT_CLEAN_UP_EVENT_CODE" value="0x1f8" grade="established"/>
+  <constant name="CONTEXT_DEACTIVATE" value="0x1fc" grade="established"/>
+  <constant name="CONTEXT_DESTROY" value="0x1f7" grade="established"/>
   <constant name="CONTEXT_FIFO_SYNCHRONISE" value="0x1fb" grade="inferred"/>
-  <constant name="CONTEXT_IMAGE_LOAD" value="0x1f9" grade="inferred"/>
-  <constant name="CONTEXT_INITIALISE" value="0x1fd" grade="inferred"/>
+  <constant name="CONTEXT_IMAGE_LOAD" value="0x1f9" grade="established"/>
+  <constant name="CONTEXT_INITIALISE" value="0x1fd" grade="established"/>
   <constant name="CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP" value="0x1c2" grade="inferred"/>
   <constant name="CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D" value="0x9c" grade="inferred"/>
   <constant name="CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F" value="0x9e" grade="inferred"/>

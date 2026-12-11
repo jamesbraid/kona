@@ -1,7 +1,7 @@
 <!-- generated from formats/token/format.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376 -->
+<!-- input sha256 6084cf78c206af5ef9b095f31558f043a2c970762bfe12d6c2fc6264fb5dfd50 -->
 
 # host command tokens of the InfiniteReality2 pipe (all but queries)
 
@@ -56,13 +56,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `CLEAR_SELECTION_NAME_STACK` | 0x10c | inferred |  | header name KONA_HP_INITNAMES |
 | `CONFIGURE_FRAME_BUFFER_LAYOUT` | 0x1 | inferred |  | header name KONA_HP_BUFFER_CONFIG |
 | `CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT` | 0x4 | inferred |  | header name KONA_HP_READBUFFER_CONFIG |
-| `CONTEXT_ACTIVATE` | 0x1fa | inferred |  | header name KONA_HP_CONTEXT_ACTIVATE |
-| `CONTEXT_CLEAN_UP_EVENT_CODE` | 0x1f8 | inferred |  | header name KONA_HP_CONTEXT_MOPUP |
-| `CONTEXT_DEACTIVATE` | 0x1fc | inferred |  | header name KONA_HP_CONTEXT_DEACTIVATE |
-| `CONTEXT_DESTROY` | 0x1f7 | inferred |  | header name KONA_HP_CONTEXT_DESTROY |
+| `CONTEXT_ACTIVATE` | 0x1fa | established |  | header name KONA_HP_CONTEXT_ACTIVATE |
+| `CONTEXT_CLEAN_UP_EVENT_CODE` | 0x1f8 | established |  | header name KONA_HP_CONTEXT_MOPUP |
+| `CONTEXT_DEACTIVATE` | 0x1fc | established |  | header name KONA_HP_CONTEXT_DEACTIVATE |
+| `CONTEXT_DESTROY` | 0x1f7 | established |  | header name KONA_HP_CONTEXT_DESTROY |
 | `CONTEXT_FIFO_SYNCHRONISE` | 0x1fb | inferred |  | header name KONA_HP_CONTEXT_FIFO_SYNC |
-| `CONTEXT_IMAGE_LOAD` | 0x1f9 | inferred |  | header name KONA_HP_CONTEXT_LOAD |
-| `CONTEXT_INITIALISE` | 0x1fd | inferred |  | header name KONA_HP_CONTEXT_INIT |
+| `CONTEXT_IMAGE_LOAD` | 0x1f9 | established |  | header name KONA_HP_CONTEXT_LOAD |
+| `CONTEXT_INITIALISE` | 0x1fd | established |  | header name KONA_HP_CONTEXT_INIT |
 | `CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP` | 0x1c2 | inferred |  | header name KONA_HP_DEFORMATION_MAP3_1D_cont |
 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D` | 0x9c | inferred |  | header name KONA_HP_EVAL_COORD1D_cont |
 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F` | 0x9e | inferred |  | header name KONA_HP_EVAL_COORD1F_cont |

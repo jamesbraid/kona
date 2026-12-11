@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376 */
+/* input sha256 6084cf78c206af5ef9b095f31558f043a2c970762bfe12d6c2fc6264fb5dfd50 */
 /* host command tokens of the InfiniteReality2 pipe (all but queries) */
 #ifndef KONA_TOKEN_GEN_H
 #define KONA_TOKEN_GEN_H
@@ -52,13 +52,13 @@
 #define KONA_TOKEN_CLEAR_SELECTION_NAME_STACK        0x10cu /* inferred */
 #define KONA_TOKEN_CONFIGURE_FRAME_BUFFER_LAYOUT     0x1u /* inferred */
 #define KONA_TOKEN_CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT 0x4u /* inferred */
-#define KONA_TOKEN_CONTEXT_ACTIVATE                  0x1fau /* inferred */
-#define KONA_TOKEN_CONTEXT_CLEAN_UP_EVENT_CODE       0x1f8u /* inferred */
-#define KONA_TOKEN_CONTEXT_DEACTIVATE                0x1fcu /* inferred */
-#define KONA_TOKEN_CONTEXT_DESTROY                   0x1f7u /* inferred */
+#define KONA_TOKEN_CONTEXT_ACTIVATE                  0x1fau /* established */
+#define KONA_TOKEN_CONTEXT_CLEAN_UP_EVENT_CODE       0x1f8u /* established */
+#define KONA_TOKEN_CONTEXT_DEACTIVATE                0x1fcu /* established */
+#define KONA_TOKEN_CONTEXT_DESTROY                   0x1f7u /* established */
 #define KONA_TOKEN_CONTEXT_FIFO_SYNCHRONISE          0x1fbu /* inferred */
-#define KONA_TOKEN_CONTEXT_IMAGE_LOAD                0x1f9u /* inferred */
-#define KONA_TOKEN_CONTEXT_INITIALISE                0x1fdu /* inferred */
+#define KONA_TOKEN_CONTEXT_IMAGE_LOAD                0x1f9u /* established */
+#define KONA_TOKEN_CONTEXT_INITIALISE                0x1fdu /* established */
 /* inferred */
 #define KONA_TOKEN_CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP 0x1c2u
 /* inferred */

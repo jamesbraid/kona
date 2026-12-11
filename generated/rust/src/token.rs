@@ -1,7 +1,7 @@
 // @generated from formats/token/format.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e5aa097bf18c29fe06bb5482aff252e4b3e290f536cdd602a1d36137a9e3b376
+// input sha256 6084cf78c206af5ef9b095f31558f043a2c970762bfe12d6c2fc6264fb5dfd50
 // host command tokens of the InfiniteReality2 pipe (all but queries)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -48,13 +48,13 @@ pub const CLEAR_SELECTED_BUFFERS: u32 = 0x1a; // inferred
 pub const CLEAR_SELECTION_NAME_STACK: u32 = 0x10c; // inferred
 pub const CONFIGURE_FRAME_BUFFER_LAYOUT: u32 = 0x1; // inferred
 pub const CONFIGURE_READ_SIDE_FRAME_BUFFER_LAYOUT: u32 = 0x4; // inferred
-pub const CONTEXT_ACTIVATE: u32 = 0x1fa; // inferred
-pub const CONTEXT_CLEAN_UP_EVENT_CODE: u32 = 0x1f8; // inferred
-pub const CONTEXT_DEACTIVATE: u32 = 0x1fc; // inferred
-pub const CONTEXT_DESTROY: u32 = 0x1f7; // inferred
+pub const CONTEXT_ACTIVATE: u32 = 0x1fa; // established
+pub const CONTEXT_CLEAN_UP_EVENT_CODE: u32 = 0x1f8; // established
+pub const CONTEXT_DEACTIVATE: u32 = 0x1fc; // established
+pub const CONTEXT_DESTROY: u32 = 0x1f7; // established
 pub const CONTEXT_FIFO_SYNCHRONISE: u32 = 0x1fb; // inferred
-pub const CONTEXT_IMAGE_LOAD: u32 = 0x1f9; // inferred
-pub const CONTEXT_INITIALISE: u32 = 0x1fd; // inferred
+pub const CONTEXT_IMAGE_LOAD: u32 = 0x1f9; // established
+pub const CONTEXT_INITIALISE: u32 = 0x1fd; // established
 pub const CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP: u32 = 0x1c2; // inferred
 pub const CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D: u32 = 0x9c; // inferred
 pub const CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F: u32 = 0x9e; // inferred
