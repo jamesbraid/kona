@@ -116,7 +116,7 @@ Applying that model to every visual row of each table gives a largest row of 7 w
 
 ### The visual tables and how a depth picks one
 
-`konInit` (`konad.so` 0x57b130) picks a `konVisualInfo_<set>` per board set (IR3 and IR4: `_imp8c`, see the IR4 page), then indexes it with the pipe's depth code times 40 (0x57b7d0-0x57b7ec) and refuses to start if the entry's visual count is 0. Established, binary. Each 40-byte entry holds, in order: visual count, visual table, per-visual private records, 0, number of depth records (9), depth table, size in bytes of the capability table, capability table, two zeros. Decoded from `konavis.so` `.data` (0x42e228 and 0x444ed0):
+`konInit` (`konad.so` 0x57b130) picks a `konVisualInfo_<set>` per board set (IR3 and IR4: `_imp8c`, see the IR4 page), then indexes it with the pipe's depth code times 40 (0x57b7d0-0x57b7ec) and refuses to start if the entry's visual count is 0. Established, binary. Every row of the three tables, with the `_imp9` table that a set-2 (IR and IR2) pipe uses, is listed in [konavis-visuals.md](../../software/xsgi/konavis-visuals.md). Each 40-byte entry holds, in order: visual count, visual table, per-visual private records, 0, number of depth records (9), depth table, size in bytes of the capability table, capability table, two zeros. Decoded from `konavis.so` `.data` (0x42e228 and 0x444ed0):
 
 | Depth code | `_imp8` | `_imp8c` |
 |---|---|---|
