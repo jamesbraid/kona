@@ -96,6 +96,15 @@ Grades: values 0,1,2,4,5,6 and both decision tables E. Value 3: E that nothing s
 Settle value 3 with: the base-I/O or node PROM graphics install path (not held; the IP27 PROM image is only
 string-read elsewhere), or an overlay's `arm1.u` of 6.5.2 to 6.5.17 (not held). Low priority; no capture shows it.
 
+**Closed as unknown (2026-12-10): no shipped binary or published document decides what stored board set 3.** Routes tried
+for this pass, all negative for a store of 3: every store to pipe state +244 in the IP27 and IP35 `kona.a`
+(`kona_attach` stores 1, 2, 4, 5 and 6 only, at 0x122c, 0x1344, 0x1354, 0x1368 and 0x1394, re-read as instructions; nothing else in the archive
+stores that offset); the firmware's word-0 stores (0, 1, 2, 4, 5, 6); `irsaudit`'s own copy (`TEST_sysprobe` keeps 0, 1 or 2); the
+node PROM (6.156 and 6.210 images) and the IP27 kernel, which carry no board-set text at all; and the symbolic names in every held binary,
+which are `BDSET_KONA`, `BDSET_HILO` and `BDSET_HILO_IR4` only (`irsaudit`, `ireeprom`, `arm1.u` strings), so no name stands for 3. Readers treat 3
+as 1 or as a later set (`konInit`'s jump table gives 3, 5 and 6 the same visual tables; the golden-file chooser's default covers 3), which is
+all a consumer can rely on. An NT driver should not emit 3 and should read it as 1.
+
 ## Q2. IR2E boards: GE16, RM9, chip identification words, texture board
 
 What is established for IR2E (hinv "InfiniteReality2E", internal board set 4):
@@ -189,6 +198,25 @@ The values the kernel needs, which is the only contract the shipped software sta
 | IR3 | 0 | 1 | GE16 (irrelevant) |
 | IR4 | 0 | 2 | GE16 (irrelevant) |
 | Reality | 1 | anything | GE14-2 |
+
+**Re-read at instruction level (2026-12-10), `kona_attach` 0xed4 in `IP27boot/kona.a` member `kona_edtinit_hip2.o`.** It writes 0x8800 to `HH_VC_ADDRESS`
+(window +0x8003c0, 0x1100-0x1108) and reads `HH_VC_DATA` (+0x8003d0, 0x1110-0x1120) into a saved register; it then
+runs `kona_reset_adaptor` (text port inactive, 0x1334) or `kona_report_errs` (text port active, 0x1130), reads the XG words at +4 and +0x64, writes 0xb00 (0x1188) and reads data again (0x11a0).
+It tests bit 10 of the second read first (`sll 0x15`, `bltz` at 0x11a8-0x11ac: set gives board set 2, type 19), then the low two bits of the first
+(`andi 3` at 0x11b4: 1 gives set 5, type 22; 2 gives set 6, type 23), then the one-wire text for `GE16-` (`strncmp` of 5 bytes at 0x1210: set 4, type 20),
+else set 1, type 18. Established.
+
+**What answers (closed as unknown, with what the netlists say).** The two reads go through the host-interface chip's video-controller port: its pins `vc_data[8]`, `vc_req_l`,
+`vc_rdy_l` and `vc_wr_l` reach the display-generator bridge chip `fm0` (board netlists `ge14_4ge.netmap`/`bpln.netmap` for the host-interface chip,
+`dg4_2voc.netmap` for `fm0`). The probe is not served by the ARM: the kernel attach runs before `gfxinit` loads the firmware (ioctl 103 before the load hook,
+[microcode-load.md](microcode-load.md)), and the text-port case needs only the hardware path. **Inferred.** `fm0` has three `config` pins and three `rmpres` pins in the
+boundary-scan chain with no net names (`dg4_2voc.netmap`, chain positions 2045 to 2047 and 2049 to 2051), which fit a board-strapped two-bit code, but no shipped software reads or names them and nothing ties them to
+display-bus address 0x8800; the source of bits 1:0 of the 0x8800 read and of bit 10 of the 0xb00 read stays **unknown: no shipped binary or published source decides it**. Routes tried: the instruction-level
+read above, the firmware's accesses of 0x8800 (the I2C controller's data word, [dg_access.tsv](../../software/ucode/dg_access.tsv)) and 0xb00 (DAC 0 index), both diagnostic netlist sets (host-interface chip pins, `fm0` pins, VOC `bd_id` pins), `irsaudit` (its accesses of 0x8800 are all in its I2C routines, `i2c_init`, `i2c_arb`, `i2c_master_xmit`, `i2c_master_recv`, `i2c_master_xmit_recv` and `TEST_dg_ddc`, and its message "PCF8584 initialization error" names the controller; none uses the word as a board code), the IR3 and IR4 captures (identical DG5-2 part, so the code is not a display-board part number).
+
+**How software tells the products apart, in the order that works for a driver that has the firmware running:** read word 0 of the configuration record the
+ARM returns (1 IR2, 2 Reality, 4 IR2E, 5 IR3, 6 IR4; 0 is the first-generation Onyx pipe; 3 is never stored), which the firmware derives from the identity words (geometry board type bits 15:9: 5 for GE14, 0xc for GE16; raster slot type 9 for Reality's RM8,
+0xb for IR3's TM8, 0xe for IR4's TM9; the rules are in Q1). A driver that needs the answer before the firmware runs has only the kernel's two reads and the one-wire text, as above.
 
 What the registers are: **U.** 0x8800 is also the data word of the DG5's I2C controller (the DDC/EDID reader
 `i2c_init`, control word 0x8801, in `DoDGRqstQueryMonitorName`; see the DG header in this repository) and 0xb00 is
