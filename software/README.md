@@ -91,5 +91,6 @@
 |---|---|---|
 | [kona-ddx.md](xsgi/kona-ddx.md) | The Kona X server module (`kona.so`): function reference | Sources: `usr/lib/X11/dyDDX/kona.so` (6.5.30m; `konad.so`, `konal.so` and `konas.so` carry the same function names... |
 | [kona-so-functions.md](xsgi/kona-so-functions.md) | The Kona X module: one entry per function | Read from the 6.5.30m `usr/lib/X11/dyDDX/kona.so`, the module of the IP19 host. |
+| [konavis-visuals.md](xsgi/konavis-visuals.md) | The visual tables of `konavis.so`, row by row | The pixel formats the X server exports for an InfiniteReality pipe, per pixel-depth class and board-set family.... |
 | [x-server-glx.md](xsgi/x-server-glx.md) | The server-side GLX module (`glx.so`): function reference | Sources: `usr/lib/X11/dyDDX/glx.so` (6.5.30m). |
 | [xserver.md](xsgi/xserver.md) | The X server (`Xsgi`): function reference | Sources: `usr/gfx/arch/GENERIC/Xsgi` (6.5.30m), the SGI X server with the Kona X module and GLX module loaded into... |

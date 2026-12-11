@@ -8,6 +8,7 @@
 |---|---|---|
 | [architecture.md](ir/architecture.md) | InfiniteReality (KONA) architecture overview | A map of the whole pipe, written from the chapters of this repository so that a reader can see how the blocks... |
 | [box-edge-rule.md](ir/box-edge-rule.md) | Which pixels `X_BOX` and `X_RECT` cover at their edges | Whether the high corner of an X box or rectangle is inside or outside the filled area, which corner is the first... |
+| [buffer-configuration.md](ir/buffer-configuration.md) | The buffer configuration token (`HP_BUFFER_CONFIG`) and what the pipe does without one | The ten payload words of token 1, where each lands in the pipe, what each decides, and what is and is not known... |
 | [command-cut-short.md](ir/command-cut-short.md) | What the pipe does when a host command is cut short | A command cut short by a bug check swallows the words that follow it, and only an exact zero pad or a forced... |
 | [desktop-startup-packets.md](ir/desktop-startup-packets.md) | From a started ARM to the first desktop fill: the packets in order | The packets a driver that is not IRIX sends, in order, from a started ARM to the first fill on the desktop, with the... |
 | [display-id-painting.md](ir/display-id-painting.md) | Painting a window's display-id planes, and the per-pixel window test | What a driver must send to mark the pixels a window owns, and what the pipe compares per pixel afterwards. |
@@ -22,6 +23,7 @@
 | [startup-failures.md](ir/startup-failures.md) | Start-up failures: "mopup timeout", death_reason 17, "bad state (0x11)" and "return area did not go valid" | What each of four messages from an IRIX 6.5.30m InfiniteReality pipe means in the shipped software: what the kernel... |
 | [swap-and-retrace-completion.md](ir/swap-and-retrace-completion.md) | How a buffer swap completes, and what IRIX waits on | What an emulated pipe has to deliver for an IRIX 6.5.30m kernel to treat a buffer swap as done: whether the pipe... |
 | [textport.md](ir/textport.md) | Textport: the command port | The textport is the console path the pipe uses before any X server or GL client runs. |
+| [window-packets.md](ir/window-packets.md) | The window packets: bank, swap and clip | What the host writes to tell the pipe where a window is, which of its two buffers is on display and when to swap... |
 | [x-state-words.md](ir/x-state-words.md) | The X_LOADGC and X_PIX_SETUP words for a plain 8-bit and a 24-bit visual | The 13 graphics-context words (token 0x129) and 7 pixel set-up words (token 0x136) the X server sends for a plain... |
 | [x-tokens-and-gl-contexts.md](ir/x-tokens-and-gl-contexts.md) | X tokens while a GL context is current, and two GL contexts switched back to back | What the pipe does when an X drawing or load token arrives while a GL context is the one the pipe runs, and what... |
 | [xsgi-events-and-manager-messages.md](ir/xsgi-events-and-manager-messages.md) | What Xsgi sends a client, and how the kernel's manager messages reach it | Which X events the shipped X server (`Xsgi`, `glx.so`, `kona.so`, `konal.so`) sends for buffer swaps, swap groups... |
