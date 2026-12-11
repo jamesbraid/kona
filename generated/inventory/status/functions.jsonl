@@ -25533,7 +25533,7 @@
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-build-usrgfxarchip27kona64libglcoreso","grade":"named-only","row":25532,"section":"64-bit build (`usr/gfx/arch/IP27KONA64/libGLcore.so`)","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25533,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25534,"section":"64-bit routines read in full","state":"Done"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA-libGLcore.so.md#readings-usrgfxarchip27konalibglcoreso","grade":"named-only","row":25535,"section":"Readings: `usr/gfx/arch/IP27KONA/libGLcore.so`","state":"To do"}
+{"doc":"software/opengl/gl-command-map.md#which-entry-points-the-host-refuses-between-begin-and-end","grade":"named-only","row":25535,"section":"Which entry points the host refuses between Begin and End","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25536,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-build-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25537,"section":"64-bit build (`usr/gfx/arch/IP27KONA64/libGLcore.so`)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25538,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
@@ -42232,7 +42232,7 @@
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-build-usrgfxarchip27kona64libglcoreso","grade":"named-only","row":42231,"section":"64-bit build (`usr/gfx/arch/IP27KONA64/libGLcore.so`)","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42232,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42233,"section":"64-bit routines read in full","state":"Done"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA-libGLcore.so.md#readings-usrgfxarchip27konalibglcoreso","grade":"named-only","row":42234,"section":"Readings: `usr/gfx/arch/IP27KONA/libGLcore.so`","state":"To do"}
+{"doc":"software/opengl/gl-command-map.md#which-entry-points-the-host-refuses-between-begin-and-end","grade":"named-only","row":42234,"section":"Which entry points the host refuses between Begin and End","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42235,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-build-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42236,"section":"64-bit build (`usr/gfx/arch/IP27KONA64/libGLcore.so`)","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42237,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
