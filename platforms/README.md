@@ -6,7 +6,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [architecture.md](ir/architecture.md) | InfiniteReality (KONA) architecture overview | A map of the whole pipe, written from the chapters of this repository so that a reader can see how the blocks... |
+| [architecture.md](ir/architecture.md) | InfiniteReality (KONA) architecture overview | Common questions and the page that answers each: quick-answers.md. |
 | [box-edge-rule.md](ir/box-edge-rule.md) | Which pixels `X_BOX` and `X_RECT` cover at their edges | Whether the high corner of an X box or rectangle is inside or outside the filled area, which corner is the first... |
 | [buffer-configuration.md](ir/buffer-configuration.md) | The buffer configuration token (`HP_BUFFER_CONFIG`) and what the pipe does without one | The ten payload words of token 1, where each lands in the pipe, what each decides, and what is and is not known... |
 | [command-cut-short.md](ir/command-cut-short.md) | What the pipe does when a host command is cut short | A command cut short by a bug check swallows the words that follow it, and only an exact zero pad or a forced... |
@@ -20,6 +20,7 @@
 | [konagl-scope.md](ir/konagl-scope.md) | What an OpenGL driver for the pipe needs: a scope list for `konagl.dll` | A list of what a Windows OpenGL client driver for an InfiniteReality pipe has to supply, judged from what IRIX... |
 | [microcode-load.md](ir/microcode-load.md) | Microcode files and the host load | The shipped microcode files, their formats, and exactly what the host does to put them into the pipe, for a driver... |
 | [non-irix-driver.md](ir/non-irix-driver.md) | Driving an InfiniteReality pipe without IRIX | What a driver that is not IRIX has to do to load the pipe's firmware, draw text, write images, keep the command FIFO... |
+| [quick-answers.md](ir/quick-answers.md) | Quick answers: where the common InfiniteReality questions are settled | Each row is a question people have asked of this repository, the short answer with its rating, and the page that... |
 | [reset-and-interrupts.md](ir/reset-and-interrupts.md) | Reset and interrupt semantics a miniport needs | What the shipped IRIX 6.5.30m software does to reset the pipe, to take its interrupts and to recover it after a... |
 | [startup-failures.md](ir/startup-failures.md) | Start-up failures: "mopup timeout", death_reason 17, "bad state (0x11)" and "return area did not go valid" | What each of four messages from an IRIX 6.5.30m InfiniteReality pipe means in the shipped software: what the kernel... |
 | [swap-and-retrace-completion.md](ir/swap-and-retrace-completion.md) | How a buffer swap completes, and what IRIX waits on | What an emulated pipe has to deliver for an IRIX 6.5.30m kernel to treat a buffer swap as done: whether the pipe... |

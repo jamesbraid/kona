@@ -433,7 +433,7 @@
 {"doc":"software/ucode/ge_isa.md#the-program-files","grade":"understood","row":432,"section":"The program files","state":"Done"}
 {"doc":"software/ucode/ge_isa.md#the-program-files","grade":"located","row":433,"section":"The program files","state":"Partial"}
 {"doc":"software/diags/data-files.md#microcode-and-arm-images","grade":"understood","row":434,"section":"Microcode and ARM images","state":"Done"}
-{"doc":"platforms/ir/architecture.md#4-display","grade":"named-only","row":435,"section":"4. Display","state":"To do"}
+{"doc":"software/userland/pipe-tool-functions.md#ireeprom-pipe-eeprom-tool","grade":"no-software-dependency","row":435,"section":"`ireeprom`: pipe EEPROM tool","state":"Done"}
 {"doc":"software/diags/data-files.md#installed-tools-scripts-and-configuration","grade":"understood","row":436,"section":"Installed tools, scripts and configuration","state":"Done"}
 {"doc":"software/userland/install-tools.md#scripts-and-kernel-configuration","grade":"understood","row":437,"section":"Scripts and kernel configuration","state":"Done"}
 {"doc":"software/userland/shared-libraries.md#shared-libraries-and-servers-that-carry-the-kona-pipe","grade":"understood","row":438,"section":"Shared libraries and servers that carry the Kona pipe","state":"Done"}
