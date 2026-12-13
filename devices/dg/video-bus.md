@@ -84,6 +84,12 @@ table = [0, 0, 0, 0]  +  concat(beat(k) for k in 0..47)    # 4 + 48*4 = 196 word
 2. **Video-copy forms:** accept `HP_VIDEO_SOURCE` (0-3) and `HP_READBUFFER_CONFIG` with level -3 without error. No guest on an IR2 pipe can supply video, so the forms need no data path; a model that executes the firmware stream gets the flag logic for free.
 3. **If GPI is modelled:** the 196-word generator above, output DMA channel 0 and completion at host offset 0x278.
 
+## Out of scope: the DIVO and DMS buffer pools
+
+Aliases: DMS pool, dmBufferMapData, DIVO.so, libDlVideoDeviceVl, putFrame, flipAndSwapFields, frame mode 1, field-separated output buffer.
+
+**Unknown: how a DMS pool's user mapping relates to the kernel's page list, which pool and FIFO ids the DIVO library passes, how a queued event's block id maps to the dequeued block, and the field order, base offsets and row stride the library writes into the DIVO output buffer.** The pipe's video bus (this page) has no direct connection to the DIVO board. The DIVO and DMS software is Discreet's and the DMS driver is not in the shipped set we hold, and the IRIX source we may read has no DMS or DIVO code; the kona repository holds neither the library nor the driver. Routes tried: the IRIX 6.5.5 and 6.5.7 source trees (no DMS or DIVO code) and the pages of this repository; the 6.5.30m media were not searched for a DMS driver. They would be settled by the library and driver binaries or by a capture of a DIVO output buffer with a known test frame.
+
 ## Open questions and capture proposals
 
 No hardware was contacted, and none of the proposals can be run on the owner's Origin 350 or Octane2 (no KONA pipe). They need an Onyx or Onyx2 InfiniteReality pipe with the GPI interface, which the owner does not have and the repository rules do not allow bringing online without an agreement.
