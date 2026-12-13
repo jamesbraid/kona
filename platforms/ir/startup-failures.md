@@ -59,6 +59,8 @@ So the word that is polled is word 0 of the page registered by 0x1f2, and nothin
 
 **Inferred:** the last transfer, four bytes at the page base with the value 1, is what makes word 0 non-zero. The reasoning: it is the only write of the sequence that is sized to one word and aimed back at the base address, and the client side of every other query waits for the same word ([libglcore-get-functions.md](../../software/opengl/libglcore-get-functions.md#request-wait-and-reply), where the reply starts at +8). The configuration data then sits at +8, which is where `kona_getconfig` tells the kernel to copy from. **Unknown:** whether the data words really land at +8 and the 1 at +0 (the byte layout depends on how the output-DMA channel packs 32-bit writes to 0x476), and the literal completion value; the firmware writes 1, but no host code compares it with anything but zero. What would settle it: the host-interface chip's description of the channel, or a capture of one completed reply.
 
+**The return-area layout, from the installed header `sys/kona.h` (IRIX 6.5.5, established; the structure is `kona_rdata`).** Word 0 is `valid`, word 1 (offset +4) is `count`, and the data words follow from offset +8; after the data comes one overflow-marker word and a pad word that keeps the area double-word aligned. So the count word is at +4 and word 0 is the valid flag. The header sizes the kernel-mapped return area at 0x4000 bytes (user offsets 0x8000 to 0xbfff of the pipe mapping, after the 16 KB command FIFO at 0 and the 16 KB host-interface register window at 0x4000), four words of which are the valid, count, overflow and pad words. The header does not say who writes `count` or what value `valid` holds; the literal 1 is the firmware's (above). **Inferred** that the 16 KB page `gfxinit` registers with token 0x1f2 uses the same layout, from the configuration data starting at +8.
+
 ## 4. What the three failures share
 
 **Inferred.** All three need the pipe's ARM to run host tokens and to deliver output-DMA data to host memory:
@@ -69,11 +71,39 @@ So the word that is polled is word 0 of the page registered by 0x1f2, and nothin
 
 If the emulated ARM never executes the tokens (not started, or stalled), all three show up together. If the return area goes valid but mopup still times out, the fault is the event path (the write to the event page or the GE interrupt), not the ARM. The first fault in time is the one to chase, and it is the earliest "mopup timeout" or other "Fatal error" line in the kernel log, not the gfxinit lines, which can come a whole run later.
 
+## 5. The death-reason numbers
+
+Aliases: `death_reason`, `KD_*`, "pipe died", `kpm` death word. **Established** (the installed kernel interface header of IRIX 6.5.5, which names the values the driver stores in the pipe's death word; it is the numbering `kpm` prints). 0 is working and anything else means the driver has declared the pipe dead.
+
+| Value | Meaning |
+|---|---|
+| 0 | working |
+| 1 | never initialised (the state a freshly allocated pipe record has) |
+| 2 / 20 | context deactivate / activate timed out |
+| 3 | context verify failed |
+| 4 | input DMA timed out |
+| 5 | select-feedback timed out |
+| 6 | high-water wait timed out |
+| 7 / 8 | geometry FIFO clogged, without / with host-bus I/O outstanding |
+| 9 | setting the timeout failed |
+| 10 / 11 / 13 / 14 | geometry FIFO / output DMA / PIO / input DMA overflowed |
+| 12 | XG error |
+| 15 / 16 | memory swap-in / swap-out timed out |
+| 17 | mopup timed out (section 2) |
+| 18 | pipe check timed out |
+| 19 | debug request |
+| 21 | map RAM verify failed |
+| 22 | parity error |
+| 23 | geometry FIFO above the high-water mark |
+| 24 | graphics credits stuck below the bias |
+
+The 6.5.30m kernel also stores 25 when the hub's credit count is above the total ([swap-and-retrace-completion.md](swap-and-retrace-completion.md)); the 6.5.5 header stops at 24, so 25 is a later addition (**observed** in the binary, not named in any header we hold).
+
 ## Unknowns
 
 | Question | Routes tried | What would settle it |
 |---|---|---|
 | What raises `HH_INTR_STATUS` bit 5 after the event-page transfer | the kernel handlers, `start_kcomm`/`finish_kcomm`, `kpm` and `irsaudit` register tables | a published host-interface register description |
-| Count at +4 and data at +8 of the return page (value 1 at +0). **Inferred** from the ARM stream order (the start's 0, then the count, then the data) and the length 4 that `finish_rdata` sets; the count-first order holds in the three routines read (`arm_getconfig`, `arm_getlightfv`, `arm_getminmax`), and `arm_slop` was not resolved. The element width is not shown by any read routine | `start_rdata`, `finish_rdata`, the stream order above; the host reader in `libGLcore` was not read | the channel's packing rule, a host reader's offsets, or one captured reply |
+| Count at +4 and data at +8 of the return page (value 1 at +0). Now **established** by the installed header (section 3); the rest of this row is the earlier binary-only reading, **inferred** from the ARM stream order (the start's 0, then the count, then the data) and the length 4 that `finish_rdata` sets; the count-first order holds in the three routines read (`arm_getconfig`, `arm_getlightfv`, `arm_getminmax`), and `arm_slop` was not resolved. The element width is not shown by any read routine | `start_rdata`, `finish_rdata`, the stream order above; the host reader in `libGLcore` was not read | the channel's packing rule, a host reader's offsets, or one captured reply |
 | The connection-flag bit 2 the mopup sets for its duration | `KONAdestroyddrn` read in full; no other site in `kona.a` tests it in the paths read here | a full cross-reference of flag +4 bit 1 |
 | Offset the command helper at 0x1000a108 stores to for a Kona pipe | the helper's four branches; the family code from `getinvent` was not mapped to a branch | map the inventory state of a Kona board to the branch |

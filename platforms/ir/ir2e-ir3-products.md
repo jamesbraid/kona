@@ -101,9 +101,11 @@ for this pass, all negative for a store of 3: every store to pipe state +244 in 
 (`kona_attach` stores 1, 2, 4, 5 and 6 only, at 0x122c, 0x1344, 0x1354, 0x1368 and 0x1394, re-read as instructions; nothing else in the archive
 stores that offset); the firmware's word-0 stores (0, 1, 2, 4, 5, 6); `irsaudit`'s own copy (`TEST_sysprobe` keeps 0, 1 or 2); the
 node PROM (6.156 and 6.210 images) and the IP27 kernel, which carry no board-set text at all; and the symbolic names in every held binary,
-which are `BDSET_KONA`, `BDSET_HILO` and `BDSET_HILO_IR4` only (`irsaudit`, `ireeprom`, `arm1.u` strings), so no name stands for 3. Readers treat 3
+which are `BDSET_KONA`, `BDSET_HILO` and `BDSET_HILO_IR4` only (`irsaudit`, `ireeprom`, `arm1.u` strings), so no name in a held binary stands for 3 (the 6.5.5 header does, below). Readers treat 3
 as 1 or as a later set (`konInit`'s jump table gives 3, 5 and 6 the same visual tables; the golden-file chooser's default covers 3), which is
 all a consumer can rely on. An NT driver should not emit 3 and should read it as 1.
+
+**Names for 3, from an installed header (2026-12-13, established as the header's wording).** The IRIX 6.5.5 kernel interface header lists the board sets as `BDSET_KONA` 0 (first-generation hosts), `BDSET_HILO` 1, `BDSET_HILO_LITE` 2 (the three-chip imp9 variant), `BDSET_HILO_8C` 3 ("an IP27 with all imp_8c chips") and `BDSET_HILO_GE16` 4 (GE16 with RM9). So a name stands for 3 in the older header: the eight-chip Reality-Engine-class set on an Xtalk host. It is an old naming; no kernel or firmware we hold stores 3, and the header stops at 4 (sets 5 and 6 are not in it). This does not change the advice above: read 3 as 1, never emit it. Questions about whether any product used 3 stay unknown.
 
 ## Q2. IR2E boards: GE16, RM9, chip identification words, texture board
 
