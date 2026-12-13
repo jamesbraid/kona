@@ -19,6 +19,7 @@ it's established, inferred or still unknown.
 - **IRIX:** every ioctl, and about a quarter of the driver and library functions.
 
 Chip pages are under [devices/](devices/README.md), the IRIX side under [software/](software/README.md).
+Open questions are in [questions/](questions/README.md), with the answered ones at the end of that file.
 
 ## How a command reaches the screen
 
