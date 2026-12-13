@@ -130,3 +130,9 @@ The reset treats a sampled 0 as presence and 1 as nobody home (`0x1fc1ad70`). An
 | `0x1fc0671c` | 64-bit `sd`/`ld`, same shape as the one above | `0x1fcdd718` |
 
 **Unknown.** Which family byte an XG presents. The firmware dispatches on it, and an XG's value is not in any shipped software held here.
+
+## What the PROM needs to make a pipe's record
+
+Aliases: KLCONFIG record for a pipe, IP35 PROM 6.210, no I/O brick, pipe on a crossbar port, NIC and machine id.
+
+**Established** for the IRIX 6.5.7 node PROM's graphics discovery (the IP27 source; a stand-alone read of the driver): for a widget with part 0xc102 it rewrites the widget control word (widget id plus crossbar credit field 3), requires the subsystem field at 0x64 to be 0, reads the board's one-wire record at widget offset 0x98 as inventory text, and records a graphics node of type 0x51. Nothing else about the widget is checked: no router, no I/O brick above it (the source has a comment for a widget with no crossbar bridge), and the one-wire text is never compared with the machine id. **Inferred** for the IP35 PROM 6.210, which we hold only as a binary: it applies the same two tests (part, subsystem) at the classifier addresses above, so a pipe on a crossbar port with no I/O brick gets a record as long as the widget answers those reads. Not settled: whether 6.210 refuses a graphics widget on a port that has no bridge between it and the router, which the IP35 source we do not hold would decide.

@@ -186,11 +186,15 @@ loads it.
    what the ARM executes when it boots from the board's EEPROM, because
    `ireeprom` writes files of that container (magic 0xbadc0ffe) to the
    board EEPROM.
-3. **What starts the EEPROM image: unknown.** The shipped node PROM was not
-   read here (`root/` holds no PROM image), so whether and when the PROM
-   resets the pipe so that the ARM boots from the EEPROM is not established.
-   Settle by disassembling the node PROM's graphics console set-up and
-   listing its writes to the host-interface reset register.
+3. **What starts the EEPROM image.** **Established** (IRIX 6.5.7 source of the
+   PROM's pipe text driver, [hip README](../../devices/hip/README.md#reset-and-start-of-the-arm)
+   and [textport.md](../../platforms/ir/textport.md#what-the-irix-657-proms-pipe-text-driver-source-says)):
+   the PROM first sends the alive check; only if the pipe does not answer does
+   it write `HH_INTR_INFO` = 0, `HH_RESET` = 3, read `HH_RESET`, write
+   `HH_RESET` = 2 and wait about 15 ms, which un-resets the host interface
+   with `ARM_START` set so the ARM boots from EEPROM location 0. A pipe that is
+   already answering is left alone. So the node PROM is what starts the EEPROM
+   image, and it downloads no microcode itself.
 4. **Nothing else.** The PROM never sends display request 45 or any
    `LoadFormat`: its commands are the textport token's sub-commands 8, 9 and
    0xc plus drawing ones. The kernel (`kona.a`) writes none of the loader

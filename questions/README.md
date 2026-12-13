@@ -90,7 +90,6 @@ Route a, hardware-facing first, so the register, bus and board items come before
 - queued next steps (paragraph lists them)
 - queued next steps (paragraph lists them)
 - queued next steps (paragraph lists them)
-- tport.bin sub-command names (PROM strings)
 
 **Driver, library and inventory**
 - per-field citation rule for data-file rows (inventory decision)

@@ -6,6 +6,18 @@ Ratings follow the six the QEMU manual-page rules use. **Established** here mean
 
 Sources: `usr/gfx/gfxinit` of 6.5.30m (the same file as `gfxinfo`, N32; `kona_loaducode` 0x1000ca5c and its helpers 0x1000b414-0x1000c690), the files under `usr/gfx/ucode/KONA/` and `usr/diags/IR/ucode/`, and `arm1.u` (via [arm1.md](../../software/ucode/arm1.md)). Only 6.5.30m is held, so every release column below says 6.5.30m; the 6.5.0 and 6.5.22 differences are in [irsaudit-releases.md](../../software/diags/irsaudit-releases.md#the-microcode) and [data-files.md](../../software/diags/data-files.md).
 
+## 0. Who loads what, and when
+
+Aliases: stock PROM download, EEPROM-resident program, `tport.bin` boot image, pipe start before IRIX, `ge11` and `arm1` load.
+
+**The node PROM downloads no microcode. Established** (the stand-alone PROM's pipe driver in IRIX 6.5.7, read in full, and the shipped IO6 PROM sender, [non-irix-driver.md](non-irix-driver.md#2-textport-behaviour)). Its writes to the pipe are the reset sequence below, textport commands through the command port, one flow-control write at the widget, and reads of the EEPROM state. It never programs the ARM or the engines. For each pipe it finds:
+
+1. Before registering the pipe in the hardware inventory it sends the textport alive check ([textport.md](textport.md#what-the-irix-657-proms-pipe-text-driver-source-says)). A pipe that answers is registered as it is and is not reset.
+2. A pipe that does not answer has its EEPROM state word read through the indirect port ([hip.md](../../devices/hip/README.md#identity-words-in-the-pipes-eeprom-area)). Only the good state registers the pipe; any other value prints "Found Bad KONA eeprom" and the pipe gets no graphics console.
+3. A pipe that does not answer and has a good EEPROM is started: `HH_INTR_INFO` = 0, `HH_RESET` = 3, a read-back, `HH_RESET` = 2, then a wait of about 15 ms. The ARM boots from the EEPROM (location 0), not from anything the host stored. The PROM then sends the configuration query and the textport initialise command.
+
+So before IRIX loads the four files of section 1, the pipe runs the EEPROM-resident program (`tport.bin`, [tport.md](../../software/ucode/tport.md)): a display-only program with a console, a colour table and cursor handling, and no geometry path. IRIX's loader (sections 3 to 5) then loads `arm1.u` and the engine files. Whether `arm1.u` replaces the EEPROM program entirely or shares its load addresses is the open point in [feedback-records-and-power-up-combination.md](../../formats/token/feedback-records-and-power-up-combination.md#2-the-stored-video-combination-at-power-up). The Everest (first-generation host) variant of the PROM driver does the same; only the register window it writes through differs.
+
 ## 1. The files
 
 All of these are big-endian data. Nothing in any of them is a little-endian host structure.

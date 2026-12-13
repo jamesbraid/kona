@@ -58,12 +58,28 @@ writes 0 to `0x800240` and writes `0x10` to `0x800238`. A timeout returns
 
 **Established** (IO6 PROM image, unpacked `io6prom` segment, board function table at 0xae860): the PROM waits for `HH_GFIFO_LEVEL & 0x7fe` to read zero (at most about 5000 reads, no delay), stores each command to `0xc10000`, and attaches no flow control, kicks nothing and reads no reply. It sends sub-commands 1, 2, 3, 4, 5, 6, 8 and 10 with the kernel's operands, and also sub-command 7 with both coordinates rounded down to a multiple of 4. Details and the kernel's character-cell order are in [the non-IRIX driver page](non-irix-driver.md#2-textport-behaviour).
 
+## What the IRIX 6.5.7 PROM's pipe text driver source says
+
+Aliases: stand-alone PROM textport driver, `kona_box` fill rule, `kona_alive`, `check_pipe_sync` from the host, `kona_initpipe`, drain rate of the pipe, textport box edges, 10-bit colour map entry.
+
+**Established** (IRIX 6.5.7 source of the stand-alone PROM's InfiniteReality text driver, read in full; it agrees with the shipped IO6 PROM sender read above and with the kernel's `kona_tport.o`).
+
+| Question | Answer |
+|---|---|
+| Which box edges does the pipe's textport box draw? | The driver's callers pass rectangles that include both corners. The pipe's own box routine leaves out the left column and the bottom row, so the driver lowers the two low coordinates by one before sending (clamped at zero) and sends the high coordinates unchanged. Net effect on the screen: columns x1 to x2 and rows y1 to y2, all inclusive. This is the stated reason for the "low edges minus one" in the table above, not an inference from the binaries. |
+| Does an emulator's textport fill rule rest on this driver? | The fact (the pipe omits the left column and bottom row of the box it is given) is written in the PROM driver source and also read independently from the shipped PROM and kernel senders and from `tport.bin`'s `tp_draw_box`, so a model can cite either. Which emulator commit introduced the rule is an emulator question, not a property of the pipe. |
+| What colour range does a colour-map entry take? | The driver's callers use 8-bit components; the driver shifts each left by two because the pipe's routine expects 10-bit components. The pipe then masks to 12 bits (above). |
+| Does anything wait for the pipe to drain? | Before every command the driver polls `HH_GFIFO_LEVEL` under the level mask until it reads zero, at most 5000 reads with no delay, then sends the command regardless. No drain rate appears anywhere in the source; the bound is the only figure. |
+| How does the PROM check the pipe is alive? | It empties the FIFO as above, writes 0 to `HH_ARM_MBOX`, sends `1, 9, 0` (the pipe's mailbox self-check) and busy-waits 10 ticks, then polls the ARM bit of `HH_INTR_STATUS` with a 2-tick wait between polls: at most 100 polls from the install probe and 5000 by default. A tick is `DELAY(1500)` microseconds in the source, so about 15 ms before the first poll, about 0.3 s total at 100 polls and about 15 s at 5000. On a hit it reads `HH_ARM_MBOX`, writes 0 to it and writes the ARM bit back to `HH_INTR_STATUS`. Success means the reply word equals the success code (`0x1234abcd` by the pipe-side reading above); a timeout, or any other word, means not alive. (The tick figure is computed from the source's own delay macro; not measured.) |
+| What do the five words of the configuration report (sub-command 12) hold? | In order: number of geometry engines, number of raster boards, number of channels, screen width, screen height. The driver sends `1, 12, 0`, waits 200 ticks (about 0.3 s), receives five words, and keeps only the last two; a negative width or height falls back to 1280 and 1024. |
+| What does an alive check do when the engines never answer? | Nothing on the host side beyond the bounded poll above. The pipe's own wait for the engine mailbox is in [tport.md](../../software/ucode/tport.md) (`tp_check_mailbox`, up to 0x0f000000 loops) and [arm1_firmware.md](../../software/ucode/arm1_firmware.md) (`check_pipe_sync`). |
+
 ## Open
 
 - Which sub-commands the PROM's character routine sends per character, and in what order: the generic console layer above the board
   function table was not followed.
-- The role of the first reply words of sub-command 12 (indexes 0 to 2), which
-  the kernel reads and discards.
+- Which of the first three reply words of sub-command 12 the pipe fills from where: their roles (geometry engines, raster boards, channels) are
+  established by the PROM driver source above, but the kernel reads and discards them.
 - A separate reading claims the kernel's `get_graphics_info` checks reply words
   1 and 2 for a negative value and never reads words 3 and 4. The disassembly in
   `software/kernel/disasm/kona_tport/kona_tport.text.s` (`glabel
