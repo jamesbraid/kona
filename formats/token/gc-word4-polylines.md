@@ -42,9 +42,25 @@ adopt are under "Proposed command-table rows".
    statement of 2, 7, 2, 7 was wrong for 0x15b: it took the map's count of 2,
    or the two points a remainder draws once its preload is counted, for the
    words sent. The map counts are 2, 12, 2, 12 and are not the sender's
-   framing for any of the four. See the next section.
+   framing for any of the four. See the next section. No firmware handler
+   reads a count for these tokens: all four are routed in hardware, and the
+   map-word count field (bits 6-10 of entries 0x58584881, 0x58584b01,
+   0x5858c881, 0x5858cb01, decoded: 2, 12, 2, 12) is what the table shows, so
+   the firmware cannot settle which word count the pipe takes in. Whether the
+   pipe's intake equals the sender's counts is inferred only (section
+   "Word counts").
 9. The position words are not zeroed before point and line commands: window
-   drawing sends the window's own screen position.
+   drawing sends the window's own screen position (established from the sender
+   code: only the screen-wide senders send a 0, 0 origin; the line sender loads
+   the position before every line token). So no, real senders do not always zero
+   it, and the origin below is normally nonzero for a window.
+10. Both converters add the position (control words 7 and 8, set by the 0x12a
+    position load) into the vertices: the absolute converter adds it to every
+    point inside its loop, the relative converter adds it once through the
+    running sum it seeds. Which words are read is established; that they are
+    integer adds of the position load's x and y is inferred (the engine
+    program's instruction decode is graded inferred). Section 6 has the
+    addresses.
 
 ## 1. What sets word 4 bit 31, and when
 
@@ -226,6 +242,8 @@ inferred, because the shipped server uses these framings and no capture from a
 real pipe is held. The absolute single form is the best-supported case against
 the map count being the framing: a two-word read would consume the next
 token's number as a point after every remainder of two to six points.
+
+**Unknown: no shipped software or published source depends on it:** the number of words the pipe takes in after each of these four tokens. Routes tried: the four map entries and their count fields (above), the token-routing tables, the engine handlers (which take the count from register 0x19), the distributor program, the firmware (no handler), every shipped sender. What would settle it: a description of the host-interface chip's use of the map word's count field, or the test below.
 
 *Test that would settle it:* a hand-built command stream on the pipe or a
 register-level model: a one-point preload, an absolute 0x15b with one payload
