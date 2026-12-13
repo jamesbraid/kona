@@ -280,6 +280,22 @@ Each row gives a destination signature (`TexFmt2DstSignatureA/B`, four 4-bit fie
 
 **Inferred:** the signature's low field is red (or luminance) and its high field alpha. `HostFmt2DstSignature`, indexed by the host format code, gives 0xf, 0xf0, 0xf00, 0xf000 for its first four codes, and the alpha-only id 14 has only the high field while the luminance id 13 has only the low one. That also answers why luminance and depth share id 13: both load as one component in the low field with the same bus code 0x9. Whether id 13 depth texels are stored the same way as luminance texels inside texture memory is **unknown: no shipped software or published source read so far depends on it**; the firmware gives them one path.
 
+## What the host can see only because an engine program ran
+
+Aliases: guest-visible geometry-engine behaviour, status words, readbacks, the diagnostic's host path.
+
+**Summary, from the sections of this page and the pages they link.** The host never reads an engine register directly; everything below arrives through the ARM or by DMA.
+
+| What the host sees | Produced by | Rating | Where |
+|---|---|---|---|
+| Event 0x101 (context deactivate done) in the event page, then the interrupt | the engine program's deactivate-finish routine, with no ARM sender | established | [Engine events](#engine-events) |
+| Feedback and select records in the host buffer, and the remaining byte count in event 0x100 | the pipe builds the record (engines transform, ARM posts the event) | established | [feedback records](../../formats/token/feedback-records-and-power-up-combination.md#11-who-builds-the-record) |
+| Query replies (the return area's valid word, count and data) | the ARM, from state the engines computed | established for the layout; which values come from engine results is per query | [startup-failures.md](../../platforms/ir/startup-failures.md) |
+| Engine register values read back by the diagnostic (`ge_host_reg_write` and its read partner) | the descriptor write at ARM address 0x200600 and the engine port, run by an engine program | established for the path; the register contents are not documented | above, in "Registers: the ARM's path to them" |
+| The other events (print 0, mem-suspend, mopup, check-pipe) | the ARM, on the host-chosen code | established; not an engine result | [Engine events](#engine-events) |
+
+Nothing else the host reads (status words, the interrupt registers, the FIFO level) depends on the engine program; they are host-interface state. What the engines compute for a vertex is visible only in the pixels the raster boards draw.
+
 ## Used by
 
 - [InfiniteReality (KONA) architecture overview](../../platforms/ir/architecture.md)

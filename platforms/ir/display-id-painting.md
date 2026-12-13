@@ -16,6 +16,17 @@ Labels are **established** (read in full from a binary, with address), **inferre
 | What the pipe tests per pixel | with the enable bit of the window-id test register (raster index `0x1c06`) set, a fragment is kept only if the pixel's id field equals the reference under the mask | established that the register exists and how the host builds it; the comparison itself inferred |
 | When the test is on | the kernel sets the enable bit only for a window whose clip is not one rectangle equal to the window or the screen (the "obscured" flag). A plain window is confined by the scissor alone | established |
 
+## The window-placement word 9 and its encoded register
+
+Aliases people ask under: "window-placement word 9", "ID bits 11:0, mask bits 23:12", "main window ids 0xe and 0xf", "overlay 0x44", "0x3f no-id-yet word", "window-id test polarity".
+
+| Question | Answer | Label |
+|---|---|---|
+| Which bit numbers hold the id and the mask in the register? | The numbers are zero-based. The register `0x1c06` has the enable flag in bit 0, the reference id in bits 12:1 and the mask in bits 24:13. Reading them as bits 11:0 and 23:12 would put the enable flag inside the id. | established (`arm_validate_clip` encoding above; the diagnostic's field table agrees) |
+| What are word 9's values 0xe and 0xf, and 0x44, that recordings show? | Word 9 is not the register. It is the raw window id the X server allocated, before the firmware encodes it. 0xe and 0xf (14 and 15) are ordinary main-plane window ids, which the firmware passes through as the reference with mask 0x3f. 0x44 is overlay or underlay group 4: it encodes to reference 0x100 under mask 0x7c0 (the table above). | established for the encoding; that the X server's ids 0xe and 0xf are the ids it paints is established by `konDrawDID` above |
+| Is a set mask bit an id bit the test ignores, i.e. does a fragment pass when `((plane ^ id) & ~mask) == 0`? | Probably the opposite: the pass test is `((pixel ^ reference) & mask) == 0`, so a set mask bit is compared and a clear one ignored. With the other reading every ordinary window (mask 0x3f) would ignore the six bits that hold its id. | inferred; the compare is inside the image-processor chip and no shipped software or published source states it |
+| Is 0x3f the all-ones "no id yet" word? | No. The kernel's word for a window with no id is -1 (all ones; `KONAsetnullclip` stores it), which the firmware encodes as reference 0x3f under mask 0x3f with no message. A word 9 of 0x3f itself is a different value: the firmware encodes it as reference 0x800 under mask 0x800 (bit 11 only), the popup slot; whether a painted popup pixel carries that bit is the open point in the next section. | established |
+
 ## The routine that paints
 
 `kon_drawDid` in `konal.so` (IP27 build, 0x13f1770 to 0x13f1a1c) is **established**, read in full. It draws nothing itself: it loads clip, position and graphics context, and its caller sends the boxes. Its arguments are the id `v` and plane mask `m` that `konDrawDID` computes, the screen record and the command pointer. The id conversion, the mask and the refusal of ids 96 and up are not in `kon_drawDid`. The same routine in `kona.so` (0x4715c0) is recorded in [kona-ddx.md](../../software/xsgi/kona-ddx.md) as differing only in how the token words are stored; it was not re-read here.
