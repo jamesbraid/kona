@@ -30,6 +30,7 @@ Sources used (names as the command table uses them where it has one):
 | 6 | Magnification channel code 3 | Never sent by the client or the diagnostic. The register tool names it LOD0. Behaviour unknown | name established; behaviour unknown |
 | 7 | Curve nodes; 3D filter; r-aware LOD; 0x17c scales | The pipe never receives nodes: the client evaluates a spline into 64 samples. Interpolation between samples in hardware unknown. 0x17c writes no LOD-scale or LOD-bound register | client side and 0x17c established; rest inferred or unknown |
 | 8 | 2D and 3D enables both set | 3D wins (highest enabled and complete target), in the client and again in the firmware | established |
+| 9 | Does a texel load keep partial state across a context switch, or write texture memory as rows arrive? | Rows are written to texture memory as they arrive; the ARM keeps no staging buffer and the finish token (0x176) only stamps the entry's load id. A switch saves the load's control registers (rectangle, format, offset) in the 89-word register shadow and restores them, so a half-loaded level continues where it stopped; texels are not saved. Full table in [command-table.md](command-table.md) under "A load that straddles a context switch" | firmware established; raster-register rewrite on switch-in inferred; FIFO replay order unknown |
 
 Two corrections to existing rows fall out of this work and are included below: the 0x177 token selects the active target, not a texture unit; and the bind control word's mode field (bits 27:24) has four values, each naming a filter-table kind, not two.
 
@@ -261,4 +262,4 @@ Two corrections to existing rows fall out of this work and are included below: t
 | interpolation between curve entries | 64-plateau count on a lambda ramp (7a) |
 | 3D weights, rounding, r-term combination, stale LOD scales | see 7c |
 
-None of these can be settled from shipped software, the stored vectors or the published sources; each needs pixels from a running pipe or a vector trace with read-back.
+**Unknown: no shipped software or published source depends on any of these.** Routes tried: the client's table and bind senders, the firmware handlers for 0x174 to 0x17c, the diagnostic's stored raster-bus vectors, the register tool's table, the three patents and the technical report (they give filter shapes and level-of-detail form, not weights, rounding or the combination rule), and public OS drivers (none drive this board). Each would be settled by pixels from a running pipe or a vector trace with read-back, which the tests above describe.
