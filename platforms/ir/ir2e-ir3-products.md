@@ -229,6 +229,12 @@ frame-manager status register, bits 10:8 (display-bus 0x90), but nothing shows i
 reads on real hardware, or the frame-manager chip's decode table (bridge ASIC, not available). Settling this needs a
 hardware trace, which this pass did not make: this is two reads at attach.
 
+### Telling IR2, IR2E and Reality (not RealityEngine) apart
+
+Aliases: RealityEngine, RE2, Onyx2 Reality, board set 2, attach probe.
+
+The probe above separates three of the products by these answers: IR2 reads bit 10 of 0xb00 as 0, bits 1:0 of 0x8800 as 0 or 3, and a one-wire text without `GE16-`; IR2E is the same two reads with `GE16-` in the text; Reality reads bit 10 of 0xb00 as 1 (the 0x8800 value is not examined). **Established** (`kona_attach`, read at instruction level above). **RealityEngine** (the 1992 to 1996 Onyx and Crimson graphics, "RealityEngine Graphics", SIGGRAPH 1993) is not a KONA board: the KONA attach path has no entry for it, and the kernel's KONA inventory types are 16, 18, 19, 20, 22 and 23 only (type 19 prints "Reality"), so nothing in this driver can name it. The word "Reality" in the board set table (set 2, type 19, GE14-2 with the RM8 raster board) is the Onyx2 cheaper set built on InfiniteReality parts, not RealityEngine; a question that says RealityEngine to mean that set is answered by the Reality row. **Established** for the driver's lack of a RealityEngine entry; whether a RealityEngine pipe answers any of the two probe reads is **unknown: no shipped software or published source depends on it** (it is driven by another driver, which this repository does not hold). Routes tried: the attach routine, the type-to-text jump table, the published papers named on the sources page.
+
 ## Q6. IR3 texture memory: per-RM layout and how loads spread across RMs at 256 MB per slot
 
 Established:

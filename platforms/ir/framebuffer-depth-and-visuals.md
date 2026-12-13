@@ -65,6 +65,12 @@ Arithmetic from the rule above (pixels use the 160-rounded width). IR3 is class 
 
 Capacity per RM in pixels: IR3 2,621,440 at Small, 1,310,720 at Medium, 655,360 at Large and 327,680 at Extra-Large; IR4 32 times each. The 1280x1024 row agrees with the published captures of a four-RM10 pipe (Extra-Large) and a one-RM10 pipe (Medium) (RE note `devices/rm/README.md`). Established (arithmetic and capture).
 
+### Inferno 6.2.5 on an Onyx2 with one RM: Medium or Small
+
+Aliases: Discreet Inferno profile, `rm-count 1`, Onyx2 InfiniteReality2 with one RM, 1280x1024_30f.
+
+**Medium, if the session loads the default combination for the Inferno desktop.** The Inferno trace names `1280x1024_30f.cmb` ([combination-files.md](../../devices/dg/combination-files.md#2-the-decoded-combinations), inferred), whose managed area is 1280x1024 and, like every shipped combination, pixel depth "deepest". Its allocated size is 1280x1024 (1280 is already a multiple of 160 and 1024 of 8), so one RM gives 5 x 2^22 / 1,310,720 = 16 words per pixel exactly, which meets the Medium threshold (16) and not Large (32). **Established** for the arithmetic and the thresholds (`konad.so` resolver, `arm1.u` handler); **inferred** that Inferno loads that file. A run at Small would need a combination or `setmon` setting that fixes the depth to Small, or a managed area above about 1.3 million pixels (16 words falls to 10 at 1600x1200); nothing in the Inferno evidence we hold sets either. **Unknown:** what the real Onyx2 host the profile came from reported. A `gfxinfo` or `hinv -vm` transcript from that host (it prints Small, Medium, Large or Extra-Large) would settle it. An emulator that reports Small for this configuration departs from the rule; the published one-RM10 capture also shows Medium at 1280x1024.
+
 ### Who may change the managed area, and the request the pipe gets
 
 The combination loader (`konad.so` 0x502ed0, the combination callback; objdump labels it `konWriteFBSubBlock`) runs these steps for a combination whose two guard words are zero (the words at record offsets 1192 and 1196 of the loader's state; what sets them is unknown):
