@@ -63,6 +63,12 @@ The `MEM_SWAPIN` and `MEM_SWAPOUT` trailing word 0x102 is the same kind of host-
 
 Code 0, a text print request, has no writer found in `arm1.u` or `ge.u`: no `start_kcomm` caller passes it, and `finish_kcomm` has only the four callers above. unknown: no shipped software or published source depends on which pipe program sends it beyond the kernel's print handler. Routes tried: the callers of `start_kcomm` and `finish_kcomm` in `arm1.u` and the search of `ge.u` described above.
 
+### What the engine does between a kick and the completion event
+
+Aliases: kick to completion interrupt, the 49.6 ms an Inferno Play picture takes, completion latency.
+
+**Inferred** (the "Engine events" reading above plus the RETRACE_SEQID handler in [swap-and-retrace-completion.md](../../platforms/ir/swap-and-retrace-completion.md)). The pipe does no separate work for the event: the ARM posts it when it reaches the command carrying the code in stream order, so the interval from the host's last write to the interrupt is the time the pipe takes to consume everything queued ahead of that command. No firmware timer, retrace wait or per-event delay sits in the path (the readings of `start_kcomm` and `finish_kcomm` in [arm1_functions.md](../../software/ucode/arm1_functions.md) show register programming only, no timer). For a picture download the queued work is the picture's words crossing the host link (published 400 MB/s on Onyx2, 200 on Onyx; [published-sources.md](../../references/documents/published-sources.md)) and being drawn. As an order of magnitude only: a 1280x1024 picture at 16 bytes per pixel is 21 MB, about 52 ms at 400 MB/s, which is the size of the figure asked about (the real picture's format is not given, so this is arithmetic, not a measured breakdown). **Unknown: no shipped software or published source depends on it:** the sustained per-pixel download and draw rate of the real board, and so how the 49.6 ms splits between link transfer and raster work. Routes tried: the four event handlers, the pixel handlers' set-up code, the published bandwidth figures. What would settle it: a published InfiniteReality pixel-download rate for the picture's pixel type, or a command-stream trace with timestamps from a real pipe.
+
 ## Context save and restore
 
 **Established** (`arm_context_load` 0x0c02112c, `load_arm`, `store_data`).
