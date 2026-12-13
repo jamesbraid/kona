@@ -58,3 +58,18 @@ Each row is a question people have asked of this repository, the short answer wi
 | How is the bank validated, and which pixel formats and visuals exist? | See the bank-validate section and the budget rule. | [window-packets.md](window-packets.md), [framebuffer-depth-and-visuals.md](framebuffer-depth-and-visuals.md) |
 | Fog, polygon mode, smoothing, polyline word 4, colour scale, sub-pixel snap | Established layouts with the unknowns listed. | [fog and smoothing](../../formats/token/fog-polymode-smoothing.md), [word 4](../../formats/token/gc-word4-polylines.md), [raster rules](../../devices/rm/raster-rules.md), [raster reference](../../devices/rm/raster-reference.md) |
 | What completes a push-attributes wait, and what does the stuck client write at 0x8003a8? | The return-data completion word; the writes are not explained by any library. | [push-attrib-rdata.md](../../formats/token/push-attrib-rdata.md) |
+
+## Power-up state, depth and sizes
+
+| Question | Answer | Page |
+|---|---|---|
+| What does the textport colour map hold at power-up? | The EEPROM program's start screen loads entries 0 to 2, and the first console print installs entries 0xff6 (dark grey), 0xff7 (white) and 0xff8 (red). Established for those. The power-up value of every other entry, and whether it is black, is unknown: no shipped software depends on it. | [tport.md](../../software/ucode/tport.md) |
+| What does the display-id mode table hold at power-up? | Unknown: no shipped software depends on it. The only bulk write seen is the fatal-error path, which writes 0x20 to the first 0x40 entries. | [DG registers](../../devices/dg/registers.md) |
+| What do the mode-byte bits mean? | Bit 3 and bit 4 select colour-index and direct-colour pixels as the X server loads them (software contract, established from the sender); what the hardware does with each bit beyond that is unknown. | [command-table.md](../../formats/token/command-table.md) |
+| How fast does the pipe drain its FIFO? | Unknown: no software states a rate. The PROM gives up after 5000 level reads. | [textport.md](textport.md) |
+| What width and rounding does the geometry engine's colour output use? | A 4095.998 multiplier (constant 0x457ffff8) into the 12-bit colour path; the final rounding is the open point listed on the page. | [raster-reference.md](../../devices/rm/raster-reference.md) |
+| Is Medium the right depth for one RM at 1280x1024? | Yes by the budget rule: one RM gives 16 words per pixel, which is the Medium threshold, and the published one-RM capture agrees. What a model gets wrong in the Medium layout is an emulator matter, not a hardware fact. | [framebuffer-depth-and-visuals.md](framebuffer-depth-and-visuals.md) |
+| Where does the board memory size come from? | Texture memory per pipe from the texture board identity (16, 64, 256 or 1024 MB by product) and frame buffer per RM from the depth rule. | [architecture.md](architecture.md), [ir2e-ir3-products.md](ir2e-ir3-products.md) |
+| Does anything refuse a GE16-4 and RM10 board set on a deskside midplane? | Unknown: no software tests the enclosure, and no deskside inventory of that set is held. | [RM page](../../devices/rm/README.md) |
+| How long does the engine take between a kick and the completion interrupt? | Unknown: no shipped software or source states an engine timing. | [swap-and-retrace-completion.md](swap-and-retrace-completion.md) |
+| How does the pipe handle CREATE, SUBMIT and DELETE? | The pipe has context tokens named initialise, activate, deactivate and destroy and no tokens with those three names; the Hub request-buffer entry belongs to the Hub, not the pipe. | [context-tokens.md](context-tokens.md) |
