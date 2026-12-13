@@ -37,8 +37,11 @@ given), **unknown** (with the test that would settle it).
    interrupt, not by the client. No user-space library writes the register
    window. Nothing on the pipe or in the kernel reads bit 0. Established.
 3. `cycles` makes 48 core GL calls plus 9 GLX and 6 GLU calls. Every
-   command token traced from them is in the table. Two paths are not traced
-   to words: display-list replay and the GLU internals. The first push in
+   command token traced from them is in the table, so no request outside the
+   table precedes its first wait (established for the 48 core calls and their
+   senders). The two paths not read in the shipped library, display-list replay
+   and the GLU internals, add only calls whose tokens are also in the table:
+   inferred (section 3, last list). The first push in
    the demo that has mask 0x20000 is its text-drawing helper.
 
 ## 1. What completes after 0xc9
@@ -233,8 +236,18 @@ Not traced to words (flagged, not missing):
   lists through `glNewList`, `glBitmap`, `glPixelStorei` and `glGetIntegerv`;
   the list form of a bitmap is token 0x05, already in the table.
 - GLU internals. `libGLU.so` imports `glPushAttrib` and `glPopAttrib`, among
-  other calls, so a GLU routine may add a push. Which GLU routine, and
-  whether `cycles` reaches it, was not read.
+  other calls, so a GLU routine may add a push. The shipped library was not
+  read, but the public SGI sample implementation of the same six routines
+  (`references/code/ogl-sample`, `gfx/lib/glu/libutil`) calls only
+  `glOrtho` (`gluOrtho2D`), `glMultMatrix` with `glTranslate` (`gluLookAt`),
+  and `glBegin`, `glNormal3f`, `glTexCoord2f`, `glVertex3f`, `glEnd` for the
+  quadric calls (`gluNewQuadric` and `gluQuadricDrawStyle` only set state;
+  `gluDisk` and `gluPartialDisk` draw). It has no push or pop in those
+  routines (they sit in the image-scaling and mipmap code, which `cycles`
+  does not call). Their tokens (0x78 normal, 0x80 texture coordinate, 0xd5
+  and 0xd6 matrix multiply, 0xde translate, 0xd7 ortho, begin, vertex and end)
+  are all in the table. **Inferred** for the shipped library (same API, a
+  sample implementation is not the shipped code).
 - `glGetIntegerv` and `glRasterPos3f` may send more than the first token
   (the map lists a branch and a helper); the table's generic query row 0x4c
   and raster-position row 0xad cover their first words.
@@ -242,7 +255,7 @@ Not traced to words (flagged, not missing):
 | # | Unknown | Test |
 |---|---|---|
 | 3.1 | Order of calls before the first wait | Set a breakpoint in `glPushAttrib` and log the caller; or read the command stream from the start of the run for the sequence of tokens before 0xc9. |
-| 3.2 | Whether a GLU routine adds a push | Disassemble `libGLU.so` push sites and match against the six GLU imports. |
+| 3.2 | Whether the shipped `libGLU.so`'s six routines call anything beyond the sample's (matrix multiply, translate, ortho, quadric draw calls) | Disassemble `libGLU.so` push sites and match against the six GLU imports. |
 | 3.3 | What a replayed list sends | Trace one `glCallLists` of the demo's font lists and list the tokens. |
 
 ## Proposed command-table rows
