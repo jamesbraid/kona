@@ -409,7 +409,7 @@ The textport drawing functions form a nine-entry operation table handed to the c
 - `init_graphics` (`kona_tport.o` +0x13ec, 104 bytes):
   **Established.** Starts the pipe firmware if it does not answer: when `kona_alive` fails it writes 0 to `HH_INTR_INFO` (0x800220) and 3 then 2 to `HH_RESET` (0x800300), then, as on success, calls `kona_alive(base, 0)` and returns its result (0x1410-0x1418): the second call runs in every case.
 - `get_eeprom_state` (`kona_tport.o` +0x1454, 124 bytes): **Established.** Reads the firmware state word the pipe's EEPROM loader left: writes 1 to
-  `HH_ARM_CTRL` (0x800308), sets the ARM address 0x200bc through `HH_ARM_ADDRESS` (0x8003e8) and `HH_ARM_DATA` (0x8003f0), then reads eight words from ARM address 0x87ff00 and returns the eighth.
+  `HH_ARM_CTRL` (0x800308), sets the ARM address 0x200bc through `HH_ARM_ADDRESS` (0x8003e8) and `HH_ARM_DATA` (0x8003f0), then reads twelve words from ARM address 0x87ff00 to 0x87ff2c and returns the eighth, at 0x87ff1c.
 - `get_graphics_info` (`kona_tport.o` +0x14d0, 408 bytes): **Established.** Reads the pipe's configuration over the textport channel: sends 1,
   12, 0, waits 10 ms and reads five words with `receive_armdata`. Words 3 and
   4 become the screen width and height (defaults 1280 and 1024 when negative or when no reply arrives, which also returns -1).
