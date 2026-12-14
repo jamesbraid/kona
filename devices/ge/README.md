@@ -4,6 +4,8 @@ What the ARM firmware (`arm1.u`, IRIX 6.5.30m, [software/ucode/arm1_firmware.md]
 
 The graded register map is in [registers.toml](registers.toml), with the generated page [registers.md](registers.md).
 
+Also known as: geometry engine, GE, GE11 (the name the software keeps for the engine chip), geometry distributor (GED, `ged1b.u`), the geometry board (GE14-4 on InfiniteReality2, GE16-4 on later pipes, `hinv -m`), the engine program (`ge11.u`, `ge.u`, `ge.hex`, `ge_symbols`), the engine dispatch table (`geif.u`, `gepc`), the engine handlers (`mgeb_`, `mges_`, `mgesi_`, `mgebi_` labels), `HA_GE11_CTRL` and the `GE11_*` register names in `kpm`, `gfxinfo`'s "4 GEs (of 4), occmask". Reset, byte order, errors, timing, revisions, workarounds and board wiring are in [behaviour.md](behaviour.md); the arithmetic and the vertex-path algorithms in [algorithms.md](algorithms.md).
+
 The host tokens the host interface routes without ARM code are decoded one per row in [ge-routed-tokens.md](ge-routed-tokens.md), the ARM-run tokens in [ge-arm-tokens.md](ge-arm-tokens.md); the 89 register-shadow rows of the command-name table are in [ge-shadow-words.md](ge-shadow-words.md).
 
 ## Registers: the ARM's path to them
@@ -36,7 +38,9 @@ The host tokens the host interface routes without ARM code are decoded one per r
 - **Host memory to the FIFO.** `arm_do_idma` and `arm_context_load` program the input-DMA registers 0x200010-0x200020 from a page number and offset and start it; the data then arrive in the FIFO and are consumed as above. A list DMA (registers 0x200030-0x200040) moves FIFO words into the ARM's own memory (`store_data`, used for the context image; the `*_ldma` handlers use the same registers). [devices/hip/README.md](../hip/README.md) has the host side.
 - **Engines to host.** The engines send data back by running handlers named for the source: `mgesi_Cram2ODMA`, `mgesi_Eram2ODMA`, `mgesi_SR2ODMA` (special registers) and `mgesi_LastVertex2ODMA`, after the ARM has programmed the output-DMA address and length through the raster-board register bus (`start_rdata`). **Inferred** from the handler names and from `arm_pushattrib`, which calls `mgesi_StartRdata`, `mgesi_Eram2ODMA` and `mgesi_GetSpecial` in turn.
 
-**Established** since: the engine-side output operation is the move into output port B = 9-11 ([software/ucode/ge_ops.md](../../software/ucode/ge_ops.md#input-and-output-fifo-operations)), checked against the 172 words the IR diagnostic reads back by output DMA. ### The DMA registers' bits
+**Established** since: the engine-side output operation is the move into output port B = 9-11 ([software/ucode/ge_ops.md](../../software/ucode/ge_ops.md#input-and-output-fifo-operations)), checked against the 172 words the IR diagnostic reads back by output DMA.
+
+### The DMA registers' bits
 
 What is read, by register, is in [arm1_firmware.md](../../software/ucode/arm1_firmware.md#control-and-status-registers) (firmware value flow) and [hip.md](../hip/README.md#what-the-ir-diagnostic-shows-of-the-host-interface) (the IR diagnostic's register table, masks and command-queue test). In short: input DMA takes a page number (0x200010, 29 bits), a page offset (0x200014, 12 bits on HIP1, 17 on HIP2), a byte count (0x200018) and a start write (0x20001c) into a 16-entry command queue; 0x200020 is the mode (2 in the firmware, 1 in the diagnostic, which makes the queue readable at 0x200028); 0x200024 reports queue empty (bit 0), queue full (bit 1), transfer complete (bit 2) and a queue level in bits 14-18. List DMA takes a pipe-memory address (0x200030, bits 25-3), a byte count (0x200034) and a start write (0x200038), reports completion in bit 2 of 0x200040, and 0x200048 bit 0 steers the input stream into the list-DMA writer for a write into pipe memory.
 
@@ -301,6 +305,27 @@ Aliases: guest-visible geometry-engine behaviour, status words, readbacks, the d
 | The other events (print 0, mem-suspend, mopup, check-pipe) | the ARM, on the host-chosen code | established; not an engine result | [Engine events](#engine-events) |
 
 Nothing else the host reads (status words, the interrupt registers, the FIFO level) depends on the engine program; they are host-interface state. What the engines compute for a vertex is visible only in the pixels the raster boards draw.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers); the ARM's path to them [Registers: the ARM's path to them](#registers-the-arms-path-to-them); distributor registers [ged.md](../../software/ucode/ged.md#registers) |
+| reset values | [Reset values](behaviour.md#reset-values) |
+| bring-up sequence | [Reset and start-up](#reset-and-start-up) |
+| interrupts | [Engine events](#engine-events) |
+| DMA and descriptor formats | [DMA](#dma); [Context save and restore](#context-save-and-restore); [Variable-length command grammars](#variable-length-command-grammars) |
+| byte order | [Byte order](behaviour.md#byte-order) |
+| error behaviour | [Error behaviour](behaviour.md#error-behaviour) |
+| timing and ordering | [Timing and ordering](behaviour.md#timing-and-ordering) |
+| revision differences | [Revision differences](behaviour.md#revision-differences) |
+| software expectations | [Software expectations](behaviour.md#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and numeric conventions](algorithms.md#pixel-formats-and-numeric-conventions); [The texel format id](#the-texel-format-id) |
+| algorithms | [Vertex-path algorithms](algorithms.md#vertex-path-algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](behaviour.md#board-wiring) |
+
+Checklist: complete
 
 ## Used by
 
