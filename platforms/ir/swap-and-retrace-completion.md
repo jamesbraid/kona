@@ -49,6 +49,14 @@ None of these wake-ups reaches the X server or a client's X connection: no X eve
 
 **Established.** The retrace timer is the only other way out. `kona_retrace_timeout` (`kona_video.o` +0x308) fires after `kona_retrace_timeout_value` = 120 watchdog ticks of 0.5 s, 60 s ([hip.md](../../devices/hip/README.md#what-the-retrace-interrupt-writes-0x800228-and-0x8003a8); with the shipped `kona_full_timeouts` = 1, while a build with 0 expires every pending timer at the first tick that sees no activity on `HH_TBUS_STATUS` bit 2 or from the ARM), removes that node's record and calls the callback with argument 1. `kona_swap_complete` then prints "swapbuffer timeout (rnp=0x%x)" (`cmn_err_tag` 2103, `kona_video.o` +0x1fc) and still runs `rrmValidateBuffer`, so the sleeper wakes. `kona_gsync_complete` does the same with "gsync timeout" (2104). A pipe that never interrupts therefore shows as one 60 s stall per swap and those messages in the system log, not as a permanent hang. A record that only `kona_retrace_setup` has queued has no timer: the timer is armed and its handle stored by `kona_retrace_activate` alone (`kona_video.o` +0x498 and +0x4a0; `kona_retrace_setup`, +0x3c8, stores no handle), so a swap-group member waiting for the last member to arrive can be completed only by the video interrupt.
 
+### Retrace rate for a field-sequential format
+
+**Published** (Onyx2 InfiniteReality technical report, August 1998, section 7.13.3.1, printed p. 46): the swap rate is the 60 Hz field rate for interlaced NTSC, and the 60 Hz frame rate for 120 Hz stereo and 180 Hz field-sequential colour. The same rule is in the combiner manual 007-3279-003 (PDF p. 61-62; [swap rate](../../devices/dg/behaviour.md)).
+
+**Software expectation** (the Discreet Smoke 5.0 player binary, read for the real-time playback path): the player drops one frame for each retrace beyond `hires rate / frame rate` that elapses between two pictures, so the retrace rate it sees must match the frame rate it was told. That the retraces it counts are the pipe's video interrupts is inferred.
+
+**Unknown: no shipped software or published source depends on it:** whether the display generator's video interrupt (`HH_INTR_STATUS` bit 3) follows the swap rate, or the field rate, for such a format. Routes tried: the kernel's video handler (it counts every interrupt and has no format input), the swap-rate text above, the genlock chapter. What would settle it: a capture of the cause bit for a field-sequential format, or the video output chip's published description.
+
 ### What an emulated pipe has to do
 
 **Approximation guidance, not a hardware fact.** From the contract above:
