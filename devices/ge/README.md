@@ -220,6 +220,14 @@ Word 1 of the three filter commands is **inferred** to be the internal format: t
 
 The executed list itself is ordinary command stream: tokens and payloads as everywhere else.
 
+### Where a compiled list runs from, and per-context list regions
+
+**Placement order (established, `libGLcore.so` 6.5.30).** A compiled display list is host memory holding the same command words immediate mode stores. A list holding only such words is copied into pipe memory at its first call and run with the list-DMA tokens (0x16d, 0x170). If the copy fails it is run from a registered host pool with the input-DMA tokens (0x16e, 0x171). If that also fails, or the list holds a nested call, a bitmap or any non-word record, the library stores the list's words to the command page again on every call.
+
+**Operand meaning (established).** For 0x16d and 0x170 the offset is a byte offset in pipe memory, counted from the start of the share group's display-list allocation. For 0x16e and 0x171 the offset is a pool byte offset, the host virtual address minus the pool base. The library asks the kernel for the allocation with private requests 0x271a (grow from nothing), 0x271e (resize) and 0x271b (free), memory class 1, key 0. A record's word count is the count word of one block. The library merges records that sit 0x400 bytes apart, and the merged count spans the whole run: each earlier block's tail padding (0x1d9 every fourth word, then 0x1d8, 0x1da or 0x1d9) and the three words between payloads are counted.
+
+**Per-context region (inferred).** On every restore of a context that holds a display-list region the kernel places the allocation with `0x1e4 1 0 offset size` (class 1, key 0, offset and size in granules). In a guest run of two programs on one pipe (model behaviour, not hardware), their contexts held regions at granule 0 and at 0x7c, and both libraries ran their lists at offset 0. That fits the pipe adding the region offset to the offsets in 0x16d, 0x170, 0x167, 0x16f and 0x1c8. No hardware capture shows the addition. Rating: inferred. A trace of two contexts' list calls on a real pipe would settle it.
+
 ### Vertex arrays: `HP_VARRAY_SET_CMDS`, `HP_VARRAY_BGN_LOOP` and the 32 loop tokens
 
 **Established** (`arm_varray_set_cmds` 0x0c039950, `varray_build_command` 0x0c0395fc, `varray_set_cmd_table` 0x0c039884, `arm_varray_bgn_loop` 0x0c0399c4; emitter `update_cmpnd_cmd` in the Kona GL driver vertex-array assembly unit).
