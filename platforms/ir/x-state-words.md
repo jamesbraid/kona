@@ -70,6 +70,76 @@ So a 24-bit image write is `0, 2, 2, 8, w, h, 0` and an 8-bit image write `0, 0,
 
 **Established** (`arm_x_pix_setup` 0x0c034ac4 and `X_PixSetupGE` 0x0c035244 read in full, `CompGedReg` 0x0c034bf0 and `CompPixGedReg` 0x0c034cfc read to the register-list code): the handler reads the seven words, keeps width and height at r8 + 0x904 and 0x908 and bit 4 of word 0 at 0x934, and calls `X_PixSetupGE(src, dst, shift)`. For modules 0 to 3 it writes engine control word 0xd with 8, 16 or 32 minus the shift (modules 0, 1, 2) and word 0xe with the shift, picks the converter group by `dst` (0 `cvmg_8`, 1 `cvmg_16`, 2 `cvmg_32`) and the output routine slot (0x16f for `dst` 0 and 1, 0x170 for 2), and writes engine word 0x161 with 0x24, 0x44 or 0x84 by module. So the 24-bit write is a 32-bit source, 32-bit conversion, field width 24 (0xd = 32 - 8), and the 8-bit write is a 1-byte source converted to 16-bit lanes with the index at bits 15:8 (0xd = 8 - 8 = 0, shift 8), which fits the CI16 lane layout the colour format in `cfg` names (**inferred**; the lane offset is the shift in [command-table.md](../../formats/token/command-table.md#78-x-graphics-context-load-token-0x129-thirteen-words-and-its-companion-loads)). `CompGedReg` then computes the distributor's unpacker, reorderer and transfer-unit registers from the source size (1, 2, 4, 8 bytes for modules 0 to 3) and writes them; `CompTF` acts for kinds 1 and 2 and `XSetPacker` (0x0c035830, not re-read for this page) for kind 2 only. The count of pixel words that `X_PIX_WRITE` passes through is in [command-cut-short.md](command-cut-short.md#1-how-the-pipe-finds-the-end-of-a-command).
 
+## Graphics-context words for every visual and plane
+
+**Source and rating.** The X server's graphics-context builders (`kon_parseGC` 0x537a80, `kon_loadGeomGC` 0x52f810, `kon_loadPixmapGC` 0x501690 and `kon_drawDid` 0x4715c0 in `kona.so`; the `konal.so` builders at 0x541d1c-0x542204 and 0x53a058-0x53a438) were evaluated on chosen inputs. The tables are **established** for those builders and **inferred** where noted. Each builder takes the destination window's format word (window private +0x14) and two buffer selectors from its double-buffer private.
+
+**Visual format word, display ID and plane set** (read from the private records of `konSmVisuals_imp8` in `konavis.so`; the visual-to-plane-set meaning is inferred, strongly):
+
+| Visuals | Format word | Display ID | Plane set |
+|---|---|---|---|
+| 2-plane PseudoColor | 0x1000008 | 0x3f | popup, pixel 0 transparent |
+| 2-, 4-, 8-plane PseudoColor, transparent overlay | 0x1000002, 0x2000002, 0x4000002 | 0x40 | overlay, pixel 0 transparent |
+| the same, opaque | the above with 0x40000 | 0x41 | overlay |
+| 15-bit TrueColor overlay | 0x8002002, 0x8042002 | 0x42, 0x43 | overlay |
+| 8-bit classes | 0x1020001 | 0 plus the colour map's number | main, colour index |
+| 12-bit classes | 0x2020001, 0x20a0001 | 6 | main, colour index |
+| 16-bit StaticGray | 0x10030001, 0x100b0001 | 9 | main, colour index |
+| 24-bit TrueColor | 0x20002001, 0x20082001 | 0xa | main, RGB |
+| 24-bit DirectColor | 0x4000a001 | 0xb | main, RGB |
+| 30-bit TrueColor | 0x80006001, 0x80086001 | 0xc | main, RGB |
+
+The server's overlay-visual property lists the overlay and popup visuals (IDs 0x20-0x28, 0x2f-0x32, 0x47, 0x48 on the pipe examined); its opaque entries are those whose format word has bit 0x40000. The property orders popup over overlay over main, with pixel 0 transparent for the popup and the transparent overlay visuals.
+
+**Colour words** (established for every format above). Read C = fg_h << 32 | fg_l as four 13-bit fields, each a 12-bit value above a zero bit: field k = (C >> (13k + 1)) & 0xfff. Field 3 is red (fg_h bits 19:8), field 2 green (fg_h 6:0 and fg_l 31:27), field 1 blue (fg_l 25:14), field 0 alpha (fg_l 12:1), which every colour form writes as 0xfff (the 0x1ffe). Words 2 and 3 carry the background the same way.
+
+| Format | Value | Write mask (word 4, word 5) |
+|---|---|---|
+| main colour index, depth d | v = p << (16-d); fg_h = (v & 0xfff0) << 4 \| (v & 0xf) << 3 | m = pm << (16-d) \| ((1 << (16-d)) - 1); word 4 = (m >> 4) & 0xfff \| (m & 0xf) << 20; word 5 = 0 |
+| overlay index | v = p, packed the same | m = pm \| (0xffff & ~((1 << d) - 1)), packed the same |
+| popup index | v = p, packed the same | word 4 = (pm & 3) << 20 |
+| 15-bit overlay | v = p << 1 \| 1, packed the same | m = pm << 1 \| 1, packed the same |
+| 24-bit TrueColor | each byte b to b << 4 \| b >> 4 in fields 3, 2, 1 | word 4 = green << 12 \| red; word 5 = 0xfff000 \| blue |
+| 24-bit DirectColor | each byte to b << 4 | each mask byte to m << 4 |
+| 30-bit TrueColor | each 10-bit component to c << 2 \| c >> 8 (red 29:20, green 19:10, blue 9:0) | each mask component widened the same way; word 4 = green << 12 \| red, word 5 = 0xfff000 \| blue |
+
+A colour index is recoverable as v = (fg_h >> 4) & 0xfff0 \| (fg_h >> 3) & 0xf, its mask as m = (w4 & 0xfff) << 4 \| (w4 >> 20) & 0xf. The mask covers the fill bits below a main-plane index and the bits above an overlay index, so a write clears them. Word 4 bit 31 is set for FillOpaqueStippled, and for FillTiled when the GC private holds a tile at +0x88 (0x539818-0x539874). The glyph form of a 30-bit GC stores +0x24 = 0xfff0 with blue's widened bits 11:8 and +0x28 = blue's bits 7:0 in 31:24, green in 23:12 and red in 11:0, the same as the 24-bit TrueColor glyph layout.
+
+**The other words** (established by running each builder). cfg is shown for `kon_parseGC`, `kon_loadGeomGC`, `kon_loadPixmapGC`:
+
+| Target | cfg | op | addr | ifmt | colfmt, pixfmt |
+|---|---|---|---|---|---|
+| main colour index | 0x180c, 0xc, 0x180c | 0x40001 | 1 | 5 | 1, 1 |
+| main 24-bit RGB | 0x2804, 0x4, 0x2804 | 0x60001 | 1 | 8 | 0, 0 |
+| main 30-bit RGB | 0, 0, 0 | 0x64001 | 1 | 9 | 0, 0 |
+| overlay index | 0x182c, 0x2c, 0x102c | 1 | 0 | 5 | 1, 1 |
+| 15-bit overlay | 0x1828, 0x28, 0x1028 | 1 | 0 | 5 | 1, 1 |
+| popup | 0x1820, 0x20, 0x1020 (image writes) or 0x1008 (copies and reads) | 1; 0x10001 with 0x1008 | 0 | 5 | 1, 1 |
+| display IDs (`kon_drawDid`) | 8 | 1 | 0 | 0 | 1, 1 |
+
+- `kon_loadGeomGC` sends ifmt 0 and takes its sixth argument as op (1 for overlay and popup callers seen). The 30-bit geometry GC is cfg 0, op 1, ifmt 0; the 30-bit glyph GC is op 0x64001, ifmt 0. bl is the X logic function times two (0x5397d4-0x5397f8).
+- op bits 1:0 are the first buffer selector and bits 23:18 the second (main planes only). A second selector of 2 turns cfg 0x2804 into 0x3804, and a first selector of 2 turns the overlay's 0x182c into 0x1830. A TrueColor glyph with second selector 2 has cfg 0x3804 and op 0xa0001 or 0xa0002.
+- Format bit 0x80000 sets op bit 2: `kon_parseGC` (konal.so 0x542e98-0x542ec0) ORs the buffer selector's two bits, shifted left by 2, into the selector it later places in op bits 1:0, so bits 3:2 repeat bits 1:0 (a 24-bit TrueColor window sends op 0x60005). What the repeat selects: unknown. Which selector value is the front buffer: unknown.
+- Inferred: cfg & 0x3c selects the plane set (0xc main colour index, 0x4 main 24-bit RGB, 0x8 display IDs, 0x2c and 0x30 the two overlay buffers, 0x28 15-bit overlay, 0x20 popup), because it agrees across the three builders while bits 13:11 do not. Exceptions: the 30-bit target (cfg 0, told apart by ifmt 9) and the popup pixmap form for copies and reads. What cfg bits 13:11 and the other op bits mean to the pipe: unknown.
+- Popup index: `kon_loadPixmapGC` keeps the low nibble of its third argument as an index (0x5016f8-0x501700). Index 0 gives cfg 0x1020, op 1 and word 4 = (pm & 3) << 20 (0x5021b0-0x5021e4). A non-zero index gives cfg 0x1008, op 0x10001 and the mask in word 5. `konDrawImage` passes mode 0 or 0x10, so popup image writes use 0x1020. `konCopyRect` passes 1 (0x542c58) and `konReadImage` 2 (0x4b240c, 0x4b260c), so popup copies and reads use 0x1008, which shares cfg 0x8 with the display-ID GC; op bit 16 and ifmt 5 tell them apart.
+- **Both overlay buffers at once.** In `kon_loadGeomGC`'s overlay branch, selector 3 repeats the foreground and background byte in the high byte, builds the mask over both bytes and sets the plane set to 0x28 (konal.so 0x53a1c8-0x53a2fc); selector 1 gives 0x2c, any other value 0x30 (0x53a308-0x53a438). `kon_loadClearGC` (0x52c2e0) sends whole-screen clip and position, then calls `kon_loadGeomGC` with logic function argument 3, mask all ones and colours 0. Its one caller, the routine whose error string is "konClearLayer() not a known layer" (0x4ba37c-0x4ba47c), passes for layer 1 the 8-bit overlay format 0x4000002 (with 0x100000 when a screen-private bit is set) and selector 3, for layer 2 the popup format 0x1000008 and selector 1, for layer 0 the TrueColor format 0x20002001 and 0xf. So `0 0x1ffe 0 0x1ffe 0xf00fff 0 0x28 3 0 6 0 1 1` clears both overlay buffers to index 0, and was seen sent by the X server (observed on a guest run) when an overlay window closed. 0x28 is therefore two forms: this one with selector 3, and the 15-bit overlay's with selector 1. Which byte of the word belongs to which buffer: unknown.
+- **15-bit form.** `kon_loadGeomGC` tests format bit 0x2000 before the overlay branch; such a format gets v = p << 1 | 1, m = pm << 1 | 1 and plane set 0x28 whatever its selector (0x53a058-0x53a10c). The always-set bit 0 and its transparency: unknown.
+- **Scanout, inferred.** A main-plane pixel shows, for a colour-index display ID with mode n and base B, the colour-map entry at B + (v >> (15 - n)); for a TrueColor ID (0xa, 0xc) its own fields, 8-bit red being field 3 >> 4. Overlay and popup values are separate planes, indexed by their low bits through the maps of IDs 0x40 and 0x41 (bases 0x2a00, 0x2b00) and 0x3f (base 0x2810). The GC words for a transparent and an opaque overlay visual are identical, so how the pipe separates them per pixel is unknown; would be settled by a pipe capture of both overlay kinds drawn with the same index.
+
+## Reading one frame-buffer word (token 0x138 with the word-read GC)
+
+**Sender (established; `kon_loadImpWordGC` konal.so 0x4626a0, kona.so 0x462a10).** For plane selector s the GC words are: foreground and background 0, masks 0xffffff and 0xffffff, cfg 0x1008, op (s << 18) & 0xfc0000 | 0x28001 (word 8 addr = s & 0x3f), bl 6, ifmt 0xa, colfmt 1, pixfmt 1. For selector 0: `0x1008 0x28001 0 6 0xa 1 1` after the four colour words and two masks. The set-up is mode 2 (read), packing 2 and 2, shift 0, width, height, pad 0, so a one-pixel read is `2 2 2 0 1 1 0`, followed by `0x138 x y`. A start-up read of one word at (640, 512) with selector 1 was observed from the shipped X server on a guest. `konReadFBBlock` (kona.so 0x52e460) uses the same GC with its selector and writes the set-up inline; its buffer holds four bytes per pixel, rows dense. `konReadImage` instead calls `kon_loadPixmapGC` with mode 2, sends 0x138 and copies dense rows from the return page at byte 8 (kona.so 0x4b2860-0x4b28e4); it has a second path through ioctl 0x2710 that was not traced.
+
+**Reply decode (established for the reader at konal.so 0x434070-0x435238).** The reader passes selector 1, or 2 when the window private's byte at +2 is 1, and branches on the window format word:
+
+- main colour index (low nibble 1, bit 0x2000 clear): one word. With format bit 0x10000 set, bits 31:24 are a grey level replicated to red, green and blue. Otherwise index = word >> (32 - d) for depth d, looked up in the server's colour map. Bits 15:8 become alpha only when the caller asks for alpha.
+- main TrueColor (bit 0x2000 set), bit 0x4000 set: one word, red 31:24, green 23:16, blue 15:8.
+- main TrueColor, bit 0x4000 clear: two words, selectors s and s + 1. With the +2 byte 0 (selectors 1 and 2) red, green and blue come from the first word in the same bits and the second is read and unused (0x434830-0x434918). With the byte 1 (selectors 2 and 3) they come from the second word and the first supplies alpha in bits 15:8 (0x434708-0x4347f0). What the byte means: unknown.
+- low nibble 2 (16-bit): one read of selector 0 (0x434c44). TrueColor takes five bits each of red, green, blue from bits 31:27, 26:22, 21:17 and bit 16 as the alpha flag (0x434cb4-0x434d0c). Colour index takes the index from bits 31:24, or 23:16 with the +2 byte 1.
+- low nibble 8 (overlay): selector 0, a two-bit index in bits 15:14 (0x4352a4).
+
+What the pipe puts in the low bits of each word, and its reply for the other selectors: unknown; would be settled by a capture of a real pipe answering 0x138 for each selector.
+
 ## Pipes of board set 2 (IR and IR2, the `imp9` visual table)
 
 Does the sender above apply to the pipes of board set 2, the ones this repository calls Reality (IR and IR2), as against sets 5 and 6 (IR3 and IR4, the `imp8c` table)? **Yes, the same code sends the words, and the 8-bit and 24-bit main-plane words are the same.** What differs is the visual table, the overlay and underlay words, and the display-id layout.

@@ -61,8 +61,8 @@ The wire format and the kernel's senders are in [textport.md](textport.md); the 
 | +0x10 | 0x11c27f40 | `1, 3, index, r<<2, g<<2, b<<2` |
 | +0x18 | 0x11c27e54 | `1, 5, max(x0-1,0), max(y0-1,0), x1, y1` |
 | +0x20 | 0x11c27edc | `1, 6, x, y` |
-| +0x28 | 0x11c27d24 | `1, 4, x, y` (text position, the pipe's `tp_draw_glyph` origin) |
-| +0x30 | 0x11c27b00 | `1, 10`, six header halfwords copied from the caller's record, then the packed bitmap words |
+| +0x28 | 0x11c27d24 | `1, 4, x, y` (text position, the pipe's `tp_draw_glyph` origin; the PROM's symbol table names this entry `kona_tp_raster_pos`) |
+| +0x30 | 0x11c27b00 | `1, 10`, six header halfwords copied from the caller's record, then the packed bitmap words (the PROM's symbol table names this entry `kona_tp_bitmap` and says each bitmap is preceded by a raster-position call that sets where it is drawn, or starts a run of glyphs that advance from that point by each header's x and y advance words) |
 | +0x38 | none (null) | |
 | +0x40 | 0x11c27a70 | `1, 8, width, height` (width and height come from two PROM variables, which it also returns through the caller's two pointers) |
 | +0x48 | 0x11c27d88 | `1, 7, x & ~3, y & ~3` |
