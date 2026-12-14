@@ -23,7 +23,7 @@ Also called: the video DAC (RAMDAC) of each output channel (`dac0` and `dac1` in
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
-| algorithms | Not applicable: the DAC and encoder compute nothing a driver reproduces; the cursor position scaling the kernel does is in [dg algorithms](../dg/behaviour.md#algorithms) and the encoder's fixed parameter tables are loaded as data ([dacidx](../dacidx/README.md)) |
+| algorithms | [Display-chain rounding](display-chain-rounding.md) (the gamma-to-DAC truncation and the colour-map widening); the cursor position scaling the kernel does is in [dg algorithms](../dg/behaviour.md#algorithms) and the encoder parameter tables are loaded as data ([dacidx](../dacidx/README.md)) |
 | errata and driver workarounds | [Quirks](#quirks) |
 | board wiring | [Board wiring](#board-wiring) |
 

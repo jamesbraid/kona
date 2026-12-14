@@ -23,7 +23,7 @@ Also called: the XMAP chips `xmap0` to `xmap3` of the display-generator board (n
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
-| algorithms | Not applicable: the chip's computations are table lookups and bit selects described under pixel formats; no hash, filter or CRC is programmed ([pixel formats](#pixel-formats-and-arithmetic)) |
+| algorithms | [Pixel formats](#pixel-formats-and-arithmetic) (the colour-map lookup, base-plus-index and bit selects); no hash, filter or CRC is programmed |
 | errata and driver workarounds | [Revision differences](#revision-differences) |
 | board wiring | [Board wiring](#board-wiring) |
 

@@ -23,7 +23,7 @@ Also called: the indexed (extended) registers of the video DAC's address space, 
 | revision differences | [Revision differences](../dac/README.md#revision-differences) |
 | software expectations | [Software expectations](../dac/README.md#software-expectations) |
 | pixel formats and arithmetic | [Pixel formats and arithmetic](../dac/README.md#pixel-formats-and-arithmetic) |
-| algorithms | Not applicable: no computation is programmed through these registers; the cursor position scaling is done by the kernel before the write ([dg algorithms](../dg/behaviour.md#algorithms)) |
+| algorithms | [Display-chain rounding](../dac/display-chain-rounding.md) (what the DAC does to the pixel values these registers configure); the cursor position scaling is done by the kernel before the write ([dg algorithms](../dg/behaviour.md#algorithms)) |
 | errata and driver workarounds | [Quirks](../dac/README.md#quirks) |
 | board wiring | [Board wiring](../dac/README.md#board-wiring) |
 
