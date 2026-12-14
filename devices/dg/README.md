@@ -4,6 +4,8 @@ What the 6.5.30m kernel driver does about video: the cursor, the buffer swap and
 
 The graded register map is in [registers.toml](registers.toml), with the generated page [registers.md](registers.md).
 
+Also called: the display generator (DG), the DG4 and DG5 boards (DG5-2 with two channels, DG5-8 with the VIO5H daughterboard and eight), the display board of the pipe, the "VC" or video-controller port (`HH_VC_ADDRESS` and `HH_VC_DATA` in the kernel; "VC" is the diagnostic's table name), the display bus, `gfxinfo`'s "Display has N channels" and `dg:` lines, and in the firmware `DGGlobalState`, the `DoDGRqst*` handlers and `arm_video_cmd`. The chips on the board have their own pages: [fm](../fm/README.md) (the bridge and frame manager), [voc](../voc/README.md), [xmap](../xmap/README.md), [dac](../dac/README.md) and [dacidx](../dacidx/README.md). Start-up values, bring-up, errors, ordering, revisions and wiring are in [behaviour.md](behaviour.md); the channel probe and the combination load are in [display-channels.md](display-channels.md).
+
 Sources: `software/kernel/disasm/kona_video/kona_video.text.s` (all function names below), the Kona kernel driver assembly unit 1, the Kona kernel driver genlock assembly unit, and the 6.5.5 header `sys/kona.h` (not installed; named in libGLcore.so) for the ioctl structures.
 
 Notation: `P` is the driver's per-pipe state. Offsets are the ones the code uses.
@@ -660,6 +662,27 @@ The GVO board's detection, logic download, registers, pixel path and readback ar
 ### `gfxinfo -v` sample (DPLEX guide)
 
 007-3849-001 PDF p. 46-49 prints the verbose `gfxinfo` of two DPLEX pipes of an Onyx2 with GE14, one RM7 and a DG5-2. It is a published instance of the report that [setup-tools.md](../../software/userland/setup-tools.md#gfxinit-and-gfxinfo) lists by function. Fields: the graphics name `KONAL`, the managed area, "Display has 2 channels", "4 GEs (of 4), occmask = 0x0f" (the engine mask the firmware writes to register 0x222, [arm1_firmware.md](../../software/ucode/arm1_firmware.md)), "4MB external BEF ram, 32bit path", "1 RM7 board (of 1) 1/0/0/0", "Texture Memory: 64MB/-/-/-", "Medium pixel depth", "32K cmap", "DPLEX option detected", a `brd:` line of chip identity words (`20160a06 3020c02/-/-/- f9211002`, per-chip words such as `14832057`, `15032057` and `05532057`, and per-chip-type revision lists `1/1/1/1`, `2/2/2/2/2/2/2/2` and twenty `4`s for the RM; **unknown** what each digit group encodes. The shipped 6.5.30m `gfxinfo` formats the `brd:`, ` ge:`, `rm%d:` and ` dg:` lines as raw hexadecimal words and has no slash-separated list of that length (its only list format is four hexadecimal values), so these lists come from a different release or tool. What would settle it: the printer of those lists in the release that produced the sample, read the way the 6.5.30m one was, and the count of entries it takes from each board), then one block per board with its one-wire serial chip: family `0b`, a serial number and a part number. The part numbers are 030-1129-001 (GE board), 030-1054-001 (RM), 030-1053-001 (TM), 030-1242-001 (DG) and 030-1409-001 (the DPLEX option). "KT" (the Ktown2 board) and the extra RM, TM and BP (back plane) slots report "No NIC serial number available". The input-sync line reads "Source - Internal" on pipe 0 and "Source - External, Genlocked - True" on the others, and each channel prints its origin, format file, sync outputs and gamma map. **Established (published)** as output of the shipped tool on that system. The part numbers and the slot list (GE, KT, RM0-3, TM0-3, BP, DG, DGOPT) appear nowhere else in this repository; `extract_nic_ser_nums` ([above](#firmware-data-and-board-identification)) reads the same chips. `hyperpipeinfo` (printed on PDF p. 49) lists `pipe :0.n  network id k`; id -1 marks a pipe with no DPLEX or a cut LVDS cable.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The firmware's display-bus window](#the-firmwares-display-bus-window) |
+| reset values | [Reset values and power-up state](behaviour.md#reset-values-and-power-up-state) |
+| bring-up sequence | [Bring-up sequence](behaviour.md#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [The video requester](#the-video-requester) |
+| byte order | [Byte order](behaviour.md#byte-order) |
+| error behaviour | [Error behaviour](behaviour.md#error-behaviour) |
+| timing and ordering | [Timing and ordering](behaviour.md#timing-and-ordering) |
+| revision differences | [Revision differences](behaviour.md#revision-differences) |
+| software expectations | [Software expectations](behaviour.md#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](behaviour.md#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](behaviour.md#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
+| board wiring | [The far side of the video-controller port](#the-far-side-of-the-video-controller-port) |
+
+Checklist: complete
 
 ## Used by
 
