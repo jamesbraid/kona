@@ -26,7 +26,7 @@
 {"doc":"software/kernel/kernel.md#resource-manager-ioctls","grade":"understood","row":25,"section":"Resource manager ioctls","state":"Done"}
 {"doc":"software/kernel/kernel.md#kona-private-ioctls","grade":"understood","row":26,"section":"Kona private ioctls","state":"Done"}
 {"doc":"software/kernel/kernel.md#kona-private-ioctls","grade":"understood","row":27,"section":"Kona private ioctls","state":"Done"}
-{"doc":"software/kernel/kernel.md#kona-private-ioctls","grade":"understood","row":28,"section":"Kona private ioctls","state":"Done"}
+{"doc":"software/kernel/kernel.md#kona-private-ioctls","grade":"located","row":28,"section":"Kona private ioctls","state":"Partial"}
 {"doc":"software/kernel/kernel-functions.md#remaining-kernel-entries","grade":"understood","row":29,"section":"Remaining kernel entries","state":"Done"}
 {"doc":"software/kernel/kernel.md#kona-private-ioctls","grade":"understood","row":30,"section":"Kona private ioctls","state":"Done"}
 {"doc":"software/kernel/kernel.md#kona-private-ioctls","grade":"understood","row":31,"section":"Kona private ioctls","state":"Done"}

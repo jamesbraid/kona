@@ -4900,7 +4900,7 @@
 "glDrawArrays":["these # functions are named for the client arrays they send v vertex n normal c colour i index t texture coordinate e edge flag"],
 "glDrawPixels":["sgi onyx graphics support engineer"],
 "glExt.S":["arm functions and host tokens that send these handlers", "polygon offset commands core and extension"],
-"glGetBooleanv":["these four readers and id share one data table which the entries below describe once"],
+"glGetBooleanv":["their values are context words filled at context creation and id returns them without asking the pipe", "these four readers and id share one data table which the entries below describe once"],
 "glGetTexGen":["all three check the word at process address # # when it is # require the coordinate to be # to # s t r q and the name to be # # gl texture gen mode gl object plane gl eye plane or # # the four distance plane names of the point and line texgen extension and raise # otherwise"],
 "glXChooseVisual":["chooses the visual that best matches a list of attribute requests by scoring every candidate configuration on colour depth stencil accumulation and auxiliary buffers"],
 "glXCopyContext":["copies state groups from one context to another by sending a copy context request flushing the source first"],

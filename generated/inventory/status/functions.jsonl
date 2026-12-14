@@ -25348,7 +25348,7 @@
 {"doc":"software/opengl/gl-command-map.md#the-chain","grade":"named-only","row":25347,"section":"The chain","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so.md#readings-usrgfxarchip27kona64libglcoreso","grade":"located","row":25348,"section":"Readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25349,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/opengl.md#who-calls-them-the-contexts-function-table","grade":"named-only","row":25350,"section":"Who calls them: the context's function table","state":"To do"}
+{"doc":"software/opengl/libglcore-get-functions.md#the-value-table-readers-glgetbooleanv-glgetdoublev-glgetfloatv-glgetintegerv-and-glisenabled","grade":"named-only","row":25350,"section":"The value-table readers: glGetBooleanv, glGetDoublev, glGetFloatv, glGetIntegerv and glIsEnabled","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25351,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25352,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25353,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
@@ -25468,7 +25468,7 @@
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25467,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#n64-matrix-list-entry-points","grade":"understood","row":25468,"section":"N64 matrix-list entry points","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25469,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
-{"doc":"devices/ge/README.md#pixel-images-hp_drawpixels-hp_drawtexels-hp_bitmap","grade":"named-only","row":25470,"section":"Pixel images: `HP_DRAWPIXELS`, `HP_DRAWTEXELS`, `HP_BITMAP`","state":"To do"}
+{"doc":"formats/token/command-table.md#715-gl-pixel-operations-state-transfers-and-accumulation","grade":"named-only","row":25470,"section":"7.15 GL pixel operations: state, transfers and accumulation","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25471,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":25472,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-build-usrgfxarchip27kona64libglcoreso","grade":"understood","row":25473,"section":"64-bit build (`usr/gfx/arch/IP27KONA64/libGLcore.so`)","state":"Done"}
@@ -42047,7 +42047,7 @@
 {"doc":"software/opengl/gl-command-map.md#the-chain","grade":"named-only","row":42046,"section":"The chain","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35KONA64-libGLcore.so.md#readings-usrgfxarchip35kona64libglcoreso","grade":"located","row":42047,"section":"Readings: `usr/gfx/arch/IP35KONA64/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42048,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/opengl.md#who-calls-them-the-contexts-function-table","grade":"named-only","row":42049,"section":"Who calls them: the context's function table","state":"To do"}
+{"doc":"software/opengl/libglcore-get-functions.md#the-value-table-readers-glgetbooleanv-glgetdoublev-glgetfloatv-glgetintegerv-and-glisenabled","grade":"named-only","row":42049,"section":"The value-table readers: glGetBooleanv, glGetDoublev, glGetFloatv, glGetIntegerv and glIsEnabled","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42050,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42051,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42052,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
@@ -42167,7 +42167,7 @@
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42166,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#n64-matrix-list-entry-points","grade":"understood","row":42167,"section":"N64 matrix-list entry points","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP27KONA64-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42168,"section":"Role readings: `usr/gfx/arch/IP27KONA64/libGLcore.so`","state":"Done"}
-{"doc":"devices/ge/README.md#pixel-images-hp_drawpixels-hp_drawtexels-hp_bitmap","grade":"named-only","row":42169,"section":"Pixel images: `HP_DRAWPIXELS`, `HP_DRAWTEXELS`, `HP_BITMAP`","state":"To do"}
+{"doc":"formats/token/command-table.md#715-gl-pixel-operations-state-transfers-and-accumulation","grade":"named-only","row":42169,"section":"7.15 GL pixel operations: state, transfers and accumulation","state":"To do"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42170,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-routines-read-in-full","grade":"understood","row":42171,"section":"64-bit routines read in full","state":"Done"}
 {"doc":"software/opengl/libglcore-driver-builds.md#64-bit-build-usrgfxarchip27kona64libglcoreso","grade":"understood","row":42172,"section":"64-bit build (`usr/gfx/arch/IP27KONA64/libGLcore.so`)","state":"Done"}
