@@ -6,6 +6,83 @@ Source: back-end definitions table, formats/token/command-table.md section 6.2.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
+Also called: the frame manager, FM, the chip `fm0` of the display-generator board (netlist name; `fm2_chip_type` in the firmware's boundary-scan tables), the "bridge" between the host-interface chip's video-controller bus and the board's local bus, and the register names `FM_SWAP_CNTRL_REG`, `FM_VOC_DID_n_REG`, `FM_XWINDOW_REG` and `FM_DG4_STATUS` of the diagnostic. Its registers are display-bus addresses 0x80-0x90, plus the per-display-id mode table at 0x00-0x7f ([display-bus window](../dg/README.md#the-firmwares-display-bus-window)). `init_fm()` in the firmware returns at once; the board's start-up is the scan-chain and request code.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Start-up values](#start-up-values) |
+| bring-up sequence | [Start-up values](#start-up-values) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: the chip is a bridge and register slave; it forwards the per-VOC request and acknowledge handshake but has no descriptors or bus-master mode ([board wiring](#board-wiring)) |
+| byte order | [Words and byte order](#words-and-byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| errata and driver workarounds | Unknown: no workaround for a frame-manager defect was found in the kernel, the firmware paths read or the X module; would be settled by SGI release notes or a service note for the DG board, none of which the Library holds for the early IRIX 6.5 updates |
+| board wiring | [Board wiring](#board-wiring) |
+
+Not applicable (algorithms, pixel formats and arithmetic): the chip carries no pixel data and computes nothing; the swap-slot rule is a table lookup described under timing and ordering.
+
+Checklist: complete
+
+## Register map
+
+Fields and grades are in [registers.md](registers.md#registers); the roles and evidence below, **established** from the firmware writers and the diagnostic unless marked.
+
+| Address | Role |
+|---|---|
+| 0x00-0x7f | display-id mode table, one byte per id; the last slot (0x7f) doubles as the sequence-number push slot |
+| 0x80 | swap control (`FM_SWAP_CNTRL_REG`, 2 bits): the kernel and firmware write 2 after a swap; the firmware's bit 0 triggers the XMAP clock write and the swap-ready write |
+| 0x81-0x8a | ten swap slots: display id of VOC n (n = 0-7 at 0x81-0x88, 6 bits each); 0x89 and 0x8a are the option-board slots (the register definition lists eight; the firmware loops over ten, so 0x89-0x8a are **inferred**) |
+| 0x8b | input sync source bits 21-20, board reset ratio bit 22, encoder window x0 and x1 as 1023 minus the value in bits 9-0 and 19-10, written with 0x8e |
+| 0x8c | image-processor display-id range word (written 0x1040 by the diagnostic's wrapper, the sizes of the normal and overlay tables); nothing reads it |
+| 0x8d | status read: bit 3 set while the display-id table is still loading; other bits **unknown** |
+| 0x8e | master clock select bit 23, encoder window y0 and y1, bits 22-20 a field whose meaning is **unknown** |
+| 0x8f | interrupt state: the get-interrupt-state request writes 0 after replying (**inferred** an acknowledge) |
+| 0x90 | raster-board configuration: write bits 7-5 (0 four boards, 1 two, 3 one) and bits 4-0 (0, 1 or 2 from the scan-chain-detected option); read bits 10-8 give 0 four boards, 1 two, 3 or 5 one, 7 none |
+
+The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2 for 1, 2, 4 boards); they are different registers. Per-register roles with the evidence: [command-table.md](../../formats/token/command-table.md#62-address-map-by-family), [DG.h](../dg/DG.h).
+
+## Start-up values
+
+**Established** (`DoDGRqstFetal` 0x0c008cb0; [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state)): the firmware writes 0x20 to the mode table at 0x00-0x3f and 0 to 0x40-0x5f, leaves the swap control with bit 0 clear and bit 1 set, and replaces 0x90 bits 4-0 with 0, 1 or 2. The firmware's `dgSetNumRMs` writes the raster-board code when the frame buffer is set up. The ARM then runs the stored combination, whose commands write 0x8b, 0x8e and the swap slots ([bring-up](../dg/behaviour.md#bring-up-sequence)). **Unknown: the chip's power-on state before the first write** (no shipped software or published source depends on it; a Library search found no description of the part).
+
+## Interrupts
+
+**Established.** The bridge takes the per-VOC interrupts `voc_intr_l` and the two interrupts `int1` and `int2` and presents them as the net `vc_int1_l`, `vc_int2_l` and `vint[2]` to the host-interface chip. The firmware's `dgGetInterruptState` reads 0x90, the master VOC's status and the OR of the other present VOCs' status, and `DoDGRqstGetDGInterruptState` writes 0 to 0x8f after replying. No firmware code arms an interrupt on `fm0` ([dg Interrupts](../dg/README.md#interrupts)). What `int1` and `int2` report is **unknown: no shipped software or published source depends on it**; routes tried: the kernel handlers, the firmware, `irsaudit`'s video tests and the netlists.
+
+## Words and byte order
+
+**Established.** 32-bit words addressed by word; fields numbered by bit. The two window coordinates are stored as 1023 minus the value. Nothing on the board swaps bytes ([dg byte order](../dg/behaviour.md#byte-order)).
+
+## Error behaviour
+
+**Unknown:** what the chip does with a write to an unlisted address or an out-of-range value. The firmware's bus-write request (`DoDGRqstVCWrite`) has no range check, so any address can be written; nothing reads back a refusal. Would be settled by a published description of the part. The only error path the software shows is the diagnostic's display-id shift check polling 0x8d bit 3.
+
+## Timing and ordering
+
+**Established.** Swap strobe and swap-slot writes come from the engine in stream order, behind the commands drawn before them ([dg ordering](../dg/behaviour.md#timing-and-ordering)). `dgUpdateFMDidSwapTable` records, for each of ten slots, the display-mode index when the n-th recorded drawable word equals its argument, so a swap names the drawable through the table and not through a register ([swap-ready page](../dg/swap-ready-and-swap-barrier.md)). The window coordinates in 0x8b and 0x8e are written as a pair.
+
+## Revision differences
+
+**Established.** The swap-ready write goes to 0x1920 on board type 0 and to 0x8001 otherwise; the XMAP clock select goes to 0x1900 or 0x8000 the same way; 0x90's bits 4-0 come from the scan-chain-detected DG4 option ([dg revisions](../dg/behaviour.md#revision-differences)). Whether the `fm2_chip_type` description marks an earlier chip revision is **unknown**; would be settled by reading the scan-chain table's revision fields in `arm1.u` against the 2-VOC and 8-VOC board descriptions.
+
+## Software expectations
+
+The kernel writes 2 to 0x80 when a swap completes ([Buffer swap and retrace wait](../dg/README.md#buffer-swap-and-retrace-wait)); the firmware's `SWAP_CNTRL`, `DISPMODE`, `DPLEX_SWAP` and `X_LOADXMAP_DID` handlers write 0x80, the mode table, 0xe500 and the XMAP; `irsaudit` reads 0x8d and 0x90 and writes 0x8c and the mode table ([irsaudit](../../software/diags/irsaudit.md)).
+
+## Board wiring
+
+**Established** (netlist `dg4_2voc`, `fm0` pins). `dg4_dat[8]` and `dg4_rw` from the host-interface chip's video-controller bus; `loc_add[16]`, `loc_dat[32]`, `loc_req_l`, `loc_rw` and `loc_clk` to the board's chips; chip selects `voc_sel_l[9]`, `xmap_sel_l`, `vdac_sel_l[8]`, `gdac_sel_l[5]`, `enc_sel_l`, `fast_sel_l`; the swap handshake `do_swap[10]`, `swap_rdy_in`, `swap_rdy_out`; the video request handshake `req[10]`, `req_ack[10]`, `vidreq_i_voc[10]`; frame-buffer clocks and syncs `fb_clk`, `fb_hsync`, `fb_vsync`, `fb_oe[4]`; image-processor `imp_clk` and `impreg_load`; configuration `config[3]`, `rmpres[3]`, `sync_sel[3]`, `pal_ntsc_sel`; interrupts `int1`, `int2`, `voc_intr_l`. The pin-to-bit binding of `rmpres` and `config` to 0x90 is **inferred**. Full board account: [dg board wiring](../dg/behaviour.md#board-wiring), [far side of the port](../dg/README.md#the-far-side-of-the-video-controller-port).
+
+
 ## Used by
 
-No software page touches this unit yet.
+- [Display generator: how the kernel driver reaches it](../dg/README.md)
+- [Swap-ready, framelock and the swap barrier](../dg/swap-ready-and-swap-barrier.md)
+- [Display-generator requests one by one](../../software/ucode/dg_requests.md)
+- [ARM firmware (arm1.u) functions and data, one entry per symbol](../../software/ucode/arm1_functions.md)
