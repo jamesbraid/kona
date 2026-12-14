@@ -117,7 +117,7 @@ Where the three vectors' packets go (the Hub's widget by target id, the node and
 | 5 | GE | not here, see below |
 | 7 | UNUSED | never enabled, not handled |
 
-After the table the handler writes the served bits back to `HH_INTR_STATUS` and writes 0xbadc0ffe to `HH_INTR_ACK`, then drops the lock. Despite the "Resetting pipe" text, reasons 10, 13, 14 and 22 only mark the pipe dead (`kona_die`); `devices/xg/README.md` has what a real reset does.
+After the table the handler writes the served bits back to `HH_INTR_STATUS`, only when that masked value is non-zero, and writes 0xbadc0ffe to `HH_INTR_ACK` whether or not anything was served, then drops the lock (**software expectation**, installed 6.5.30 kernel `kona_intr_handler`). Despite the "Resetting pipe" text, reasons 10, 13, 14 and 22 only mark the pipe dead (`kona_die`); `devices/xg/README.md` has what a real reset does.
 
 `KONAstart` (`kona_setup.o`, the first command after the pipe is configured) reads `HH_INTR_STATUS`. With bit 8 set it prints a message, kills the pipe (reason 22), writes the status back with the GE bit cleared and writes 0xbadc0ffe to `HH_INTR_ACK`; that stray-parity path is its only write of either register. Otherwise it writes the running mask 0xf7c to `HH_INTR_ENABLE` and sends `PIPE_SETUP` (0x1f1) with the three payload words `P+2592`, `P+2596` and 0x4000 (**established** from the listing, the Kona kernel driver setup assembly unit). **Inferred:** the two words are the address pair of the page the geometry engine uses for its event record, the 0x4000 a size; `kona_ge_intr` reads that record through the pointer at `P+2584`.
 
