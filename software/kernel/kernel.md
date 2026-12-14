@@ -580,6 +580,10 @@ The pool's size is granule x capacity. The OpenGL library's board-information ro
 
 Texture last agrees with the class-3 = texture reading above. The positions of the first three classes are **inferred** from the header's listing order. Page size and total page count are per class (descriptor +0x14 and +0x18 above), not one value shared by all classes.
 
+**Allocation arithmetic and timers** (**software expectation**: `kona_mem.o` and `libGLcore.so` disassembly, 6.5.30m). A request's size is rounded up to whole granules. A non-zero alignment must divide the size and be a multiple of the granule, and alignment divided by granule must stay below 256 because the kernel keeps the quotient in one byte and later divides by it. The swap-out timer is `kona_mem_timeout_value`, 120 ticks of 0.5 s, about 60 s (**inferred** that the tick runs on time); its expiry prints the `mem_swapout timeout` line and kills the pipe with reason 16. `kona_mem_idmaflag` defaults to 1, which selects the DMA form of a swap-in (address pair) rather than the inline-data form (`0xffffffff` then the words). The library allocates texture memory in 64-byte units and takes class 3's granule times capacity as the texture memory size, with a separate branch in its texture-state set-up for exactly 16 MiB. When a suspend reply is still unread as the resume starts, `0x1de` follows whatever the reply's count n; if the reply was already taken and n is below 2, nothing is sent.
+
+**Published sizes** (Montrym and Kilgard, and the SGI InfiniteReality technical report). The host interface processor has 16 MB of SDRAM, about 15 MB of it for display lists by the first source and about 14 MB by the second, with about 1 MB for state and microcode; a raster manager carries 16 or 64 MB of texture memory. No source gives a descriptor's raw words.
+
 ## Function reference
 
 One entry per `kona.a` function, with its role, hardware effect and where it was read, is in [kernel-functions.md](kernel-functions.md). The sections below are the longer treatment.
