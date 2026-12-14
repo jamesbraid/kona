@@ -51,3 +51,15 @@ The values of each field the tables allow: red size 5, 10, 12 or 16; index size 
 - Send `HP_READBUFFER_CONFIG` when the read drawable differs from the draw drawable.
 - Send values that fit a byte, with `zb` and the other sizes as the visual lists them.
 - Send `HP_VALIDATE_BANK` after the configuration, or accept bank 0 as the displayed bank for the first frame.
+
+## Medium-table configuration words and multisample visuals (the `imp8` tables)
+
+**Software expectation** (`konavis.so` capability tables and `glx.so`; the layout match to the client context is **inferred**, the copy was not traced). The GLX server module copies each visual's capability values unchanged into its mode record, whose layout matches the client context's fields at +0xc90, so the Medium table's ten configuration words carry: RGB size 5, 10, 12 or 16; index size 2, 4, 8 or 12; samples 0, 4 or 8; depth 0, 15, 16 or 23; stencil 0, 1 or 8; accumulation (AccRedSize) 0 or 25; auxiliary buffers (NumNondisplayBuffers) 0 or 1. `glGetIntegerv` reads the same fields (GL_SAMPLES_SGIS at +0xcd8, GL_ACCUM_RED_BITS at +0xc9c, GL_AUX_BUFFERS at +0xce0; table at `libGLcore.so` 0xda82b10). Example rows: `0 10 0 1 0 4 15 1 25 1`, `0 10 0 1 0 8 16 0 25 0` and `0 12 0 1 0 4 15 1 25 0`. These differ from the `imp9` values above (depth 31 or 32, accumulation 32, samples 0 or 4).
+
+Visuals that combine multisampling with accumulation, by `imp8` table (a `MaxDisplayBuffers` of 2 is read as double-buffered, **inferred** from the name):
+
+| Table | Visuals | With multisample and accumulation | Of those, double-buffered with a depth buffer |
+|---|---|---|---|
+| `konSmCapabilityInfo_imp8` (small) | 96 | 1: single-buffered 10-bit RGB, 4 samples, no depth buffer | 0 |
+| `konMedCapabilityInfo_imp8` (medium) | 133 | 36 | 12, including 10-bit RGB with 8 samples and a 15- or 16-bit depth buffer |
+| `konLgCapabilityInfo_imp8` (large) | 126 | 60 | 24, including 10-bit RGB with 8 samples, 23-bit depth and an 8-bit stencil |
