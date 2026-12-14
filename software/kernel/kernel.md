@@ -162,7 +162,7 @@ Every ioctl number the user-space binaries send or the kernel dispatchers handle
 |---|---|---|
 | 10000 | `KONA_DMAREAD` | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): copies in 160 bytes (translated for a 32-bit caller) and starts a pipe-to-host transfer, the path pixel read-back uses. |
 | 10001 | `KONA_DMAWRITE` | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): copies in 144 bytes naming a table of host buffers and starts a host-to-pipe transfer with `kona_dmawrite`; the number of vectors is not limited by this path. |
-| 10002 | the start select-feed Kona driver request | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): copies in 32 bytes describing the select or feedback buffer and arms the pipe to deliver records into it through `kona_start_selectfeed`. |
+| 10002 | the start select-feed Kona driver request | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): copies in 32 bytes describing the select or feedback buffer and arms the pipe to deliver records into it through `kona_start_selectfeed`. The 32-bit-caller form of the argument counted from the interface header's field list (four 4-byte descriptor fields and a 4-byte snapshot flag, no padding) is 20 bytes against the 32 copied here. **Unknown:** which size the `copyin_xlate` size operand names; a candidate is the native 64-bit form, whose 8-byte pointer pads to 32 bytes, unverified. Would be settled by reading that operand in `kona_ioctl.o`, or capturing the copy size from a 32-bit caller. |
 | 10003 | the finish select-feed Kona driver request | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): takes no input, waits for the pipe to finish the select or feedback run through `kona_finish_selectfeed` and copies out 8 bytes with the amount returned. |
 | 10005 | `KONA_SELECT_CURSOR` | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): copies in 16 bytes (mode, cursor address, hot x, hot y) and programs the display generator's cursor through `kona_select_cursor`. |
 | 10006 | `KONA_SETCONFIGINFO` | **Established** (`KONAprivate`, `kona_ioctl.o`, 6.5.30m): copies 1912 bytes of board configuration into the pipe state at +244, then runs `kona_mem_init` so pipe memory pools can be allocated. |
@@ -551,6 +551,8 @@ The identity words are 32-bit values, one per chip, whose test macros in the hea
 
 **Established.** The driver reads exactly one of these words: `kona_video_intr` loads the word at pipe state +1088 (the Kona kernel driver video assembly unit, line 1784, the cursor-position code in [dg.md](../../devices/dg/README.md#cursor)). 1088 - 244 = 844 is `id.dg.xmap[0]`, the identity word of the first display-generator XMAP chip. It is not a host-interface register and the kernel never reads one: the word comes from the configuration the caller supplied. A zero top nibble (XMAP8A) clears the two low bits of the cursor x field.
 
+**Inferred.** The board-inventory header also declares a word of eight mode or strapping flags beside the fields in the table above. From the header's own descriptions: a two-raster-manager configuration, texture-memory present, forced FIFO mode, memory forced present, memory forced absent, round-robin engine dispatch, automatic raster-manager selection, and a "bare" rendering mode. The flag names and bit positions are not recorded, and the word's offset in the record is **unknown**. The meanings are a paraphrase of the header's comments, so none is established. Would be settled by the header's field order against the 1912-byte record and by a firmware or driver read that tests one of the flags.
+
 ### Pipe memory pools and their descriptors
 
 **Established** (reads in `kona_mem.o`, 6.5.30m `IP27boot/kona.a`; names inferred where marked). The four memory-type records of the configuration record start at record offset 0x90 and are 0x1c bytes each, so class i is at 0x90 + 0x1c x i (pipe state +388 + 28 x i; `kona_mem_init` points the pool records at them). `KONA_SETCONFIGINFO` copies the whole record in, and the stores in `kona_mem.o` go to block and pool records, none to a descriptor word (**inferred**: its stores were listed and read, not traced by data flow), so the caller's copy of the pipe's answer to the configuration request (`0x1e9`) supplies them. Each record is seven 32-bit words:
@@ -566,6 +568,17 @@ The identity words are 32-bit values, one per chip, whose test macros in the hea
 | +0x18 | capacity in granules | `kona_mem_alloc` +0x2404, `kona_mem_reserve` +0x16e4 |
 
 The pool's size is granule x capacity. The OpenGL library's board-information routine reads class 3's granule and capacity back (information offsets 0x120 and 0x124, that is record offsets 0xf8 and 0xfc) and multiplies them ([opengl.md](../opengl/opengl.md)); **inferred** from that use that class 3 is texture memory. The `kona_mem_alloc` request layout and its error codes are in [kernel-functions.md](kernel-functions.md).
+
+**Software expectation** (the interface header's memory-class table: class order and key counts are the header's, not a run-time read). Pipe memory is allocated against four classes, and each class has a fixed count of allocation-purpose keys. Largest key is the count minus one, which is what descriptor +0x00 above holds (**inferred** link):
+
+| Class (header order) | Keys | Purposes |
+|---|---|---|
+| co-processor-only | 1 | memory used only by the pipe's on-board processor |
+| shared | 1 | the same display-list notion that the driver's single-valued DMA-pool type field also names |
+| geometry engine | 11, numbered 0-10 | four pixel-conversion variants, three colour-table variants, a histogram, one the header calls unique per engine instance, one tied to deactivation, and one further purpose |
+| texture | 1 | texture memory |
+
+Texture last agrees with the class-3 = texture reading above. The positions of the first three classes are **inferred** from the header's listing order. Page size and total page count are per class (descriptor +0x14 and +0x18 above), not one value shared by all classes.
 
 ## Function reference
 
