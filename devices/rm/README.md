@@ -38,6 +38,39 @@ The source is the diagnostic netlists in `usr/diags/IR/data/*.netmap.Z` (IRIX 6.
 
 Which of the other combined indexes each chip answers follows the same letters; no shipped software writes one combined index and reads it back from one chip, so the per-chip decode beyond the names is **unknown: no shipped software or published source depends on it**. Routes tried: the netlists, the BIST RAM lists, the firmware's `init_*` writers, `irsaudit` `init_tf`, `tbRegWrite`, `tbuRegReset` and the scan-chain routines (`jt_extract_chip_register`, `jt_insert_chip_register`, the `jtcrc_*` readers), which move scan and CRC registers, not raster registers by index (no routine named `jt_reg_read` exists in this build), and the 6.5.5 `sys/kona*.h` headers (no raster register names).
 
+## Register index blocks by unit
+
+Raster state is addressed by a 15-bit register index on the raster bus; software reaches it only through the geometry board
+(routed write commands 128 and 159, [below](#how-the-arm-firmware-writes-raster-registers)), and every write is mirrored in
+the back-end chip's shadow. The blocks below are the kpm table's prefixes with the ranges in [RM.h](RM.h). **Established**
+for the ranges and names (kpm table); the role of each block is **inferred** from its field names and from which firmware
+routine writes it. Splitting the state by unit is a reading aid, not a hardware statement.
+
+| Unit | Index block | What the names show it holds | Written by |
+|---|---|---|---|
+| HIP (host interface, board side) | `0x440`-`0x477`; host window `0x200`-`0x3f8` | pack mode, output DMA channel 0 and 1 state (page number, offset, length, total), data port and end marker (`0x476`, `0x477`, inferred), FIFO marks, interrupt mask and status | kernel, firmware, diagnostics |
+| BEF (back-end chip on the geometry board) | `0x1`-`0x300` named entries; shadow base `BEF_REGSHADOW` `0x100`, 89 slots; `BEF_REGSHADOW_BMASK` index `0x7` | copy of the last written raster registers, performance counters, dump and mailbox words | automatic on a raster register write |
+| PG | `0x800`-`0x880` (`PG_`) | flat shading, quad colour, bloat, z offset, line, point and triangle masks, window offset, sample mask, stipple (three words), line width, parameter RAM | `init_pg` and GL state handlers |
+| PG and TG | `0x3fc2`-`0x3fd3` (`PGTG_`) | scissor, z and depth rectangles, size words, enables | register writes |
+| PG, TF and IMP | `0x3be0`-`0x3be1` (`PGTFPIMP_`) | multisample sample locations | register writes |
+| TG | `0xc00`-`0xc06` (`TG_`) | map level, LOD scale (s, t) | register writes |
+| TG and TM | `0x3fd5`-`0x3fd8` (`TGTM_`) | texture size, centre, clip size | register writes |
+| TM | `0x1000`-`0x13d5` (`TM_`) | memory configuration, 16 two-map base words, 10 3D-mip words, cube map, detail map, global offset, clip offset and breakpoint, read-back range, sync ids | texture bind and draw |
+| TML and TG | `0x5000`-`0x53ff` (`TML_`), `0x7fc1`-`0x7fc5` (`TGTML_`) | texture download base address, size, start and end, load-scissor enable and other miscellany | texture download |
+| TF pixel half | `0x1400`-`0x153f` (`TFP_`) | texture environment (alpha and colour function), constant colours, fog mode and table, alpha function and mask, A2M tables, pixel and colour format, read-back range | `init_tf` and draw state |
+| TF texture half | `0x1800`-`0x1858` (`TFT_`) | sharpen and detail curves (16 and 16 samples), bicubic weights, texture lookup table, scale and bias | texture bind |
+| IMP | `0x1c00`-`0x1c3f` (`IMP_`) | pixel config, operation word, multisample, clip, stencil, depth, depth clear, bank bases, blend and logic op, clear colours, write masks | `init_imp`, draw and buffer configuration |
+| Common | `0x3ff8` (`COMMON_IFMT`) | input pixel format, the host-side pixel packing code | image commands |
+| DG (display bus, not raster bus) | `0x80`-`0xffff` | XMAP, video output controller, DAC and fm blocks | the HIP indirect port and display tokens ([dg](../dg/README.md)) |
+
+Four notes on the table. A combined prefix addresses several blocks at once; which chips answer a combined-prefix write is
+decoded only by name, and the four filters are all written by both `TFP_` and `TFT_` writes (inferred from the netlist, the
+filter self-test RAM split and the pixel-id to filter mapping). The reset contents of the raster registers are given by no
+shipped software: the diagnostic's restore values (for example `IMP_CONFIG` `0x3c2` and `IMP_ADDR` `0x32212301`) are its own
+choice, not reset values. Raster-chip internals (iterator and weight widths in PG, TG and TF) are unknown; only the bus widths
+bound them. The distributor (GED) keeps 255 registers and the engines keep code, data and work RAM, on the
+[geometry-engine page](../ge/README.md#context-save-and-restore).
+
 ## Data path
 
 **Established** pin groups and widths (`rm11`; `rm6` and `rm8` agree except where noted):
