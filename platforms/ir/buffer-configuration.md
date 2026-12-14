@@ -1,6 +1,6 @@
 # The buffer configuration token (`HP_BUFFER_CONFIG`) and what the pipe does without one
 
-The ten payload words of token 1, where each lands in the pipe, what each decides, and what is and is not known about a pipe that has not received the token. First configuration (IP27 Onyx2, one InfiniteReality2 pipe, IRIX 6.5.30m); read from `libGLcore.so` N32 (`kona_writeconfig`, `MakeCurrentRead`) and `arm1.u` (`arm_buffer_config` 0x0c0131a0-0x0c01364c, `arm_drawbuffer` 0x0c013a60, `resolve_banks` 0x0c01392c, `arm_validate_bank` 0x0c013d30; listing in [arm1.s](../../software/ucode/arm1.s)). Plane sizes and their order are in [devices/rm/README.md](../../devices/rm/README.md#what-the-rm-stores-per-pixel-and-in-what-order) and are not repeated.
+The ten payload words of token 1, where each lands in the pipe, what each decides, and what is and is not known about a pipe that has not received the token. First configuration (IP27 Onyx2, one InfiniteReality2 pipe, IRIX 6.5.30m); read from `libGLcore.so` N32 (`kona_writeconfig`, `MakeCurrentRead`) and `arm1.u` (`arm_buffer_config` 0x0c0131a0-0x0c01364c, `arm_drawbuffer` 0x0c013a60, `resolve_banks` 0x0c01392c, `arm_validate_bank` 0x0c013d30; listing in [arm1.s](../../software/ucode/arm1.s)). Plane sizes and their order are in [devices/rm/README.md](../../devices/rm/README.md#pixel-ownership-and-plane-layout-with-several-rm-boards) and are not repeated.
 
 Labels: **established** (read in full in the binary), **inferred** (reasoning given), **unknown** (routes tried).
 
