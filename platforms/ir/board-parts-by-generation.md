@@ -25,6 +25,19 @@ Consequences for a driver or an inventory writer:
 - Every RM record in a pipe is read on its own, so the firmware's mixing errors are the only constraint between slots.
 - The DG5 option board (GVO, TVO, DPLEX, DVP) is a separate one-wire record (`DGOPT`) and a separate field of the display identity word. DG5-2 and DG5-8 differ in the channel-count bits (2 against 8); the DG5-8 sample prints no option line, with option field 7.
 
+## What gfxinfo printed for the inventory memory fields
+
+Two published `gfxinfo -v` captures give printed values for inventory fields that the table above does not carry. Both are second-hand posts. The mapping from each printed line to a configuration-record field (`befram`, `colmap`, `extgamma`, per-RM `texram`) is inferred, and the units the record stores are unknown.
+
+| Printed line | IR3 rack Onyx2 (Nekonomicon thread 16285, 2007-12-03) | IR2 deskside Onyx2 (IRIXNet thread 4352, 2024-07-21) |
+|---|---|---|
+| back-end FIFO RAM | "4MB external BEF ram, 32bit path" | same line |
+| colour map | "32K cmap" | "32K cmap" |
+| external gamma | none printed (not a zero, the line is absent) | "64K external gamma" |
+| texture memory per RM slot | "256MB/-/-/-", with "1 RM10 board (of 1) 1/0/0/0" | "64MB/64MB/-/-", with "2 RM7 boards (of 2) 1/1/0/0" |
+
+A "-" is `gfxinfo`'s marker for an absent board. **Established** for what each capture printed (the line is verbatim in a published post). No frame-buffer byte size can be derived: the depth class is printed as a name only ("Small" on the rack machine at a 1920x1200 managed desktop, "Medium" on the deskside at 1600x1200).
+
 ## Which tool prints which name
 
 - **`gfxinfo`'s RM name follows the board set, not the board.** Software expectation (`gfxinit` 6.5.30, the RM name routine; the summary lines of the captures agree): set 0 prints RM6, set 2 RM8, set 5 RM10, set 6 RM11; sets 1, 3 and 4 print RM7, or RM9 when every populated slot's one-wire name field reads `RM9` and its flag bit 2 is clear. The captures agree: the IR3 pipe prints "1 RM10 board", the IR4 pipe "4 RM11 boards", the IR2 pipe "2 RM7 boards".
