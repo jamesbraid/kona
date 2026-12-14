@@ -15,7 +15,7 @@ The bring-up order, errors, timing, revisions, computations and board wiring are
 | Section | Answer |
 |---|---|
 | register map | [The rest of the window](#the-rest-of-the-window), with the graded fields in [registers.md](registers.md) |
-| reset values | Unknown: the driver rewrites each XG register it uses and reads only the identity and configuration words before writing them (the reset also reads back `+0x24` and `+0x6c` to modify them); would be settled by an XG description or a dump of the widget on a freshly powered pipe before any driver write (what the driver leaves behind is in [Reset values](attach-contract.md#reset-values)) |
+| reset values | Unknown: the driver rewrites each XG register it uses and reads only the identity and configuration words before writing them (the reset also reads back `+0x24` and `+0x6c` to modify them); would be settled by an XG description or a dump of the widget on a freshly powered pipe before any driver write. What the driver leaves behind is in [Reset values](attach-contract.md#reset-values) |
 | bring-up sequence | [Bring-up order](attach-contract.md#bring-up-order), with the two steps that touch the XG in detail at [Attach](#attach-kona_attach) and [Reset](#reset-kona_reset_adaptor) |
 | interrupts | [Where the pipe's interrupt packets go](#where-the-pipes-interrupt-packets-go), and [Interrupt policy during attach](attach-contract.md#interrupt-policy-during-attach) |
 | DMA and descriptor formats | [DMA through the map RAM](attach-contract.md#dma-through-the-map-ram), with the page codes at [Map RAM page-size codes and the entry test](#map-ram-page-size-codes-and-the-entry-test) |
@@ -24,7 +24,7 @@ The bring-up order, errors, timing, revisions, computations and board wiring are
 | timing and ordering | [Timing and ordering](attach-contract.md#timing-and-ordering) |
 | revision differences | [Revision differences](attach-contract.md#revision-differences), and by product [board-parts-by-generation.md](../../platforms/ir/board-parts-by-generation.md) |
 | software expectations (IRIX, PROM, Linux) | [What the software expects of the XG beyond its registers](#what-the-software-expects-of-the-xg-beyond-its-registers), and [What the PROMs do to the widget](#what-the-proms-do-to-the-widget) |
-| pixel formats and arithmetic | Not applicable: the widget carries words and addresses and holds no pixel, texel, blend or rounding logic |
+| pixel formats and arithmetic | [Packed pixel data and the byte order of pixel words](#what-a-little-endian-host-should-do): the widget does no blend or rounding, but the 32-bit word it carries fixes where the first pixel sits (high byte for 8-bit pixels); byte order from little-endian clients is unknown ([still unknown](#still-unknown-and-what-would-settle-it)) |
 | algorithms | [Computations](attach-contract.md#computations) |
 | errata and driver workarounds | [Errata and driver workarounds](attach-contract.md#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](attach-contract.md#board-wiring) |

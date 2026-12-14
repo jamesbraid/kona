@@ -16,13 +16,13 @@ Also called: the frame manager, FM, the chip `fm0` of the display-generator boar
 | reset values | [Start-up values](#start-up-values) |
 | bring-up sequence | [Start-up values](#start-up-values) |
 | interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | Not applicable: the chip is a bridge and register slave; it forwards the per-VOC request and acknowledge handshake but has no descriptors or bus-master mode ([board wiring](#board-wiring)) |
+| DMA and descriptor formats | [DMA and descriptors](#dma-and-descriptors): there is no DMA channel or descriptor; the chip masters the board's local bus only to carry each host register access |
 | byte order | [Words and byte order](#words-and-byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
-| errata and driver workarounds | Unknown: no workaround for a frame-manager defect was found in the kernel, the firmware paths read or the X module; would be settled by SGI release notes or a service note for the DG board, none of which the Library holds for the early IRIX 6.5 updates |
+| errata and driver workarounds | Unknown: no workaround for a frame-manager defect was found in the kernel, the firmware paths read or the X module, and none of the held InfiniteReality documents (technical report, IR4 datasheet, DVP2 option document, the diagnostic and RM/DG transcripts in the Onyx threads) mentions the chip beyond a diagnostic transcript's reset and control steps; would be settled by SGI release notes or a service note for the DG board, none of which the Library holds |
 | board wiring | [Board wiring](#board-wiring) |
 
 Not applicable (algorithms, pixel formats and arithmetic): the chip carries no pixel data and computes nothing; the swap-slot rule is a table lookup described under timing and ordering.
@@ -74,6 +74,10 @@ The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2
 ## Software expectations
 
 The kernel writes 2 to 0x80 when a swap completes ([Buffer swap and retrace wait](../dg/README.md#buffer-swap-and-retrace-wait)); the firmware's `SWAP_CNTRL`, `DISPMODE`, `DPLEX_SWAP` and `X_LOADXMAP_DID` handlers write 0x80, the mode table, 0xe500 and the XMAP; `irsaudit` reads 0x8d and 0x90 and writes 0x8c and the mode table ([irsaudit](../../software/diags/irsaudit.md)).
+
+## DMA and descriptors
+
+No register in the file is an address, length or list pointer, and no firmware or kernel path starts a transfer through this chip. The host reaches it over the 8-bit video-controller bus (`dg4_dat[8]`, `dg4_rw`), and the chip turns each access into one local-bus cycle (`loc_add[16]`, `loc_dat[32]`, `loc_req_l`, `loc_rw`, `loc_clk`): it is the board's local-bus master for that access, not a data mover (**inferred** from the netlist pin list and the register-write paths in [dg](../dg/README.md); the netlist shows pins, not behaviour). Colour maps, cursor images and format tables reach the other chips as streams of register writes ([xmap](../xmap/README.md), [dac](../dac/README.md#ports-and-addresses)). The per-VOC `req`, `req_ack` and `vidreq_i_voc` lines are a request and acknowledge handshake the chip passes through ([board wiring](#board-wiring)). Whether the chip arbitrates between several simultaneous VOC requests beyond that pass-through is **unknown: no shipped software or published source depends on it**.
 
 ## Board wiring
 
