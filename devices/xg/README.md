@@ -15,7 +15,7 @@ The bring-up order, errors, timing, revisions, computations and board wiring are
 | Section | Answer |
 |---|---|
 | register map | [The rest of the window](#the-rest-of-the-window), with the graded fields in [registers.md](registers.md) |
-| reset values | Unknown: no software reads a register's power-on value, the driver rewrites each register it uses; would be settled by an XG description or a dump of the widget on a freshly powered pipe before any driver write (what the driver leaves behind is in [Reset values](attach-contract.md#reset-values)) |
+| reset values | Unknown: the driver rewrites each XG register it uses and reads only the identity and configuration words before writing them (the reset also reads back `+0x24` and `+0x6c` to modify them); would be settled by an XG description or a dump of the widget on a freshly powered pipe before any driver write (what the driver leaves behind is in [Reset values](attach-contract.md#reset-values)) |
 | bring-up sequence | [Bring-up order](attach-contract.md#bring-up-order), with the two steps that touch the XG in detail at [Attach](#attach-kona_attach) and [Reset](#reset-kona_reset_adaptor) |
 | interrupts | [Where the pipe's interrupt packets go](#where-the-pipes-interrupt-packets-go), and [Interrupt policy during attach](attach-contract.md#interrupt-policy-during-attach) |
 | DMA and descriptor formats | [DMA through the map RAM](attach-contract.md#dma-through-the-map-ram), with the page codes at [Map RAM page-size codes and the entry test](#map-ram-page-size-codes-and-the-entry-test) |

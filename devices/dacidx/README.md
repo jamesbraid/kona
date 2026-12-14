@@ -31,7 +31,7 @@ Checklist: complete
 
 ## Start-up values
 
-**Established** (`dgMakeVDacFetal` 0x0c00a108-0x0c00a3e0, `DoDGRqstLoadEncoder` 0x0c0088b4, `dgMakeEncoderFetal` 0x0c00a44c; the values are listed in [registers.md](registers.md#words) and [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state)):
+**Software expectation** (`dgMakeVDacFetal` 0x0c00a108-0x0c00a3e0, `DoDGRqstLoadEncoder` 0x0c0088b4, `dgMakeEncoderFetal` 0x0c00a44c; the values are listed in [registers.md](registers.md#words) and [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state)):
 
 | Index | Start-up value | Source |
 |---|---|---|
@@ -41,7 +41,7 @@ Checklist: complete
 | 0x007, 0x008, 0x009, 0x00d | 0 (pixel multiplexing 1:1, PLL off) | the same routine |
 | 0x204 cursor control | 0 | 0x0c00a3e0 |
 
-The decode of 0x88 and 0xe4 against the published video DAC description is in [registers.md](registers.md#words); the part's identity is inferred. For the encoder, `DoDGRqstLoadEncoder` clears control register 0 twice and rewrites it from the master-clock-select word, writes fixed values to the mode, clock and sync registers with bit 2 of register 2 taken from the request word, loads one of two fixed 19-value tables into registers 0x10-0x23 (0x1f skipped) chosen by the master-clock-select word (the first table when it is zero, the second otherwise, and only the second leaves 0x20 in register 0x27), and ends with registers 0x26 and 0x27. The encoder's colour map is zeroed at start-up. The values of the two tables are in `arm1.u`; they are not reproduced here. **Unknown: the registers' power-on values before the first write.** No shipped software depends on it; see [dac](../dac/README.md#start-up-values) for what would settle it.
+The decode of 0x88 and 0xe4 against the published video DAC description is in [registers.md](registers.md#words); the part's identity is inferred. For the encoder, `DoDGRqstLoadEncoder` clears control register 0 twice and rewrites it from the master-clock-select word, writes fixed values to the mode, clock and sync registers with bit 2 of register 2 taken from the request word, loads one of two fixed 19-value tables into registers 0x10-0x23 (0x1f skipped) chosen by the master-clock-select word (the first table when it is zero, the second otherwise, and only the second leaves 0x20 in register 0x27), and ends with registers 0x26 and 0x27. The encoder's colour map is zeroed at start-up. The values of the two tables are in `arm1.u`; they are not reproduced here. The video DAC data sheet states the power-on values of the mode, command and address registers ([dac](../dac/README.md#start-up-values)); the power-on values of every other index, the cursor registers among them, are **unknown**, and no shipped software depends on them.
 
 
 ## Used by

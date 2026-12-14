@@ -31,7 +31,7 @@ Checklist: complete
 
 ## Register map and roles
 
-Every field and grade is in [registers.md](registers.md#registers); the role list with evidence is [command-table.md section 6.5](../../formats/token/command-table.md#65-video-output-chip-voc-registers-address-0x200--0x100-x-id--r), and [DG.h](../dg/DG.h) holds the routine and address behind each. The roles the software shows, **established** from the firmware writers unless marked:
+Every field and grade is in [registers.md](registers.md#registers); the role list with evidence is [command-table.md section 6.5](../../formats/token/command-table.md#65-video-output-chip-voc-registers-address-0x200--0x100-x-id--r), and [DG.h](../dg/DG.h) holds the routine and address behind each. The roles the software shows, **software expectation** from the firmware writers unless marked:
 
 | Register | Role |
 |---|---|
@@ -58,13 +58,13 @@ The `.vof` file's register-name list gives names without addresses; how they map
 
 ## Start-up values
 
-**Established** (`dgMakeVocFetal` `arm1.u` 0x0c009cc0-0x0c009fd0, `dgResetVocFifo` 0x0c0110c8): register 7 (initial levels) and 0x8f (field dominance) are written 0, and the FIFO control register 0x8a is written 0x2301 (**inferred** the FIFO's reset state). The values the format load writes afterwards are the format's. [DG.h](../dg/DG.h) lists every start-up write.
+**Software expectation** (`dgMakeVocFetal` `arm1.u` 0x0c009cc0-0x0c009fd0, `dgResetVocFifo` 0x0c0110c8): register 7 (initial levels) and 0x8f (field dominance) are written 0, and the FIFO control register 0x8a is written 0x2301 (**inferred** the FIFO's reset state). The values the format load writes afterwards are the format's. [DG.h](../dg/DG.h) lists every start-up write.
 
 **Unknown: the chip's power-on state before the first write.** No shipped software or published source depends on it. One Library search for the part found no description; a published description would settle it.
 
 ## Bring-up of a channel
 
-**Established** ([LoadFormat](../dg/README.md#the-loadformat-request-383-words), `DoDGRqstEnableChannel` 0x0c00ba20, `DoDGRqstDisableChannel` 0x0c00bfb4):
+**Software expectation** ([LoadFormat](../dg/README.md#the-loadformat-request-383-words), `DoDGRqstEnableChannel` 0x0c00ba20, `DoDGRqstDisableChannel` 0x0c00bfb4):
 
 1. DisableChannel: clear bits 1-0 of register 1 and bit 0 of register 6 on the channel's write VOC, with short delay loops between writes, then shut the requester down.
 2. LoadFormat: program the clock (two eight-word parameter sets to register 0x73 through 0x71, wait for 0x70 bit 0, then start the VOC clock), write the state table to 0x09 after clearing the state pointer, the line types to 0x0a and 0x0b, the edge slots to 0x0c-0x13, the blanking register 0x14, the pixel multiplex into register 1 bits 11-9, the FIFO fields and the vertical registers; it does not enable the channel.
@@ -75,19 +75,19 @@ Option-board VOCs are loaded by recursion on the partner ids. The order the soft
 
 ## Interrupts
 
-**Established.** Status register 0x00 bits 24-18 are interrupt flags (host, requester, external frame, external sync detect, external sync loss, FIFO under, FIFO over) and control bits 8-2 are the matching enables. The firmware sets control bits 5-4 and clears bit 6 only in `dgLoadChannelGenlockParams` (the genlock set-up); which source each of those enables is **inferred** from the `.vof` field order (the field table here names bits 5-4 sync detect and sync loss). The chip's `int_out_l` pin reaches the bridge as `voc_intr_l`, and the kernel treats bit 9 of `HH_INTR_STATUS` as the video-option interrupt, `kona_voc_intr`, whose whole body calls `rrmGenlockNotify(-1)` ([Interrupts](../dg/README.md#interrupts)). The master VOC's status bit 7 pulses once per frame (`dgSyncWithMasterVoc` waits for it to rise and fall). The per-frame video interrupt (bit 3) is raised by another source, **unknown**: no shipped software or published source depends on it.
+**Software expectation.** Status register 0x00 bits 24-18 are interrupt flags (host, requester, external frame, external sync detect, external sync loss, FIFO under, FIFO over) and control bits 8-2 are the matching enables. The firmware sets control bits 5-4 and clears bit 6 only in `dgLoadChannelGenlockParams` (the genlock set-up); which source each of those enables is **inferred** from the `.vof` field order (the field table here names bits 5-4 sync detect and sync loss). The chip's `int_out_l` pin reaches the bridge as `voc_intr_l`, and the kernel treats bit 9 of `HH_INTR_STATUS` as the video-option interrupt, `kona_voc_intr`, whose whole body calls `rrmGenlockNotify(-1)` ([Interrupts](../dg/README.md#interrupts)). **Inferred:** the master VOC's status bit 7 pulses once per frame (`dgSyncWithMasterVoc` waits for it to rise and fall). The per-frame video interrupt (bit 3) is raised by another source, **unknown**: no shipped software or published source depends on it.
 
 ## Words and byte order
 
-**Established.** Registers are 32-bit words at word addresses; fields are numbered by bit. State-table words hold two states: even state in bits 10-0 (repeat) and 15-11 (line type), odd state in 26-16 and 31-27. A line-type word B has the length minus 3 in bits 30-18 and the edge mask for edges 32-49 in bits 17-0. An edge slot holds the position in bits 12-0, 0x1fff when unused. The `.vfo` container the words are built from is big-endian ([combination files](../dg/combination-files.md#1-file-structure-and-what-the-larger-set-adds)). No byte swap sits between the host and the chip ([dg byte order](../dg/behaviour.md#byte-order)).
+**Software expectation.** Registers are 32-bit words at word addresses; fields are numbered by bit. State-table words hold two states: even state in bits 10-0 (repeat) and 15-11 (line type), odd state in 26-16 and 31-27. A line-type word B has the length minus 3 in bits 30-18 and the edge mask for edges 32-49 in bits 17-0. An edge slot holds the position in bits 12-0, 0x1fff when unused. The `.vfo` container the words are built from is big-endian ([combination files](../dg/combination-files.md#1-file-structure-and-what-the-larger-set-adds)). No byte swap sits between the host and the chip ([dg byte order](../dg/behaviour.md#byte-order)).
 
 ## Error behaviour
 
-**Established** for the flags, **inferred** for the interrupt: FIFO over and under and the sync-loss flag appear in status bits 18-20 and are paired with enable bits 2-4. On an old chip revision the format load disables the horizontal and vertical sync outputs and logs it. Out-of-range format values are caught before they reach the chip ([dg errors](../dg/behaviour.md#error-behaviour)): clock-ratio denominators other than 1, 2, 4, fields per frame outside 1-8 and eye codes above 3. A write the firmware makes to a nonexistent VOC id has no effect that software reads back: **unknown** (would be settled by a published description of the part).
+**Software expectation** for the flags, **inferred** for the interrupt: FIFO over and under and the sync-loss flag appear in status bits 18-20 and are paired with enable bits 2-4. On an old chip revision the format load disables the horizontal and vertical sync outputs and logs it. Out-of-range format values are caught before they reach the chip ([dg errors](../dg/behaviour.md#error-behaviour)): clock-ratio denominators other than 1, 2, 4, fields per frame outside 1-8 and eye codes above 3. A write the firmware makes to a nonexistent VOC id has no effect that software reads back: **unknown** (would be settled by a published description of the part).
 
 ## Timing and ordering
 
-**Established.** The state pointer must be cleared (register 6 bit 3) before the state words are written; the line-type or signal select in register 6 bits 8-4 precedes each write to registers 0x0a-0x13; the PLL wait is on register 0x70 bit 0 (99 polls); a channel is synced to the master VOC's frame bit (1,000,000-tick bound) before it is turned on; register 0x43's enable bit is cleared, the firmware sleeps 0x32 ticks and sets it again. Double-buffered registers copy per register 1's mode (immediate, at the image-processor register load, at swap, at frame). Details: [dg timing](../dg/behaviour.md#timing-and-ordering).
+**Software expectation.** The state pointer must be cleared (register 6 bit 3) before the state words are written; the line-type or signal select in register 6 bits 8-4 precedes each write to registers 0x0a-0x13; the PLL wait is on register 0x70 bit 0 (99 polls); a channel is synced to the master VOC's frame bit (1,000,000-tick bound) before it is turned on; register 0x43's enable bit is cleared, the firmware sleeps 0x32 ticks and sets it again. Double-buffered registers copy per register 1's mode (immediate, at the image-processor register load, at swap, at frame). Details: [dg timing](../dg/behaviour.md#timing-and-ordering).
 
 ## Revision differences
 
@@ -101,7 +101,7 @@ The firmware writes the registers above through the display bus; the kernel neve
 
 ## Pixel formats and arithmetic
 
-**Established.** The chip drives four 8-bit pixels per colour per clock to the DAC (`Zredout_0..3`, green, blue) and takes the XMAP's 12-bit colour outputs. Register 1 bits 11-9 pick the pixel multiplex: 4:4, 4:2, 4:1 and 4:8 for the normal formats and 4 field-sequential variants. A video clock is 1, 2 or 4 pixels (the format's clock-ratio denominator). Requester control (0x44), field names from the diagnostic's table (**established** as names): enable bit 0, read enable, external-request bits 2-4, pixel size bits 6-5 (0 small to 3 extra-large), dither bit 7, transfer size bit 8, transfer alpha bit 9, transfer Z bit 10, FIFO balance bits 21-11. The firmware's pixel-format word 26 sets bits 8 and 9 for alpha, bit 8 for RGB12 and bit 10 for format 3; the reading of bit 8 as 32-bit and 10-bit components against 42-bit and 12-bit is **inferred** from the enum order and the diagnostic's "XferSize 12 on non-RGB" check. What the pixel-size and dither bits do to the stream is **unknown: no shipped software or published source depends on it** ([video requester](../dg/README.md#the-video-requester), [command table](../../formats/token/command-table.md#65-video-output-chip-voc-registers-address-0x200--0x100-x-id--r)).
+**Software expectation.** The chip drives four 8-bit pixels per colour per clock to the DAC (`Zredout_0..3`, green, blue) and takes the XMAP's 12-bit colour outputs. Register 1 bits 11-9 pick the pixel multiplex: 4:4, 4:2, 4:1 and 4:8 for the normal formats and 4 field-sequential variants. A video clock is 1, 2 or 4 pixels (the format's clock-ratio denominator). Requester control (0x44), field names from the diagnostic's table (**software expectation** as names): enable bit 0, read enable, external-request bits 2-4, pixel size bits 6-5 (0 small to 3 extra-large), dither bit 7, transfer size bit 8, transfer alpha bit 9, transfer Z bit 10, FIFO balance bits 21-11. The firmware's pixel-format word 26 sets bits 8 and 9 for alpha, bit 8 for RGB12 and bit 10 for format 3; the reading of bit 8 as 32-bit and 10-bit components against 42-bit and 12-bit is **inferred** from the enum order and the diagnostic's "XferSize 12 on non-RGB" check. What the pixel-size and dither bits do to the stream is **unknown: no shipped software or published source depends on it** ([video requester](../dg/README.md#the-video-requester), [command table](../../formats/token/command-table.md#65-video-output-chip-voc-registers-address-0x200--0x100-x-id--r)).
 
 ## Algorithms
 
