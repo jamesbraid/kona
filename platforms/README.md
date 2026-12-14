@@ -7,6 +7,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [architecture.md](ir/architecture.md) | InfiniteReality (KONA) architecture overview | Common questions and the page that answers each: quick-answers.md. |
+| [board-parts-by-generation.md](ir/board-parts-by-generation.md) | Board parts and printed names by InfiniteReality generation | Which boards and part numbers published inventories show for each InfiniteReality generation, which tool prints... |
 | [box-edge-rule.md](ir/box-edge-rule.md) | Which pixels `X_BOX` and `X_RECT` cover at their edges | Whether the high corner of an X box or rectangle is inside or outside the filled area, which corner is the first... |
 | [buffer-configuration.md](ir/buffer-configuration.md) | The buffer configuration token (`HP_BUFFER_CONFIG`) and what the pipe does without one | The ten payload words of token 1, where each lands in the pipe, what each decides, and what is and is not known... |
 | [command-cut-short.md](ir/command-cut-short.md) | What the pipe does when a host command is cut short | A command cut short by a bug check swallows the words that follow it, and only an exact zero pad or a forced... |

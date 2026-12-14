@@ -6,6 +6,31 @@ The graded register map is in [registers.toml](registers.toml), with the generat
 
 Notation: `P` is the driver's pipe state (offset 2376 holds the base of a 16 MB window the driver maps onto the pipe, mapped with `xtalk_piomap_alloc` for 0x1000000 bytes in `kona_attach`). Every register access below is a 32-bit `gfx_pio_read_32` / `gfx_pio_write_32` at `window + offset`. Offsets below 0x800000 are called the XG window here and offsets from 0x800000 the host-interface window (`HIP.h`). **Inferred** from the split in the kpm register tables and from the driver using only these two ranges; offsets 0x04-0x3c are the generic Xtalk widget registers (WIDGET_ID 0x04, WIDGET_CONTROL 0x24, REQ_TIMEOUT 0x2c, INTDEST_UPPER_ADDR 0x34, INTDEST_LOWER_ADDR 0x3c in Linux's `arch/mips/include/asm/xtalk/xwidget.h`), **inferred** because the driver's writes fit those layouts field for field (below). The chip-specific registers from 0x5c have no public name and are named by offset. **Established:** `kona_init` registers the driver for Xtalk part 0xc102, manufacturer 0x2aa, the numbers the same Linux header lists for "InfiniteReality3 / Kona GFX".
 
+Aliases: XG, the Xtalk (Crosstalk) widget of the pipe, XIO widget, KONA widget (Xtalk part 0xc102, manufacturer 0x2aa; Linux calls the part "InfiniteReality3 / Kona GFX"), the pipe's crossbar attachment, the graphics widget of KLCONFIG board type 0x51 (`KLTYPE_GFX_KONA`; `hinv` prints "KONA Graphics Board, Module n, Slot io4" for the PROM's record), widget `+0x04` / `+0x24` / `+0x64`, the registers `XG_XT_CTRL`, `XG_XT_INTRVEC`, `XG_ERR_STAT`, `XG_CONFIG`, `XG_GFX_DET`, `XG_NIC` and the map RAM in the pipe monitor `kpm`, the driver routines `kona_attach`, `kona_reset_adaptor`, `kona_report_errs`, `kona_xg_intr_handler`, `kona_mapram_init` and `kona_mapram_map` in `kona.a`, the "Guava bus" of the error and control bit names (the host-interface side of the widget), and the one-wire part behind the serial-number port (NIC). Not the Ktown or Crosstown board, which carries the XIO link between chassis and has no registers ([What the published manuals add](#what-the-published-manuals-add)).
+
+The bring-up order, errors, timing, revisions, computations and board wiring are collected in [attach-contract.md](attach-contract.md). The boards and part numbers by generation are in [board-parts-by-generation.md](../../platforms/ir/board-parts-by-generation.md). The node PROM's reading of the widget is in [prom-classifier.md](prom-classifier.md).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The rest of the window](#the-rest-of-the-window), with the graded fields in [registers.md](registers.md) |
+| reset values | Unknown: no software reads a register's power-on value, the driver rewrites each register it uses; would be settled by an XG description or a dump of the widget on a freshly powered pipe before any driver write (what the driver leaves behind is in [Reset values](attach-contract.md#reset-values)) |
+| bring-up sequence | [Bring-up order](attach-contract.md#bring-up-order), with the two steps that touch the XG in detail at [Attach](#attach-kona_attach) and [Reset](#reset-kona_reset_adaptor) |
+| interrupts | [Where the pipe's interrupt packets go](#where-the-pipes-interrupt-packets-go), and [Interrupt policy during attach](attach-contract.md#interrupt-policy-during-attach) |
+| DMA and descriptor formats | [DMA through the map RAM](attach-contract.md#dma-through-the-map-ram), with the page codes at [Map RAM page-size codes and the entry test](#map-ram-page-size-codes-and-the-entry-test) |
+| byte order | [Byte order, lanes and SYS_END](#byte-order-lanes-and-sys_end) |
+| error behaviour | [Error behaviour](attach-contract.md#error-behaviour) |
+| timing and ordering | [Timing and ordering](attach-contract.md#timing-and-ordering) |
+| revision differences | [Revision differences](attach-contract.md#revision-differences), and by product [board-parts-by-generation.md](../../platforms/ir/board-parts-by-generation.md) |
+| software expectations (IRIX, PROM, Linux) | [What the software expects of the XG beyond its registers](#what-the-software-expects-of-the-xg-beyond-its-registers), and [What the PROMs do to the widget](#what-the-proms-do-to-the-widget) |
+| pixel formats and arithmetic | Not applicable: the widget carries words and addresses and holds no pixel, texel, blend or rounding logic |
+| algorithms | [Computations](attach-contract.md#computations) |
+| errata and driver workarounds | [Errata and driver workarounds](attach-contract.md#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](attach-contract.md#board-wiring) |
+
+Checklist: complete
+
 ## Attach, `kona_attach`
 
 **Established.** In order:
