@@ -2,6 +2,10 @@
 
 What the IR diagnostics say about the raster manager (RM) and texture memory (TM): which chips a board carries, how they connect and what bus widths bound the per-pixel arithmetic. Facts are labelled **established** (read from the file named), **inferred** (with the reasoning) or **unknown**. Register-level facts are in [RM.h](RM.h).
 
+Other names for this unit: the raster manager (RM), the RM/TM board or "RM plus TM" in the manuals, the Raster Memory board (one fragment generator and 80 image engines, in the SIGGRAPH 1997 paper), texture memory (TM, "TM7-64", "TM8-256", "TM9-1024" on the board labels), the raster boards or raster side of the pipe, and "RM boards" in `gfxinfo` output. Board names are RM6 to RM11 (`rm6` to `rm11` in the netlists) and the texture boards TM7 to TM9. The software calls the chips `pg`, `tg`, `tf` and `tm` (`PG_`, `TG_`, `TFP_`, `TFT_`, `TM_` registers) and the framebuffer chips `imp`, `imp9` and `imp8dc`; the driver symbols are `numrms`, `init_rm_board`, `reset_imps` and `tbRegWrite`. In `hinv` the board shows only as part of the graphics pipe.
+
+Companion pages: [behaviour.md](behaviour.md) (register map, bring-up, byte order, timing, revisions, errata, wiring), [memory-layout.md](memory-layout.md) (frame buffer and texture memory across one, two and four RMs), [raster-rules.md](raster-rules.md) and [raster-reference.md](raster-reference.md) (arithmetic), [curve-quantiser.md](curve-quantiser.md) (the sharpen and detail quantiser).
+
 The source is the diagnostic netlists in `usr/diags/IR/data/*.netmap.Z` (IRIX 6.5.30m). [retools/tools/kona/netmap_summary.py](../../retools/tools/kona/netmap_summary.py) reduces them to [software/diags/netmap_chips.tsv](../../software/diags/netmap_chips.tsv): per netlist, each chip type, its instance count and every pin group with its width. Pin names are SGI's; what each bus carries is inferred from the names and the connections.
 
 ## No raster microcode
@@ -744,6 +748,27 @@ Board configurations, memory sizes and a few texture-memory rules from SGI's man
 ### Host link
 
 See [xg.md](../xg/README.md#what-the-published-manuals-add) for the Ktown2 link, the N-brick and the bandwidth figures.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](behaviour.md#register-map); definitions in [RM.h](RM.h); index names in [names for the unnamed indexes](#names-for-the-unnamed-indexes) |
+| reset values | [Reset of the raster boards](#reset-of-the-raster-boards); start-up values in [the 89-word register shadow](#the-89-word-register-shadow) |
+| bring-up sequence | [Bring-up sequence](behaviour.md#bring-up-sequence); chip resets in [Reset of the raster boards](#reset-of-the-raster-boards) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [Moving data in and out of the raster boards](#moving-data-in-and-out-of-the-raster-boards); formats in [the register-write word](#the-register-write-word) and [pixel and texel data words](#pixel-and-texel-data-words) |
+| byte order | [Byte order](behaviour.md#byte-order) |
+| error behaviour | [How a raster fault shows to software](#interrupts) |
+| timing and ordering | [Timing and ordering](behaviour.md#timing-and-ordering) |
+| revision differences | [Revision differences](behaviour.md#revision-differences); chips per board in [chips on each board](#chips-on-each-board) |
+| software expectations | [Software expectations](behaviour.md#software-expectations); [host-side texture routines](#host-side-texture-routines) |
+| pixel formats and arithmetic | [Pixel and texel data words](#pixel-and-texel-data-words); [planes in a pixel](memory-layout.md#planes-in-a-pixel); [raster-reference.md](raster-reference.md#the-table) |
+| algorithms | [Primitive set-up happens in the pixel generator](#primitive-set-up-happens-in-the-pixel-generator); [pixel ownership](memory-layout.md#pixel-ownership); [clear-depth word](memory-layout.md#clear-depth-word); [raster-rules.md](raster-rules.md) |
+| errata and driver workarounds | [Errata and driver workarounds](behaviour.md#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](behaviour.md#board-wiring); pin groups in [data path](#data-path) |
+
+Checklist: complete
 
 ## Used by
 
