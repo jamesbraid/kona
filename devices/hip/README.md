@@ -2,11 +2,13 @@
 
 The hardware-visible side of the 6.5.30m kernel driver's DMA and interrupt handling. Register tables and constants are in [HIP.h](HIP.h); the driver-side structures are in [kernel.md](../../software/kernel/kernel.md). Facts are labelled **established** (read from the disassembly, function named), **inferred** (reasoning given) or **unknown**. First configuration only: one IP27 Onyx2, one InfiniteReality2 (HIP2, XG) pipe.
 
+Aliases: HIP, HIP1 and HIP2 (first and second host-interface generation), host interface, host-interface chip, `HH_*` registers (kpm's prefix; `HIP1_` and `HIP2_` where the generations differ), graphics FIFO, ARM co-processor and ARM mailbox, token map (`HA_ICU_*`, 512 entries), `KONA_HIP_*` constants, "HILO" board sets (the diagnostic's name for the second generation), the driver objects `kona_intr_hip2.o`, `kona_edtinit_hip2.o` and `kona_mapram_hip2.o`, and the tool routines `TEST_hh_reg`, `TEST_ge_hip`, `hipReset` and `analyze_hip`. `gfxinfo` names the board (`KONAL` on IP27, `KONAD` on IP35), not this chip.
+
 Sources: `software/kernel/disasm/kona_dma/kona_dma.text.s`, the Kona kernel driver assembly unit 2, the Kona stack assembly unit 13, the Kona kernel driver request-dispatch assembly unit (2), and the 6.5.5 header `sys/kona.h` (not installed; named in libGLcore.so) for the ioctl structures.
 
 ## DMA
 
-The kernel never programs a DMA engine by register. It sends a command in the privileged stream (the kick sequence of `kona_kern.h`) carrying a buffer address, a length and a stride, and the pipe does the transfer. The driver's job is to lock the pages, map them into a space the pipe can address, send the command and wait for the pipe's completion event.
+The ioctl argument layouts (the vector descriptor, its 32-bit caller mirror, the 32-word command buffer) are in [kernel.md](../../software/kernel/kernel.md#dma-ioctls). The kernel never programs a DMA engine by register. It sends a command in the privileged stream (the kick sequence of `kona_kern.h`) carrying a buffer address, a length and a stride, and the pipe does the transfer. The driver's job is to lock the pages, map them into a space the pipe can address, send the command and wait for the pipe's completion event.
 
 ### Address path
 
@@ -19,6 +21,14 @@ The kernel never programs a DMA engine by register. It sends a command in the pr
 - `free_gfx_io_space` returns the run to the free list; `kona_mapram_unmap` does nothing. If the free list is empty the allocator calls a registered grow routine; "Ran out of gfx io space!" is the message in `kona_dma.o`.
 
 **Established** (kpm's XG table, [xg.md](../xg/README.md#the-rest-of-the-window)): an entry is `PPN` (bits 0-27, the 4 KB frame number), `INVALID` (bit 28), `PAGESIZE` (bits 29-30) and `ODD_PARITY` (bit 31). So the 0x20000000 the driver writes is page-size code 1, paired with its 16 KB page, not a valid flag, and the initialisation pattern 0x10000000 \| index marks every entry invalid. The low two bits of the stored frame number are zero for a 16 KB-aligned page. The 0x9000 in the low word is a set of transfer attributes, not part of the address ([below](#dma-pools)).
+
+### Decoding the address pair
+
+**Inferred** (the driver's two address forms; no shipped code states the chip's rule). Every host address the driver hands the pipe is two words, a high word and a low word `(offset & 0xfff) | 0x9000`. The high word is `io >> 12` with bit 28 clear for a mapped address (`io` is the pipe-space address above), or `0x10000000 | (pa >> 12)` for a physical one ([who sends which](../../platforms/ir/non-irix-driver.md#8-host-memory-the-pipe-reads-and-writes)). A mapped word selects map RAM entry `word >> 2`, and the offset in the 16 KB page is `((word & 3) << 12) | (low & 0xfff)`. Worked example: `io` = 0x1b234 gives word 0x1b and low 0x9234; the entry is 0x1b >> 2 = 6, the offset (3 << 12) | 0x234 = 0x3234, and 6 x 0x4000 + 0x3234 = 0x1b234. A word with bit 28 set names an absolute 4 KB host frame and bypasses the table. Bit 28 is also the entry's invalid bit; the two positions coincide, which fits the chip testing it, but no code shows that.
+
+**Unknown: no shipped software or published source depends on it:** what the pipe does when a mapped word hits an invalid entry (the error bits 12 and 13 of the XG error register name a map RAM parity and an invalid-entry fault); whether the chip decodes bit 28 as a bypass; whether the physical form's 28-bit frame carries the Hub node number in its upper bits (the driver passes the kernel's physical address unmodified, so on a multi-node host it does, **inferred**). A bus trace of one input DMA or the XG's own description would settle the decode.
+
+**Which widget the DMA requests go to.** The XG is the pipe's single Crosstalk widget (identity 0xc102) and the host-interface registers sit inside its +0x800000 window; there is no separate host-interface widget. The widget that receives the pipe's DMA requests is bits 25-22 of the XG control register (+0x24, `DMA_DEST_ID`), which `kona_reset_adaptor` fills from the interrupt handle's target, the master widget number of the node that owns the pipe, a four-bit value the kernel reads from the hardware graph at run time. It is a property of the topology, not a driver constant ([xg](../xg/README.md#where-the-pipes-interrupt-packets-go)).
 
 ### Host to pipe: `kona_dmawrite`, `kona_idma`
 
@@ -82,7 +92,7 @@ What raises each interrupt, what the kernel does about it and how it acknowledge
 
 So there are three sources: XG errors (own vector), the geometry-engine bit of `HH_INTR_STATUS` (own vector, own handler), and the rest of `HH_INTR_STATUS` (one vector).
 
-Where the three vectors' packets go (the Hub's widget by target id, the node and register by the programmed address) is in [xg](../xg/README.md#where-the-pipes-interrupt-packets-go).
+Where the three vectors' packets go (the Hub's widget by target id, the node and register by the programmed address) is in [xg](../xg/README.md#where-the-pipes-interrupt-packets-go). On the second generation no host-interface register holds a vector or a target: bits 0-14 of `HH_INTR_INFO` and bits 0-15 of `HH_GINTR_INFO` are zero fields in kpm's table, and no register of the window was found to select one (**established** for the table, a negative result for the rest). Routing is the XG's programmed destination and vectors and the platform's generic Crosstalk interrupt allocation. The first generation's two registers do carry a vector and a CPU number (HIP.h).
 
 ### XG errors: `kona_xg_intr_handler`
 
@@ -123,7 +133,16 @@ After the table the handler writes the served bits back to `HH_INTR_STATUS` and 
 | 0x103 | context-activate done: wake `P+5296`, cancel the timeout at `P+5312` | established |
 | other | message "unknown reason for ARM interrupt" (tag 2100) | established |
 
-The values are the 6.5.5 `KONA_ARM_*` events (HIP.h). The mailbox is read as a plain 32-bit register; only the text-port code stores to it, writing 0 (`receive_armdata` and `kona_alive` in `kona_tport.o`).
+The values are the 6.5.5 `KONA_ARM_*` events (HIP.h): the print value 0 and three numbered events at offsets 0, 2 and 3 of the event range. Offset 1 (0x101) is not defined for the mailbox (0x101 is a geometry-engine event), so a mailbox word of 0x101 takes the "other" row, as the handler and the header agree. The mailbox is read as a plain 32-bit register; only the text-port code stores to it, writing 0 (`receive_armdata` and `kona_alive` in `kona_tport.o`).
+
+### Reading reply words
+
+**Established** (the kernel's `receive_armdata`, `kona_tport.o` 0x17b8-0x18a4, and the IO6 PROM's reply reader; they share no code). A reply is read one word at a time: poll `HH_INTR_STATUS` for bit 4, read `HH_ARM_MBOX`, write 0 to the mailbox, then write 0x10 to `HH_INTR_STATUS`, which acknowledges the word and lets the ARM post the next. The kernel waits 100 us between polls and gives up after 50,000, and a caller's cap of 0 does not override that; a miss leaves the words already read in the buffer and returns -1. The PROM waits 2 ticks between polls, gives up after 5000 (100 for the install probe) and returns -1 at the first word that never comes. Both sides send the same two commands; words 0 to 2 of the second reply are used by neither:
+
+- **Alive probe**: write 0 to the mailbox, send `1, 9, 0`, read one word; alive only if it is 0x1234abcd.
+- **Graphics information**: send `1, 0xc, 0`, read five words; words 3 and 4 are the width and height, replaced by 1280 and 1024 when negative (zero is accepted). Both readers store word `i` at buffer offset `4 * i` and read offsets 12 and 16; an earlier reading of words 1 and 2 as error codes mis-indexed the buffer.
+
+**Inferred:** the register pair, the mask bit and the per-word acknowledge are the pipe's own reply mechanism, not a convention either caller made up, since the two readers agree on all three without sharing code. The command shapes are in [textport.md](../../platforms/ir/textport.md#wire-shape).
 
 ### The ARM's text channel and start-up readiness
 
@@ -162,6 +181,8 @@ The codes are the 6.5.5 `KONA_GE_*` events (HIP.h).
 
 **Established.** `HH_GFIFO_HI` is set to 0x700 at initialisation. When a sender finds the FIFO fuller than 0x300 entries it calls `kona_hiwater_intr` (from the flow layer, not from the interrupt handler): it first spins up to `P+2328` microseconds reading `HH_GFIFO_LEVEL`. If the level does not fall it writes 3 to `HH_INTR_STATUS`, sets the FIFO_LO bit in the mask (`P+2368 |= 2`, written to `HH_INTR_ENABLE`), re-reads the level and, if still high, arms a software timeout (`kona_hiwater_timeout`, message tag 2102 and `kona_die` reason 6 if the level is still above the threshold when it expires) and gives up the CPU. The FIFO_LO interrupt calls `kona_lowater_intr`, which cancels the timeout, removes the FIFO_LO bit from the mask and clears status bits 0-1.
 
+**What kernel flow control programs.** The 6.5.5 diagnostic header says that turning flow control on (ioctl 10101) involves seven register roles: an interrupt enable (three bits matter, FIFO high, FIFO low, FIFO overflow), the interrupt info register with its global enable bit, the graphics interrupt info register (vector and CPU mask), the FIFO high mark, the FIFO low mark, the interrupt status and the acknowledge register. With flow control off, the default, the pipe discards data that overflows the FIFO instead of interrupting the host (header statement, **established** as what the header says; not seen in any binary). The 6.5.30m code of ioctl 10101 only changes the three enable bits of its shadow and, for the on case, attaches the caller to flow control and writes 0 to +0xc00108 ([kernel.md](../../software/kernel/kernel.md#private-ioctls)). The credit-query ioctl (10102) returns the Hub's credit total, bias and live count, each shifted left 3, and the constant 100000; the header's fourth field is an interrupt delay in nanoseconds, which the binary does not compute.
+
 **Established** (`software/kernel/registers.tsv`, 6.5.30m): no kernel path writes `HH_GFIFO_LO`, and the firmware cannot reach it; only `irsaudit`'s `TEST_intr` writes it (0). So the kernel runs with whatever the low-water mark holds after reset. **Inferred:** the flow control works for any mark below the kernel's wait level of 0x300 raw, because FIFO_LO rises once the level is at or below the mark and an empty FIFO always raises it ([HIP.h](HIP.h) at `HH_GFIFO_LO`). The value after reset is **unknown: no shipped software or published source depends on it** beyond that bound; routes tried: the kernel's register accesses, `kpm`'s dump (prints the mark, writes it never), `irsaudit`, the firmware, the 6.5.5 the Kona kernel driver header 1 flow-control notes. A value of 0 is consistent with that bound.
 
 ### How each reader tests `HH_GFIFO_LEVEL` (0x800208)
@@ -175,7 +196,7 @@ The codes are the 6.5.5 `KONA_GE_*` events (HIP.h).
 | IO6 PROM sender | waits until the masked value is exactly zero, no delay | at most 0x1388 (5000) reads, then sends anyway ([non-irix-driver.md](../../platforms/ir/non-irix-driver.md#2-textport-behaviour)) |
 | `ireeprom` (`KonWGWrite`, symbol at 0x10002a4c, body after the prologue at 0x10002a60 to 0x10002ad0) | mask 0xffe, proceeds once the value is below 0x5dd (1501) | otherwise sleeps and retries about 1000 times, then prints "ireeprom: Gfx Fifo write error" |
 
-Nothing in the kernel reads the level as a count of free credits; the credit counters are the Hub's ([the credit-wait path](../xg/README.md#pipe-reset-konainitialize-and-the-credit-wait-path)). **Inferred:** one level unit is one 32-bit word, counted in pairs because bit 0 never sets, from the death message's label and `irsaudit`. The FIFO depth is **unknown**: the largest value any shipped software expects is the kernel's 0x700 mark, and `irsaudit`'s overflow test sends 2051 words to overflow the first-revision FIFO. The kernel prints the raw register as "Graphics FIFO depth is N words." when it kills a pipe (`kona_die`, [startup-failures.md](../../platforms/ir/startup-failures.md)). Whether the level follows consumption word by word on a real pipe is **unknown: no shipped software or published source depends on it** beyond the thresholds above. What would settle it is a level read on a real pipe after a counted number of stores with the ARM stalled.
+Nothing in the kernel reads the level as a count of free credits; the credit counters are the Hub's ([the credit-wait path](../xg/README.md#pipe-reset-konainitialize-and-the-credit-wait-path)). **Inferred:** one level unit is one 32-bit word, counted in pairs because bit 0 never sets, from the death message's label and `irsaudit`. The FIFO depth is **unknown**: the largest value any shipped software expects is the kernel's 0x700 mark, and `irsaudit`'s overflow test sends 2051 words to overflow the first-revision FIFO. The kernel prints the raw register, unmasked, as "Graphics FIFO depth is N words." when it kills a pipe (`kona_die`, [startup-failures.md](../../platforms/ir/startup-failures.md)); zero means the pipe held no words when it died, not a second fault. **Established** (four published console texts of real pipes): 26, 1458, 1640 and 1804 words, the last printed beside a high-water message with level 0x70c, a level just above the 0x700 mark, so the level and the mark share units; a community archive of console texts also holds 0. Every value is even, as the always-zero bit 0 requires. Whether the level follows consumption word by word on a real pipe is **unknown: no shipped software or published source depends on it** beyond the thresholds above. What would settle it is a level read on a real pipe after a counted number of stores with the ARM stalled.
 
 ### Where a failed host DMA is reported
 
@@ -201,7 +222,7 @@ Software timers cover the rest: an input DMA that never completes is `kona_idma_
 
 **Established** (6.5.30m `kona.a`). The death reason is the second argument of `kona_die` and is what the health report returns ([kernel.md](../../software/kernel/kernel.md)). The word starts at 1 in `kona_alloc_bdata` (`kona_edtinit.o`, "never initialised") and `KONAinitialize` (`kona_setup.o`) clears it to 0, which means working (`software/kernel/include/kona_kern.h` records the same). The reasons the driver raises are 2, 4, 5, 6, 9, 10, 12, 13, 14, 15, 16, 17, 18, 21, 22 and 25; the interrupt causes among them are in [kernel-functions.md](../../software/kernel/kernel-functions.md), and each site is in the `kona_die` callers of `software/kernel/disasm/`.
 
-**Unknown: codes 3, 7, 8, 11, 19, 20, 23 and 24.** An earlier reading attributed meanings to them from a 6.5.5 driver header. No 6.5.30m driver path raises these codes and that header is not among the files this repository reads, so no meaning is recorded. Route: the 6.5.5 installed header, once it is read here.
+**Codes 3, 7, 8, 11, 19, 20, 23 and 24 are named by the 6.5.5 header** (**established**, the installed header; the table is in [startup-failures.md](../../platforms/ir/startup-failures.md#5-the-death-reason-numbers)): context verify failed, FIFO clogged without and with host-bus I/O outstanding, output DMA overflowed, a deliberate death from the debug request, context activate timed out, FIFO above the high-water mark, and graphics credits stuck below the bias. No 6.5.30m driver path raises them (**established**, the `kona_die` callers). Which condition each one detects in the release that raised it is **unknown: no shipped software or published source depends on it**; it would be settled by the driver objects of a release that raises them, which this repository does not read.
 
 ### What the retrace interrupt writes: 0x800228 and 0x8003a8
 
@@ -250,7 +271,7 @@ RM and kernel timeout interrupts are not separate sources: timeouts are software
 
 ### ARM-side register names
 
-`TEST_ha_reg` (0x10079244) checks a table of ARM-side registers with a name and a read/write mask each. It names the registers the firmware uses ([software/ucode/arm1_firmware.md](../../software/ucode/arm1_firmware.md#control-and-status-registers)). **Established** (address, name and mask of every row read from the table's 12-byte records in the `irsaudit` image, one record per register, entries at 0x10200c64-0x10200d48; the masks are the diagnostic's own, so a mask can differ from the one `kpm` carries for the same register, as with `HA_ICU_ERROR_PC` and `HA_ICU_DIVERT_PC`, 0xffffffc here and 0xfffffff in [software/ucode/arm1_registers.tsv](../../software/ucode/arm1_registers.tsv)). The firmware-role column is the reading of [software/ucode/arm1_firmware.md](../../software/ucode/arm1_firmware.md):
+`TEST_ha_reg` (0x10079244) checks a table of ARM-side registers (kpm carries 227 ARM-side records) with a name and a read/write mask each. It names the registers the firmware uses ([software/ucode/arm1_firmware.md](../../software/ucode/arm1_firmware.md#control-and-status-registers)). **Established** (address, name and mask of every row read from the table's 12-byte records in the `irsaudit` image, one record per register, entries at 0x10200c64-0x10200d48; the masks are the diagnostic's own, so a mask can differ from the one `kpm` carries for the same register, as with `HA_ICU_ERROR_PC` and `HA_ICU_DIVERT_PC`, 0xffffffc here and 0xfffffff in [software/ucode/arm1_registers.tsv](../../software/ucode/arm1_registers.tsv)). The firmware-role column is the reading of [software/ucode/arm1_firmware.md](../../software/ucode/arm1_firmware.md):
 
 | ARM address | Name | Read/write mask | Firmware role | Grade (address, name, mask) |
 |---|---|---|---|---|
@@ -297,7 +318,7 @@ What this settles:
 
 ### The token map seen from the host
 
-`initialize_icu` (0x100385d4) sets `HA_ICU_CTRL` = 1, writes entries for tokens 0-5 at ARM 0x400000 through `HH_ARM_DATA_INCR`, writes 0xbabebabe to `HA_ICU_ERROR_PC` and clears `HA_ICU_CTRL`. Tokens 1 and 2 are routed entries with payload counts 4 and 1, token 3 is an ARM entry, token 4 is END (kind 2) and token 5 is BEGIN (kind 1). `icuSanity` (0x1008ac74) writes all 512 entries with `HA_ICU_CTRL` = 0, reads them back with `HA_ICU_CTRL` = 1 and compares every bit: the map is 512 x 32 bits of read/write memory.
+`initialize_icu` (0x100385d4) sets `HA_ICU_CTRL` = 1, writes entries for tokens 0-5 at ARM 0x400000 through `HH_ARM_DATA_INCR`, writes 0xbabebabe to `HA_ICU_ERROR_PC` and clears `HA_ICU_CTRL`. Tokens 1 and 2 are routed entries with payload counts 4 and 1, token 3 is an ARM entry, token 4 is END (kind 2) and token 5 is BEGIN (kind 1). Token 0 is written too; its layout was not separately read. `icuSanity` (0x1008ac74) writes all 512 entries with `HA_ICU_CTRL` = 0, reads them back with `HA_ICU_CTRL` = 1 and compares every bit: the map is 512 x 32 bits of read/write memory.
 
 `TEST_icu` (0x10076dec), with no ARM running:
 
@@ -547,9 +568,215 @@ After the last data word the loader clears the ARM-access bit (bit 0 of the cont
 
 ## Identity words in the pipe's EEPROM area
 
-**Established** (`get_eeprom_state` in `kona_tport.o`, and the PROM's install check). The state word is read through the indirect port: write 1 to `HH_ARM_CTRL` (0x308), write 0x2000bc to `HH_ARM_ADDRESS` (0x3e8), write 0 to `HH_ARM_DATA` (0x3f0), then for each word address write the address and read `HH_ARM_DATA`. The word addresses run from 0x87ff00 to 0x87ff2c in steps of 4. The function returns the eighth word, at 0x87ff1c. How many words the loop reads is in dispute; see [open-questions.md](../../questions/README.md#two-disagreements-in-earlier-notes-2026-11-11).
+**Established** (`get_eeprom_state` in `kona_tport.o`, and the PROM's install check). The state word is read through the indirect port: write 1 to `HH_ARM_CTRL` (0x308), write 0x2000bc to `HH_ARM_ADDRESS` (0x3e8), write 0 to `HH_ARM_DATA` (0x3f0), then for each word address write the address and read `HH_ARM_DATA`. The word addresses run from 0x87ff00 to 0x87ff2c in steps of 4. The function returns the eighth word, at 0x87ff1c. **Established** (the whole routine, `software/kernel/disasm/kona_tport/kona_tport.text.s`, label `get_eeprom_state`, read in full): the loop writes the address, reads one word and stores it into a 48-byte stack buffer, twice per pass, and leaves when the next address would pass 0x87ff2f. That is twelve write and read pairs over 0x87ff00-0x87ff2c, and the returned word is the one at buffer offset 28, the address 0x87ff1c.
 
 The eighth word is the EEPROM header's state field. **Inferred** from the `ireeprom` image header, where the header sits at flash offset 0x7ff00 and word 7 is the state (1 erased, 2 good, 3 failed comparison). `ireeprom`'s writer builds that header (word 0 is the image's link base plus 0xf8000000, 0x10002d58-0x10002d64) and the state meaning is [read from its write and read-back paths](../../software/userland/setup-tools.md#what-ireeprom-requires-of-the-board); the state value stores were not each decoded here, so the state numbering stays **inferred**. The PROM install routine accepts the pipe only when that word is exactly 2. Any other value makes it print a bad-EEPROM warning and gives the pipe no graphics console. A widget that is present and typed correctly loses its console only when this check and the synchronisation probe both fail.
+
+## Register map and access paths
+
+The register list is [registers.md](registers.md), and [HIP.h](HIP.h) holds every field with the two chip generations side by side. This section says where the registers sit and how software reaches them.
+
+**What a process maps.** **Established** (6.5.5 `sys/kona.h`; `KONAmapgfx` in 6.5.30m, [kernel.md](../../software/kernel/kernel.md#what-a-process-maps)). Four windows in a fixed order, at offsets that do not depend on the CPU board:
+
+| User offset | Size | Role |
+|---|---|---|
+| 0x0000 | 16 KB | graphics command FIFO |
+| 0x4000 | 16 KB | host-interface registers (read-only except for diagnostics) |
+| 0x8000 | 16 KB | return-data buffer |
+| 0xc000 | 16 KB on the first host-interface generation, 2 MB on the second | chip registers, diagnostics only |
+
+The header ties the sizes of the second and fourth windows to the chip generation; their offsets do not move. In 6.5.30m (**established**, `KONAmapgfx`) window 0x0 reaches widget +0xc10000, 0x4000 reaches +0x810000 (+0x800000 for a privileged caller), 0xc000 reaches +0 for 2 MB and only for a privileged caller, and 0x8000 reaches the current node's return-data buffer.
+
+**Where the kernel reaches the same registers.** **Established** that each window is used as shown; the flow-controlled role of +0xc00000 is **inferred** (HIP.h, [XG.h](../xg/XG.h)):
+
+| Widget offset | What |
+|---|---|
+| +0x800000 | the host-interface registers; register `r` is at +0x800000 + `r`. Every kernel access except the kick uses this view |
+| +0xc00000 | the same registers through the flow-controlled path, so a store is ordered with the command words around it. The kernel uses it only for the kick at +0xc00108 |
+| +0xc10000 | the graphics command port: one plain 32-bit store per word, at offset 0 |
+| +0x810000 | the unprivileged register page (bit 16 of the address set) |
+
+**Access rules.** **Established.** The kernel, the PROMs and both diagnostics reach the registers with 32-bit loads and stores only (`gfx_pio_read_32`, `gfx_pio_write_32`, and a `sync` after a store); no 64-bit access to a register exists. Registers are 8 bytes apart over 0x000-0x3f8. The access address decodes bits 0-2 as zero, bits 3-9 as the register number and bit 16 as the user flag; the first generation adds bit 15 (not-first), bit 17 (CPU valid) and bits 18-24 (CPU number). The command port takes plain 4-byte stores at offset 0 from the kernel, the PROMs and `konal.so`; `kona.so` stores a token's first payload word at 32 x token and the rest at offset 0. What the chip does with the low address bits of a command-port store and with 8-byte stores there is **unknown: no shipped software or published source depends on it**; it would be settled by a description of the host-interface chip's page decode.
+
+**Register roles by offset.** Field positions are **established** (the pipe-manager tool's table, [software/diags/kpm/hip_registers.tsv](../../software/diags/kpm/hip_registers.tsv)); each role is **inferred** from the tool's names.
+
+| Offset | Role |
+|---|---|
+| 0x000 | graphics FIFO (first generation view) |
+| 0x100 | FIFO switch, 9 bits |
+| 0x108 | graphics interrupt info: privileged bit 16, force bit 17; the first generation adds vector, CPU number and a write-order bit |
+| 0x1f8 | no-operation |
+| 0x200 | free-running time counter |
+| 0x208 | FIFO level |
+| 0x210, 0x218 | FIFO high and low marks |
+| 0x220 | interrupt info, global enable bit 15 |
+| 0x228 | interrupt acknowledge |
+| 0x230, 0x238 | interrupt enable and status |
+| 0x240 | ARM mailbox |
+| 0x248 | sequence number |
+| 0x250-0x290 | primary output DMA |
+| 0x298 | output DMA flush |
+| 0x2a0-0x2c0 | secondary output DMA |
+| 0x2c8 | PIO high mark (second generation) |
+| 0x300 | reset |
+| 0x308 | ARM control |
+| 0x310-0x348 | ARM status, stall, unstall, single step, current address and data |
+| 0x350-0x378 | boundary-scan controller |
+| 0x380-0x3a0 | link overlap, loopback and error status (names differ by generation) |
+| 0x3a8 | transaction-bus status |
+| 0x3b0 | transaction FIFO high mark |
+| 0x3b8 | input-DMA high mark (second generation) |
+| 0x3c0-0x3d8 | video-controller address, ready, data |
+| 0x3e0 | FIFO wait |
+| 0x3e8-0x3f8 | ARM address and data ports |
+
+The ARM-side registers the host reaches through 0x3e8 and 0x3f0 are in [ARM-side register names](#arm-side-register-names).
+
+## Reset values
+
+[registers.md](registers.md) lists every reset value as unknown, and that is the honest state: no shipped program reads a host-interface register straight after a reset, and the kernel rewrites what it relies on. What software shows, by register:
+
+| Register | After reset | Rating |
+|---|---|---|
+| `HH_GFIFO_LEVEL` 0x208 | 0, an empty FIFO: `irsaudit` requires the level to read 0 after its reset ("Unable to clear the GFX FIFO") | software expectation |
+| `HH_GFIFO_LO` 0x218 | unknown; any mark below the kernel's 0x300 works and 0 fits ([flow control](#flow-control-the-fifo-interrupts)) | unknown |
+| `HH_GFIFO_HI` 0x210 | unknown; the kernel writes 0x700 after every reset, `irsaudit` restores 256 | unknown |
+| `HH_INTR_ENABLE` 0x230 | unknown; the kernel writes 0x100 after every pulse and never reads it ([reading it](#reading-hh_intr_enable-and-the-xg-error-register)) | unknown |
+| `HH_INTR_STATUS` 0x238 | unknown; the adaptor reset and `irsaudit` write 0xfff to it after a reset | unknown |
+| `HH_INTR_INFO` 0x220 | unknown; the kernel writes 0x8000 (global enable) after every pulse, and 0 before the EEPROM start | unknown |
+| `HH_RESET` 0x300 | 0 after a kernel pulse, which writes 1 then 0 | established (kernel) |
+| `HH_TBUS_STATUS` 0x3a8 | unknown ([what the retrace interrupt writes](#what-the-retrace-interrupt-writes-0x800228-and-0x8003a8)) | unknown |
+| `HH_SEQID` 0x248 | 0 after the firmware starts, presumed | inferred ([dg](../dg/README.md)) |
+| XG error register +0x6c | 0 on a healthy pipe, since any set bit prints at every attach | inferred |
+| token map | unknown; the firmware builds all 512 entries at start-up | unknown |
+| map RAM | unknown; the driver writes `0x10000000 \| index` to every entry before use | unknown |
+| every other register | unknown; nothing reads them after reset | unknown |
+
+What a reset does to the FIFO contents, the DMA counters and the token map is **unknown: no shipped software or published source depends on it**; it would be settled by a description of the host-interface chip, or by a shipped program that reads that state across a pulse (none is known). The registers the kernel rewrites after a pulse are listed in [reset and interrupt semantics](../../platforms/ir/reset-and-interrupts.md#2-what-the-reset-operations-are) and in [the XG page](../xg/README.md#pipe-reset-konainitialize-and-the-credit-wait-path).
+
+## Bring-up sequence
+
+The order IRIX 6.5.30m follows (software expectation; each step's evidence is at its link). The widget half is in [the XG page](../xg/README.md).
+
+1. **Attach** (`kona_attach`): require subsystem 0 at widget +0x64, map the window, allocate the three interrupt handles, run `kona_reset_adaptor` unless a driver debug flag skips it. Its host-interface writes are `HH_INTR_STATUS` = 0xfff and both error words (`HH_GV_ERR_STAT1`, `_STAT2`, 0x390 and 0x398) = 0 ([attach](../xg/README.md#attach-kona_attach)).
+2. **`KONAinitialize`** (ioctl 106): the adaptor reset again, then the `HH_RESET` pulse (1, read, 0, read), `HH_INTR_ENABLE` = 0x100, `HH_INTR_INFO` = 0x8000, the map-RAM pattern test (death reason 21 on a mismatch), the flow-control reset and `HH_GFIFO_HI` = 0x700 ([pipe reset](../xg/README.md#pipe-reset-konainitialize-and-the-credit-wait-path)).
+3. **Firmware load** by `gfxinit`: host access to the ARM on, ten sections stored through `HH_ARM_ADDRESS` and `HH_ARM_DATA_INCR`, the directory last, host access off, `HH_TFIFO_HI` = 5, then `HH_ARM_UNSTALL` ([firmware load](#firmware-load-into-the-pipes-memories); the loader's store order is in [microcode-load.md](../../platforms/ir/microcode-load.md#3-the-host-sequence-store-by-store)).
+4. **`KONAstart`**: read `HH_INTR_STATUS` (a parity bit kills the pipe), write the running mask 0xf7c to `HH_INTR_ENABLE`, send `PIPE_SETUP` ([host-interface interrupts](#host-interface-interrupts-kona_intr_handler)).
+5. **The ARM's start-up traffic**: its banner arrives as mailbox words that the host must acknowledge, and the ARM reads no token until its engine handshake is done ([readiness](#the-arms-text-channel-and-start-up-readiness)).
+6. **First reply**: the configuration page going valid is the only completion signal; the X server's initial packets follow ([non-irix-driver.md](../../platforms/ir/non-irix-driver.md#6-from-a-freshly-started-arm-to-the-first-fill)).
+
+A pipe that is already running a flash program (the text console before any firmware load) takes a shorter path: the alive probe `1, 9, 0`, and only when it gets no reply `HH_INTR_INFO` = 0, `HH_RESET` = 3, a read, `HH_RESET` = 2, a wait, a second probe ([reset and start of the ARM](#reset-and-start-of-the-arm)). Recovery after a hang is the whole sequence again ([recovery after a hang](../../platforms/ir/reset-and-interrupts.md#6-recovery-after-a-hang)).
+
+## Byte order
+
+- **Registers and command words.** **Established.** Every register access is a 32-bit number and every FIFO word is a 32-bit numeric value (tokens, integers, IEEE floats; a double is two words, high word first). IRIX never sends bytes to the FIFO. Every host IRIX runs on is big-endian.
+- **64-bit stores to the FIFO.** **Established as the software's contract** ([GE.h](../ge/GE.h)): two words, the one at the lower address first. How the chip splits the Crosstalk write is **unknown: no shipped software or published source depends on it**; a description of the host-interface chip would settle it.
+- **Which bus half a 32-bit access uses, `SYS_END`, and the byte order of words the pipe writes into host memory** (event record, return data, read-back): in [the XG page](../xg/README.md#byte-order-lanes-and-sys_end). The kernel reads the mailbox as a plain 32-bit register.
+- **Firmware images and the files the loader reads** are big-endian words ([microcode-load.md](../../platforms/ir/microcode-load.md)).
+- **Pixel data.** The pipe takes whole words: the host sends an X ZPixmap with rows padded to 32-bit words ([non-irix-driver.md](../../platforms/ir/non-irix-driver.md#3-x-pixel-grammar)), and the first 8-bit pixel is **inferred** to sit in the high byte of its word ([the XG page](../xg/README.md#byte-order-lanes-and-sys_end)). The byte order inside packed read-back words, and what a little-endian client must do, are **unknown** ([pixel packing](#pixel-packing-of-read-back-data)).
+
+## Pixel packing of read-back data
+
+The host interface carries pixels as words and does no arithmetic on them. The one pixel-related setting that lives in it is `HH_PACK_MODE` (0x258, 7 bits), written through raster-bus register 0x441. **Established** (`arm1.u`, [command-table.md section 8.2](../../formats/token/command-table.md#82-the-89-word-register-shadow) and [7.15](../../formats/token/command-table.md#715-gl-pixel-operations-state-transfers-and-accumulation)): the word has four fields, bits 1:0, bit 2, bits 5:3 and bit 6, built by the packer set-up and the pixel-transfer end routines; bit 6 is always set. **Inferred:** bit 2 is a byte-swap flag and bits 5:3 a size code looked up from the read path's type field. `irsaudit` writes 0x43 before it draws pixels it reads back. **Unknown: no shipped software or published source depends on it:** the layout of the words the chip produces from each pack mode, and the map from host type to size code. It would be settled by reading the consumers of the 26-word type table in `libGLcore`'s read path against the host type enumerants, then comparing a read-back word with the pack mode the packer wrote.
+
+## Error behaviour
+
+| Condition | What happens | Where |
+|---|---|---|
+| XG error interrupt | always fatal: message per set bit of +0x6c, pipe dead (reason 12), not cleared | [XG errors](#xg-errors-kona_xg_intr_handler) |
+| FIFO overflow, parity, PIO overflow, input-DMA overflow cause bits | message and pipe dead (reasons 10, 22, 13, 14) | [host-interface interrupts](#host-interface-interrupts-kona_intr_handler) |
+| high-water cause bit, output-DMA overflow cause bit | message only | same |
+| a transfer that never completes, a wait that never ends | software timers kill the pipe with a reason (4, 5, 6, 15 to 18, 2 and 20) | [where a failed host DMA is reported](#where-a-failed-host-dma-is-reported), [death reasons](../../platforms/ir/startup-failures.md#5-the-death-reason-numbers) |
+| FIFO overflow with flow control off | the pipe drops the overflowing data without an interrupt; this is the diagnostic ioctl's off state (ioctl 10101 value 0 clears the three FIFO cause enables), a 6.5.5 header statement | established (header) |
+| a dead pipe | stays dead until the whole bring-up runs again; ioctl 10101 with value 1 on a dead pipe returns EACCES | [recovery](../../platforms/ir/reset-and-interrupts.md#6-recovery-after-a-hang) |
+| a bounded wait that runs out | the text loop gives up and sends anyway ([FIFO level readers](#how-each-reader-tests-hh_gfifo_level-0x800208)); a mailbox read returns -1 and keeps the words already read | established |
+| a request the kernel rejects | `EINVAL` for a zero span, a misaligned pool, a bad ioctl slot; `E2BIG` for a span of more than 2^32 pages and for a physical map over 4096 bytes; `EBUSY` for a second select feed or a second diagnostic map; `EFAULT` for a failed user copy or a negative flow-control value; `ENODEV` with no flow object | established ([DMA](#dma), [kernel.md](../../software/kernel/kernel.md#private-ioctls)) |
+
+Select-feed finish returns 0 even after its timeout; the word count -1 is the only sign (**established**, `kona_dma.o`). A DMA-pool call with a misaligned address or length reports 22 but still releases the old pool and continues with an empty one. A user word that names a privileged ARM-run token is refused by the firmware ("Command privilege violation.", then the bad-command handler); the handlers that test the privilege bit are listed in [arm1_firmware.md](../../software/ucode/arm1_firmware.md#control-and-status-registers). What the hardware does with a privileged routed token sent without the privileged bit is **unknown: no shipped software or published source depends on it**; it would be settled by a description of the chip's input-control logic, which a first pass over `arm1.u` did not locate.
+
+## Timing and ordering
+
+- **Command words and the kick.** The kernel brackets a packet with the kick at +0xc00108 (0x30000 or 0x10000 before the token, 0x10000 before the payload words, 0 when the packet is done), sent through the flow-controlled window so it is ordered with the command-port stores (**inferred** ordering; values **established**, HIP.h). Before a packet it waits on the FIFO level as in [the reader table](#how-each-reader-tests-hh_gfifo_level-0x800208).
+- **Interrupt acknowledgement order.** The handler writes the served cause bits back to `HH_INTR_STATUS`, then 0xbadc0ffe to `HH_INTR_ACK`; the GE handler writes 0x20 to `HH_INTR_STATUS`. While the mask shadow is 0x100 the handler returns without reading anything, so no DMA, swap or ARM event is taken before `KONAstart` (**established**).
+- **Mailbox pacing.** The ARM posts one word and sets its doorbell; the host reads `HH_ARM_MBOX`, and writing 0x10 to `HH_INTR_STATUS` clears the cause bit and the doorbell so the next word can go ([ARM events](#arm-events-kona_arm_intr)). Reader bounds (**established**): the kernel's reply reader polls with 100 us between tries, 50,000 by default; its text loop waits up to 5000 x 20 us for each next character; the PROM 2 ticks between tries, 5000 by default and 100 for the install probe, after a 10-tick wait for the alive reply and 200 for the configuration report. A tick is about 1.5 ms in the PROM driver source, so these are about 15 ms before the first alive poll, about 0.3 s for 100 polls and about 15 s for 5000 (computed from the source's own delay macro).
+- **What a pipe must do to complete an input DMA** (**established** for what the kernel needs): read every byte of the transfer from host memory through the map RAM, put 0x100 in the mailbox, set cause bit 0x10, then send the general vector. The kernel then unmaps and unpins. The order of the second and third step is the kernel-side reading: the handler reads the cause first and the mailbox second, so the word has to be in place before the bit is visible (**inferred**), and that 0x100 is the packet's last word echoed is also **inferred**. Whether the chip withholds the vector while enable bit 0x10 is clear is **inferred** from the driver keeping the register and its shadow in step. The completion of a select feedback is the engine event 0x100 through the event page and the GE vector, not the mailbox ([pipe to host](#pipe-to-host-select-feedback-kona_dmaread)).
+- **Watchdog and timeouts.** A 500 ms tick runs while any timeout record exists; timeouts count ticks, 120 (60 s) or 180 (90 s) ([what the retrace interrupt writes](#what-the-retrace-interrupt-writes-0x800228-and-0x8003a8)).
+- **Start order.** The ARM runs after the last store, `HH_ARM_UNSTALL`, and reads no token until its banner is drained and its engine handshake is done, which can take about 2^28 counts if the engines never answer ([readiness](#the-arms-text-channel-and-start-up-readiness)). Commands sent earlier wait in the FIFO.
+- **Pipe death order** (**established**, `kona_crash.o`): return if already dead; store the reason and save `HH_INTR_INFO` and `HH_TBUS_STATUS`; write `HH_INTR_INFO` back with bit 15 clear; write 8 to `HH_TBUS_STATUS` and 0xbadc0ffe to `HH_ODMA_FLUSH`; log the FIFO level; wake every sleeper.
+- **Output-DMA programming order** for a host program is in [output-DMA registers as the host programs them](#output-dma-registers-as-the-host-programs-them).
+
+How fast the chip drains the FIFO or moves a DMA is **unknown: no shipped software or published source depends on it**; a description of the host-interface chip would settle it.
+
+## Revision differences
+
+The chip has two generations. HIP1 sits behind the F-chip of an Everest I/O board (Onyx IP19, IP21, IP25); HIP2 sits behind the XG widget (Onyx2 IP27, IP35-class hosts) ([architecture.md](../../platforms/ir/architecture.md#host-generations-and-how-a-pipe-identifies-itself-on-the-host-bus)). `irsaudit` keys its tests on a board-set value (0 for an IP19 or IP25 host, 1 for every other host, called HILO there), which is **inferred** to be the host-interface generation ([irsaudit-releases.md](../../software/diags/irsaudit-releases.md#the-board-set-value)). Differences, **established** from kpm's table (HIP.h) unless marked:
+
+| Item | HIP1 | HIP2 |
+|---|---|---|
+| fourth user window | 16 KB | 2 MB (6.5.5 header) |
+| `HH_GFIFO_LEVEL` field | bits 11-1 (mask 0xffe), so 2048 words (**inferred**) | bits 10-1 (mask 0x7fe); depth unknown |
+| `HH_INTR_ENABLE`, `_STATUS` | 10 bits (0x3ff) | 12 bits (0xfff): adds PIO overflow (10) and input-DMA overflow (11) |
+| page offset (`HH_ODMA_POFF`, `_ODMA2_POFF`, input-DMA page offset) | 12 bits | 17 bits, which holds the 0x9000 attribute bits the kernel adds to every low address word |
+| `HH_GINTR_INFO` 0x108 | vector, CPU number, privileged, force, write-order bit | privileged and force only |
+| access address decode | adds not-first bit 15, CPU-valid bit 17, CPU number | user bit 16 only |
+| link overlap-disable | bit 0 of 0x380 | bit 0 of 0x3a0 |
+| other registers | 0x388 loopback, 0x390-0x398 link error status, 0x3a0 PIO status | 0x2c8 PIO high mark, 0x3b8 input-DMA high mark, 0x390-0x398 error status with different fields |
+| FIFO tests in `irsaudit` | overflow test sends 2051 words; high-water test sends 40 words | overflow test skipped; high-water test needs two words ("Setting #requests to 1") |
+| ARM-side cache-tag RAM address | 0xc00000 on chip revision A | 0x8000000 on chip revision B; the tool picks by a revision read of 0x30. That revisions A and B are the two generations is **inferred** only |
+
+Release differences in the driver: the 6.5.5 header lists death reasons to 24, and 6.5.30m adds 25 (credit count above the total); the IP35 objects differ from IP27's only in the node shift, a 256-byte connection record with a 512-CPU mask, a hub graphics word with no valid bit and one credit parameter set (**established**, kernel re-read). What a chip revision within one generation changes beyond the ARM cache-tag address is **unknown: no shipped software or published source depends on it**; a description of the chip would settle it.
+
+## Software expectations
+
+| Software | What it expects of the host interface | Where |
+|---|---|---|
+| IRIX kernel `kona.a` (IP27, IP35) | 32-bit accesses only; sets the three vectors and a mask of 0xf7c; never reads `HH_INTR_ENABLE`, never writes `HH_GFIFO_LO`; waits for the FIFO level; acknowledges by write-back then 0xbadc0ffe; takes completions through the mailbox and the event page; kills the pipe on any error cause | [interrupts](#interrupts), [flow control](#flow-control-the-fifo-interrupts) |
+| `gfxinit` loader | loads ten sections through the indirect ports and never reads back unless asked; unstall last; never writes the reset or stall registers | [firmware load](#firmware-load-into-the-pipes-memories) |
+| IO6 PROM | sends commands through the command port, wait for a zero FIFO level up to 5000 reads, reads replies by polling `HH_INTR_STATUS` bit 4 and `HH_ARM_MBOX`, uses no interrupts and no flow control | [textport.md](../../platforms/ir/textport.md#the-prom-as-a-second-sender) |
+| `ireeprom` | gates each word on a masked level below 0x5dd and expects one reply protocol | [reader table](#how-each-reader-tests-hh_gfifo_level-0x800208) |
+| `libGLcore`, X modules | store to the command page only; no `libGLcore` build reads the FIFO level; vertex arrays are programmed I/O | [DMA](#host-to-pipe-kona_dmawrite-kona_idma) |
+| `irsaudit`, `kpm` | exercise registers the kernel never touches (stall, scan chain, output DMA, the ARM-side registers) | [diagnostic](#what-the-ir-diagnostic-shows-of-the-host-interface) |
+
+No Linux, OpenBSD or other public driver drives the pipe; the repository's public sources hold widget identity only ([AGENTS.md](../../AGENTS.md)).
+
+## Errata and driver workarounds
+
+No erratum list for the chip is held; whether the chip has errata is **unknown: no shipped software or published source depends on it**, and a published description of the chip would settle it. What the driver and diagnostics show:
+
+- **Swapped event words.** `kona_ge_intr` swaps word 0 and word 1 of the event record when word 1 is 256 and word 0 is a valid context slot, and logs "fixing mangled selectfeed interrupt". **Inferred:** a workaround for the microcode storing the two words in the other order.
+- **Multi-vector DMA write.** The driver maps every vector but sends each with the last vector's mapping and frees it once per vector. Unreachable: every shipped sender passes one vector ([host to pipe](#host-to-pipe-kona_dmawrite-kona_idma)).
+- **"Resetting pipe" messages.** Reasons 10, 13, 14 and 22 print "Resetting pipe" but only mark the pipe dead ([host-interface interrupts](#host-interface-interrupts-kona_intr_handler)).
+- **Pool call with a bad alignment** frees the old pool and continues with an empty one ([DMA pools](#dma-pools)).
+- **Map RAM unmap does nothing**, and the 6.5.30m mapping routine rounds an element down to 16 KB, so it cannot map a 4 KB element ([non-irix-driver.md](../../platforms/ir/non-irix-driver.md#one-map-ram-entry-field-by-field)).
+- **The hung-pipe test never fires** with the shipped `kona_full_timeouts` of 1 ([watchdog](#what-the-retrace-interrupt-writes-0x800228-and-0x8003a8)).
+- **Waits that give up.** The textport senders stop waiting after 100001 tests and the PROM after 5000 reads, then send anyway, so a flood can overflow the FIFO.
+- **A hardware-fault message.** `irsaudit`'s begin/end test prints "Replace GE board; repair by reworking flawed HIP ASIC" when a second begin does not set both state bits ([token map](#the-token-map-seen-from-the-host)).
+- **Header against binary.** The 6.5.5 header calls the fourth word of the credit query (ioctl 10102) an interrupt delay in nanoseconds; 6.5.30m returns the constant 100000 and reads no pipe register ([kernel.md](../../software/kernel/kernel.md#private-ioctls)).
+
+## Board wiring
+
+The host interface has no GPIO. Interrupts are Crosstalk packets, not pins: the driver programs a target widget number, a 48-bit Hub address and three 8-bit vectors in the XG (host interface V3, geometry engine V2, XG error V1; [delivery](#delivery)), and the XG sends them ([where the packets go](../xg/README.md#where-the-pipes-interrupt-packets-go)). DMA responses go to the widget in bits 25-22 of the XG control register. The target widget number is a property of the topology, read at run time and not a driver constant; HIP1 pipes sit on IO4 pipe slots (masters 0x30 and 0x31, at most three per machine) and HIP2 pipes on a Crosstalk port. The diagnostic netlists for the host-interface chip name a boot strap `eprom_boot_en` and an engine reset output `ge11_reset`, and no pin for force, stall or ARM reset ([non-irix-driver.md](../../platforms/ir/non-irix-driver.md#1-loading-the-arm-firmware)). Per-board strap values and pin levels are **unknown: no shipped software or published source depends on it**.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map and access paths](#register-map-and-access-paths) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Pixel packing of read-back data](#pixel-packing-of-read-back-data) |
+| algorithms | [Address path](#address-path), [decoding the address pair](#decoding-the-address-pair) and [host to pipe](#host-to-pipe-kona_dmawrite-kona_idma): the map-RAM entry, the address-pair split and the vector span; the chip has no hash, CRC or filter a driver computes |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Used by
 
