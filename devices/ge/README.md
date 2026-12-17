@@ -56,7 +56,7 @@ A routed word 0x58400800 with payload 0x2bad2dad is also sent after steps 2 and 
 
 ### The DMA registers' bits
 
-What is read, by register, is in [arm1_firmware.md](../../software/ucode/arm1_firmware.md#control-and-status-registers) (firmware value flow) and [hip.md](../hip/README.md#what-the-ir-diagnostic-shows-of-the-host-interface) (the IR diagnostic's register table, masks and command-queue test). In short: input DMA takes a page number (0x200010, 29 bits), a page offset (0x200014, 12 bits on HIP1, 17 on HIP2), a byte count (0x200018) and a start write (0x20001c) into a 16-entry command queue; 0x200020 is the mode (2 in the firmware, 1 in the diagnostic, which makes the queue readable at 0x200028); 0x200024 reports queue empty (bit 0), queue full (bit 1), transfer complete (bit 2) and a queue level in bits 14-18. List DMA takes a pipe-memory address (0x200030, bits 25-3), a byte count (0x200034) and a start write (0x200038), reports completion in bit 2 of 0x200040, and 0x200048 bit 0 steers the input stream into the list-DMA writer for a write into pipe memory.
+What is read, by register, is in [arm1_firmware.md](../../software/ucode/arm1_firmware.md#control-and-status-registers) (firmware value flow) and [hip page](../hip/README.md#what-the-ir-diagnostic-shows-of-the-host-interface) (the IR diagnostic's register table, masks and command-queue test). In short: input DMA takes a page number (0x200010, 29 bits), a page offset (0x200014, 12 bits on HIP1, 17 on HIP2), a byte count (0x200018) and a start write (0x20001c) into a 16-entry command queue; 0x200020 is the mode (2 in the firmware, 1 in the diagnostic, which makes the queue readable at 0x200028); 0x200024 reports queue empty (bit 0), queue full (bit 1), transfer complete (bit 2) and a queue level in bits 14-18. List DMA takes a pipe-memory address (0x200030, bits 25-3), a byte count (0x200034) and a start write (0x200038), reports completion in bit 2 of 0x200040, and 0x200048 bit 0 steers the input stream into the list-DMA writer for a write into pipe memory.
 
 **Established** since (`deact_section` 0x0c021f7c and `store_data` 0x0c020cd4). The list DMA also runs the other way, from ARM memory into the engines' input stream: `deact_section` writes 0x200030 = address, 0x200034 = bytes, 0x200038 = 0, 0x200064 = 2, then the pass-through count 0x200058 = n \| 0xc000000, and waits for bit 2 of 0x200040. `store_data` sets the pipe-memory address with bit 26 set (0x4000000 \| address), 0x200048 = 1, and the same count and pass-through words. **Inferred:** bit 26 of 0x200030 selects the write direction (stream into ARM memory) and its absence the read direction (ARM memory into the stream); the mask 0x3fffff8 the diagnostic gives the register excludes it, so the bit may be a strobe not kept in the register.
 
@@ -66,7 +66,7 @@ The data of the start writes (0x20001c: 0, 1 or 0xbeefface; 0x200038: 0, 0xdeadb
 
 Source: `arm1.u` (IRIX 6.5.30m, [software/ucode/arm1.s](../../software/ucode/arm1.s)). Labels as above.
 
-**Established.** The event record the kernel reads in `kona_ge_intr` ([hip.md](../hip/README.md)) is written by `start_kcomm` (0x0c022800) and `finish_kcomm` (0x0c022980), and only four ARM handlers call `start_kcomm`. Each passes a word of its own command's payload as the event code:
+**Established.** The event record the kernel reads in `kona_ge_intr` ([hip page](../hip/README.md)) is written by `start_kcomm` (0x0c022800) and `finish_kcomm` (0x0c022980), and only four ARM handlers call `start_kcomm`. Each passes a word of its own command's payload as the event code:
 
 | Handler | Token | Code passed |
 |---|---|---|
@@ -77,7 +77,7 @@ Source: `arm1.u` (IRIX 6.5.30m, [software/ucode/arm1.s](../../software/ucode/arm
 
 The `MEM_SWAPIN` and `MEM_SWAPOUT` trailing word 0x102 is the same kind of host-chosen code ([kernel.md](../../software/kernel/kernel.md)), and so is the check-pipe answer 0x105, which `kona_checkpipe` asks for with `GE_INTR`. **Inferred:** for these codes no engine-side condition picks the value. The host names the code in the command, and the event is raised when the ARM reaches that command in stream order, after everything queued before it.
 
-**Established** (`ge.u`, [ctx_deact.S listing](../../software/ucode/ge_listing/ctx_deact.S.lst)). Code 0x101, context deactivate done, has no ARM sender. The engine program's `mges_ContextDeactFinish`, the slot `arm_context_deactivate` sends last, loads the constant 0x101 at 0x6831. That load sits among raster-bus writes to 0x463 and 0x462, the second output-DMA channel's length registers ([rm.md](../rm/README.md#host-interface-registers-on-the-raster-bus)). **Established** (the 0x1f5 store path, read word by word, 0x6815-0x6849): the routine stages raster-bus register numbers in engine words 8 + 1 to 8 + 9 (for example 0x476 at 8 + 7, and the constant 0x101 at 8 + 9 at 0x6831), then at 0x6834 and 0x6836 sends the staged 0x476 on output port 0x1f7 and the staged 0x101 on 0x1f5, the pair a register write uses ([rm.md](../rm/README.md#bus-modes-2-and-3)). Index 0x476 is the second output-DMA channel's data port, so the engines write the 0x101 record themselves through that channel, after setting its length (0x462, 0x463) and address (0x460, 0x461), when the save is finished.
+**Established** (`ge.u`, [ctx_deact.S listing](../../software/ucode/ge_listing/ctx_deact.S.lst)). Code 0x101, context deactivate done, has no ARM sender. The engine program's `mges_ContextDeactFinish`, the slot `arm_context_deactivate` sends last, loads the constant 0x101 at 0x6831. That load sits among raster-bus writes to 0x463 and 0x462, the second output-DMA channel's length registers ([rm page](../rm/README.md#host-interface-registers-on-the-raster-bus)). **Established** (the 0x1f5 store path, read word by word, 0x6815-0x6849): the routine stages raster-bus register numbers in engine words 8 + 1 to 8 + 9 (for example 0x476 at 8 + 7, and the constant 0x101 at 8 + 9 at 0x6831), then at 0x6834 and 0x6836 sends the staged 0x476 on output port 0x1f7 and the staged 0x101 on 0x1f5, the pair a register write uses ([rm page](../rm/README.md#bus-modes-2-and-3)). Index 0x476 is the second output-DMA channel's data port, so the engines write the 0x101 record themselves through that channel, after setting its length (0x462, 0x463) and address (0x460, 0x461), when the save is finished.
 
 Code 0, a text print request, has no writer found in `arm1.u` or `ge.u`: no `start_kcomm` caller passes it, and `finish_kcomm` has only the four callers above. unknown: no shipped software or published source depends on which pipe program sends it beyond the kernel's print handler. Routes tried: the callers of `start_kcomm` and `finish_kcomm` in `arm1.u` and the search of `ge.u` described above.
 
@@ -100,7 +100,7 @@ CONTEXT_LOAD (token 0x1f9) has three payload words: the image length, a host add
 | Tag | Length checked | Where the data go |
 |---|---|---|
 | 0x10 | 7 | the ODMA register block to one engine, handler `mges_ContextLoadODMA` (slot 190). Message name "KONA_CTX_HIP_ODMAREGS" |
-| 0x20 | 0x59 | the BEF shadow (89 words, layout in [rm.md](../rm/README.md#the-89-word-register-shadow)) to one engine, handler `mges_ContextLoadBEF` (slot 187) |
+| 0x20 | 0x59 | the BEF shadow (89 words, layout in [rm page](../rm/README.md#the-89-word-register-shadow)) to one engine, handler `mges_ContextLoadBEF` (slot 187) |
 | 0x41 | 0x200 | engine code RAM image to all engines, `mgeb_ContextLoadCram` (slot 130). Message name "KONA_CTX_GE_CRAM" |
 | 0x42 | any | engine external RAM to all engines, `mgeb_ContextLoadEram` (slot 131) |
 | 0x80 | any | engine work RAM to all engines, `mgeb_ContextLoadWram` (slot 134) |
@@ -219,7 +219,7 @@ Word 1 of the three filter commands is **inferred** to be the internal format: t
 
 ### Display lists: the `*LIST*` commands
 
-**Established** (`arm1.u` 0x0c014dd8-0x0c0151fc; emitters in the Kona GL driver display-list assembly unit). Lists live in a list memory the firmware addresses from a base (ARM word 0xce8) or in the DMA pool set by `HP_DMAPOOL_SETUP` ([hip.md](../hip/README.md)). All addresses below are offsets from those bases.
+**Established** (`arm1.u` 0x0c014dd8-0x0c0151fc; emitters in the Kona GL driver display-list assembly unit). Lists live in a list memory the firmware addresses from a base (ARM word 0xce8) or in the DMA pool set by `HP_DMAPOOL_SETUP` ([hip page](../hip/README.md)). All addresses below are offsets from those bases.
 
 | Token | Words | Layout | Data path |
 |---|---|---|---|

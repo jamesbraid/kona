@@ -2,7 +2,7 @@
 
 The textport is the console path the pipe uses before any X server or GL client
 runs. Its command port is the flow-controlled window offset `0xc10000`
-(`XG_FC_GFX`, see [xg.md](../../devices/xg/README.md)). The kernel driver writes
+(`XG_FC_GFX`, see [xg page](../../devices/xg/README.md)). The kernel driver writes
 to it with the routines in
 [kernel.md](../../software/kernel/kernel.md#textport-drawing-kona_setcolor-kona_mapcolor-kona_point-kona_box-kona_unblank-kona_movechar-kona_bitmap-kona_tportinit),
 and the pipe's EEPROM boot program answers it, as read in

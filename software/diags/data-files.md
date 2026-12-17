@@ -8,7 +8,7 @@ Sources: the files of `usr/diags/IR/data/`, `usr/diags/IR/ucode/`, `usr/gfx/ucod
 
 | Kind | What it holds |
 |---|---|
-| `*.netmap` | the net map of one scan chain: one line per boundary-scan bit giving the bit index, the nets it drives or senses and the chip pin (`rm100.im1.imp.imp8dc:impbdg_data[0]` and the like); the connection tables of [rm.md](../../devices/rm/README.md) and [dg.md](../../devices/dg/README.md) are read from these |
+| `*.netmap` | the net map of one scan chain: one line per boundary-scan bit giving the bit index, the nets it drives or senses and the chip pin (`rm100.im1.imp.imp8dc:impbdg_data[0]` and the like); the connection tables of [rm page](../../devices/rm/README.md) and [dg page](../../devices/dg/README.md) are read from these |
 | `*.stuck` | stuck-at test vectors for the chain: a header naming the virtual chain file and the net map, the chain length in bits (6600 for the raster board `rm10`) and the vector count, then two lines of bits per vector |
 | `*.short` | shorts test vectors in the same format (more vectors per chain than the stuck-at set: 14 against 2 for `rm10`) |
 
@@ -25,7 +25,7 @@ Sources: the files of `usr/diags/IR/data/`, `usr/diags/IR/ucode/`, `usr/gfx/ucod
 | Group | Role | Files |
 |---|---|---|
 | gold CRC files | the CRC logs `irsaudit` compares against with `-goldfile`; each is named for the hardware generation it was taken for |  |
-| video formats in the data directory | `.vfo` video-format files the diagnostic loads by name for its video tests, in the binary symbol-database format ([dg.md](../../devices/dg/README.md)) |  |
+| video formats in the data directory | `.vfo` video-format files the diagnostic loads by name for its video tests, in the binary symbol-database format ([dg page](../../devices/dg/README.md)) |  |
 
 **Unknown: no shipped software or published source depends on it:** what the gold-file suffix letters `h`, `hl`, `k` and `oh` stand for. Routes tried: the `irsaudit` option text, strings and the file contents. The configuration tags and the file chooser tie each file to one board-set value, which `irsaudit` sets from the host type and from RM8 detection, as [irsaudit-releases.md](irsaudit-releases.md#texture-sizes) reads them.
 
@@ -166,7 +166,7 @@ One row per file in `usr/diags/IR/data/` and the listings beside it. A script re
 | `usr/diags/IR/data/bpln_oheo.netmap.Z` | Boundary-scan order of the `bpln_oheo` chain, on the same 27 chip instances as the plain copy. 9424 of its bits have no net name. | 12870 | 9424 | `0 - tm90.tmm0.tm1c.tm1cc:Zdramd_data[0]` | `12869 - gebrd.hip:EXTRA_CRC_0[7]` | `usr/diags/IR/bin/irsaudit` | inferred |
 | `usr/diags/IR/data/dg4_2voc.netmap.Z` | Boundary-scan order of the `dg4_2voc` chain, on 10 chip instances. 952 of its 2166 bits have no net name. | 2166 | 952 | `0 fb_rd_fld voc00:fb_rd_fld` | `2165 loc_clk fm0:loc_clk` | `usr/diags/IR/bin/irsaudit` | inferred |
 | `usr/diags/IR/data/dg4_2voc_dacsamp.netmap.Z` | The `dg4_2voc` chain with the same 10 chip instances and 2166 bits. 199 bits that the base file leaves unnamed carry names here, 192 of them DAC red, green and blue nets. 757 of its bits have no net name. | 2166 | 757 | `0 fb_rd_fld voc00:fb_rd_fld` | `2165 loc_clk fm0:loc_clk` | `usr/diags/IR/bin/irsaudit` | inferred |
-| `usr/diags/IR/data/dg4_2voc_dplex_dacsamp.netmap` | Boundary-scan order of the `dg4_2voc_dplex_dacsamp` chain, the DPLEX configuration ([dg.md](../../devices/dg/README.md)), on 16 chip instances. 2585 of its 4461 bits have no net name. The compressed copy holds the same content. | 4461 | 2585 | `0 dg.fb_rd_fld dg.voc00:fb_rd_fld` | `4460 - ddo3.voc:bd_id[11]` | `usr/diags/IR/bin/irsaudit` | inferred |
+| `usr/diags/IR/data/dg4_2voc_dplex_dacsamp.netmap` | Boundary-scan order of the `dg4_2voc_dplex_dacsamp` chain, the DPLEX configuration ([dg page](../../devices/dg/README.md)), on 16 chip instances. 2585 of its 4461 bits have no net name. The compressed copy holds the same content. | 4461 | 2585 | `0 dg.fb_rd_fld dg.voc00:fb_rd_fld` | `4460 - ddo3.voc:bd_id[11]` | `usr/diags/IR/bin/irsaudit` | inferred |
 | `usr/diags/IR/data/dg4_2voc_dplex_dacsamp.netmap.Z` | The DPLEX chain `dg4_2voc_dplex_dacsamp`, with the same 16 chip instances and 4461 bits as the plain copy. 2585 of its bits have no net name. | 4461 | 2585 | `0 dg.fb_rd_fld dg.voc00:fb_rd_fld` | `4460 - ddo3.voc:bd_id[11]` | `usr/diags/IR/bin/irsaudit` | inferred |
 | `usr/diags/IR/data/dg4_2voc_dplex_dacsamp_lvds.netmap` | The DPLEX chain `dg4_2voc_dplex_dacsamp_lvds` has the same 16 chip instances and 4461 bits as the base DPLEX chain. 61 bits that the base leaves unnamed carry net names, and 102 bits the base already names gain a second, comma-joined net name. 2524 of its bits have no net name. The compressed copy holds the same content. | 4461 | 2524 | `0 dg.fb_rd_fld dg.voc00:fb_rd_fld` | `4460 - ddo3.voc:bd_id[11]` | `usr/diags/IR/bin/irsaudit` | inferred |
 | `usr/diags/IR/data/dg4_2voc_dplex_dacsamp_lvds.netmap.Z` | The DPLEX chain `dg4_2voc_dplex_dacsamp_lvds`, the same 16 chip instances and 4461 bits as the plain copy, with 2524 bits that have no net name. | 4461 | 2524 | `0 dg.fb_rd_fld dg.voc00:fb_rd_fld` | `4460 - ddo3.voc:bd_id[11]` | `usr/diags/IR/bin/irsaudit` | inferred |

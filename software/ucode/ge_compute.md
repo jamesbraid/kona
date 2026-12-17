@@ -3418,7 +3418,7 @@ an `r95` = 8 store at that base plus the index in register 0x13, which is saved 
 Read from the [hostio.S listing](ge_listing/hostio.S.lst) (`ge.u`, IRIX 6.5.30m). These handlers program the
 host-interface output DMA through raster-bus register writes, or send data to the output window, register 0x1e
 (0xffff0000 from `bootstrap.s` 0x000e). A bus write puts a register number from [RM.h](../../devices/rm/RM.h) on bus address 0x1f7
-and the value on 0x1f5, and 0x1f4 closes the command ([rm.md](../../devices/rm/README.md#data-path)). Board register numbers:
+and the value on 0x1f5, and 0x1f4 closes the command ([rm page](../../devices/rm/README.md#data-path)). Board register numbers:
 0x440 `HIP_ODMA_CHANNEL`, 0x460-0x464 the second channel's page number, offset, length, total and overflow, 0x476
 the shadow read port.
 

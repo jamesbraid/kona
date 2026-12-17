@@ -2,11 +2,11 @@
 
 Scope: the routine in the N32 build of the client library `libGLcore` (IP27KONA32) that turns one detail or sharpen curve sample into a 10-bit code for token 0x17e. Settled by disassembling the shipped binary. No vendor source was read. Addresses are virtual addresses in that build.
 
-Not re-checked here: the IP27KONA and IP27KONA64 builds that [rm.md](README.md) also cites, and the sign and sample grid of the curve (both stay as the command-table row has them).
+Not re-checked here: the IP27KONA and IP27KONA64 builds that [rm page](README.md) also cites, and the sign and sample grid of the curve (both stay as the command-table row has them).
 
 ## Answer
 
-The description in [rm.md](README.md) and in [verify-corrections.md](../../formats/token/verify-corrections.md) (commit e5ad18d) is right. The clamp is asymmetric, -1024 to 1023, and the routine does halve the value while it lies outside -128 to 127, counting the halvings. The "+/-0x3ff" bound is wrong. It was the text of the command-table row before e5ad18d; that commit already replaced it.
+The description in [rm page](README.md) and in [verify-corrections.md](../../formats/token/verify-corrections.md) (commit e5ad18d) is right. The clamp is asymmetric, -1024 to 1023, and the routine does halve the value while it lies outside -128 to 127, counting the halvings. The "+/-0x3ff" bound is wrong. It was the text of the command-table row before e5ad18d; that commit already replaced it.
 
 ## Evidence
 

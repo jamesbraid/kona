@@ -1,6 +1,6 @@
 # Display-format file format
 
-The display-format files of the board (`.vfo` video formats and `.cmb` combinations under `usr/gfx/ucode/KONA/dg4/`, and the diagnostics' copies under `usr/diags/IR/data/`) share one binary container. This chapter derives the container and how the X module reads a video format into the 1532-byte `LoadFormat` payload. The decoded parameters of every file are in [display-formats.md](display-formats.md), written by `retools/tools/kona/display_formats.py`, which applies what is derived here. The meaning of the fields as timing, and the request they feed, are in [software/ucode/dg.md](../ucode/dg.md) and [dg.md](../../devices/dg/README.md#the-loadformat-request-383-words).
+The display-format files of the board (`.vfo` video formats and `.cmb` combinations under `usr/gfx/ucode/KONA/dg4/`, and the diagnostics' copies under `usr/diags/IR/data/`) share one binary container. This chapter derives the container and how the X module reads a video format into the 1532-byte `LoadFormat` payload. The decoded parameters of every file are in [display-formats.md](display-formats.md), written by `retools/tools/kona/display_formats.py`, which applies what is derived here. The meaning of the fields as timing, and the request they feed, are in [software/ucode/dg.md](../ucode/dg.md) and [dg page](../../devices/dg/README.md#the-loadformat-request-383-words).
 
 The cross-board view (which boards use this container, where the files sit on the media, the compiler and the programs that read them) is in kudzu `software/video/video-format-files.md`; an independent reading of `sdbutil` agrees with the container below.
 
@@ -77,7 +77,7 @@ Types 3, 4, 5, 6, 8, 9, 11, 18 and 19 map to the other `xdr_*` routines; no file
 
 ## How a `.vfo` is read into the format block
 
-**Established**, from the seven decoders that `vfmtReadKonaVideoFormat` calls, which sit between 0x13aea00 and 0x13b1140. Each takes the record and the open database, fetches fields with `SDBgetSymbolValueScalar`, `SDBgetSymbolValueArray` and `SDBgetSymbolElementCount`, logs "unable to find %s" with a source line number when a required field is missing, and returns 1 on success. The format-block offset of each result is the word number of the `LoadFormat` request ([dg.md](../../devices/dg/README.md#the-loadformat-request-383-words)) times four.
+**Established**, from the seven decoders that `vfmtReadKonaVideoFormat` calls, which sit between 0x13aea00 and 0x13b1140. Each takes the record and the open database, fetches fields with `SDBgetSymbolValueScalar`, `SDBgetSymbolValueArray` and `SDBgetSymbolElementCount`, logs "unable to find %s" with a source line number when a required field is missing, and returns 1 on success. The format-block offset of each result is the word number of the `LoadFormat` request ([dg page](../../devices/dg/README.md#the-loadformat-request-383-words)) times four.
 
 | Decoder (konal.so) | Fields read | Result in the format block |
 |---|---|---|
@@ -87,7 +87,7 @@ Types 3, 4, 5, 6, 8, 9, 11, 18 and 19 map to the other `xdr_*` routines; no file
 | address 0x13afd00 | `LineTypeValid`, `LineTypeLength` | per line type a word from +772 holding the length minus 3 in bits 30 to 18, cleared when the type is not valid; at most 32 entries |
 | address 0x13b0040 | the four name templates `_TransitionValid_Name_`, `_TransitionValue_Name_`, `_TransitionDirection_Name_` and `_TransitionLineTypesUsing_Name_`, then the arrays they name, then `TransitionDirectionHigh` and `TransitionDirectionLow` again | per line type the mask of edges 0 to 31 from +644 and edges 32 to 49 in the low 18 bits of the +772 words; per edge slot the position from +900 |
 | address 0x13b0960 | `FieldLineCount`, `FieldLineOffset`, `FieldLineSkip`, `FieldColor`, `FieldEye` | five arrays of at most `FieldsPerFrame` entries at +1212, +1276, +1340, +1404 and +1468, the last two re-coded in place |
-| address 0x13b0c50 | `PFDLT`, `PFDEQ`, `PFDGT`, `PFDTrigger`, `PFDInvert`, `PFDRegularLines`, `PFDComparatorPrecision`, `PFDClockSelect`, `PFDVOFVerticalPhase`, `PFDValidTable`, `PFDTable` | the record past the request, from offset 1984 to 2012 ([dg.md](../../devices/dg/README.md#genlock-parameters-command-25) lists the consumers) |
+| address 0x13b0c50 | `PFDLT`, `PFDEQ`, `PFDGT`, `PFDTrigger`, `PFDInvert`, `PFDRegularLines`, `PFDComparatorPrecision`, `PFDClockSelect`, `PFDVOFVerticalPhase`, `PFDValidTable`, `PFDTable` | the record past the request, from offset 1984 to 2012 ([dg page](../../devices/dg/README.md#genlock-parameters-command-25) lists the consumers) |
 
 **Established** (absence): the decoders never fetch `DACRateMaximum`, `DACRateMinimum`, the `System*` and `Monitor*` rate limits, the `Hardware` and `Architecture` strings, `HBackPorchClampStart`, `HBackPorchClampLength` or `FormatInfo_F_n_ActiveLineCount`; those fields are stored in the file and reach no part of the request. The name template of the third decoder shows that a writer builds the 50 per-edge array names from a format stored in the file itself (`TransitionLineTypesUsing%05d`), so the reader needs no list of names.
 
