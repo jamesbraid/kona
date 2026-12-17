@@ -231,7 +231,7 @@
  * interface's vint pins, and the VOCs' voc_int_out_l through fm0's
  * voc_intr_l. INFERRED: bit 9 is raised by an interrupt enabled in a VOC's
  * VOC_CONTROL (KONA_VOC_CTL_*), which only the genlock code turns on
- * (external sync loss and external frame), matching the kernel's VOC
+ * (external sync loss and external sync detect), matching the kernel's VOC
  * handler, which calls the genlock notifier. The hardware condition behind
  * bit 3 (vertical retrace is the kernel's use of it) is UNKNOWN: no shipped
  * software or published source depends on more than its arrival once per
@@ -993,21 +993,22 @@ enum kona_vfo_signal {
  * dgResize when channel flag bit 24 is set, 3 while genlock is shut down
  * (dgShutdownChannelGenlockNicely) and 0 when disabled;
  * dgLoadChannelGenlockParams sets bits 5-4 and clears bit 6; dgMakeVocFetal
- * writes 0. INFERRED names: the .vof comment list gives the fields in the
- * order DBL_BUF_EN, DBL_BUF_CNTRL, FIFO_OVER_INT, FIFO_UNDER_INT,
- * EXT_SYNC_LOSS_INT, EXT_FRAME_INT, VDRC_INT, HOST_INT, and one bit each from
- * bit 0 fits every write above: the genlock code enables the two
- * external-sync interrupts and turns the VDRC one off. No firmware path sets
- * bits 2, 3 or 7.
+ * writes 0. Names: the diagnostic's field table (irsaudit, see
+ * devices/voc/registers.toml) gives DBL_BUF_EN, DBL_BUF_CNTRL, FIFO_OVER_INT,
+ * FIFO_UNDER_INT, EXT_SYNC_LOSS_INT, EXT_SYNC_DETECT_INT, EXT_FRAME_INT,
+ * VDRC_INT, HOST_INT from bit 0, so the genlock code enables the two
+ * external-sync interrupts (loss and detect) and turns the external-frame
+ * one off. No firmware path sets bits 2, 3, 7 or 8.
  */
 #define KONA_VOC_CTL_DBL_BUF_EN       (1u << 0)
 #define KONA_VOC_CTL_DBL_BUF_CNTRL    (1u << 1)
 #define KONA_VOC_CTL_FIFO_OVER_INT    (1u << 2)
 #define KONA_VOC_CTL_FIFO_UNDER_INT   (1u << 3)
 #define KONA_VOC_CTL_EXT_SYNC_LOSS_INT (1u << 4)
-#define KONA_VOC_CTL_EXT_FRAME_INT    (1u << 5)
-#define KONA_VOC_CTL_VDRC_INT         (1u << 6)
-#define KONA_VOC_CTL_HOST_INT         (1u << 7)
+#define KONA_VOC_CTL_EXT_SYNC_DETECT_INT (1u << 5)
+#define KONA_VOC_CTL_EXT_FRAME_INT    (1u << 6)
+#define KONA_VOC_CTL_VDRC_INT         (1u << 7)
+#define KONA_VOC_CTL_HOST_INT         (1u << 8)
 /*
  * KONA_VOC_02: VOC register 2, written 0 and then 1 around channel enable.
  * Established: arm1.u `dgStartupRequesters` writes 0 (at 0x0c005ad4) and
