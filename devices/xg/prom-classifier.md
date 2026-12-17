@@ -64,7 +64,7 @@ The classifier first rewrites `+0x24` as `(old & ~0xf00f) | ((aperture >> 24) & 
 
 A sibling function at `0x1fc42b64` also writes 3 into the field (`ori` at `0x1fc42b9c`, `sw` at `0x1fc42ba0`). Its caller is untraced.
 
-**Unresolved.** For `0xc102` the table gives 4 and the classifier writes 3, both into the same field. The page that this summary draws on says they agree on the field and not the value. Which value the link uses is unknown: no shipped software or published source settles it.
+**Unresolved.** For `0xc102` the table gives 4 and the classifier writes 3, both into bits 15-12 of the widget's own control word, so the two writes agree on the field and not on the value ([README](README.md#what-the-proms-do-to-the-widget) says the same). The value the link ends up with depends on whether the table consumer at `0x1fc4363c` (inside the routine at `0x1fc435bc`, whose only caller is the routine at `0x1fc43fbc`) runs after the classifier for a graphics widget; that call order was not traced. Unknown: no shipped software or published source settles it. A trace of the PROM's discovery on a pipe, reading the control word after each write, or the full call order from the PROM's call graph, would.
 
 ## The one-wire reader at `+0x98`
 

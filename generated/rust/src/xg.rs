@@ -1,7 +1,7 @@
 // @generated from devices/xg/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3276bc4dd4b50a2305dfe82dd08a359b74073a5555c62ce9a794938e702f9304
+// input sha256 96d9361ea9e09b0460a865738a62642ffc7e5d0bd533b160ee0c5acbb30a5f44
 // XG crosstalk widget registers of the InfiniteReality pipe
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -874,7 +874,7 @@ pub mod map_addr {
         }
     }
 }
-/// One-wire serial-number port, named in the diagnostic's table. The node PROM drives the same bit layout at a neighbouring address with 32-bit accesses; (established)
+/// One-wire serial-number port, named in the diagnostic's table. The node PROM drives the same bit layout at 0x98, the offset the widget header names for (established)
 pub mod nic {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3276bc4dd4b50a2305dfe82dd08a359b74073a5555c62ce9a794938e702f9304 */
+/* input sha256 96d9361ea9e09b0460a865738a62642ffc7e5d0bd533b160ee0c5acbb30a5f44 */
 /* XG crosstalk widget registers of the InfiniteReality pipe */
 #ifndef XG_GEN_H
 #define XG_GEN_H
@@ -374,8 +374,10 @@
 
 /*
  * One-wire serial-number port, named in the diagnostic's table. The node PROM
- * drives the same bit layout at a neighbouring address with 32-bit accesses;
- * whether that is this register is unknown.
+ * drives the same bit layout at 0x98, the offset the widget header names for
+ * it, with 32-bit accesses; whether 0x98 and this 0x9c are one register is
+ * unknown, and a read of both on a pipe, or the chip's register description,
+ * would settle it.
  */
 /* nic: rw32, reset unknown */
 #define XG_NIC_OFFSET                                0x9cu /* established */

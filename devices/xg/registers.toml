@@ -2,7 +2,7 @@ unit = "xg"
 name_source = "ours"
 prefix = "XG"
 title = "XG crosstalk widget registers of the InfiniteReality pipe"
-doc = "Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). hip also names the config and error-status words at their offsets as widget_config and widget_err_status; they are described here with their full field lists. Reset values are not given: no shipped software or published source depends on them."
+doc = "Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). The hip unit also lists the configuration and error-status words at 0x64 and 0x6c, as widget_config and widget_err_status; here the same words are config and err_stat, described with their full field lists. Reset values are not given: no shipped software or published source depends on them."
 from = "XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table"
 
 [constants]
@@ -255,7 +255,7 @@ offset = 0x9c
 access = "rw"
 width = 32
 grade = "established"
-doc = "One-wire serial-number port, named in the diagnostic's table. The node PROM drives the same bit layout at a neighbouring address with 32-bit accesses; whether that is this register is unknown."
+doc = "One-wire serial-number port, named in the diagnostic's table. The node PROM drives the same bit layout at 0x98, the offset the widget header names for it, with 32-bit accesses; whether 0x98 and this 0x9c are one register is unknown, and a read of both on a pipe, or the chip's register description, would settle it."
 
 [registers.nic.fields]
 rd_data = { bits = [0, 0], grade = "established" }
