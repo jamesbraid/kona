@@ -78,7 +78,7 @@ Facts are labelled **established** (a hardware-facing source: netlist, published
 | Software | What it expects |
 |---|---|
 | Kernel driver | Loads nothing itself; the engine program is staged by `gfxinit`, and the kernel reads engine events from the event page ([microcode-load.md](../../platforms/ir/microcode-load.md#0-who-loads-what-and-when), [Engine events](README.md#engine-events)). |
-| `gfxinit`, `kona_loaducode` | Four files, one install; the engine program is written to the engines by the host and the shipped firmware skips its own microcode loop ([Reset and start-up](README.md#reset-and-start-up), [microcode-load.md](../../platforms/ir/microcode-load.md#3-the-host-sequence-store-by-store)). |
+| `gfxinit`, `kona_loaducode` | Four files, one install; the host stores the files and a directory in the pipe's ARM memory, and on a real board the firmware's own start-up routine sends the engine program to the engines from that directory ([Reset and start-up](README.md#reset-and-start-up), [microcode-load.md](../../platforms/ir/microcode-load.md#3-the-host-sequence-store-by-store)). |
 | `libGLcore`, X modules | Send tokens and payloads only; no engine address leaves the host ([Who knows the engines' addresses](README.md#who-knows-the-engines-addresses)). Variable-length commands carry their own counts ([Variable-length command grammars](README.md#variable-length-command-grammars)). |
 | IRIX PROM | Downloads no microcode ([microcode-load.md](../../platforms/ir/microcode-load.md#0-who-loads-what-and-when)). |
 | `irsaudit`, `kpm` | Reach engine registers through distributor registers 0x232-0x236 (the engine register path of [Registers: the ARM's path to them](README.md#registers-the-arms-path-to-them)); load the diagnostic program and check 172 expected words ([registers.md](registers.md), [ge_ops.md](../../software/ucode/ge_ops.md#the-diagnostic-programs-instruction-test)). |
@@ -90,7 +90,7 @@ What the host can see of engine behaviour is listed in [What the host can see on
 
 No engine errata list ships with the software. These are the quirks the shipped code shows, each read in the firmware or a driver:
 
-- The firmware's microcode download loop is skipped as shipped (`backdoor_ge_loading` is 1), so the host must stage the engine program ([Reset and start-up](README.md#reset-and-start-up)).
+- The firmware's microcode download loop runs only when `backdoor_ge_loading` is 0, which start-up arranges on a real board and not under a simulator, so under a simulator the engine program is expected to be in place already ([Reset and start-up](README.md#reset-and-start-up)).
 - `arm_wg_flush_1` is a branch to the bad-command routine though the IP19 X module stores that token; IP27 and IP35 hosts never send it ([arm1_firmware.md](../../software/ucode/arm1_firmware.md#refused-tokens-beginend-divert-bad-command)).
 - The move-list routine copies only 8 bytes as shipped and nothing calls it, so no shipped software sends `HP_MOVELIST_LDMA` ([Display lists](README.md#display-lists-the-list-commands)).
 - A four-component double vertex array has word count 0 in the firmware table and so no hardware form; **inferred** that `libGLcore` never builds that key ([Vertex arrays](README.md#vertex-arrays-hp_varray_set_cmds-hp_varray_bgn_loop-and-the-32-loop-tokens)).

@@ -60,6 +60,7 @@ Each token carries one attribute of the current vertex. Vertex data are not conv
 | `HP_VERTEX4F` | entry 0xd8674107 | 206 | 4 | 32-bit | 0 | 0 | 4 | float | `__glkonim_Vertex4f` | Four single floats supply all of x, y, z and w for a vertex that enters the open primitive without defaults. | inferred |
 | `HP_VERTEX4I` | entry 0xd8274107 | 78 | 4 | 32-bit | 0 | 0 | 4 | plain integer | `__glkonim_Vertex4i` | Four integers supply x, y, z and w, converted without scaling, and the vertex enters the open primitive undefaulted. | inferred |
 | `HP_VERTEX4S` | entry 0xb8274107 | 78 | 4 | short | 0 | 0 | 4 | plain integer | `__glkonim_Vertex4s` | Four signed shorts supply x, y, z and w for a vertex that enters the open primitive, and nothing is defaulted. | inferred |
+
 ## Index and normal tokens
 
 | Token | Map word | Command | Count | Data | Record word | Sender | Effect | Grade |
@@ -150,16 +151,16 @@ The X server module stores the first payload word of each token at the FIFO poin
 | `HP_X_LOADGC` | entry 0x5859db41 | 179 | 13 | 51 | `mgebi_XLoadGC` | 0x2520 | Loads thirteen words of graphics-context state: colours, write masks, raster op and framebuffer addresses. | inferred |
 | `HP_X_LOADPOS` | entry 0x585a5901 | 180 | 4 | 52 | `mgebi_XLoadPosition` | 0x2540 | Sets the drawable origin and size, four words, that later drawing is relative to. | inferred |
 | `HP_X_LOADSCISSOR` | entry 0x585b4901 | 182 | 4 | 54 | `mgesi_XLoadScissor` | 0x25a0 | Sets the scissor box for glyph drawing from four words. | inferred |
-| `HP_X_DATA1` | entry 0x58400041 | 128 | 1 | 0 | none identified | 0x2820 | Holds one word of the first items of a remainder list for the next X drawing command, which at one word can only be a point. The X module stores that word at FIFO pointer plus 0x2820. The unit that consumes these words is unknown. The route that would settle it is tracing the geometry sequencer's handling of these words, which no note here follows. Routes tried: `hw_route.tsv` and `ged_route.tsv`, the dispatch notes in `ged.md`, the handler listings and the X module senders. | inferred |
-| `HP_X_DATA2` | entry 0x58400081 | 128 | 2 | 0 | none identified | 0x2840 | Holds two words of the first items of a remainder list for the next X drawing command: two points, or one rectangle or box corner. The X module stores the first word at FIFO pointer plus 0x2840. Which unit consumes these words is unknown. The route that would settle it is tracing the geometry sequencer's handling of these words, which no note here follows. Routes tried: the handler listings, `hw_route.tsv` and `ged_route.tsv`, the dispatch notes in `ged.md` and the X module senders. | inferred |
-| `HP_X_DATA3` | entry 0x584000c1 | 128 | 3 | 0 | none identified | 0x2860 | Holds three words of the first items of a remainder list for the next X drawing command: three points, or one corner plus one point. The X module stores the first word at FIFO pointer plus 0x2860. The unit that consumes these words is unknown. The route that would settle it is tracing the geometry sequencer's handling of these words, which no note here follows. Routes tried: the dispatch notes in `ged.md`, `ged_route.tsv`, the handler listings and the X module senders. | inferred |
-| `HP_X_DATA4` | entry 0x58400101 | 128 | 4 | 0 | none identified | 0x2880 | Holds four words of the first items of a remainder list for the next X drawing command: four points, or two corners. The X module stores the first word at FIFO pointer plus 0x2880. The unit that consumes these words is unknown. The route that would settle it is tracing the geometry sequencer's handling of these words, which no note here follows. The routes tried were the host route tables, the dispatch notes and the handler listings. | inferred |
-| `HP_X_DATA5` | entry 0x58400141 | 128 | 5 | 0 | none identified | 0x28c0 | Holds five words of the first items of a remainder list for the next X drawing command: five points, or two corners and a point. The X module stores the first word at FIFO pointer plus 0x28c0. Which unit consumes these words is unknown. The route that would settle it is tracing the geometry sequencer's handling of these words, which no note here follows. Routes tried: the host route tables, the dispatch notes in `ged.md`, the handler listings and the X module senders. | inferred |
-| `HP_X_DATA6` | entry 0x58400181 | 128 | 6 | 0 | none identified | 0x28e0 | Six-word preload, sent by the point and line routines and by the rectangle fills, so its words are either six points or three corners. The first word is stored at 32 x 0x147 = 0x28e0. The slot-0 handler reads only words 0 to 2, so no table names the consumer of words 3 to 5. | inferred |
-| `HP_X_DATA7` | entry 0x584001c1 | 128 | 7 | 0 | none identified | 0x2900 | Seven-word preload with no sender found. The GE.h note records no store at 0x2900 in kona.so, and a literal-offset search of its disassembly finds none. The slot-0 handler reads words 0 to 2 only. | inferred |
-| `HP_X_DATA8` | entry 0x58400201 | 128 | 8 | 0 | none identified | 0x2920 | Eight-word preload of four corner pairs, sent only by the rectangle fill routines: konDrawSolidRects, konSolidFillRects, konTiledCAccelFillRects, the konPolyFillRect family, konStippledCFillRects and konValidateClip. The first word is stored at 32 x 0x149 = 0x2920. | inferred |
-| `HP_X_DATA9` | entry 0x58400241 | 128 | 9 | 0 | none identified | 0x2940 | Nine-word preload with no sender found for its 0x2940 store in kona.so or the kernel objects. The table gives no shape: the nine words could be points or corner pairs. | inferred |
-| `HP_X_DATA10` | entry 0x58400281 | 128 | 10 | 0 | none identified | 0x2960 | Ten-word preload of five corner pairs, the largest preload and rectangle-only, so it is the rectangle fills' layout at a larger batch. The first word is stored at 32 x 0x14b = 0x2960. | inferred |
+| `HP_X_DATA1` | entry 0x58400041 | 128 | 1 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2820 | Holds one word of the first items of a remainder list for the next X drawing command, which at one word can only be a point. The X module stores that word at FIFO pointer plus 0x2820. The consumer is unknown ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA2` | entry 0x58400081 | 128 | 2 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2840 | Holds two words of the first items of a remainder list for the next X drawing command: two points, or one rectangle or box corner. The X module stores the first word at FIFO pointer plus 0x2840. The consumer is unknown ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA3` | entry 0x584000c1 | 128 | 3 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2860 | Holds three words of the first items of a remainder list for the next X drawing command: three points, or one corner plus one point. The X module stores the first word at FIFO pointer plus 0x2860. The consumer is unknown ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA4` | entry 0x58400101 | 128 | 4 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2880 | Holds four words of the first items of a remainder list for the next X drawing command: four points, or two corners. The X module stores the first word at FIFO pointer plus 0x2880. The consumer is unknown ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA5` | entry 0x58400141 | 128 | 5 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x28c0 | Holds five words of the first items of a remainder list for the next X drawing command: five points, or two corners and a point. The X module stores the first word at FIFO pointer plus 0x28c0. The consumer is unknown ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA6` | entry 0x58400181 | 128 | 6 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x28e0 | Six-word preload, sent by the point and line routines and by the rectangle fills, so its words are either six points or three corners. The first word is stored at 32 x 0x147 = 0x28e0. The slot-0 handler reads only words 0 to 2, so no table names the consumer of words 3 to 5 ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA7` | entry 0x584001c1 | 128 | 7 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2900 | Seven-word preload with no sender found. The GE.h note records no store at 0x2900 in kona.so, and a literal-offset search of its disassembly finds none. The slot-0 handler reads words 0 to 2 only ([below](#where-hp_x_data1-to-hp_x_data10-go)). | inferred |
+| `HP_X_DATA8` | entry 0x58400201 | 128 | 8 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2920 | Eight-word preload of four corner pairs, sent only by the rectangle fill routines: konDrawSolidRects, konSolidFillRects, konTiledCAccelFillRects, the konPolyFillRect family, konStippledCFillRects and konValidateClip. The first word is stored at 32 x 0x149 = 0x2920. | inferred |
+| `HP_X_DATA9` | entry 0x58400241 | 128 | 9 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2940 | Nine-word preload with no sender found for its 0x2940 store in kona.so or the kernel objects. The table gives no shape: the nine words could be points or corner pairs. | inferred |
+| `HP_X_DATA10` | entry 0x58400281 | 128 | 10 | 0 | unknown; slot 0 is `mgesi_BshRegisterWrite` | 0x2960 | Ten-word preload of five corner pairs, the largest preload and rectangle-only, so it is the rectangle fills' layout at a larger batch. The first word is stored at 32 x 0x14b = 0x2960. | inferred |
 | `HP_X_POINT` | entry 0x58554841 | 170 | 1 | 42 | `mgesi_XPoint` | 0x2980 | Draws one absolute point in the foreground colour, clipped to the clip list. | inferred |
 | `HP_X_POINT6` | entry 0x58554981 | 170 | 6 | 42 | `mgesi_XPoint` | 0x29a0 | Draws six absolute points in the foreground colour. | inferred |
 | `HP_X_POINT24` | entry 0x58554e01 | 170 | 24 | 42 | `mgesi_XPoint` | 0x29c0 | Draws twenty-four absolute points in the foreground colour, the longest point burst. | inferred |
@@ -181,6 +182,11 @@ The X server module stores the first payload word of each token at the FIFO poin
 | `HP_X_BGPOINT` | entry 0x58594841 | 178 | 1 | 50 | `mgesi_XBgPoint` | 0x2be0 | Draws one point in the background colour, the odd dash of a double-dashed line. | inferred |
 | `HP_X_BGPOINT6` | entry 0x58594981 | 178 | 6 | 50 | `mgesi_XBgPoint` | 0x2c00 | Draws six points in the background colour. | inferred |
 | `HP_X_BGPOINT24` | entry 0x58594e01 | 178 | 24 | 50 | `mgesi_XBgPoint` | 0x2c20 | Draws twenty-four points in the background colour. | inferred |
+
+### Where HP_X_DATA1 to HP_X_DATA10 go
+
+Command 128 in the pass form has handler-table index 0, which `init_ged` binds to `mgesi_BshRegisterWrite`, the engine half of the ARM's four-store raster-register write, which takes three operands ([ge_ops.md](../../software/ucode/ge_ops.md)). [arm1.md](../../software/ucode/arm1.md) says the index rule does not hold for these tokens and **infers** that they land on that handler because their role looks like a register write; the slot-0 handler reads only words 0 to 2. Their distributor entry is word 0x226 of the distributor program ([ged_route.tsv](../../software/ucode/ged_route.tsv)), which [ged.md](../../software/ucode/ged.md) reads as the first quad-strip vertex of a primitive-class layout, so it shows where the token number falls in the table, not the program the token runs. Which unit consumes words beyond the first three, and whether any word is taken as a register write, is **unknown**. What would settle it: the distributor program's path from that entry when no primitive is open (open in ged.md), or a trace of the engine handler that runs after an `X_DATA` token.
+
 ## Other routed tokens
 
 Routed tokens that fit none of the families above. The map word of each is decoded in the same way; the handler slot is the engine handler table entry that the command number selects.
@@ -193,4 +199,53 @@ Routed tokens that fit none of the families above. The map word of each is decod
 | `HP_BIND_2D_MIPMAP_TEXTURE` | entry 0x58505d81 | 160 | 22 | 32 | `mgebi_Bind2dMipmapTexture` | Loads a 2D mip-map texture description into the engine texture state: six words read from fixed offsets of the texture object, then sixteen words copied from the array that the object points to at offset 252; the sender first sends a linear-bind or bind token with five words. | inferred |
 | `HP_SETCOLORNORMAL` | entry 0x52600067 | 192 | 1 | 0 | `mgesi_BshRegisterWrite` | Writes its one payload word as a mode value into distributor register 0x293; the library sends it only for the igloo-interface call with selector 0x81a1, after token 446. | inferred |
 
+## Routed tokens decoded by their map word only
 
+The other 75 routed tokens have no row above: 43 are listed in the table here and the 32 vertex-array loop tokens in the next sentences. Their map-word fields are **established** (decoded from `software/ucode/icu_map.tsv` and `software/ucode/hw_route.tsv`); the last column is the token's name in the generated [token table](../../formats/token/format.md) with that table's grade, and the effect is whatever that name says, **inferred**. The 32 vertex-array loop tokens `HP_VARRAY_LOOP00` to `HP_VARRAY_LOOP1F` (0x183-0x1a2) all share the geometry-form entry 0x80000051 with count 1 and command number 0; the vertex-array handler fills their hardware map slots ([Vertex arrays](README.md#vertex-arrays-hp_varray_set_cmds-hp_varray_bgn_loop-and-the-32-loop-tokens)). The handler-table slot of each token is in `hw_route.tsv`, but for the tokens [arm1.md](../../software/ucode/arm1.md) lists as not following the index rule (the geometry-form tokens, `FLUSH`, `SKIP*`, `DEFORM` and the `X_DATA` words) the slot does not name the handler that runs, so it is not repeated here. `HP_BEGIN_RECT` shares its map word 0xd8c50053 with `HP_BEGIN_QUADS` above.
+
+
+| Token | Number | Map word | Form | Command | Count | Name in the token table |
+|---|---|---|---|---|---|---|
+| `HP_BEGIN_RECT` | 0x003 | entry 0xd8c50053 | geometry | 394 | 1 | `BEGIN_PRIMITIVE` (established) |
+| `HP_MAPGRID1D` | 0x028 | entry 0x584cd101 | pass | 153 | 4 | `SET_UP_1D_EVALUATOR_GRID` (established) |
+| `HP_MAPGRID2D` | 0x029 | entry 0x584d5201 | pass | 154 | 8 | `SET_UP_2D_EVALUATOR_GRID` (established) |
+| `HP_MAPSPEC1D` | 0x02c | entry 0x584dd301 | pass | 155 | 12 | `SET_UP_1D_EVALUATOR_MAP_SPECIFICATION` (inferred) |
+| `HP_MAPSPEC2D` | 0x02d | entry 0x584e5441 | pass | 156 | 17 | `SET_UP_2D_EVALUATOR_MAP_SPECIFICATION` (inferred) |
+| `HP_END` | 0x071 | entry 0xd8c10055 | geometry | 386 | 1 | `END_OPEN_PRIMITIVE` (established) |
+| `HP_INDEXS` | 0x075 | entry 0xa808d847 | geometry | 17 | 1 | `SET_CURRENT_COLOUR_INDEX_075` (inferred) |
+| `HP_NORMAL3B` | 0x076 | entry 0x9107dac7 | geometry | 15 | 3 | `SET_CURRENT_NORMAL` (inferred) |
+| `HP_NORMAL3I` | 0x079 | entry 0xd907dac7 | geometry | 15 | 3 | `SET_CURRENT_NORMAL_079` (inferred) |
+| `HP_NORMAL3S` | 0x07a | entry 0xa907dac7 | geometry | 15 | 3 | `SET_CURRENT_NORMAL_07A` (inferred) |
+| `HP_MATERIALF` | 0x097 | entry 0xd8408187 | geometry | 129 | 6 | `SET_MATERIAL_PARAMETER` (inferred) |
+| `HP_MATERIALF_cont` | 0x098 | entry 0xd84f8507 | geometry | 159 | 4 | `CONTINUATION_ENTRY_FLOAT_MATERIAL_PARAMETER` (inferred) |
+| `HP_MATERIALI` | 0x099 | entry 0xd84f808f | geometry | 159 | 2 | `SET_MATERIAL_PARAMETER_099` (inferred) |
+| `HP_MATERIALI_cont` | 0x09a | entry 0xd8008507 | geometry | 1 | 4 | `CONTINUATION_ENTRY_INTEGER_MATERIAL_PARAMETER` (inferred) |
+| `HP_EVAL_COORD1D_cont` | 0x09c | entry 0xf8474087 | geometry | 142 | 2 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1D` (inferred) |
+| `HP_EVAL_COORD1F_cont` | 0x09e | entry 0xd8474047 | geometry | 142 | 1 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD1F` (inferred) |
+| `HP_EVAL_COORD2D_cont` | 0x0a0 | entry 0xf8474107 | geometry | 142 | 4 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2D` (inferred) |
+| `HP_EVAL_COORD2F_cont` | 0x0a2 | entry 0xd8474087 | geometry | 142 | 2 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_COORD2F` (inferred) |
+| `HP_EVAL_POINT1_cont` | 0x0a4 | entry 0xd8474047 | geometry | 142 | 1 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT1` (inferred) |
+| `HP_EVAL_POINT2_cont` | 0x0a6 | entry 0xd8474087 | geometry | 142 | 2 | `CONTINUATION_ENTRY_EVALUATOR_EVAL_POINT2` (inferred) |
+| `HP_FOGF` | 0x0b7 | entry 0x5840d141 | pass | 129 | 5 | `SET_FOG_PARAMETER` (established) |
+| `HP_FOGI` | 0x0b8 | entry 0x58401049 | pass | 128 | 1 | `SET_FOG_PARAMETER_0B8` (unknown) |
+| `HP_FOGI_cont` | 0x0b9 | entry 0x58015101 | pass | 2 | 4 | `CONTINUATION_ENTRY_INTEGER_FOG_PARAMETER` (established) |
+| `HP_FLUSH` | 0x0c7 | entry 0x58410051 | pass | 130 | 1 | `FLUSH_VERTEX_PIPELINE` (inferred) |
+| `HP_TBUS_1` | 0x0e2 | entry 0x5847c8c1 | pass | 143 | 3 | `WRITE_ONE_RASTER_BUS_WORD` (established) |
+| `HP_LOAD_POST_TEX_SCALE_BIAS` | 0x0ed | entry 0x5850d901 | pass | 161 | 4 | `LOAD_POST_TEXTURE_SCALE_BIAS` (established) |
+| `HP_X_LOADCLIP` | 0x12b | entry 0x585ad141 | pass | 181 | 5 | `WINDOW_SYSTEM_CLIP_LOAD` (established) |
+| `HP_X_BDATA4` | 0x145 | entry 0x58401101 | pass | 128 | 4 | `WINDOW_SYSTEM_FOUR_WORD_DATA_PRELOAD` (inferred) |
+| `HP_X_SEGMENT6` | 0x15a | entry 0x5857cb01 | pass | 175 | 12 | `DRAW_LINE_SEGMENTS_15A` (inferred) |
+| `HP_DIAG_RESERVED0` | 0x16a | entry 0x00200061 | register | 64 | 1 | `RESERVED_DIAGNOSTIC_TOKEN_0` (inferred) |
+| `HP_DIAG_RESERVED1` | 0x16b | entry 0x00200061 | register | 64 | 1 | `RESERVED_DIAGNOSTIC_TOKEN_1` (inferred) |
+| `HP_GED_NOP` | 0x172 | entry 0x00300071 | register | 96 | 1 | `DISTRIBUTOR_NO_OP_PADDING_WORD` (inferred) |
+| `HP_SWAPTMESH` | 0x1a9 | entry 0xd8c18057 | geometry | 387 | 1 | `SWAP_TRIANGLE_MESH_VERTEX` (inferred) |
+| `HP_REFERENCE_PLANE` | 0x1bd | entry 0x78485a01 | pass | 144 | 8 | `SET_REFERENCE_PLANE` (established) |
+| `HP_DEFORM` | 0x1bf | entry 0x52400067 | register | 128 | 1 | `DEFORMATION_CONTROL` (inferred) |
+| `HP_DEFORMATION_MAP3_1F` | 0x1c0 | entry 0x586ed7c1 | pass | 221 | 31 | `DEFORMATION_MAP` (inferred) |
+| `HP_DEFORMATION_MAP3_1D` | 0x1c1 | entry 0x586fd1c9 | pass | 223 | 7 | `DEFORMATION_MAP_1C1` (inferred) |
+| `HP_DEFORMATION_MAP3_1D_cont` | 0x1c2 | entry 0x786ed601 | pass | 221 | 24 | `CONTINUATION_ENTRY_DOUBLE_DEFORMATION_MAP` (inferred) |
+| `HP_LOAD_IDENTITY_DEFORMATION` | 0x1c3 | entry 0x386f5041 | pass | 222 | 1 | `LOAD_IDENTITY_DEFORMATION` (inferred) |
+| `HP_BEGIN_SUBDIV_PATCH` | 0x1d4 | entry 0xd8ca8053 | geometry | 405 | 1 | `BEGIN_PRIMITIVE_1D4` (inferred) |
+| `HP_SKIP2` | 0x1d8 | entry 0x00600077 | register | 192 | 1 | `SKIP_2_WORDS` (inferred) |
+| `HP_SKIP4` | 0x1d9 | entry 0x006000f7 | register | 192 | 3 | `SKIP_4_WORDS` (inferred) |
+| `HP_SKIP5` | 0x1da | entry 0x00600137 | register | 192 | 4 | `SKIP_5_WORDS` (inferred) |

@@ -1,7 +1,7 @@
 <!-- generated from devices/ge/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 677ab8162f76663d2cf5336aeeb0b76b3aed94f033fb473957f67e3a3a89aa82 -->
+<!-- input sha256 ebec236264122b5b0b30ec3f8493c70bd441204a56cd07a4f1d91f29cbc46bea -->
 
 # GE11 geometry-engine diagnostic and special registers of the InfiniteReality pipe
 
@@ -15,7 +15,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Space | Offset unit | Description |
 |---|---|---|
-| ge_special | register index | special register numbers of one geometry-engine core |
+| ge_special | register index | special register numbers of one geometry-engine core. The diagnostic's table gives a number and a name and no access: rw is the generated default and engine microcode writes most of them. No program reaches chip_id, chip_rev, vertex_countt, ust_access or diag_pin, so their access is unknown. |
 
 ## Registers
 
@@ -68,7 +68,7 @@ Execution control. The firmware's engine start-up writes 1 after loading microco
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 5 | `inval` | established |  |  |  |
-| 4 | `uclat` | established |  |  | Both writers store 1 here, so it is clear in every value written; what it selects is unknown. |
+| 4 | `uclat` | established |  |  | Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (a software expectation for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it. |
 | 3 | `bpstall` | established |  |  |  |
 | 2 | `bpset` | established |  |  |  |
 | 1 | `sstep` | established |  |  |  |

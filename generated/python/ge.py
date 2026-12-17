@@ -1,7 +1,7 @@
 """generated from devices/ge/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 677ab8162f76663d2cf5336aeeb0b76b3aed94f033fb473957f67e3a3a89aa82
+input sha256 ebec236264122b5b0b30ec3f8493c70bd441204a56cd07a4f1d91f29cbc46bea
 GE11 geometry-engine diagnostic and special registers of the InfiniteReality pipe"""
 
 UNIT = 'ge'
