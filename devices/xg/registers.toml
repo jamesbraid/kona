@@ -27,7 +27,7 @@ offset = 0x4
 access = "r"
 width = 32
 grade = "established"
-doc = "Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux)."
+doc = "Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux). Bit 0 is not named there; the published Crossbow identification register reads 1 in bit 0, so 1 is expected here too (inferred)."
 
 [registers.widget_id.fields]
 revision = { bits = [31, 28], grade = "established", doc = "Widget revision, kept by the attach code." }
@@ -75,7 +75,7 @@ mapram_ena_par = { bits = [18, 18], grade = "established" }
 mapram_bad_par = { bits = [19, 19], grade = "established" }
 clr_llp_stats = { bits = [20, 20], grade = "established" }
 guava_ena_par = { bits = [21, 21], grade = "established" }
-dma_dest_id = { bits = [25, 22], grade = "established", doc = "The interrupt target number." }
+dma_dest_id = { bits = [25, 22], grade = "established", doc = "Target widget number the driver writes here: the master Hub widget, the same number it writes to intdest_upper bits 19:16. The name is the diagnostic table's; that it steers the XG's own DMA requests is inferred from the name alone, and which of the two fields routes the interrupt packets is unknown (a description of the XG would settle it)." }
 xtalk_classic_mode = { bits = [26, 26], grade = "established" }
 force_perr_guava_in = { bits = [27, 27], grade = "established" }
 force_perr_guava_out = { bits = [28, 28], grade = "established" }
@@ -134,12 +134,12 @@ offset = 0x64
 access = "r"
 width = 32
 grade = "established"
-doc = "Widget configuration. The attach code reads it twice and takes the map RAM size code; the entry count is that code shifted left by 15, with 0 meaning 8. The subsystem and map RAM type fields are named in the diagnostic's table but no shipped code reads them."
+doc = "Widget configuration. The attach code first requires bits 2:0 (subsystem) to be zero, then reads it for the map RAM size code (a nonzero code is read once more); the entry count is that code shifted left by 15, with 0 meaning 8. The node PROM also reads the subsystem field. No shipped code found reads the map RAM type field."
 
 [registers.config.fields]
-subsystem = { bits = [2, 0], grade = "established" }
+subsystem = { bits = [2, 0], grade = "established", doc = "Must be 0 for the kernel to attach. The node PROM makes a KONA board record for 0 and a different board (type 0x69) for 1." }
 mapram_size = { bits = [5, 3], grade = "established", doc = "Fitted page-map RAM size code." }
-mapram_type = { bits = [7, 6], grade = "established" }
+mapram_type = { bits = [7, 6], grade = "established", doc = "Named in the diagnostic table; no shipped code found reads it." }
 
 [registers.err_stat]
 offset = 0x6c
@@ -186,7 +186,7 @@ offset = 0x74
 access = "rw"
 width = 32
 grade = "established"
-doc = "FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them)."
+doc = "FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them). The driver's low mark (0x40) is above its high mark (0x3f); whether the diagnostic table's low and high names are swapped is unknown, and a description of the XG would settle it."
 
 [registers.hi_lo_water.fields]
 odma_lowater = { bits = [7, 0], grade = "established" }

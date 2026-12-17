@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 96d9361ea9e09b0460a865738a62642ffc7e5d0bd533b160ee0c5acbb30a5f44 */
+/* input sha256 c4b661920f23e6e4562271c823946aaad43274c45c698aebdb2115d134170932 */
 /* XG crosstalk widget registers of the InfiniteReality pipe */
 #ifndef XG_GEN_H
 #define XG_GEN_H
@@ -21,7 +21,9 @@
 /*
  * Generic widget identification word. The attach code reads it and keeps the
  * revision; the part and manufacturer are the pair the driver registers for.
- * Layout from the generic widget identification layout (Linux).
+ * Layout from the generic widget identification layout (Linux). Bit 0 is not
+ * named there; the published Crossbow identification register reads 1 in bit 0,
+ * so 1 is expected here too (inferred).
  */
 /* widget_id: r32, reset unknown */
 #define XG_WIDGET_ID_OFFSET                          0x4u /* established */
@@ -181,10 +183,11 @@
 #define XG_XT_INTRVEC_INTR_VEC0_INPLACE (XG_XT_INTRVEC_INTR_VEC0_MASK << XG_XT_INTRVEC_INTR_VEC0_SHIFT)
 
 /*
- * Widget configuration. The attach code reads it twice and takes the map RAM
- * size code; the entry count is that code shifted left by 15, with 0 meaning 8.
- * The subsystem and map RAM type fields are named in the diagnostic's table but
- * no shipped code reads them.
+ * Widget configuration. The attach code first requires bits 2:0 (subsystem) to
+ * be zero, then reads it for the map RAM size code (a nonzero code is read once
+ * more); the entry count is that code shifted left by 15, with 0 meaning 8. The
+ * node PROM also reads the subsystem field. No shipped code found reads the map
+ * RAM type field.
  */
 /* config: r32, reset unknown */
 #define XG_CONFIG_OFFSET                             0x64u /* established */
@@ -307,7 +310,9 @@
  * command-FIFO marks kept and the output-DMA marks set, so the driver chooses
  * where output DMA stalls and resumes and leaves the command marks at the
  * chip's own values (unknown: no shipped software or published source depends
- * on them).
+ * on them). The driver's low mark (0x40) is above its high mark (0x3f); whether
+ * the diagnostic table's low and high names are swapped is unknown, and a
+ * description of the XG would settle it.
  */
 /* hi_lo_water: rw32, reset unknown */
 #define XG_HI_LO_WATER_OFFSET                        0x74u /* established */

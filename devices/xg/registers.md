@@ -1,7 +1,7 @@
 <!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 96d9361ea9e09b0460a865738a62642ffc7e5d0bd533b160ee0c5acbb30a5f44 -->
+<!-- input sha256 c4b661920f23e6e4562271c823946aaad43274c45c698aebdb2115d134170932 -->
 
 # XG crosstalk widget registers of the InfiniteReality pipe
 
@@ -34,7 +34,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `widget_id`
 
-Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux).
+Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux). Bit 0 is not named there; the published Crossbow identification register reads 1 in bit 0, so 1 is expected here too (inferred).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -65,7 +65,7 @@ Widget control register. The adaptor reset writes the base value with the interr
 | 28 | `force_perr_guava_out` | established |  |  |  |
 | 27 | `force_perr_guava_in` | established |  |  |  |
 | 26 | `xtalk_classic_mode` | established |  |  |  |
-| 25:22 | `dma_dest_id` | established |  |  | The interrupt target number. |
+| 25:22 | `dma_dest_id` | established |  |  | Target widget number the driver writes here: the master Hub widget, the same number it writes to intdest_upper bits 19:16. The name is the diagnostic table's; that it steers the XG's own DMA requests is inferred from the name alone, and which of the two fields routes the interrupt packets is unknown (a description of the XG would settle it). |
 | 21 | `guava_ena_par` | established |  |  |  |
 | 20 | `clr_llp_stats` | established |  |  |  |
 | 19 | `mapram_bad_par` | established |  |  |  |
@@ -110,13 +110,13 @@ The three interrupt vectors. The adaptor reset writes the second vector's barrie
 
 ### Register `config`
 
-Widget configuration. The attach code reads it twice and takes the map RAM size code; the entry count is that code shifted left by 15, with 0 meaning 8. The subsystem and map RAM type fields are named in the diagnostic's table but no shipped code reads them.
+Widget configuration. The attach code first requires bits 2:0 (subsystem) to be zero, then reads it for the map RAM size code (a nonzero code is read once more); the entry count is that code shifted left by 15, with 0 meaning 8. The node PROM also reads the subsystem field. No shipped code found reads the map RAM type field.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `mapram_type` | established |  |  |  |
+| 7:6 | `mapram_type` | established |  |  | Named in the diagnostic table; no shipped code found reads it. |
 | 5:3 | `mapram_size` | established |  |  | Fitted page-map RAM size code. |
-| 2:0 | `subsystem` | established |  |  |  |
+| 2:0 | `subsystem` | established |  |  | Must be 0 for the kernel to attach. The node PROM makes a KONA board record for 0 and a different board (type 0x69) for 1. |
 
 ### Register `err_stat`
 
@@ -158,7 +158,7 @@ Error status, one bit per error. The error handler reads it and logs one message
 
 ### Register `hi_lo_water`
 
-FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them).
+FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them). The driver's low mark (0x40) is above its high mark (0x3f); whether the diagnostic table's low and high names are swapped is unknown, and a description of the XG would settle it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

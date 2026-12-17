@@ -62,9 +62,9 @@ Two consumers use it:
 
 The classifier first rewrites `+0x24` as `(old & ~0xf00f) | ((aperture >> 24) & 0xf) | 0x3000` (`0x1fc42944` to `0x1fc42980`). That plants 3 in bits 12 to 15, the field the table gives the XG. The store at `0x1fc42980` is in the delay slot of the `beq` at `0x1fc4297c`, so it runs on both branch paths.
 
-A sibling function at `0x1fc42b64` also writes 3 into the field (`ori` at `0x1fc42b9c`, `sw` at `0x1fc42ba0`). Its caller is untraced.
+A sibling function at `0x1fc42b64` also writes 3 into the field (`ori` at `0x1fc42b9c`, `sw` at `0x1fc42ba0`). Its two callers are `0x1fc4301c`, inside the routine at `0x1fc42d2c` that also calls the classifier (`0x1fc43048`), and `0x1fc50d4c` (**established**, a scan of the image for `jal` to both).
 
-**Unresolved.** For `0xc102` the table gives 4 and the classifier writes 3, both into bits 15-12 of the widget's own control word, so the two writes agree on the field and not on the value ([README](README.md#what-the-proms-do-to-the-widget) says the same). The value the link ends up with depends on whether the table consumer at `0x1fc4363c` (inside the routine at `0x1fc435bc`, whose only caller is the routine at `0x1fc43fbc`) runs after the classifier for a graphics widget; that call order was not traced. Unknown: no shipped software or published source settles it. A trace of the PROM's discovery on a pipe, reading the control word after each write, or the full call order from the PROM's call graph, would.
+**Unresolved.** For `0xc102` the table gives 4 and the classifier writes 3, both into bits 15-12 of the widget's own control word, so the two writes agree on the field and not on the value ([README](README.md#what-the-proms-do-to-the-widget) says the same). The value the link ends up with depends on whether the table consumer at `0x1fc4363c` (inside the routine at `0x1fc435bc`, whose only caller is the routine at `0x1fc43fbc`) runs after the classifier for a graphics widget; that call order was not traced. What the consumer writes is read: for a widget part with the table's `0xf000`/12 record it rewrites bits 15-12 of the widget's `+0x24` with 4, or with 3 when the crossbar's own part is 0 and its revision below 3, the same rule as the kernel's count N (**established**, `0x1fc43634`-`0x1fc436fc`). Its caller `0x1fc43fbc` is called only from `0x1fc56cc4`, in the crossbar credit set-up routine entered at `0x1fc56b9c` (callers `0x1fc4c4e8` and `0x1fc591b8`). So the link ends with 4 (3 on an early part-0 crossbar) if that set-up runs after the classifier, and with 3 if it runs before. Unknown: no shipped software or published source settles the order. *What would settle it:* the order of those two callers' calls against the walker's call of `0x1fc42d2c` in the PROM's call graph, or a trace of the PROM's discovery on a pipe, reading the control word after each write.
 
 ## The one-wire reader at `+0x98`
 
@@ -94,8 +94,9 @@ The slots the firmware issues:
 | Slot | Pulse | Sample | Delay after | Word | Site |
 |---|---|---|---|---|---|
 | reset and presence | 520 | 65 | 500 | `0x82104` | `0x1fc1ad20` to `0x1fc1ad30` |
-| write 1, or read | 6 | 110 | 0 | `0x19b8` | `0x1fc18ae8` to `0x1fc18af8` |
+| write 1 | 6 | 110 | 0 | `0x19b8` | `0x1fc18ae8` to `0x1fc18af8` |
 | write 0 | 80 | 30 | 0 | `0x14078` | `0x1fc18ae8` to `0x1fc18af8` |
+| read | 6 | 13 | 100 | `0x1834` | `0x1fc1acec` to `0x1fc1ad08` |
 
 **Inferred.** The pulse and sample fields are microseconds. The values fit a standard-speed reset and presence window and standard write slots, but nothing in the image names the unit.
 
@@ -104,8 +105,8 @@ The slots the firmware issues:
 1. `0x1fc41990` binds the accessor and calls `0x1fc3a980`.
 2. `0x1fc3a980` clears the output buffer. The context built at `0x1fc3e054` gets a bus reset at `0x1fc1ad18`. A negative return ends the call.
 3. `0x1fc1b180` is called in a loop, adding one device's description per pass, until it returns nonzero.
-4. `0x1fc18b08` resets the bus and returns codes; it sends nothing. The `li` of `0xf0` at `0x1fc18b48` sits on its reset-failure return. `SEARCH ROM` (`0xf0`) is sent by the byte writer `0x1fc3de5c`, called at `0x1fc3e1bc` with `0xf0` loaded at `0x1fc3e1b8`. The entry of the function that encloses that call was not found.
-5. `0x1fc3ded8` runs the search: 64 iterations (`0x40` loaded at `0x1fc3df18`), each shifting out one bit of the 64-bit identity, LSB first within each byte through `0x1fc3de5c` and the bit primitive `0x1fc18ac8`.
+4. `0x1fc18b08` is the search. It resets the bus (code 4 when nobody answers) and, on a presence pulse, sends `SEARCH ROM` (`0xf0`, loaded at `0x1fc18b48` in the delay slot of the presence test and sent at `0x1fc18b60` through the byte writer `0x1fc3de5c`). For each identity bit it reads two bits (`0x1fc1acec`) and writes the direction bit (`0x1fc18ac8`), up to 64 (bound at `0x1fc18ba4`). The other `0xf0`, loaded at `0x1fc3e1b8` and sent at `0x1fc3e1bc`, is not a search: it is in the routine at `0x1fc3e07c`, which dispatches on the family byte of a found identity and, for families 0x08, 0x09, 0x0a, 0x89 and 0x91 (compares at `0x1fc3e160`-`0x1fc3e1b0`), sends `0xf0` and two zero bytes and then reads bytes with `0x1fc3ddf0`. **Inferred:** a memory read with a two-byte address, from the command shape.
+5. `0x1fc3ded8` calls the search, then repacks the 64 bits it collected (one byte per bit, in the context from +32) into eight bytes, least significant bit first (64 iterations, `0x40` loaded at `0x1fc3df18`), and runs the CRC-8 over them (table at `0x1fcd9620`), returning 3 on a nonzero remainder.
 6. To address one part, `MATCH ROM` (`0x55`) is sent, then the eight identity bytes from the stored record.
 7. The search result picks one of seven handlers through a jump table (`sltiu` at `0x1fc1b1e4`). Family bytes `0x9` and `0xb` take the memory-read path at `0x1fc1b80c`. Identity bytes are printed as hex text six at a time by `0x1fc1b008`.
 
@@ -129,7 +130,7 @@ The reset treats a sampled 0 as presence and 1 as nobody home (`0x1fc1ad70`). An
 | `0x1fc05b54` | 64-bit `sd`/`ld`, keeps other bits through `0x1fc5a908` | `0x1fcdd688` |
 | `0x1fc0671c` | 64-bit `sd`/`ld`, same shape as the one above | `0x1fcdd718` |
 
-**Unknown.** Which family byte an XG presents. The firmware dispatches on it, and an XG's value is not in any shipped software held here.
+**Unknown.** Which family byte an XG presents. The firmware dispatches on it, and an XG's value is not in any shipped software held here. *What would settle it:* the family code a published `gfxinfo -vv` print gives for a pipe's records ([README](README.md#serial-number-records-on-the-one-wire-port)), or a read of the part's ROM on a pipe.
 
 ## What the PROM needs to make a pipe's record
 

@@ -2,8 +2,9 @@
  * XG.h - InfiniteReality (KONA) Xtalk widget (XG) registers, as far as the
  * 6.5.30m kernel driver shows them.
  *
- * Labels: ESTABLISHED = read directly from a binary; INFERRED = a reading
- * with its reasoning; UNKNOWN = not settled.
+ * Labels: ESTABLISHED = read directly from a binary; SOFTWARE EXPECTATION =
+ * what shipped software does or assumes, not a statement about the chip;
+ * INFERRED = a reading with its reasoning; UNKNOWN = not settled.
  *
  * Sources: IRIX 6.5.30m kona.a, members kona_edtinit_hip2.o (kona_attach,
  * kona_reset_adaptor, kona_report_errs) and kona_mapram_hip2.o; the error
@@ -99,7 +100,7 @@
 #define   KONA_XG_XT_CTRL_MAPRAM_BAD_PAR  0x00080000
 #define   KONA_XG_XT_CTRL_CLR_LLP_STATS   0x00100000
 #define   KONA_XG_XT_CTRL_GUAVA_ENA_PAR   0x00200000
-#define   KONA_XG_XT_CTRL_DMA_DEST_ID     0x03c00000  /* the interrupt target number */
+#define   KONA_XG_XT_CTRL_DMA_DEST_ID     0x03c00000  /* target widget number the driver writes; steers DMA by its name (INFERRED) */
 #define   KONA_XG_XT_CTRL_XTALK_CLASSIC_MODE 0x04000000
 #define   KONA_XG_XT_CTRL_FORCE_PERR_GUAVA_IN  0x08000000
 #define   KONA_XG_XT_CTRL_FORCE_PERR_GUAVA_OUT 0x10000000
@@ -147,14 +148,16 @@
 #define   KONA_XG_XT_INTRVEC_BARRIER_VEC1   0x00020000
 #define   KONA_XG_XT_INTRVEC_XG_INTR_VEC    0x03fc0000
 
-/* XG_CONFIG: read by kona_attach for the map RAM size (bits 3-5; the entry
- * count is that code << 15, 8 when zero). SUBSYSTEM and MAPRAM_TYPE are not
- * read by any shipped code found. */
+/* XG_CONFIG: kona_attach requires SUBSYSTEM (bits 0-2) to be 0, then reads the
+ * map RAM size (bits 3-5; the entry count is that code << 15, 8 when zero).
+ * The node PROM reads SUBSYSTEM too. No shipped code found reads MAPRAM_TYPE. */
 /*
- * XG +0x64 is XG_CONFIG. Established: `kona_attach` reads it at +0x27c and again at +0x2a0, takes
+ * XG +0x64 is XG_CONFIG. Established: `kona_attach` first loads it directly through the widget's
+ * uncached address and returns without a board unless SUBSYSTEM (bits 0-2) is 0; it then reads it
+ * through the mapped window at +0x27c (and again at +0x2a0 when the size field is nonzero), takes
  * MAPRAM_SIZE (bits 3-5, treated as 8 when zero) and stores that code shifted left by 15 at pipe
  * state +2312, the map RAM entry count that `kona_mapram_init` then fills; so the field tells the
- * driver how large the fitted page-map RAM is. The SUBSYSTEM and MAPRAM_TYPE fields are not read. */
+ * driver how large the fitted page-map RAM is. No shipped code found reads MAPRAM_TYPE. */
 #define KONA_XG_CONFIG                0x64
 #define   KONA_XG_CONFIG_SUBSYSTEM        0x07
 #define   KONA_XG_CONFIG_MAPRAM_SIZE      0x38
@@ -215,7 +218,9 @@
  * XG_HI_LO_WATER, ESTABLISHED names. kona_reset_adaptor step 10 keeps the
  * two command-FIFO marks and writes the output-DMA marks: ODMA_LOWATER =
  * 0x40, ODMA_HIWATER = 0x3f (the 0x3f40 constant). So the command marks
- * stay at whatever the chip resets them to. Their reset values are
+ * stay at whatever the chip resets them to. The driver's low mark (0x40) is
+ * above its high mark (0x3f); whether kpm's names are swapped is UNKNOWN.
+ * Their reset values are
  * UNKNOWN: no shipped software or published source depends on them.
  * Routes tried: the 6.5.30m kernel (it only carries the bits over), kpm's
  * XG table (masks, no defaults), the strings of kpm, irsaudit, postmortem

@@ -1,7 +1,7 @@
 // @generated from devices/xg/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 96d9361ea9e09b0460a865738a62642ffc7e5d0bd533b160ee0c5acbb30a5f44
+// input sha256 c4b661920f23e6e4562271c823946aaad43274c45c698aebdb2115d134170932
 // XG crosstalk widget registers of the InfiniteReality pipe
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -409,7 +409,7 @@ pub mod xt_intrvec {
         }
     }
 }
-/// Widget configuration. The attach code reads it twice and takes the map RAM size code; the entry count is that code shifted left by 15, with 0 meaning  (established)
+/// Widget configuration. The attach code first requires bits 2:0 (subsystem) to be zero, then reads it for the map RAM size code (a nonzero code is read  (established)
 pub mod config {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x64;

@@ -2,7 +2,7 @@
 <!-- generated from devices/xg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 96d9361ea9e09b0460a865738a62642ffc7e5d0bd533b160ee0c5acbb30a5f44 -->
+<!-- input sha256 c4b661920f23e6e4562271c823946aaad43274c45c698aebdb2115d134170932 -->
 <genxml unit="xg" prefix="XG" title="XG crosstalk widget registers of the InfiniteReality pipe">
   <doc>Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). The hip unit also lists the configuration and error-status words at 0x64 and 0x6c, as widget_config and widget_err_status; here the same words are config and err_stat, described with their full field lists. Reset values are not given: no shipped software or published source depends on them.</doc>
   <enum name="mapram_pagesize">
@@ -12,7 +12,7 @@
     <value name="mb1" value="3" grade="established"/>
   </enum>
   <struct name="WIDGET_ID" size="4" grade="established" register="yes" offset="0x4" access="r" reset="unknown">
-    <doc>Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux).</doc>
+    <doc>Generic widget identification word. The attach code reads it and keeps the revision; the part and manufacturer are the pair the driver registers for. Layout from the generic widget identification layout (Linux). Bit 0 is not named there; the published Crossbow identification register reads 1 in bit 0, so 1 is expected here too (inferred).</doc>
     <field name="revision" start="28" size="4" type="uint" grade="established"/>
     <field name="part" start="12" size="16" type="uint" grade="established"/>
     <field name="manufacturer" start="1" size="11" type="uint" grade="established"/>
@@ -87,7 +87,7 @@
     </test>
   </struct>
   <struct name="CONFIG" size="4" grade="established" register="yes" offset="0x64" access="r" reset="unknown">
-    <doc>Widget configuration. The attach code reads it twice and takes the map RAM size code; the entry count is that code shifted left by 15, with 0 meaning 8. The subsystem and map RAM type fields are named in the diagnostic's table but no shipped code reads them.</doc>
+    <doc>Widget configuration. The attach code first requires bits 2:0 (subsystem) to be zero, then reads it for the map RAM size code (a nonzero code is read once more); the entry count is that code shifted left by 15, with 0 meaning 8. The node PROM also reads the subsystem field. No shipped code found reads the map RAM type field.</doc>
     <field name="mapram_type" start="6" size="2" type="uint" grade="established"/>
     <field name="mapram_size" start="3" size="3" type="uint" grade="established"/>
     <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
@@ -127,7 +127,7 @@
     <field name="guava_overlap" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="HI_LO_WATER" size="4" grade="established" register="yes" offset="0x74" access="rw" reset="unknown">
-    <doc>FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them).</doc>
+    <doc>FIFO water marks. The adaptor reset reads it and writes it back with the two command-FIFO marks kept and the output-DMA marks set, so the driver chooses where output DMA stalls and resumes and leaves the command marks at the chip's own values (unknown: no shipped software or published source depends on them). The driver's low mark (0x40) is above its high mark (0x3f); whether the diagnostic table's low and high names are swapped is unknown, and a description of the XG would settle it.</doc>
     <field name="cmd_hiwater" start="22" size="6" type="uint" grade="established"/>
     <field name="cmd_lowater" start="16" size="6" type="uint" grade="established"/>
     <field name="odma_hiwater" start="8" size="8" type="uint" grade="established"/>
