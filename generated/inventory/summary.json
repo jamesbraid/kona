@@ -1749,7 +1749,7 @@
       "templated": 941,
       "to_do": 0,
       "understood_distinct": 212,
-      "understood_with_open": 39
+      "understood_with_open": 40
     },
     {
       "address_unknown": 0,
@@ -2568,7 +2568,7 @@
       "templated": 29966,
       "to_do": 2211,
       "understood_distinct": 7886,
-      "understood_with_open": 719
+      "understood_with_open": 720
     },
     {
       "done": 6227,
@@ -2590,7 +2590,7 @@
       "templated": 12876,
       "to_do": 0,
       "understood_distinct": 5086,
-      "understood_with_open": 413
+      "understood_with_open": 414
     },
     {
       "done": 53,
