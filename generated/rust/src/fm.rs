@@ -1,7 +1,7 @@
 // @generated from devices/fm/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa
+// input sha256 f91d40fec3a25563becd01e417371e0f7406207c9331c4754256022069c6899f
 // frame-manager registers on the display bus
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -22,7 +22,7 @@ pub mod swap_strobe {
         }
     }
 }
-/// formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the (established)
+/// formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slot n takes the d (established)
 pub mod video_output_display_id {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x81;

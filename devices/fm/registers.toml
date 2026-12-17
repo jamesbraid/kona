@@ -20,7 +20,7 @@ space = "fm_regs"
 strobe = { bits = [1, 0], grade = "established" }
 
 [registers.video_output_display_id]
-doc = "formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the display id of video output n; that 0x89 and 0x8a serve the option channels is inferred."
+doc = "formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slot n takes the display id of a swap for the window bound to channel slot n (slots 0-7 are the eight video outputs); that 0x89 and 0x8a serve the option channels is inferred."
 offset = 0x81
 access = "w"
 width = 32

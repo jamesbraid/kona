@@ -2,7 +2,7 @@
 <!-- generated from devices/fm/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa -->
+<!-- input sha256 f91d40fec3a25563becd01e417371e0f7406207c9331c4754256022069c6899f -->
 <genxml unit="fm" prefix="FM" title="frame-manager registers on the display bus">
   <doc>Frame-manager registers on the display bus: the swap strobe, the per-channel display ids and the board-level control words.</doc>
   <space name="fm_regs" unit="reg"/>
@@ -10,7 +10,7 @@
     <field name="strobe" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="VIDEO_OUTPUT_DISPLAY_ID" size="4" grade="established" register="yes" offset="0x81" access="w" count="10" stride="1" space="fm_regs" reset="unknown">
-    <doc>formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the display id of video output n; that 0x89 and 0x8a serve the option channels is inferred.</doc>
+    <doc>formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slot n takes the display id of a swap for the window bound to channel slot n (slots 0-7 are the eight video outputs); that 0x89 and 0x8a serve the option channels is inferred.</doc>
     <field name="did" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="FRAME_WINDOW_CONTROL" size="4" grade="established" register="yes" offset="0x8b" access="w" space="fm_regs" reset="unknown">

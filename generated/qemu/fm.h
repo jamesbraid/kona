@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa */
+/* input sha256 f91d40fec3a25563becd01e417371e0f7406207c9331c4754256022069c6899f */
 /* frame-manager registers on the display bus */
 /* Names are KONA_FM_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */

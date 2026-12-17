@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa */
+/* input sha256 f91d40fec3a25563becd01e417371e0f7406207c9331c4754256022069c6899f */
 /* frame-manager registers on the display bus */
 #ifndef FM_GEN_H
 #define FM_GEN_H
@@ -18,9 +18,10 @@
 
 /*
  * formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop
- * writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name
- * the display id of video output n; that 0x89 and 0x8a serve the option
- * channels is inferred.
+ * writes bus address 0x81 plus the slot number for ten slots. Slot n takes the
+ * display id of a swap for the window bound to channel slot n (slots 0-7 are
+ * the eight video outputs); that 0x89 and 0x8a serve the option channels is
+ * inferred.
  */
 /* video_output_display_id: w32, space fm_regs, reset unknown */
 #define FM_VIDEO_OUTPUT_DISPLAY_ID_OFFSET            0x81u /* established */
