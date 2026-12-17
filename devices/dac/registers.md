@@ -1,7 +1,7 @@
 <!-- generated from devices/dac/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9536eb8340cd769f0807d6475a1a3ea867529ec6b9420979e6aafebd638e03d2 -->
+<!-- input sha256 ef1b2c6c687b6ee472e93de7625a03fc0cdab82acd1d24a321824d900253c631 -->
 
 # video DAC and encoder ports on the display bus
 
@@ -39,7 +39,9 @@ Indexed-register data port: 10 significant bits for the cursor colours, a byte f
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `strobe` | inferred |  |  |  |
+| 2 | `bus_10bit` | established |  |  | 10-bit processor bus instead of 8-bit (published MR12); set by the firmware value 6. |
+| 1 | `palette_10bit` | established |  |  | 10-bit palette and DACs (published MR11); set by the firmware value 6. |
+| 0 | `strobe` | inferred |  |  | Pixel-port sampling restart (published MR10); the firmware writes 6 then 7, the 0-to-1 step. |
 
 ### Register `enc_gain`
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9536eb8340cd769f0807d6475a1a3ea867529ec6b9420979e6aafebd638e03d2 */
+/* input sha256 ef1b2c6c687b6ee472e93de7625a03fc0cdab82acd1d24a321824d900253c631 */
 /* video DAC and encoder ports on the display bus */
 #ifndef DAC_GEN_H
 #define DAC_GEN_H
@@ -32,6 +32,12 @@
 
 /* mode: w8, reset unknown */
 #define DAC_MODE_OFFSET                              0xb03u /* inferred */
+#define DAC_MODE_BUS_10BIT_SHIFT                     2 /* established */
+#define DAC_MODE_BUS_10BIT_MASK                      0x1u
+#define DAC_MODE_BUS_10BIT_INPLACE (DAC_MODE_BUS_10BIT_MASK << DAC_MODE_BUS_10BIT_SHIFT)
+#define DAC_MODE_PALETTE_10BIT_SHIFT                 1 /* established */
+#define DAC_MODE_PALETTE_10BIT_MASK                  0x1u
+#define DAC_MODE_PALETTE_10BIT_INPLACE (DAC_MODE_PALETTE_10BIT_MASK << DAC_MODE_PALETTE_10BIT_SHIFT)
 #define DAC_MODE_STROBE_SHIFT                        0 /* inferred */
 #define DAC_MODE_STROBE_MASK                         0x1u
 #define DAC_MODE_STROBE_INPLACE (DAC_MODE_STROBE_MASK << DAC_MODE_STROBE_SHIFT)

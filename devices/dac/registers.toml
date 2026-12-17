@@ -32,7 +32,9 @@ width = 8
 grade = "inferred"
 
 [registers.mode.fields]
-strobe = { bits = [0, 0], grade = "inferred" }
+strobe = { bits = [0, 0], grade = "inferred", doc = "Pixel-port sampling restart (published MR10); the firmware writes 6 then 7, the 0-to-1 step." }
+palette_10bit = { bits = [1, 1], grade = "established", doc = "10-bit palette and DACs (published MR11); set by the firmware value 6." }
+bus_10bit = { bits = [2, 2], grade = "established", doc = "10-bit processor bus instead of 8-bit (published MR12); set by the firmware value 6." }
 
 [registers.enc_gain]
 offset = 0x1708

@@ -2,8 +2,7 @@
 
 Four questions about the video DAC's hardware cursor, answered from the
 published register description of the part the DAC matches, the shipped kernel
-module, the X server module and the diagnostic. The same note fixes the
-evidence key S67, which named a document nobody could open.
+module, the X server module and the diagnostic.
 
 Grades follow the rest of the repository: established (read directly or stated
 by a published source for the same part), inferred (follows from the above plus
@@ -19,17 +18,7 @@ description (the vgadoc RAMDAC reference)". It is two documents, both public:
 | vgadoc `RAMDAC.TXT`, section "Analog Devices ADV7160,ADV7162 True-Color Video RAM-DAC" (about 80 kB for the whole file; the section is lines 291-467) | reference library, cache path `graphics/vgadoc/RAMDAC.TXT` | SHA-256 `6413c323ce3935ba900256da4d797b5d76f5b2bceb0b9a6ed7c30dec5ff2b6df`; retrieved from `https://pdos.csail.mit.edu/6.1810/2017/readings/hardware/vgadoc/RAMDAC.TXT`, a course-readings mirror of the vgadoc collection |
 | Analog Devices, ADV7160/ADV7162 96-bit 220 MHz True-Color Video RAM-DAC data sheet, REV. 0, 44 pages | reference library, cache path `graphics/analog-devices/adv7160_7162.pdf` | SHA-256 `c8fa1a6dfc222d72655b9a33298198eae8675add875e96690e719b0dec713c24`; retrieved from `https://www.analog.com/media/en/technical-documentation/data-sheets/adv7160_7162.pdf` |
 
-Neither was in the library or this repository before. Both were added with the
-library's own acquisition tool and its manifest, which hashes them and snapshots
-each URL to an archive. The search index had not picked either up when this was
-written, so a text search for "ADV7160" will not find them until it re-indexes;
-the cache path above is exact.
-
-Proposed replacement for the S67 row:
-
-```
-| S67 | the published ADV716x video-DAC register description: vgadoc `RAMDAC.TXT` (library cache path `graphics/vgadoc/RAMDAC.TXT`, SHA-256 6413c323ce39...ff5b6df, section "Analog Devices ADV7160,ADV7162 True-Color Video RAM-DAC") and the Analog Devices ADV7160/ADV7162 data sheet REV. 0 (library cache path `graphics/analog-devices/adv7160_7162.pdf`, SHA-256 c8fa1a6dfc22...b713c24; address map, auto-increment rules, cursor and Table II on pp. 23-31). The data sheet is the authority; the vgadoc text is a summary of it. The DAC's part identity is inferred from the scan-chain name `adv7160_chip_type` and the matching register map |
-```
+Both were added with the library's own acquisition tool and its manifest, which hashes them and snapshots each URL to an archive. The cache path above is exact. The S67 row of [command-table.md](../../formats/token/command-table.md) carries this citation.
 
 The vgadoc text is a terse summary and omits the colour-register table, the
 auto-increment rules for the colour registers and the pixel-origin statement; the
@@ -40,8 +29,7 @@ Binaries read for this note: the kernel video object (`kona_video.o`, functions
 (`konDisplayCursor` 0x441980, `konRecolorCursor` 0x53be80, the DAC cursor builder
 0x53b6c0 and its only caller 0x4b78ac), and the diagnostic `irsaudit`
 (`vdac_regs` 0x101fffc0, `TEST_dacreg` 0x100957a0 and its walker 0x10095918,
-`vcWrite` 0x1014071c). All 6.5.30m. The ARM display firmware was not re-read in
-this pass; its behaviour below is quoted from `software/ucode/arm1_functions.md`.
+`vcWrite` 0x1014071c). All 6.5.30m. The ARM display firmware's colour and image streams below are quoted from `software/ucode/arm1_functions.md` and [dgMakeVDacFetal in the README](README.md#ports-and-addresses), not re-read here.
 
 ## Answers at a glance
 
@@ -64,7 +52,7 @@ X-low, X-high, Y-low, Y-high. The vgadoc text states the same for 200H to 203H
 ("the index register autoincrements with each access"). The colour palette is separate: it is reached through the colour-map data port, not the indexed-register port, and its address advances after each blue write (wrapping to 0 after entry 0xff), the overlay palette from 0x101 the same way (printed p. 24, established for the part). So the advance the firmware's 256-entry ramp relies on is the palette's, and the unknown below concerns only the indexed control registers 0x000-0x00f read or written through register 2. Neither document says
 anything about auto-increment for those low control registers (0x003 to 0x00f).
 
-**Shipped software (established).** Two senders write the index once and then
+**Shipped software (established).** Two senders (the kernel, and the firmware with two streams) write the index once and then
 stream data:
 
 - The kernel writes index 0x200 (display-bus address 0xb00 + 0x100n, data 0 then
@@ -119,11 +107,8 @@ indexed-register data port. That matches the data sheet's register select
 3 mode) and the firmware's use of 0x602c08 + (channel << 10), which is
 display-bus 0xb02 + 0x100n (ARM address = 0x600000 + 4 x bus address).
 
-Grade: established (instructions read) for the destination being register 2 of the channel's block, from the driver's and firmware's use of bus word 0xb02 + 0x100n. Inferred for the data sheet's register-select encoding quoted above: its text was not re-read in this pass, and the encoding agrees with the 0xb00-0xb03 port order in `devices/dac/registers.toml` (address, palette data, register data, mode), which grades the palette-data and mode ports inferred. The 0x22 value survives only in two
-places: the constant `KONA_DG_DAC_CURSOR_POS` in `DG.h` (whose own comment already
-says the driver does not address 0x22) and the sentence "four address-0x22
-writes" in `devices/dg/README.md`. Both should be corrected by their owners; this note
-does not touch them.
+Grade: established (instructions read) for the destination being register 2 of the channel's block, from the driver's and firmware's use of bus word 0xb02 + 0x100n. The data sheet's register-select encoding is read (Figure 34, printed p. 23: C1:C0 = 0:0 address register, 0:1 colour palette, 1:0 control registers, 1:1 mode register), established for the part, and agrees with the 0xb00-0xb03 port order in `devices/dac/registers.toml`; that the board wires the part's C1:C0 to the display-bus address bits 1:0 is inferred, which is why the palette-data and mode ports are graded inferred. The 0x22 value survives only in two
+places: the comment on the cursor-position block in `DG.h` and [dg behaviour](../dg/behaviour.md#reset-values-and-power-up-state), both of which say the driver does not address 0x22.
 
 No test needed. Any display-bus address 0x22 would be inside the display-chip's
 own register space (below 0x100), which holds the display-id table
@@ -256,19 +241,4 @@ the second, 0 and 1 show the screen.
 | How the diagnostic's index write reaches the part: it writes the index as one 32-bit word equal to the block address plus the register number (0xd04 for 0x204 on the first block), not as two byte writes; the code read does not explain how the high byte 0x2 arrives | write 0xd04 to 0xb00, then read register 0 twice (low, then high) and compare with 0x04 and 0x02; settles whether the display chip splits wide writes |
 | Pixel order inside an image byte | the data sheet text says four pixels per byte, leftmost first, but not which bit pair; the repository's derived order (leftmost pixel in bits 7:6) is inferred; load a one-pixel image and see which column lights |
 
-## Proposed rows
-
-Replacement rows for `formats/token/command-table.md` section 6.6 (the evidence key
-column assumes the proposed S67 above; S7 and S44 stay):
-
-```
-| DAC block register 0 | index: two byte writes, low then high, forming a 16-bit index (the part's address register; the second same-type access reaches the high byte, any intervening access to another register or a change of read/write makes the next access the low byte again). The index advances after each access in 0x200-0x204, after each access in 0x400-0x7ff (0x7ff wraps to 0x000) and after each blue component in 0x303-0x304; whether it advances in 0x000-0x00f is not stated | high byte selects the 0x000 / 0x200 / 0x300 / 0x400 spaces | established (advance in the cursor ranges: published description plus the kernel's four-byte position write and the firmware's colour and image streams); unknown (advance in 0x000-0x00f); part identity inferred | S13, S67 |
-| indexed 0x200-0x203 | DAC cursor position: x low byte, x high byte, y low byte, y high byte, written in that order after one index write. Two's complement 16 bits per axis, valid -4096 to 4095; value is the image's top-left in output pixels (the kernel sends the scaled pointer position minus the hot spot, with no bias); the part adds no offset; (0, 0) is the first pixel after the rising BLANK edge | scaled to the channel output size; port is display-bus 0xb02 + 0x100n (the kernel re-sends the address before each byte) | established (software, part); unknown (which active pixel BLANK's first pixel is on this board); interlaced use unknown (kernel never sets control bit 3) | S7, S67 |
-| indexed 0x303, 0x304 | DAC cursor colours: 0x303 is the part's Cursor Color 2 and 0x304 its Cursor Color 1, each red, green, blue of 10 bits, index advancing after blue. The firmware streams six values from 0x303: the first triple (foreground) to 0x303, the second (background) to 0x304. The diagnostic's name `CURSOR_CLR_2` for 0x304 is its own numbering | 10-bit components | established (stream order and published layout); the part identity inferred | S13, S44, S45, S67 |
-| which colour a 2-bit DAC cursor value selects | X11 mode (control bits 1:0 = 1): 0 and 1 transparent, 2 = the triple at 0x304 (background), 3 = the triple at 0x303 (foreground). The builder forms the value as (mask << 1) \| source, so value 1 (source without mask) is sent only by a cursor whose source is not a subset of its mask, and draws nothing | - | established for the published part's table and the senders; inferred that this board's DAC follows it | S44, S67 |
-| cursor-load request words 1-6 | foreground red, green, blue then background red, green, blue, each a 16-bit X colour >> 6 (10 bits); the firmware streams them to indexed registers 0x303 (the three foreground components, then the index advances) and 0x304 (the three background components) | 6 words | established | S5, S44, S67 |
-| indexed 0x004 | pixel mask | 8 bits per the published description (the diagnostic's table mask is 0x3ff but its read-back compares the low 8 bits); start-up 0xff | established | S13, S45, S67 |
-```
-
-Also for `DG.h` and `devices/dg/README.md`: remove the value 0x22 and the phrase "four
-address-0x22 writes"; the port is display-bus 0xb02 + 0x100n.
+The rows these findings produced are in section 6.6 of [command-table.md](../../formats/token/command-table.md). The 0x22 reading is already corrected in `DG.h` and [dg behaviour](../dg/behaviour.md).

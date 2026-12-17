@@ -1,13 +1,13 @@
 """generated from devices/dac/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 9536eb8340cd769f0807d6475a1a3ea867529ec6b9420979e6aafebd638e03d2
+input sha256 ef1b2c6c687b6ee472e93de7625a03fc0cdab82acd1d24a321824d900253c631
 video DAC and encoder ports on the display bus"""
 
 UNIT = 'dac'
 REGISTERS = {'index': {'offset': 2816, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'cmap_data': {'offset': 2817, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'reg_data': {'offset': 2818, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'mode': {'offset': 2819, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'enc_gain': {'offset': 5896, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'enc_ctrl_addr': {'offset': 6144, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'enc_cmap_addr': {'offset': 6145, 'access': 'w', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'enc_ctrl_data': {'offset': 6146, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'enc_cmap_data': {'offset': 6147, 'access': 'rw', 'width': 8, 'count': 1, 'stride': 1, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}}
 WORDS = {}
-FIELDS = {'index': {}, 'cmap_data': {}, 'reg_data': {}, 'mode': {'strobe': (0, 0)}, 'enc_gain': {}, 'enc_ctrl_addr': {}, 'enc_cmap_addr': {}, 'enc_ctrl_data': {}, 'enc_cmap_data': {}}
+FIELDS = {'index': {}, 'cmap_data': {}, 'reg_data': {}, 'mode': {'bus_10bit': (2, 2), 'palette_10bit': (1, 1), 'strobe': (0, 0)}, 'enc_gain': {}, 'enc_ctrl_addr': {}, 'enc_cmap_addr': {}, 'enc_ctrl_data': {}, 'enc_cmap_data': {}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {}
