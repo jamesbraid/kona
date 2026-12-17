@@ -1,7 +1,7 @@
 <!-- generated from devices/xmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 53f0452eb91eba4a71c9ad1071de9076b9b3ad4a823092ab999b6633e7bd2c42 -->
+<!-- input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c -->
 
 # XMAP registers and the words written through them
 
@@ -37,7 +37,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `image_processor_delay` | 0x10d | w | 32 |  | xmap_regs | unknown | inferred |  |
 | `pipe_delay` | 0x10e | w | 32 |  | xmap_regs | unknown | inferred |  |
 | `list_chunk_config` | 0x10f | w | 32 |  | xmap_regs | unknown | inferred |  |
-| `unread_10` | 0x110 | w | 32 |  | xmap_regs | unknown | unknown |  |
+| `readback_enable` | 0x110 | w | 32 |  | xmap_regs | unknown | inferred |  |
 | `readback_addr` | 0x111 | w | 32 |  | xmap_regs | unknown | inferred |  |
 | `readback_data` | 0x112 | r | 32 |  | xmap_regs | unknown | inferred |  |
 | `indirect_addr` | 0x118 | w | 32 |  | xmap_regs | unknown | established |  |
@@ -143,7 +143,9 @@ formerly fastlist_config
 | 9:5 | `fixed` | inferred |  |  |  |
 | 4:0 | `chunk_size` | inferred |  |  |  |
 
-### Register `unread_10`
+### Register `readback_enable`
+
+Read-back control. The diagnostic's sanity test writes 1 before it reads one register back through the read-back address and data registers and 0 afterwards; the firmware writes 0 at start-up. What the register does inside the chip is unknown.
 
 ### Register `readback_addr`
 

@@ -189,12 +189,12 @@ chunk_size = { bits = [4, 0], grade = "inferred" }
 value = 0x339
 expect = { chunk_size = 25, fixed = 25 }
 
-# UNSURE: positional: no software reads it
-[registers.unread_10]
+[registers.readback_enable]
+doc = "Read-back control. The diagnostic's sanity test writes 1 before it reads one register back through the read-back address and data registers and 0 afterwards; the firmware writes 0 at start-up. What the register does inside the chip is unknown."
 offset = 0x110
 access = "w"
 width = 32
-grade = "unknown"
+grade = "inferred"
 space = "xmap_regs"
 
 [registers.readback_addr]

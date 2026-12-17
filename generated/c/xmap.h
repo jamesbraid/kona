@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 53f0452eb91eba4a71c9ad1071de9076b9b3ad4a823092ab999b6633e7bd2c42 */
+/* input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c */
 /* XMAP registers and the words written through them */
 #ifndef XMAP_GEN_H
 #define XMAP_GEN_H
@@ -124,8 +124,14 @@
 #define XMAP_LIST_CHUNK_CONFIG_CHUNK_SIZE_MASK       0x1fu
 #define XMAP_LIST_CHUNK_CONFIG_CHUNK_SIZE_INPLACE (XMAP_LIST_CHUNK_CONFIG_CHUNK_SIZE_MASK << XMAP_LIST_CHUNK_CONFIG_CHUNK_SIZE_SHIFT)
 
-/* unread_10: w32, space xmap_regs, reset unknown */
-#define XMAP_UNREAD_10_OFFSET                        0x110u /* unknown */
+/*
+ * Read-back control. The diagnostic's sanity test writes 1 before it reads one
+ * register back through the read-back address and data registers and 0
+ * afterwards; the firmware writes 0 at start-up. What the register does inside
+ * the chip is unknown.
+ */
+/* readback_enable: w32, space xmap_regs, reset unknown */
+#define XMAP_READBACK_ENABLE_OFFSET                  0x110u /* inferred */
 
 /* readback_addr: w32, space xmap_regs, reset unknown */
 #define XMAP_READBACK_ADDR_OFFSET                    0x111u /* inferred */

@@ -2,7 +2,7 @@
 <!-- generated from devices/xmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 53f0452eb91eba4a71c9ad1071de9076b9b3ad4a823092ab999b6633e7bd2c42 -->
+<!-- input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c -->
 <genxml unit="xmap" prefix="XMAP" title="XMAP registers and the words written through them">
   <doc>XMAP direct registers, indirect-memory ports and the words written through them.</doc>
   <space name="xmap_regs" unit="reg"/>
@@ -81,7 +81,8 @@
       <expect field="fixed" value="25"/>
     </test>
   </struct>
-  <struct name="UNREAD_10" size="4" grade="unknown" register="yes" offset="0x110" access="w" space="xmap_regs" reset="unknown">
+  <struct name="READBACK_ENABLE" size="4" grade="inferred" register="yes" offset="0x110" access="w" space="xmap_regs" reset="unknown">
+    <doc>Read-back control. The diagnostic's sanity test writes 1 before it reads one register back through the read-back address and data registers and 0 afterwards; the firmware writes 0 at start-up. What the register does inside the chip is unknown.</doc>
   </struct>
   <struct name="READBACK_ADDR" size="4" grade="inferred" register="yes" offset="0x111" access="w" space="xmap_regs" reset="unknown">
     <field name="addr" start="0" size="19" type="uint" grade="inferred"/>

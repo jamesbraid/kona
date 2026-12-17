@@ -1,7 +1,7 @@
 // @generated from devices/xmap/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 53f0452eb91eba4a71c9ad1071de9076b9b3ad4a823092ab999b6633e7bd2c42
+// input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c
 // XMAP registers and the words written through them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -313,8 +313,8 @@ pub mod list_chunk_config {
         }
     }
 }
-/// (unknown)
-pub mod unread_10 {
+/// Read-back control. The diagnostic's sanity test writes 1 before it reads one register back through the read-back address and data registers and 0 afte (inferred)
+pub mod readback_enable {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x110;
 }

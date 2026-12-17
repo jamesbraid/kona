@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "53f0452eb91eba4a71c9ad1071de9076b9b3ad4a823092ab999b6633e7bd2c42",
+ "input_sha256": "ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c",
  "schema": "defs-flat/1",
  "source": "devices/xmap/registers.toml",
  "profile": "public",
@@ -395,7 +395,7 @@
   {
    "unit": "xmap",
    "kind": "register",
-   "name": "unread_10",
+   "name": "readback_enable",
    "offset": 272,
    "access": "w",
    "width": 32,
@@ -403,7 +403,7 @@
    "stride": 1,
    "space": "xmap_regs",
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "inferred"
   },
   {
    "unit": "xmap",
