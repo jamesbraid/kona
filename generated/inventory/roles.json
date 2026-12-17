@@ -4766,7 +4766,7 @@
 "getLevel":["established it reads a whole level of a texture object back to host memory", "id id # # bytes"],
 "getMemNode":["established it returns a spare # byte bank node from the state s node pool making more when the pool is empty"],
 "getS0p7":["established it converts a float into a signed # bit fraction with seven fractional bits", "it multiplies the float by # truncates toward zero clamps the result to the range from # up to # and returns its low byte with no rounding step so a weight is a signed # # fixed point value"],
-"getS2p7":["established it packs a float into a ten bit word made of an eight bit mantissa and a two bit exponent", "it scales the float by # adds # # in double precision truncates and shifts right by two clamps to plus or minus # # at the top then halves the value while it lies outside # to # counting the halvings and returns the low mantissa byte shifted left two with the count in the low two bits"],
+"getS2p7":["established it packs a float into a ten bit word made of an eight bit mantissa and a two bit exponent", "id packs one sharpen or detail curve sample into a # bit mantissa and exponent code"],
 "getScreenFromDisplay":["established pulls the screen number out of a display name"],
 "getTexTableUsage":["established it copies a texture object s shared function data back out for a get call", "inferred copies texture usage data for the index in a out of an # byte per entry table at a"],
 "getVeniceInfo":["established copies a realityengine display board s # byte information block to the caller", "established the display board information fetch with the same flow as the id routine at # id is the pipe number and id the destination of the # word # byte block"],
