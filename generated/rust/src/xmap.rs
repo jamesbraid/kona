@@ -1,7 +1,7 @@
 // @generated from devices/xmap/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c
+// input sha256 4f82a6ccfea15fc36054de7106a59fe71123a82df6c79783e29fefa2bea8772f
 // XMAP registers and the words written through them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -195,10 +195,20 @@ pub mod unread_09 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x109;
 }
-/// (unknown)
+/// Read by the diagnostic's `verify_xmap_crc_done` (`irsaudit` 0x1013a5c0): for each XMAP number 0-3 it writes the number to register 8, then reads this  (established)
 pub mod crc_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10a;
+    pub mod done { // bits 1:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod board_count {

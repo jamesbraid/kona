@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 c4e17e17ae25a428cd7594f3c0b98075a8999f28c6def7a2cb43e81c6b211735
+# input sha256 44c49b5b65480b284abeecb1d0cb930180293806c31b1b3472912fb7bb90a40d
 [package]
 name = "kona-defs"
 version = "0.1.0"

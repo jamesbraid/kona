@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c",
+ "input_sha256": "4f82a6ccfea15fc36054de7106a59fe71123a82df6c79783e29fefa2bea8772f",
  "schema": "defs-flat/1",
  "source": "devices/xmap/registers.toml",
  "profile": "public",
@@ -256,7 +256,15 @@
    "stride": 1,
    "space": "xmap_regs",
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "established"
+  },
+  {
+   "unit": "xmap",
+   "kind": "field",
+   "name": "crc_status.done",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred"
   },
   {
    "unit": "xmap",

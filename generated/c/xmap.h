@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c */
+/* input sha256 4f82a6ccfea15fc36054de7106a59fe71123a82df6c79783e29fefa2bea8772f */
 /* XMAP registers and the words written through them */
 #ifndef XMAP_GEN_H
 #define XMAP_GEN_H
@@ -76,8 +76,17 @@
 /* unread_09: w32, space xmap_regs, reset unknown */
 #define XMAP_UNREAD_09_OFFSET                        0x109u /* unknown */
 
+/*
+ * Read by the diagnostic's `verify_xmap_crc_done` (`irsaudit` 0x1013a5c0): for
+ * each XMAP number 0-3 it writes the number to register 8, then reads this
+ * register up to 100 times until bit 1 is set. The other bits are unknown:
+ * nothing tests them.
+ */
 /* crc_status: r32, space xmap_regs, reset unknown */
-#define XMAP_CRC_STATUS_OFFSET                       0x10au /* unknown */
+#define XMAP_CRC_STATUS_OFFSET                       0x10au /* established */
+#define XMAP_CRC_STATUS_DONE_SHIFT                   1 /* inferred */
+#define XMAP_CRC_STATUS_DONE_MASK                    0x1u
+#define XMAP_CRC_STATUS_DONE_INPLACE (XMAP_CRC_STATUS_DONE_MASK << XMAP_CRC_STATUS_DONE_SHIFT)
 
 /* board_count: w32, space xmap_regs, reset unknown */
 #define XMAP_BOARD_COUNT_OFFSET                      0x10bu /* established */

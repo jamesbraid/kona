@@ -1,7 +1,7 @@
 <!-- generated from devices/xmap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c -->
+<!-- input sha256 4f82a6ccfea15fc36054de7106a59fe71123a82df6c79783e29fefa2bea8772f -->
 
 # XMAP registers and the words written through them
 
@@ -31,7 +31,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `subst_high` | 0x107 | w | 32 |  | xmap_regs | unknown | established |  |
 | `read_select` | 0x108 | w | 32 |  | xmap_regs | unknown | inferred |  |
 | `unread_09` | 0x109 | w | 32 |  | xmap_regs | unknown | unknown |  |
-| `crc_status` | 0x10a | r | 32 |  | xmap_regs | unknown | unknown |  |
+| `crc_status` | 0x10a | r | 32 |  | xmap_regs | unknown | established |  |
 | `board_count` | 0x10b | w | 32 |  | xmap_regs | unknown | established |  |
 | `display_id_compare_addr` | 0x10c | w | 32 |  | xmap_regs | unknown | inferred |  |
 | `image_processor_delay` | 0x10d | w | 32 |  | xmap_regs | unknown | inferred |  |
@@ -105,6 +105,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 ### Register `unread_09`
 
 ### Register `crc_status`
+
+Read by the diagnostic's `verify_xmap_crc_done` (`irsaudit` 0x1013a5c0): for each XMAP number 0-3 it writes the number to register 8, then reads this register up to 100 times until bit 1 is set. The other bits are unknown: nothing tests them.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `done` | inferred |  |  | Polled until set; named for the polling function, which prints it as the CRC-done bit. |
 
 ### Register `board_count`
 

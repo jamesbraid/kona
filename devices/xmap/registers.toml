@@ -122,8 +122,14 @@ space = "xmap_regs"
 offset = 0x10a
 access = "r"
 width = 32
-grade = "unknown"
+grade = "established"
 space = "xmap_regs"
+doc = "Read by the diagnostic's `verify_xmap_crc_done` (`irsaudit` 0x1013a5c0): for each XMAP number 0-3 it writes the number to register 8, then reads this register up to 100 times until bit 1 is set. The other bits are unknown: nothing tests them."
+
+[registers.crc_status.fields.done]
+bits = [1, 1]
+grade = "inferred"
+doc = "Polled until set; named for the polling function, which prints it as the CRC-done bit."
 
 [registers.board_count]
 offset = 0x10b

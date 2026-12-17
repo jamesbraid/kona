@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ab3c7b83377eea45f244a3b7fc5e79ce21b90c7f537683aae1577aa5dc424e6c */
+/* input sha256 4f82a6ccfea15fc36054de7106a59fe71123a82df6c79783e29fefa2bea8772f */
 /* XMAP registers and the words written through them */
 /* Names are KONA_XMAP_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -45,7 +45,8 @@ FIELD(KONA_XMAP_READ_SELECT, CHIP, 0, 2) /* inferred */
 
 #define KONA_XMAP_UNREAD_09_INDEX 265 /* unknown */
 
-#define KONA_XMAP_CRC_STATUS_INDEX 266 /* unknown */
+#define KONA_XMAP_CRC_STATUS_INDEX 266 /* established */
+FIELD(KONA_XMAP_CRC_STATUS, DONE, 1, 1) /* inferred */
 
 #define KONA_XMAP_BOARD_COUNT_INDEX 267 /* established */
 FIELD(KONA_XMAP_BOARD_COUNT, CODE, 0, 2) /* established */
