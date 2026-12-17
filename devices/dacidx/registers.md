@@ -1,7 +1,7 @@
 <!-- generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f08a1dde64fe90ff43f74fc39523d93294126a8bcb522ccf2ae8e9bfb0c766c6 -->
+<!-- input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa -->
 
 # video DAC and encoder indexed registers
 
@@ -15,9 +15,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `COMMAND_1` | 32 | inferred |  |
-| `COMMAND_2` | 32 | inferred |  |
-| `CURSOR_CONTROL` | 32 | established |  |
+| `COMMAND_1` | 8 | inferred |  |
+| `COMMAND_2` | 8 | inferred |  |
+| `CURSOR_CONTROL` | 8 | established |  |
 
 ### Word `COMMAND_1`
 
@@ -67,7 +67,7 @@ the channel that owns the cursor and 0 for the rest; start-up value 0. Bits
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CURSOR_COLOUR_2` | 0x304 | established |  | the diagnostic names this one: it belongs to colour 2 |
+| `CURSOR_COLOUR_2` | 0x304 | established |  | the diagnostic names index 0x304 CURSOR_CLR_2 (its second colour, pixel value 2); the published part calls it Cursor Color 1, and its Cursor Color 2 is 0x303 |
 | `CURSOR_COLOUR_BASE` | 0x303 | inferred |  | six 10-bit colour values stream from here; the assignment of the six to colours is inferred |
 | `CURSOR_CONTROL` | 0x204 | established |  | layout below |
 | `CURSOR_IMAGE_RAM` | 0x400 | established |  | image RAM select; 256 words streamed low byte first |

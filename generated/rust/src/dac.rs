@@ -1,7 +1,7 @@
 // @generated from devices/dac/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a05bd605c33c2b1afff2014891de6446053d8fdf3d116c9cb46d2343b8f04417
+// input sha256 9536eb8340cd769f0807d6475a1a3ea867529ec6b9420979e6aafebd638e03d2
 // video DAC and encoder ports on the display bus
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

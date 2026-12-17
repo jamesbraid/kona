@@ -31,7 +31,7 @@ Checklist: complete
 
 ## Start-up values
 
-**Software expectation** (`dgMakeVDacFetal` 0x0c00a108-0x0c00a3e0, `DoDGRqstLoadEncoder` 0x0c0088b4, `dgMakeEncoderFetal` 0x0c00a44c; the values are listed in [registers.md](registers.md#words) and [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state)):
+**Software expectation** (`dgMakeVDacFetal` 0x0c00a108-0x0c00a3e0, `DoDGRqstLoadEncoder` 0x0c0088b4, `dgMakeEncoderFetal` 0x0c00a44c; the values are in the table below; the field decodes are in [registers.md](registers.md#words), and [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state) lists them with the rest of the display generator's):
 
 | Index | Start-up value | Source |
 |---|---|---|
@@ -50,11 +50,11 @@ The decode of 0x88 and 0xe4 against the published video DAC description is in [r
 | Index | Value | Note |
 |---|---|---|
 | 0 | 0, then 0 again, then 0x19 if M is zero else 0x11 | control register 0, three writes |
-| 0x0e | 0x81 | |
-| 0x0f | 0xea if M is zero else 0x90 | |
+| 0x0e | 0x81 | no name: the register's function is **unknown**; the encoder data sheet would give it |
+| 0x0f | 0xea if M is zero else 0x90 | as 0x0e; the value changes with M, so it is part of the standard choice |
 | 1 | 8 | |
 | 2 | bit 0 of request word 0 moved to bit 2 | the shipped combination sends 0, so 0 |
-| 3, 4 | 0 | |
+| 3, 4 | 0 | 4 is the key control; 3 has no name here and its function is **unknown** (the encoder data sheet would give it) |
 
 Then registers 0x10-0x1e and 0x20-0x23 (0x1f is skipped), nineteen values:
 
@@ -66,7 +66,7 @@ Then registers 0x10-0x1e and 0x20-0x23 (0x1f is skipped), nineteen values:
 | 0x1c-0x1e | 0x93, 0x45, 0x61 | 0x4d, 0x3a, 0x52 |
 | 0x20-0x23 | 0x19, 0x18, 0xf3, 0x4c | 0xc7, 0xaa, 0xaa, 0x4a |
 
-The closing writes are register 0x26 = 0 and register 0x27 = 0 (M zero) or 0x20 (M nonzero), made by the routine's last write and not by either table. Request word 0 is made by the X server's combination callback as 1 when a host-side flag word is zero and 0 otherwise (`kona.so` 0x4fb37c); which flag it tests, and so what the bit-2 write means, is **unknown** (the encoder part's data sheet is not held and would settle it). That the two tables are two video standards is **inferred**, since the choice follows M and the board has a `pal_ntsc_sel` pin. The values above 0xff (registers 0x14-0x17) cannot cross the encoder's 8-bit netlist bus in one write ([dac wiring](../dac/README.md#board-wiring)); how the top bits arrive is **unknown**.
+The closing writes are register 0x26 = 0 and register 0x27 = 0 (M zero) or 0x20 (M nonzero), made by the routine's last write and not by either table. Request word 0 is made by the X server's combination callback as 1 when a host-side flag word is zero and 0 otherwise (`kona.so` 0x4fb37c); which flag it tests, and so what the bit-2 write means, is **unknown** (the encoder part's data sheet is not held and would settle it). That the two tables are two video standards is **inferred**, since the choice follows M and the board has a `pal_ntsc_sel` pin. The values above 0xff (registers 0x14-0x17) cannot cross the encoder's 8-bit netlist bus in one write ([dac wiring](../dac/README.md#board-wiring)); how the top bits arrive is **unknown**. Settling it takes the encoder part's data sheet (its register widths and any two-write sequence for the wide registers; not held, the Library has none) or the display-generator board schematic; no shipped code shows a second write, since each of these four is sent once through the same one-store routine as the narrow ones.
 
 **Ports.** The control index is written before every access (`dgEncoderControlRead` writes the index and reads the data port back), so no shipped software depends on whether the index advances after an access, or on its width beyond the 0x00-0x27 it uses; both are **unknown**, would be settled by the encoder part's data sheet. The encoder's colour map is zeroed at start-up by one address write of 0 (0x1801) then 768 data writes of 0 to 0x1803 (256 entries of three).
 

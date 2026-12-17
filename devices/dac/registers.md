@@ -1,7 +1,7 @@
 <!-- generated from devices/dac/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a05bd605c33c2b1afff2014891de6446053d8fdf3d116c9cb46d2343b8f04417 -->
+<!-- input sha256 9536eb8340cd769f0807d6475a1a3ea867529ec6b9420979e6aafebd638e03d2 -->
 
 # video DAC and encoder ports on the display bus
 
@@ -33,7 +33,7 @@ Colour-map data port: one component per write, 10 significant bits (D9-D0) in th
 
 ### Register `reg_data`
 
-Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port.
+Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port. The grade covers the port and its writes; that it reads back is a software expectation (irsaudit reads it), as the README says.
 
 ### Register `mode`
 
@@ -49,6 +49,6 @@ Indexed-register data port: 10 significant bits for the cursor colours, a byte f
 
 ### Register `enc_ctrl_data`
 
-Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so how bits 9-8 arrive is unknown.
+Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so how bits 9-8 arrive is unknown. Would be settled by the encoder part's data sheet (not held) or the display-generator board schematic. The grade covers the port and its writes; reading it back is a software expectation.
 
 ### Register `enc_cmap_data`

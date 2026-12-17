@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "f08a1dde64fe90ff43f74fc39523d93294126a8bcb522ccf2ae8e9bfb0c766c6",
+ "input_sha256": "ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa",
  "schema": "defs-flat/1",
  "source": "devices/dacidx/registers.toml",
  "profile": "public",
@@ -10,7 +10,7 @@
    "unit": "dacidx",
    "kind": "word",
    "name": "COMMAND_1",
-   "width": 32,
+   "width": 8,
    "grade": "inferred"
   },
   {
@@ -49,7 +49,7 @@
    "unit": "dacidx",
    "kind": "word",
    "name": "COMMAND_2",
-   "width": 32,
+   "width": 8,
    "grade": "inferred"
   },
   {
@@ -80,7 +80,7 @@
    "unit": "dacidx",
    "kind": "word",
    "name": "CURSOR_CONTROL",
-   "width": 32,
+   "width": 8,
    "grade": "established"
   },
   {

@@ -1,7 +1,7 @@
 // @generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f08a1dde64fe90ff43f74fc39523d93294126a8bcb522ccf2ae8e9bfb0c766c6
+// input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa
 // video DAC and encoder indexed registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -9,7 +9,7 @@
 
 /// Command register 1 (index 0x005 above), 8 bits. Start-up value 0x88: bits 7:6 = 2 (24-bit bypass colour), bit 3 = 1 (exposes the address register's hi (inferred)
 pub mod command_1 {
-    pub const WIDTH: u32 = 32;
+    pub const WIDTH: u32 = 8;
     pub mod bypass_colour { // bits 7:6, inferred
         pub const SHIFT: u32 = 6;
         pub const MASK: u32 = 0x3;
@@ -53,7 +53,7 @@ pub mod command_1 {
 }
 /// Command register 2 (index 0x006 above), 8 bits. Start-up value 0xe4: bits 7:4 = 14 (24-bit true colour), bit 3 = 0 (no pedestal), bit 2 = 1 (sync on g (inferred)
 pub mod command_2 {
-    pub const WIDTH: u32 = 32;
+    pub const WIDTH: u32 = 8;
     pub mod colour_mode { // bits 7:4, inferred
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0xf;
@@ -87,7 +87,7 @@ pub mod command_2 {
 }
 /// Cursor control (index 0x204 above). The kernel writes 5 (X11 mode, enabled) for the channel that owns the cursor and 0 for the rest; start-up value 0. (established)
 pub mod cursor_control {
-    pub const WIDTH: u32 = 32;
+    pub const WIDTH: u32 = 8;
     pub mod interlace { // bits 3:3, established
         pub const SHIFT: u32 = 3;
         pub const MASK: u32 = 0x1;

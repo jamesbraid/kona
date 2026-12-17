@@ -1,12 +1,12 @@
 """generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 f08a1dde64fe90ff43f74fc39523d93294126a8bcb522ccf2ae8e9bfb0c766c6
+input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa
 video DAC and encoder indexed registers"""
 
 UNIT = 'dacidx'
 REGISTERS = {}
-WORDS = {'COMMAND_1': {'width': 32, 'grade': 'inferred'}, 'COMMAND_2': {'width': 32, 'grade': 'inferred'}, 'CURSOR_CONTROL': {'width': 32, 'grade': 'established'}}
+WORDS = {'COMMAND_1': {'width': 8, 'grade': 'inferred'}, 'COMMAND_2': {'width': 8, 'grade': 'inferred'}, 'CURSOR_CONTROL': {'width': 8, 'grade': 'established'}}
 FIELDS = {'COMMAND_1': {'bypass_colour': (7, 6), 'palette_select': (5, 4), 'addr_high': (3, 3), 'calibrate': (0, 0)}, 'COMMAND_2': {'colour_mode': (7, 4), 'pedestal': (3, 3), 'sync_on_green': (2, 2)}, 'CURSOR_CONTROL': {'interlace': (3, 3), 'enable': (2, 2), 'mode': (1, 0)}}
 ENUMS = {'CURSOR_CONTROL.mode': {1: 'x11', 2: 'xga'}}
 FIELD_ENUM = {'CURSOR_CONTROL.mode': 'CURSOR_CONTROL.mode'}

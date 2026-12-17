@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f08a1dde64fe90ff43f74fc39523d93294126a8bcb522ccf2ae8e9bfb0c766c6 */
+/* input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa */
 /* video DAC and encoder indexed registers */
 #ifndef DACIDX_GEN_H
 #define DACIDX_GEN_H
@@ -21,8 +21,8 @@
  * because the part's identity is: no shipped code reads the part's ID register
  * to confirm it.
  */
-/* word COMMAND_1: 32 bits */
-#define DACIDX_COMMAND_1_WIDTH                       32 /* inferred */
+/* word COMMAND_1: 8 bits */
+#define DACIDX_COMMAND_1_WIDTH                       8 /* inferred */
 #define DACIDX_COMMAND_1_BYPASS_COLOUR_SHIFT         6 /* inferred */
 #define DACIDX_COMMAND_1_BYPASS_COLOUR_MASK          0x3u
 #define DACIDX_COMMAND_1_BYPASS_COLOUR_INPLACE (DACIDX_COMMAND_1_BYPASS_COLOUR_MASK << DACIDX_COMMAND_1_BYPASS_COLOUR_SHIFT)
@@ -46,8 +46,8 @@
  * reason as command register 1; only a read of the ID register on a real board
  * settles the part.
  */
-/* word COMMAND_2: 32 bits */
-#define DACIDX_COMMAND_2_WIDTH                       32 /* inferred */
+/* word COMMAND_2: 8 bits */
+#define DACIDX_COMMAND_2_WIDTH                       8 /* inferred */
 #define DACIDX_COMMAND_2_COLOUR_MODE_SHIFT           4 /* inferred */
 #define DACIDX_COMMAND_2_COLOUR_MODE_MASK            0xfu
 #define DACIDX_COMMAND_2_COLOUR_MODE_INPLACE (DACIDX_COMMAND_2_COLOUR_MODE_MASK << DACIDX_COMMAND_2_COLOUR_MODE_SHIFT)
@@ -64,8 +64,8 @@
  * the channel that owns the cursor and 0 for the rest; start-up value 0. Bits
  * 7:4 are zero.
  */
-/* word CURSOR_CONTROL: 32 bits */
-#define DACIDX_CURSOR_CONTROL_WIDTH                  32 /* established */
+/* word CURSOR_CONTROL: 8 bits */
+#define DACIDX_CURSOR_CONTROL_WIDTH                  8 /* established */
 #define DACIDX_CURSOR_CONTROL_INTERLACE_SHIFT        3 /* established */
 #define DACIDX_CURSOR_CONTROL_INTERLACE_MASK         0x1u
 #define DACIDX_CURSOR_CONTROL_INTERLACE_INPLACE (DACIDX_CURSOR_CONTROL_INTERLACE_MASK << DACIDX_CURSOR_CONTROL_INTERLACE_SHIFT)

@@ -61,8 +61,8 @@ accessing the last image location 7FFH it reverts to 000H. It also
 auto-increments after a blue access to the colour registers 303H to 304H. The
 cursor X/Y paragraph adds that all four position bytes are written in the order
 X-low, X-high, Y-low, Y-high. The vgadoc text states the same for 200H to 203H
-("the index register autoincrements with each access"). Neither document says
-anything about auto-increment for the low control registers (0x003 to 0x00f).
+("the index register autoincrements with each access"). The colour palette is separate: it is reached through the colour-map data port, not the indexed-register port, and its address advances after each blue write (wrapping to 0 after entry 0xff), the overlay palette from 0x101 the same way (printed p. 24, established for the part). So the advance the firmware's 256-entry ramp relies on is the palette's, and the unknown below concerns only the indexed control registers 0x000-0x00f read or written through register 2. Neither document says
+anything about auto-increment for those low control registers (0x003 to 0x00f).
 
 **Shipped software (established).** Two senders write the index once and then
 stream data:

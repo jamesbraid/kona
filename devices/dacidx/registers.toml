@@ -6,7 +6,7 @@ doc = "Indexed registers behind the video DAC and encoder ports, and the DAC cur
 from = "back-end definitions table, formats/token/command-table.md section 6.6"
 
 [words.COMMAND_1]
-width = 32
+width = 8
 from = "published description of the part the DAC matches"
 doc = """
 Command register 1 (index 0x005 above), 8 bits. Start-up value 0x88: bits 7:6 = 2
@@ -29,7 +29,7 @@ value = 0x88
 expect = { calibrate = 0, addr_high = 1, palette_select = 0, bypass_colour = 2 }
 
 [words.COMMAND_2]
-width = 32
+width = 8
 from = "published description of the part the DAC matches"
 doc = """
 Command register 2 (index 0x006 above), 8 bits. Start-up value 0xe4: bits 7:4 =
@@ -50,7 +50,7 @@ value = 0xe4
 expect = { sync_on_green = 1, pedestal = 0, colour_mode = 14 }
 
 [words.CURSOR_CONTROL]
-width = 32
+width = 8
 from = "published description of the part the DAC matches"
 doc = """
 Cursor control (index 0x204 above). The kernel writes 5 (X11 mode, enabled) for
@@ -75,7 +75,7 @@ value = 0x5
 expect = { mode = 1, enable = 1, interlace = 0 }
 
 [constants]
-CURSOR_COLOUR_2 = { value = 0x304, grade = "established", doc = "the diagnostic names this one: it belongs to colour 2" }
+CURSOR_COLOUR_2 = { value = 0x304, grade = "established", doc = "the diagnostic names index 0x304 CURSOR_CLR_2 (its second colour, pixel value 2); the published part calls it Cursor Color 1, and its Cursor Color 2 is 0x303" }
 CURSOR_COLOUR_BASE = { value = 0x303, grade = "inferred", doc = "six 10-bit colour values stream from here; the assignment of the six to colours is inferred" }
 CURSOR_CONTROL = { value = 0x204, grade = "established", doc = "layout below" }
 CURSOR_IMAGE_RAM = { value = 0x400, grade = "established", doc = "image RAM select; 256 words streamed low byte first" }
