@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c6032467166a6a4df8140345d3dcd59958667bb87a9995bcc887ddf2b9927429 */
+/* input sha256 677ab8162f76663d2cf5336aeeb0b76b3aed94f033fb473957f67e3a3a89aa82 */
 /* GE11 geometry-engine diagnostic and special registers of the InfiniteReality
  * pipe */
 #ifndef GE_GEN_H
@@ -115,10 +115,11 @@
 /*
  * Command-memory and output-FIFO tag control. The firmware writes 0x4930 for a
  * Gray-decoded board id of 8 or more and 0x9b60 below that, and the diagnostic
- * clears it and then writes the same two values. Decoded, the trims are (3, 2,
- * 2, 2) for 0x4930 and (6, 6, 6, 4) for 0x9b60, so newer boards get shorter
- * strobes. Inferred: the trims set the width and delay of the write and clock
- * strobes of the tag RAM.
+ * clears it and then writes the same two values. Decoded, the trims in the
+ * order write width, write delay, clock width, clock delay (wtrim_wd,
+ * wtrim_dly, ctrim_wd, ctrim_dly) are (3, 2, 2, 2) for 0x4930 and (6, 6, 6, 4)
+ * for 0x9b60, so newer boards get shorter strobes. Inferred: the trims set the
+ * width and delay of the write and clock strobes of the tag RAM.
  */
 /* cm_ofifo_tag: rw32, reset unknown */
 #define GE_CM_OFIFO_TAG_OFFSET                       0x18u /* established */

@@ -1,6 +1,6 @@
 # Routed host tokens
 
-Tokens whose token-map word has bit 0 set never reach an ARM handler: the host interface forwards them to the geometry distributor or to the engines. [ge.md](README.md) and [software/ucode/ged.md](../../software/ucode/ged.md) give the layout of the map word; this page decodes it per token and says what each one does for the pipe. Every row cites its map word. The map word fields are **established** (decoded from `software/ucode/icu_map.tsv`, which is read from the ARM image); the effect column is **inferred** from those fields, the distributor and engine listings, and the library routine that sends the token.
+Tokens whose token-map word has bit 0 set never reach an ARM handler: the host interface forwards them to the geometry distributor or to the engines. [the GE page](README.md) and [software/ucode/ged.md](../../software/ucode/ged.md) give the layout of the map word; this page decodes it per token and says what each one does for the pipe. Every row cites its map word. The map word fields are **established** (decoded from `software/ucode/icu_map.tsv`, which is read from the ARM image); the effect column is **inferred** from those fields, the distributor and engine listings, and the library routine that sends the token.
 
 In the geometry form (map bit 31 set) the fields are: the word offset of the attribute in the vertex record, the vertex flag, the float, unsigned and normalise flags, how many trailing components the hardware fills with defaults, how many bytes of the last data word are valid, and the component size. "Count" is the map word's count field as read, not a payload length.
 
@@ -143,7 +143,7 @@ Each packed-vertex token is a whole vertex taken from an interleaved array. All 
 
 ## X server drawing tokens
 
-The X server module stores the first payload word of each token at the FIFO pointer plus 32 times the token number and the rest at offset 0, so the offset column is 32 x token. Map words are in the pass form; the engine handler is the slot of the 64-entry handler table that the command number selects.
+The X server module stores the first payload word of each token at the FIFO pointer plus 32 times the token number and the rest at offset 0, so the offset column is 32 x token, where token is the token number (`HP_X_DATA6` is 0x147, giving 0x28e0), not the Command column, which is the number the map word carries to select a handler slot (128 for every `HP_X_DATA` token). Map words are in the pass form; the engine handler is the slot of the 64-entry handler table that the command number selects.
 
 | Token | Map word | Command | Count | Handler slot | Engine handler | FIFO offset | Effect | Grade |
 |---|---|---|---|---|---|---|---|---|
