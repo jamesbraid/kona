@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "98162baab56e42fba2a078087b3d2d049406bb1aa71705345d8c2cd55a5698f6",
+ "input_sha256": "2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de",
  "schema": "defs-flat/1",
  "source": "devices/voc/registers.toml",
  "profile": "public",
@@ -425,7 +425,23 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "req_origin.x_groupxel",
+   "hi": 21,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "req_origin.y",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "voc",
@@ -438,7 +454,23 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "unknown"
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "req_size.width_groupxels",
+   "hi": 21,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "req_size.height",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "voc",
@@ -627,6 +659,38 @@
   },
   {
    "unit": "voc",
+   "kind": "field",
+   "name": "state_table.odd_line_type",
+   "hi": 31,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "state_table.odd_repeat",
+   "hi": 26,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "state_table.even_line_type",
+   "hi": 15,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "state_table.even_repeat",
+   "hi": 10,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
    "kind": "register",
    "name": "line_type_a",
    "offset": 522,
@@ -636,6 +700,14 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "voc",
+   "kind": "field",
+   "name": "line_type_a.edge_mask_lo",
+   "hi": 31,
+   "lo": 0,
    "grade": "established"
   },
   {

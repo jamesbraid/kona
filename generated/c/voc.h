@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 98162baab56e42fba2a078087b3d2d049406bb1aa71705345d8c2cd55a5698f6 */
+/* input sha256 2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de */
 /* video-output chip (VOC) registers */
 #ifndef VOC_GEN_H
 #define VOC_GEN_H
@@ -136,11 +136,32 @@
 #define VOC_REQ_WINDOW_CHANNEL_MASK                  0x1fu
 #define VOC_REQ_WINDOW_CHANNEL_INPLACE (VOC_REQ_WINDOW_CHANNEL_MASK << VOC_REQ_WINDOW_CHANNEL_SHIFT)
 
+/*
+ * Requester window origin. The firmware's window loader writes x / 4 in bits
+ * 21:12 and y in bits 11:0, or 0 when its first two channel arguments are
+ * equal.
+ */
 /* req_origin: rw32, space voc_regs, reset unknown */
-#define VOC_REQ_ORIGIN_OFFSET                        0x204u /* unknown */
+#define VOC_REQ_ORIGIN_OFFSET                        0x204u /* established */
+#define VOC_REQ_ORIGIN_X_GROUPXEL_SHIFT              12 /* established */
+#define VOC_REQ_ORIGIN_X_GROUPXEL_MASK               0x3ffu
+#define VOC_REQ_ORIGIN_X_GROUPXEL_INPLACE (VOC_REQ_ORIGIN_X_GROUPXEL_MASK << VOC_REQ_ORIGIN_X_GROUPXEL_SHIFT)
+#define VOC_REQ_ORIGIN_Y_SHIFT                       0 /* established */
+#define VOC_REQ_ORIGIN_Y_MASK                        0xfffu
+#define VOC_REQ_ORIGIN_Y_INPLACE (VOC_REQ_ORIGIN_Y_MASK << VOC_REQ_ORIGIN_Y_SHIFT)
 
+/*
+ * Requester window size. The firmware's window loader writes the width in
+ * groupxels (rounded up) in bits 21:12 and the height in lines in bits 11:0.
+ */
 /* req_size: rw32, space voc_regs, reset unknown */
-#define VOC_REQ_SIZE_OFFSET                          0x205u /* unknown */
+#define VOC_REQ_SIZE_OFFSET                          0x205u /* established */
+#define VOC_REQ_SIZE_WIDTH_GROUPXELS_SHIFT           12 /* established */
+#define VOC_REQ_SIZE_WIDTH_GROUPXELS_MASK            0x3ffu
+#define VOC_REQ_SIZE_WIDTH_GROUPXELS_INPLACE (VOC_REQ_SIZE_WIDTH_GROUPXELS_MASK << VOC_REQ_SIZE_WIDTH_GROUPXELS_SHIFT)
+#define VOC_REQ_SIZE_HEIGHT_SHIFT                    0 /* established */
+#define VOC_REQ_SIZE_HEIGHT_MASK                     0xfffu
+#define VOC_REQ_SIZE_HEIGHT_INPLACE (VOC_REQ_SIZE_HEIGHT_MASK << VOC_REQ_SIZE_HEIGHT_SHIFT)
 
 /* seq_control: rw32, space voc_regs, reset unknown */
 #define VOC_SEQ_CONTROL_OFFSET                       0x206u /* established */
@@ -196,11 +217,32 @@
 #define VOC_GENLOCK_VPHASE_INTERNAL_VPHASE_MASK      0x1fffu
 #define VOC_GENLOCK_VPHASE_INTERNAL_VPHASE_INPLACE (VOC_GENLOCK_VPHASE_INTERNAL_VPHASE_MASK << VOC_GENLOCK_VPHASE_INTERNAL_VPHASE_SHIFT)
 
+/*
+ * State-table port; each word holds two states, the even state first.
+ */
 /* state_table: rw32, space voc_regs, reset unknown */
 #define VOC_STATE_TABLE_OFFSET                       0x209u /* established */
+#define VOC_STATE_TABLE_ODD_LINE_TYPE_SHIFT          27 /* established */
+#define VOC_STATE_TABLE_ODD_LINE_TYPE_MASK           0x1fu
+#define VOC_STATE_TABLE_ODD_LINE_TYPE_INPLACE (VOC_STATE_TABLE_ODD_LINE_TYPE_MASK << VOC_STATE_TABLE_ODD_LINE_TYPE_SHIFT)
+#define VOC_STATE_TABLE_ODD_REPEAT_SHIFT             16 /* established */
+#define VOC_STATE_TABLE_ODD_REPEAT_MASK              0x7ffu
+#define VOC_STATE_TABLE_ODD_REPEAT_INPLACE (VOC_STATE_TABLE_ODD_REPEAT_MASK << VOC_STATE_TABLE_ODD_REPEAT_SHIFT)
+#define VOC_STATE_TABLE_EVEN_LINE_TYPE_SHIFT         11 /* established */
+#define VOC_STATE_TABLE_EVEN_LINE_TYPE_MASK          0x1fu
+#define VOC_STATE_TABLE_EVEN_LINE_TYPE_INPLACE (VOC_STATE_TABLE_EVEN_LINE_TYPE_MASK << VOC_STATE_TABLE_EVEN_LINE_TYPE_SHIFT)
+#define VOC_STATE_TABLE_EVEN_REPEAT_SHIFT            0 /* established */
+#define VOC_STATE_TABLE_EVEN_REPEAT_MASK             0x7ffu
+#define VOC_STATE_TABLE_EVEN_REPEAT_INPLACE (VOC_STATE_TABLE_EVEN_REPEAT_MASK << VOC_STATE_TABLE_EVEN_REPEAT_SHIFT)
 
+/*
+ * Selected line type, word A: the edge mask for edges 0-31.
+ */
 /* line_type_a: rw32, space voc_regs, reset unknown */
 #define VOC_LINE_TYPE_A_OFFSET                       0x20au /* established */
+#define VOC_LINE_TYPE_A_EDGE_MASK_LO_SHIFT           0 /* established */
+#define VOC_LINE_TYPE_A_EDGE_MASK_LO_MASK            0xffffffffu
+#define VOC_LINE_TYPE_A_EDGE_MASK_LO_INPLACE (VOC_LINE_TYPE_A_EDGE_MASK_LO_MASK << VOC_LINE_TYPE_A_EDGE_MASK_LO_SHIFT)
 
 /* line_type_b: rw32, space voc_regs, reset unknown */
 #define VOC_LINE_TYPE_B_OFFSET                       0x20bu /* established */

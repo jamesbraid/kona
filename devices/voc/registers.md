@@ -1,7 +1,7 @@
 <!-- generated from devices/voc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 98162baab56e42fba2a078087b3d2d049406bb1aa71705345d8c2cd55a5698f6 -->
+<!-- input sha256 2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de -->
 
 # video-output chip (VOC) registers
 
@@ -25,8 +25,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `control` | 0x201 | rw | 32 |  | voc_regs | unknown | established |  |
 | `dbuf_request` | 0x202 | rw | 32 |  | voc_regs | unknown | established |  |
 | `req_window` | 0x203 | rw | 32 |  | voc_regs | unknown | established |  |
-| `req_origin` | 0x204 | rw | 32 |  | voc_regs | unknown | unknown |  |
-| `req_size` | 0x205 | rw | 32 |  | voc_regs | unknown | unknown |  |
+| `req_origin` | 0x204 | rw | 32 |  | voc_regs | unknown | established |  |
+| `req_size` | 0x205 | rw | 32 |  | voc_regs | unknown | established |  |
 | `seq_control` | 0x206 | rw | 32 |  | voc_regs | unknown | established |  |
 | `seq_initial` | 0x207 | rw | 32 |  | voc_regs | unknown | established |  |
 | `genlock_vphase` | 0x208 | rw | 32 |  | voc_regs | unknown | established |  |
@@ -128,7 +128,21 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `req_origin`
 
+Requester window origin. The firmware's window loader writes x / 4 in bits 21:12 and y in bits 11:0, or 0 when its first two channel arguments are equal.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 21:12 | `x_groupxel` | established |  |  |  |
+| 11:0 | `y` | established |  |  |  |
+
 ### Register `req_size`
+
+Requester window size. The firmware's window loader writes the width in groupxels (rounded up) in bits 21:12 and the height in lines in bits 11:0.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 21:12 | `width_groupxels` | established |  |  |  |
+| 11:0 | `height` | established |  |  |  |
 
 ### Register `seq_control`
 
@@ -161,7 +175,22 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `state_table`
 
+State-table port; each word holds two states, the even state first.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:27 | `odd_line_type` | established |  |  |  |
+| 26:16 | `odd_repeat` | established |  |  |  |
+| 15:11 | `even_line_type` | established |  |  |  |
+| 10:0 | `even_repeat` | established |  |  |  |
+
 ### Register `line_type_a`
+
+Selected line type, word A: the edge mask for edges 0-31.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `edge_mask_lo` | established |  |  |  |
 
 ### Register `line_type_b`
 
@@ -489,7 +518,7 @@ Array of 4 registers, stride 1.
 | `EDGE_SLOT_UNUSED` | 0x1fff | established |  | edge position meaning the slot is unused |
 | `GROUPXEL_PIXELS` | 0x4 | established |  | pixels in a groupxel |
 | `ID_STRIDE` | 0x100 | established |  | bus-address step per channel id |
-| `PAN_GROUPXELS` | 0xa0 | established |  | pan wraps every 160 pixels |
+| `PAN_GROUPXELS` | 0xa0 | established |  | pan wraps every 160 pixels, the tile width (40 groupxels); the value is in pixels despite the name |
 
 ## Test vectors
 

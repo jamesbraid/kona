@@ -2,7 +2,7 @@
 <!-- generated from devices/voc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 98162baab56e42fba2a078087b3d2d049406bb1aa71705345d8c2cd55a5698f6 -->
+<!-- input sha256 2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de -->
 <genxml unit="voc" prefix="VOC" title="video-output chip (VOC) registers">
   <doc>Video-output chip registers of channel id 0 on the display bus.</doc>
   <space name="voc_regs" unit="reg"/>
@@ -105,9 +105,15 @@
     <field name="width_groupxels_m1" start="5" size="10" type="uint" grade="established"/>
     <field name="channel" start="0" size="5" type="uint" grade="established"/>
   </struct>
-  <struct name="REQ_ORIGIN" size="4" grade="unknown" register="yes" offset="0x204" access="rw" space="voc_regs" reset="unknown">
+  <struct name="REQ_ORIGIN" size="4" grade="established" register="yes" offset="0x204" access="rw" space="voc_regs" reset="unknown">
+    <doc>Requester window origin. The firmware's window loader writes x / 4 in bits 21:12 and y in bits 11:0, or 0 when its first two channel arguments are equal.</doc>
+    <field name="x_groupxel" start="12" size="10" type="uint" grade="established"/>
+    <field name="y" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="REQ_SIZE" size="4" grade="unknown" register="yes" offset="0x205" access="rw" space="voc_regs" reset="unknown">
+  <struct name="REQ_SIZE" size="4" grade="established" register="yes" offset="0x205" access="rw" space="voc_regs" reset="unknown">
+    <doc>Requester window size. The firmware's window loader writes the width in groupxels (rounded up) in bits 21:12 and the height in lines in bits 11:0.</doc>
+    <field name="width_groupxels" start="12" size="10" type="uint" grade="established"/>
+    <field name="height" start="0" size="12" type="uint" grade="established"/>
   </struct>
   <struct name="SEQ_CONTROL" size="4" grade="established" register="yes" offset="0x206" access="rw" space="voc_regs" reset="unknown">
     <field name="reset_rate" start="9" size="4" type="uint" grade="established"/>
@@ -130,8 +136,15 @@
     <field name="internal_vphase" start="0" size="13" type="uint" grade="established"/>
   </struct>
   <struct name="STATE_TABLE" size="4" grade="established" register="yes" offset="0x209" access="rw" space="voc_regs" reset="unknown">
+    <doc>State-table port; each word holds two states, the even state first.</doc>
+    <field name="odd_line_type" start="27" size="5" type="uint" grade="established"/>
+    <field name="odd_repeat" start="16" size="11" type="uint" grade="established"/>
+    <field name="even_line_type" start="11" size="5" type="uint" grade="established"/>
+    <field name="even_repeat" start="0" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="LINE_TYPE_A" size="4" grade="established" register="yes" offset="0x20a" access="rw" space="voc_regs" reset="unknown">
+    <doc>Selected line type, word A: the edge mask for edges 0-31.</doc>
+    <field name="edge_mask_lo" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="LINE_TYPE_B" size="4" grade="established" register="yes" offset="0x20b" access="rw" space="voc_regs" reset="unknown">
     <field name="length_m3" start="18" size="13" type="uint" grade="established"/>

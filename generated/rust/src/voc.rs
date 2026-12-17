@@ -1,7 +1,7 @@
 // @generated from devices/voc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 98162baab56e42fba2a078087b3d2d049406bb1aa71705345d8c2cd55a5698f6
+// input sha256 2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de
 // video-output chip (VOC) registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -447,15 +447,55 @@ pub mod req_window {
         }
     }
 }
-/// (unknown)
+/// Requester window origin. The firmware's window loader writes x / 4 in bits 21:12 and y in bits 11:0, or 0 when its first two channel arguments are equ (established)
 pub mod req_origin {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x204;
+    pub mod x_groupxel { // bits 21:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0x3ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod y { // bits 11:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xfff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// (unknown)
+/// Requester window size. The firmware's window loader writes the width in groupxels (rounded up) in bits 21:12 and the height in lines in bits 11:0. (established)
 pub mod req_size {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x205;
+    pub mod width_groupxels { // bits 21:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0x3ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod height { // bits 11:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xfff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod seq_control {
@@ -640,15 +680,65 @@ pub mod genlock_vphase {
         }
     }
 }
-/// (established)
+/// State-table port; each word holds two states, the even state first. (established)
 pub mod state_table {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x209;
+    pub mod odd_line_type { // bits 31:27, established
+        pub const SHIFT: u32 = 27;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod odd_repeat { // bits 26:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0x7ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod even_line_type { // bits 15:11, established
+        pub const SHIFT: u32 = 11;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod even_repeat { // bits 10:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x7ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// (established)
+/// Selected line type, word A: the edge mask for edges 0-31. (established)
 pub mod line_type_a {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20a;
+    pub mod edge_mask_lo { // bits 31:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xffffffff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod line_type_b {

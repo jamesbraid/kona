@@ -101,18 +101,28 @@ width_groupxels_m1 = { bits = [14, 5], grade = "established" }
 channel = { bits = [4, 0], grade = "established" }
 
 [registers.req_origin]
+doc = "Requester window origin. The firmware's window loader writes x / 4 in bits 21:12 and y in bits 11:0, or 0 when its first two channel arguments are equal."
 offset = 0x204
 access = "rw"
 width = 32
-grade = "unknown"
+grade = "established"
 space = "voc_regs"
 
+[registers.req_origin.fields]
+x_groupxel = { bits = [21, 12], grade = "established" }
+y = { bits = [11, 0], grade = "established" }
+
 [registers.req_size]
+doc = "Requester window size. The firmware's window loader writes the width in groupxels (rounded up) in bits 21:12 and the height in lines in bits 11:0."
 offset = 0x205
 access = "rw"
 width = 32
-grade = "unknown"
+grade = "established"
 space = "voc_regs"
+
+[registers.req_size.fields]
+width_groupxels = { bits = [21, 12], grade = "established" }
+height = { bits = [11, 0], grade = "established" }
 
 [registers.seq_control]
 offset = 0x206
@@ -164,18 +174,29 @@ external_vphase = { bits = [25, 13], grade = "established" }
 internal_vphase = { bits = [12, 0], grade = "established" }
 
 [registers.state_table]
+doc = "State-table port; each word holds two states, the even state first."
 offset = 0x209
 access = "rw"
 width = 32
 grade = "established"
 space = "voc_regs"
 
+[registers.state_table.fields]
+even_repeat = { bits = [10, 0], grade = "established" }
+even_line_type = { bits = [15, 11], grade = "established" }
+odd_repeat = { bits = [26, 16], grade = "established" }
+odd_line_type = { bits = [31, 27], grade = "established" }
+
 [registers.line_type_a]
+doc = "Selected line type, word A: the edge mask for edges 0-31."
 offset = 0x20a
 access = "rw"
 width = 32
 grade = "established"
 space = "voc_regs"
+
+[registers.line_type_a.fields]
+edge_mask_lo = { bits = [31, 0], grade = "established" }
 
 [registers.line_type_b]
 offset = 0x20b
@@ -714,4 +735,4 @@ EDGE_SLOTS = { value = 0x8, grade = "established", doc = "edge slots of the sele
 EDGE_SLOT_UNUSED = { value = 0x1fff, grade = "established", doc = "edge position meaning the slot is unused" }
 GROUPXEL_PIXELS = { value = 0x4, grade = "established", doc = "pixels in a groupxel" }
 ID_STRIDE = { value = 0x100, grade = "established", doc = "bus-address step per channel id" }
-PAN_GROUPXELS = { value = 0xa0, grade = "established", doc = "pan wraps every 160 pixels" }
+PAN_GROUPXELS = { value = 0xa0, grade = "established", doc = "pan wraps every 160 pixels, the tile width (40 groupxels); the value is in pixels despite the name" }
