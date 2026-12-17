@@ -6,7 +6,7 @@ Not re-checked here: the IP27KONA and IP27KONA64 builds that [rm page](README.md
 
 ## Answer
 
-The description in [rm page](README.md) and in [verify-corrections.md](../../formats/token/verify-corrections.md) (commit e5ad18d) is right. The clamp is asymmetric, -1024 to 1023, and the routine does halve the value while it lies outside -128 to 127, counting the halvings. The "+/-0x3ff" bound is wrong. It was the text of the command-table row before e5ad18d; that commit already replaced it.
+The clamp is asymmetric, -1024 to 1023, and the routine halves the value while it lies outside -128 to 127, counting the halvings. [The command-table row](../../formats/token/command-table.md) and [verify-corrections.md](../../formats/token/verify-corrections.md) carry the same reading.
 
 ## Evidence
 
@@ -48,17 +48,3 @@ Worked values, by hand from the listing (not run):
 | 2.0 | 256 | 2 | 0x102 | 2.0 |
 | -2.0 | -256 | 1 | 0x201 | -2.0 |
 | -8.0 | -1024 | 3 | 0x203 | -8.0 |
-
-## Replacement row for the command table
-
-The table cell has no unescaped `|`, and the output encoding is written with "OR" for that reason. Whoever applies the row should use it as written.
-
-```
-| detail and sharpen curve (0x17e, kinds 1 and 2) | 64 samples at x_i = log2(i/64); the detail samples are doubled (x2) and the sharpen samples negated; each sample v is quantised by `getS2p7`: n = trunc(v x 512 + 2) >> 2 (the multiply is single precision, the add double, the shift arithmetic), clamped to -1024..1023, then halved (arithmetic) until it lies in -128..127, counting the halvings (0 to 3); the 10-bit code is ((n & 0xff) << 2) OR count, representing n x 2^count / 128; default points (-4, 1) and (0, 0). This settles which sign sharpening takes | established | CL N32 `getS2p7` 0x0d9650d0-0x0d965158 (clamp 0x0d9650f0-0x0d965138, halving 0x0d965104-0x0d96511c, encoding 0x0d96512c-0x0d965134) |
-```
-
-## Superseded
-
-Nothing in this file contradicts a findings file. Both [volume-detail-sharpen.md](../../formats/token/volume-detail-sharpen.md) section 3 (commit 7b8cb0c) and verify-corrections.md already state the -1024..1023 bound and the halving, and this listing confirms both.
-
-The one superseded text is the pre-e5ad18d command-table row, which read "clamped to +/-0x3ff". That row is gone from HEAD, which carries the replacement above.
