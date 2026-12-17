@@ -5618,7 +5618,7 @@
 "hipInspectionPostJtag":["established clears the arm access trigger at # reads the arm control word at # captures the host interface and arm side register values after the scan and writes the post scan register section"],
 "hipInspectionPreJtag":["established creates the id capture section reads the host interface words at offsets # # # # and the remaining table selected offsets into the # record register buffer and records each value with id it preserves the pre scan values and writes the complete section to the dump"],
 "hipReset":["established returns zero after checking the adapter revision"],
-"hip_data":["token word count n n payload words id groups in all id"],
+"hip_data":["token word count n n payload words id groups in all hip page"],
 "hyper":["established a # byte test program that builds a hyperpipe ring across the pipes and draws on all of them", "id established published the dplex guide names id as the example that configures the existing dplex network and runs a clock application on all pipes multiplexed at the output pipe with source in id from the id subset # # # pdf p", "the hyperpipe test program id opens a window on each pipe draws a test scene and waits for the map notification id id id id id id id"],
 "hyperpipeinfo":["established an # byte program that prints the hyperpipe network of one display"],
 "i2c_init":["inferred role from name initializes an i c device"],

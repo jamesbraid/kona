@@ -15,7 +15,7 @@ Driver-side view of the 6.5.30m kernel graphics driver. The hardware-visible hal
 | `kona_finish_selectfeed_args` | out: word count at 0, overflow flag at 4 |
 | `kona_dmapool_args` | address at 0 (8 bytes), length at 8, type at 12, share at 16 |
 
-`hip_data` is an array of command groups: token word, count n, n payload words, `hip_cmdcnt` groups in all (`hip.md`). The kernel writes them, uninterpreted, to the pipe's command port (`P+2304`) between the setup and completion steps of a transfer.
+`hip_data` is an array of command groups: token word, count n, n payload words, `hip_cmdcnt` groups in all ([hip page](../../devices/hip/README.md)). The kernel writes them, uninterpreted, to the pipe's command port (`P+2304`) between the setup and completion steps of a transfer.
 
 Per-pipe counters and handles the DMA code uses (offsets in the pipe state, names ours; roles from the code that uses them):
 

@@ -378,7 +378,7 @@ No open questions. **Where this section stopped (2026-10-29, kernel reader).** A
 
 Corrected while re-reading the accesses, in the owning headers: kpm writes four GE11 diagnostic registers the old comments called unwritten (`ge11StateDrain`, `ge11RamScan`, `ge11LoadUcode`, `ge11BypassEnable`, [GE.h](../devices/ge/GE.h)); `HH_ARM_STALL` and `HH_ARM_UNSTALL` are written by kpm and irsaudit; the `KONAstart` write of `HH_INTR_ACK` is only on the stray-parity path; the user-window read at 0xc100 is the hub real-time counter that libGLcore maps at 0x10000, not the pipe ([HIP.h](../devices/hip/HIP.h)); `BEF_PERF_COUNTDRAW` is sent by the engine's context save and load, index 7 has a writer in `TEST_befintram`, and `init_pg` leaves flat shading off ([RM.h](../devices/rm/RM.h), [rm page](../devices/rm/README.md)); several DG.h register readings, now one entry per display-bus register ([DG.h](../devices/dg/DG.h)).
 
-For the owners of other files: the ge.md `OFIFO_CONTROL` value and kpm's `ge11LoadUcode` restart are now in [ge page](../devices/ge/README.md#reset-and-start-up), and hip.md's 2051-word FIFO figure is checked: `irsaudit` `TEST_intr` writes 409 groups of five words (0x1007a588-0x1007a5cc) and six more before its flush, 2051 in all.
+For the owners of other files: the ge.md `OFIFO_CONTROL` value and kpm's `ge11LoadUcode` restart are now in [ge page](../devices/ge/README.md#reset-and-start-up), and the [hip page](../devices/hip/README.md)'s 2051-word FIFO figure is checked: `irsaudit` `TEST_intr` writes 409 groups of five words (0x1007a588-0x1007a5cc) and six more before its flush, 2051 in all.
 
 ## Where work stopped
 
