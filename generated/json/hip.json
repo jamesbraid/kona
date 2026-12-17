@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "dcce6a52f9cfe35eb46b1d30b314bef85e1228becc0c56750a4ccf9b965e5a7d",
+ "input_sha256": "0e44169e053381ee1dcc0dd6abdc17e66e850eb5305c5437a1dca92581a447ad",
  "schema": "defs-flat/1",
  "source": "devices/hip/registers.toml",
  "profile": "public",
@@ -43,8 +43,16 @@
   {
    "unit": "hip",
    "kind": "field",
-   "name": "armspace_idma_pnum.page",
+   "name": "armspace_idma_pnum.abs",
    "hi": 28,
+   "lo": 28,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_pnum.page",
+   "hi": 27,
    "lo": 0,
    "grade": "established"
   },
@@ -60,6 +68,38 @@
    "space": "arm",
    "reset": "unknown",
    "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_poff.gbr",
+   "hi": 16,
+   "lo": 16,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_poff.coherent",
+   "hi": 15,
+   "lo": 15,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_poff.iomem",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_poff.psize",
+   "hi": 13,
+   "lo": 12,
+   "grade": "inferred"
   },
   {
    "unit": "hip",
@@ -87,6 +127,43 @@
    "kind": "field",
    "name": "armspace_idma_ctrl.mode",
    "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "armspace_idma_status",
+   "offset": 36,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "arm",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_status.done",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_status.cfull",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_idma_status.cempty",
+   "hi": 0,
    "lo": 0,
    "grade": "established"
   },
@@ -210,6 +287,67 @@
   },
   {
    "unit": "hip",
+   "kind": "field",
+   "name": "armspace_icu_wc.datainv",
+   "hi": 8,
+   "lo": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_icu_wc.count",
+   "hi": 5,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "armspace_icu_status",
+   "offset": 96,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "arm",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_icu_status.force",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_icu_status.priv",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_icu_status.bgnende",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_icu_status.bgnends",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
    "kind": "register",
    "name": "armspace_icu_state",
    "offset": 104,
@@ -304,6 +442,64 @@
    "space": "arm",
    "reset": "unknown",
    "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "armspace_host_intr",
+   "offset": 148,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "arm",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "armspace_host_intr.pend",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_gintr_info",
+   "offset": 264,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gintr_info.force",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gintr_info.priv",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gintr_info.zero",
+   "hi": 15,
+   "lo": 0,
+   "grade": "inferred"
   },
   {
    "unit": "hip",
@@ -413,7 +609,7 @@
   {
    "unit": "hip",
    "kind": "field",
-   "name": "host_intr_info.vector_cpu",
+   "name": "host_intr_info.zero",
    "hi": 14,
    "lo": 0,
    "grade": "inferred"
@@ -566,7 +762,7 @@
    "kind": "register",
    "name": "host_arm_mbox",
    "offset": 576,
-   "access": "r",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 4,
@@ -590,6 +786,195 @@
   {
    "unit": "hip",
    "kind": "register",
+   "name": "host_odma_channel",
+   "offset": 592,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_channel.value",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_pack_mode",
+   "offset": 600,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_pack_mode.value",
+   "hi": 6,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_pnum",
+   "offset": 608,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_pnum.page",
+   "hi": 28,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_poff",
+   "offset": 616,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_poff.value",
+   "hi": 16,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_len",
+   "offset": 624,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_len.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_total",
+   "offset": 632,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_total.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_over",
+   "offset": 640,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_over.value",
+   "hi": 11,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_llen",
+   "offset": 648,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_llen.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma_stride",
+   "offset": 656,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma_stride.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
    "name": "host_odma_flush",
    "offset": 664,
    "access": "w",
@@ -599,6 +984,111 @@
    "space": "hip_regs",
    "reset": "unknown",
    "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma2_pnum",
+   "offset": 672,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma2_pnum.page",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma2_poff",
+   "offset": 680,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma2_poff.value",
+   "hi": 16,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma2_len",
+   "offset": 688,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma2_len.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma2_total",
+   "offset": 696,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma2_total.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_odma2_over",
+   "offset": 704,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_odma2_over.value",
+   "hi": 11,
+   "lo": 0,
+   "grade": "inferred"
   },
   {
    "unit": "hip",
@@ -641,6 +1131,14 @@
    "space": "hip_regs",
    "reset": "unknown",
    "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_arm_ctrl.cache_disable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred"
   },
   {
    "unit": "hip",
@@ -768,6 +1266,293 @@
    "space": "hip_regs",
    "reset": "unknown",
    "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_arm_curr_addr",
+   "offset": 824,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_arm_curr_addr.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_curr_data_fm_arm",
+   "offset": 832,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_curr_data_fm_arm.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_curr_data_to_arm",
+   "offset": 840,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_curr_data_to_arm.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_jtag_data",
+   "offset": 848,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_jtag_data.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_jtag_tms",
+   "offset": 856,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_jtag_tms.value",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_jtag_ctrl",
+   "offset": 864,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_jtag_ctrl.chain",
+   "hi": 10,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_jtag_ctrl.length",
+   "hi": 4,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_jtag_status",
+   "offset": 872,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_jtag_status.busy",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_jtag_access",
+   "offset": 880,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_jtag_access.host",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_gv_err_stat1",
+   "offset": 912,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat1.data",
+   "hi": 31,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_gv_err_stat2",
+   "offset": 920,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.idma_ov",
+   "hi": 8,
+   "lo": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.pio_ov",
+   "hi": 7,
+   "lo": 7,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.fifo_ov",
+   "hi": 6,
+   "lo": 6,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.word",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.cmdp",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.cmd",
+   "hi": 3,
+   "lo": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_err_stat2.datap",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hip",
+   "kind": "register",
+   "name": "host_gv_overlap",
+   "offset": 928,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "hip_regs",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hip",
+   "kind": "field",
+   "name": "host_gv_overlap.overlap_disable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
   },
   {
    "unit": "hip",

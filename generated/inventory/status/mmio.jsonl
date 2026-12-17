@@ -12,14 +12,14 @@
 {"doc":"devices/hip/HIP.h:509","grade":"understood","row":11,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:539","grade":"understood","row":12,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:546","grade":"understood","row":13,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:553","grade":"understood","row":14,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:569","grade":"understood","row":15,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:590","grade":"no-software-dependency","row":16,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:737","grade":"understood","row":17,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:747","grade":"understood","row":18,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:784","grade":"understood","row":19,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:808","grade":"understood","row":20,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:828","grade":"understood","row":21,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:554","grade":"understood","row":14,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:570","grade":"understood","row":15,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:591","grade":"no-software-dependency","row":16,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:738","grade":"understood","row":17,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:748","grade":"understood","row":18,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:785","grade":"understood","row":19,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:810","grade":"understood","row":20,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:830","grade":"understood","row":21,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:78","grade":"understood","row":22,"section":"","state":"Done"}
 {"doc":"devices/ge/GE.h:179","grade":"understood","row":23,"section":"","state":"Done"}
 {"doc":"software/kernel/kernel.md#pipe-memory-pools-and-their-descriptors","grade":"understood","row":24,"section":"Pipe memory pools and their descriptors","state":"Done"}

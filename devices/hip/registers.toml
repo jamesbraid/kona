@@ -3,8 +3,8 @@ unit = "hip"
 name_source = "ours"
 prefix = "HIP"
 title = "host-interface registers"
-doc = "Host-interface chip registers: the interrupt status register and its cause bits."
-from = "devices/hip/README.md interrupt table"
+doc = "Host-interface chip (HIP) registers as the second generation (HIP2, the Onyx2 pipe) shows them: the register window the kernel, the PROM and the diagnostics use, the ARM-side registers the host reaches through the indirect port, and the XG words the attach code reads. Reset values are not given: no shipped software or published source depends on them. Registers no shipped program loads or stores, and the first generation's own registers, are in the unit's header comment only."
+from = "devices/hip/README.md and HIP.h"
 
 [spaces.arm]
 
@@ -35,7 +35,8 @@ grade = "established"
 space = "arm"
 
 [registers.armspace_idma_pnum.fields]
-page = { bits = [28, 0], grade = "established" }
+page = { bits = [27, 0], grade = "established" }
+abs = { bits = [28, 28], grade = "inferred", doc = "kpm's IDMA_PNUM_ABS; the bit the kernel's physical-address form sets, so inferred to mark a host frame number rather than a map RAM page." }
 
 [registers.armspace_idma_poff]
 doc = "formerly ha_idma_poff"
@@ -47,6 +48,10 @@ space = "arm"
 
 [registers.armspace_idma_poff.fields]
 offset = { bits = [11, 2], grade = "established" }
+psize = { bits = [13, 12], grade = "inferred", doc = "HIP2 only; page-size code, 1 for the 16 KB page the kernel maps." }
+iomem = { bits = [14, 14], grade = "inferred", doc = "HIP2 only; no shipped software sets it and what it selects is unknown." }
+coherent = { bits = [15, 15], grade = "inferred", doc = "HIP2 only; set by the 0x9000 the kernel puts in every low address word." }
+gbr = { bits = [16, 16], grade = "inferred", doc = "HIP2 only; no shipped software sets it and what it selects is unknown." }
 
 [registers.armspace_idma_ctrl]
 doc = "formerly ha_idma_ctrl"
@@ -125,6 +130,10 @@ width = 32
 grade = "established"
 space = "arm"
 
+[registers.armspace_icu_wc.fields]
+count = { bits = [5, 0], grade = "inferred", doc = "kpm's ICU_WC_COUNT; the firmware saves the whole word per context." }
+datainv = { bits = [8, 8], grade = "inferred", doc = "kpm's ICU_WC_DATAINV; no shipped software reads the bit by name." }
+
 # UNSURE: icu unit not described
 [registers.armspace_icu_state]
 doc = "formerly ha_icu_state"
@@ -181,6 +190,46 @@ width = 32
 grade = "established"
 space = "arm"
 
+# The ARM's doorbell: the firmware sets it with each mailbox word; the host's
+# status write-back of bit 4 clears it (irsaudit TEST_mbox).
+[registers.armspace_host_intr]
+doc = "ha_host_intr: the doorbell behind HH_INTR_STATUS bit 4; reads nonzero while a mailbox word is pending"
+offset = 0x94
+access = "rw"
+width = 32
+grade = "established"
+space = "arm"
+
+[registers.armspace_host_intr.fields]
+pend = { bits = [0, 0], grade = "inferred", doc = "kpm's HOST_INTR_PEND." }
+
+[registers.armspace_idma_status]
+doc = "ha_idma_status: input-DMA command queue and transfer status (irsaudit TEST_idma_cntrl, TEST_idmabug)"
+offset = 0x24
+access = "r"
+width = 32
+grade = "established"
+space = "arm"
+
+[registers.armspace_idma_status.fields]
+cempty = { bits = [0, 0], grade = "established", doc = "Command queue empty." }
+cfull = { bits = [1, 1], grade = "established", doc = "Command queue full; the firmware waits on it for room." }
+done = { bits = [2, 2], grade = "inferred", doc = "Transfer complete, as irsaudit TEST_idmabug waits on it." }
+
+[registers.armspace_icu_status]
+doc = "ha_icu_status: token-map status; the host sees PRIV and FORCE from the kick, the begin/end checker flags from TEST_icu"
+offset = 0x60
+access = "r"
+width = 32
+grade = "established"
+space = "arm"
+
+[registers.armspace_icu_status.fields]
+bgnends = { bits = [0, 0], grade = "inferred", doc = "kpm's ICU_STATUS_BGNENDS." }
+bgnende = { bits = [1, 1], grade = "inferred", doc = "kpm's ICU_STATUS_BGNENDE." }
+priv = { bits = [2, 2], grade = "established", doc = "Privileged-stream flag from HH_GINTR_INFO bit 16; the firmware refuses privileged tokens when clear." }
+force = { bits = [3, 3], grade = "inferred", doc = "From HH_GINTR_INFO bit 17; the firmware never reads it." }
+
 [registers.host_intr_status]
 doc = "formerly hh_intr_status"
 offset = 0x238
@@ -203,10 +252,12 @@ fifo_ov = { bits = [2, 2], grade = "established" }
 fifo_lo = { bits = [1, 1], grade = "established" }
 fifo_hi = { bits = [0, 0], grade = "established" }
 
+# Host software stores 0 to it (receive_armdata, kona_alive, the PROM install
+# probe); whether the chip takes the store is unknown, so access is rw.
 [registers.host_arm_mbox]
 doc = "formerly hh_arm_mbox"
 offset = 0x240
-access = "r"
+access = "rw"
 width = 32
 grade = "established"
 space = "hip_regs"
@@ -221,6 +272,7 @@ space = "hip_regs"
 
 [registers.host_arm_ctrl.fields]
 host_access = { bits = [0, 0], grade = "established" }
+cache_disable = { bits = [1, 1], grade = "inferred", doc = "kpm's HOST_ARM_CACHE_DISABLE; no shipped software sets it." }
 
 # UNSURE: vc is not expanded by any source
 [registers.host_vc_address]
@@ -507,7 +559,7 @@ space = "hip_regs"
 from = "pipe-manager register table (kpm, 6.5.30); death path clears bit 15"
 
 [registers.host_intr_info.fields]
-vector_cpu = { bits = [14, 0], grade = "inferred" }
+zero = { bits = [14, 0], grade = "inferred", doc = "A zero field in kpm's HIP2 table; the first generation keeps a vector (7:0) and a CPU id (14:8) here that no shipped binary sets." }
 global_enable = { bits = [15, 15], grade = "established" }
 
 [registers.host_intr_enable]
@@ -552,3 +604,309 @@ width = 32
 grade = "established"
 space = "hip_regs"
 from = "pipe-manager register table (kpm, 6.5.30); irsaudit UnStallArm (0x10038594) writes 1"
+
+# Second-revision registers that the pipe-manager table names and a shipped
+# program reads or writes, added after the ones above. Positions are the
+# table's HIP2 entries; roles come from names and use, so they are graded
+# inferred unless a program's behaviour shows them. Left out because no shipped
+# program writes them, so the access they take is unknown (kpm only reads
+# HH_JTAG_RESET into a dump): HH_SWITCH (0x100),
+# HH_NOP (0x1f8), HIP2_HH_PIO_HI (0x2c8), HH_ARM_STEP (0x330), HH_JTAG_RESET
+# (0x378), HIP2_HH_IDMA_HI (0x3b8) and HH_GFIFO_WAIT (0x3e0), and the first
+# generation's own registers (see HIP.h).
+
+[registers.host_gintr_info]
+doc = "formerly hh_gintr_info; the kernel reaches it only through the flow-controlled alias of the window (the kick)"
+offset = 0x108
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+from = "kernel kick sequence; irsaudit vdEnableDgInterrupts writes 0x30000"
+
+[registers.host_gintr_info.fields]
+zero = { bits = [15, 0], grade = "inferred", doc = "A zero field in kpm's HIP2 table; the first generation keeps a vector, a CPU id and a write-order bit here." }
+priv = { bits = [16, 16], grade = "established", doc = "Marks the FIFO words that follow as privileged kernel commands." }
+force = { bits = [17, 17], grade = "established", doc = "Set only when the kernel interrupts another context's stream; what it changes inside the chip is unknown." }
+
+[registers.host_odma_channel]
+doc = "formerly hh_odma_channel; only read by kpm, the firmware selects the channel through raster-bus index 0x440"
+offset = 0x250
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_odma_channel.fields]
+value = { bits = [0, 0], grade = "inferred" }
+
+[registers.host_pack_mode]
+doc = "formerly hh_pack_mode; only read by kpm, written through raster-bus index 0x441"
+offset = 0x258
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_pack_mode.fields]
+value = { bits = [6, 0], grade = "inferred" }
+
+[registers.host_odma_pnum]
+doc = "formerly hh_odma_pnum; primary output-DMA destination page, loaded through raster-bus index 0x450"
+offset = 0x260
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_odma_pnum.fields]
+page = { bits = [28, 0], grade = "inferred" }
+
+[registers.host_odma_poff]
+doc = "formerly hh_odma_poff; primary output-DMA offset in the page with the attribute bits above it (HIP2), loaded through raster-bus index 0x451"
+offset = 0x268
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_odma_poff.fields]
+value = { bits = [16, 0], grade = "inferred" }
+
+[registers.host_odma_len]
+doc = "formerly hh_odma_len; primary output-DMA length counter, loaded through raster-bus index 0x452 (irsaudit TEST_ge_hip reads a pattern back)"
+offset = 0x270
+access = "r"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma_len.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_odma_total]
+doc = "formerly hh_odma_total; bytes still to move on the primary channel, polled to 0 by irsaudit TEST_odma"
+offset = 0x278
+access = "r"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma_total.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_odma_over]
+doc = "formerly hh_odma_over; primary output-DMA overflow field, cleared through raster-bus index 0x454"
+offset = 0x280
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_odma_over.fields]
+value = { bits = [11, 0], grade = "inferred" }
+
+[registers.host_odma_llen]
+doc = "formerly hh_odma_llen; primary output-DMA line length, loaded through raster-bus index 0x455"
+offset = 0x288
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_odma_llen.fields]
+value = { bits = [31, 0], grade = "inferred" }
+
+[registers.host_odma_stride]
+doc = "formerly hh_odma_stride; primary output-DMA distance between line starts, loaded through raster-bus index 0x456 (irsaudit TEST_ge_hip reads a pattern back)"
+offset = 0x290
+access = "r"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma_stride.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_odma2_pnum]
+doc = "formerly hh_odma2_pnum; secondary output-DMA destination page, written by kpm setup_dma"
+offset = 0x2a0
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma2_pnum.fields]
+page = { bits = [28, 0], grade = "established" }
+
+[registers.host_odma2_poff]
+doc = "formerly hh_odma2_poff; secondary output-DMA offset in the page with the attribute bits above it (HIP2), written by kpm setup_dma"
+offset = 0x2a8
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma2_poff.fields]
+value = { bits = [16, 0], grade = "inferred" }
+
+[registers.host_odma2_len]
+doc = "formerly hh_odma2_len; secondary output-DMA length in bytes, written by kpm setup_dma"
+offset = 0x2b0
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma2_len.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_odma2_total]
+doc = "formerly hh_odma2_total; bytes still to move on the secondary channel, written by kpm setup_dma and polled to 0"
+offset = 0x2b8
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma2_total.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_odma2_over]
+doc = "formerly hh_odma2_over; secondary output-DMA overflow field, cleared by kpm setup_dma"
+offset = 0x2c0
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_odma2_over.fields]
+value = { bits = [11, 0], grade = "inferred" }
+
+[registers.host_arm_curr_addr]
+doc = "formerly hh_arm_curr_addr; the ARM address of the bus cycle a stalled processor is on, read by kpm analyze_hip"
+offset = 0x338
+access = "r"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_arm_curr_addr.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_curr_data_fm_arm]
+doc = "formerly hh_curr_data_fm_arm; only printed raw by kpm; the word the ARM drives in the current cycle (inferred from the name)"
+offset = 0x340
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_curr_data_fm_arm.fields]
+value = { bits = [31, 0], grade = "inferred" }
+
+[registers.host_curr_data_to_arm]
+doc = "formerly hh_curr_data_to_arm; only printed raw by kpm; the word presented to the ARM in the current cycle (inferred from the name)"
+offset = 0x348
+access = "r"
+width = 32
+grade = "inferred"
+space = "hip_regs"
+
+[registers.host_curr_data_to_arm.fields]
+value = { bits = [31, 0], grade = "inferred" }
+
+[registers.host_jtag_data]
+doc = "formerly hh_jtag_data; a write starts a boundary-scan shift, a read after the busy flag clears returns the bits shifted out"
+offset = 0x350
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_jtag_data.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.host_jtag_tms]
+doc = "formerly hh_jtag_tms; kpm writes 31, 18 or 3 before the data word"
+offset = 0x358
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_jtag_tms.fields]
+value = { bits = [5, 0], grade = "established" }
+
+[registers.host_jtag_ctrl]
+doc = "formerly hh_jtag_ctrl; the scan chain select and, inferred, the shift length (the self-test writes 0x501, 0x505 and 0x500)"
+offset = 0x360
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_jtag_ctrl.fields]
+length = { bits = [4, 0], grade = "inferred" }
+chain = { bits = [10, 5], grade = "established", doc = "kpm's JTAG_CTRL_JSEL: the chain number kpm writes shifted left by 5." }
+
+[registers.host_jtag_status]
+doc = "formerly hh_jtag_status; kpm polls it up to 1000 times before it reports a stall"
+offset = 0x368
+access = "r"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_jtag_status.fields]
+busy = { bits = [0, 0], grade = "inferred" }
+
+[registers.host_jtag_access]
+doc = "formerly hh_jtag_access; hands the scan controller to the host"
+offset = 0x370
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_jtag_access.fields]
+host = { bits = [0, 0], grade = "established", doc = "kpm's JTAG_ACCESS_HOST; kpm writes 1 before its first scan access." }
+
+[registers.host_gv_err_stat1]
+doc = "formerly hh_gv_err_stat1; the kernel writes 0 after every pipe reset, irsaudit TEST_hippio writes 0xffffffff, kpm reads it. Inferred: it latches the data word of the first failed command and a write re-arms the capture."
+offset = 0x390
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_gv_err_stat1.fields]
+data = { bits = [31, 0], grade = "inferred" }
+
+[registers.host_gv_err_stat2]
+doc = "formerly hh_gv_err_stat2; the kernel writes 0 after every pipe reset, kpm reads it. Fields are kpm's HIP2 names; the first generation packs a different 32-bit layout here."
+offset = 0x398
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_gv_err_stat2.fields]
+datap = { bits = [0, 0], grade = "inferred" }
+cmd = { bits = [3, 1], grade = "inferred" }
+cmdp = { bits = [4, 4], grade = "inferred" }
+word = { bits = [5, 5], grade = "inferred" }
+fifo_ov = { bits = [6, 6], grade = "inferred" }
+pio_ov = { bits = [7, 7], grade = "inferred" }
+idma_ov = { bits = [8, 8], grade = "inferred" }
+
+[registers.host_gv_overlap]
+doc = "formerly hh_gv_overlap; kpm hipReset sets bit 0 as an alternative to a boundary-scan reset; the first generation has the bit at 0x380"
+offset = 0x3a0
+access = "rw"
+width = 32
+grade = "established"
+space = "hip_regs"
+
+[registers.host_gv_overlap.fields]
+overlap_disable = { bits = [0, 0], grade = "inferred", doc = "Setting it stops overlapped crosstalk transactions (inferred from the name)." }

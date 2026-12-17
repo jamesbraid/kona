@@ -50,40 +50,40 @@
 {"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":49,"section":"Output-DMA registers as the host programs them","state":"Done"}
 {"doc":"devices/hip/README.md#output-dma-registers-as-the-host-programs-them","grade":"understood","row":50,"section":"Output-DMA registers as the host programs them","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"no-software-dependency","row":51,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
-{"doc":"devices/hip/HIP.h:590","grade":"no-software-dependency","row":52,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:602","grade":"understood","row":53,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:611","grade":"understood","row":54,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:591","grade":"no-software-dependency","row":52,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:603","grade":"understood","row":53,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:612","grade":"understood","row":54,"section":"","state":"Done"}
 {"doc":"devices/hip/README.md#stalling-and-unstalling-the-arm","grade":"understood","row":55,"section":"Stalling and unstalling the ARM","state":"Done"}
 {"doc":"devices/hip/README.md#stalling-and-unstalling-the-arm","grade":"understood","row":56,"section":"Stalling and unstalling the ARM","state":"Done"}
-{"doc":"devices/hip/HIP.h:644","grade":"no-software-dependency","row":57,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:652","grade":"understood","row":58,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:662","grade":"no-software-dependency","row":59,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:670","grade":"no-software-dependency","row":60,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:645","grade":"no-software-dependency","row":57,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:653","grade":"understood","row":58,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:663","grade":"no-software-dependency","row":59,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:671","grade":"no-software-dependency","row":60,"section":"","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":61,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":62,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":63,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":64,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"understood","row":65,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
-{"doc":"devices/hip/HIP.h:711","grade":"no-software-dependency","row":66,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:718","grade":"understood","row":67,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:712","grade":"no-software-dependency","row":66,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:719","grade":"understood","row":67,"section":"","state":"Done"}
 {"doc":"devices/hip/README.md#the-hosts-boundary-scan-controller-and-the-arm-debug-window","grade":"no-software-dependency","row":68,"section":"The host's boundary-scan controller and the ARM debug window","state":"Done"}
-{"doc":"devices/hip/HIP.h:737","grade":"understood","row":69,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:737","grade":"understood","row":70,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:747","grade":"understood","row":71,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:747","grade":"understood","row":72,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:767","grade":"understood","row":73,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:767","grade":"understood","row":74,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:784","grade":"understood","row":75,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:797","grade":"no-software-dependency","row":76,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:935","grade":"no-software-dependency","row":77,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:808","grade":"understood","row":78,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:819","grade":"no-software-dependency","row":79,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:828","grade":"understood","row":80,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:836","grade":"understood","row":81,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:844","grade":"no-software-dependency","row":82,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:738","grade":"understood","row":69,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:738","grade":"understood","row":70,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:748","grade":"understood","row":71,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:748","grade":"understood","row":72,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:768","grade":"understood","row":73,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:768","grade":"understood","row":74,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:785","grade":"understood","row":75,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:799","grade":"no-software-dependency","row":76,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:937","grade":"no-software-dependency","row":77,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:810","grade":"understood","row":78,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:821","grade":"no-software-dependency","row":79,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:830","grade":"understood","row":80,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:838","grade":"understood","row":81,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:846","grade":"no-software-dependency","row":82,"section":"","state":"Done"}
 {"doc":"devices/hip/README.md#stalling-and-unstalling-the-arm","grade":"understood","row":83,"section":"Stalling and unstalling the ARM","state":"Done"}
-{"doc":"devices/hip/HIP.h:861","grade":"understood","row":84,"section":"","state":"Done"}
-{"doc":"devices/hip/HIP.h:869","grade":"understood","row":85,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:863","grade":"understood","row":84,"section":"","state":"Done"}
+{"doc":"devices/hip/HIP.h:871","grade":"understood","row":85,"section":"","state":"Done"}
 {"doc":"devices/rm/RM.h:416","grade":"understood","row":86,"section":"","state":"Done"}
 {"doc":"devices/rm/RM.h:431","grade":"understood","row":87,"section":"","state":"Done"}
 {"doc":"devices/rm/RM.h:443","grade":"understood","row":88,"section":"","state":"Done"}

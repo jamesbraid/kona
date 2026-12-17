@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dcce6a52f9cfe35eb46b1d30b314bef85e1228becc0c56750a4ccf9b965e5a7d */
+/* input sha256 0e44169e053381ee1dcc0dd6abdc17e66e850eb5305c5437a1dca92581a447ad */
 /* host-interface registers */
 #ifndef HIP_GEN_H
 #define HIP_GEN_H
@@ -24,8 +24,11 @@
  */
 /* armspace_idma_pnum: rw32, space arm, reset unknown */
 #define HIP_ARMSPACE_IDMA_PNUM_OFFSET                0x10u /* established */
+#define HIP_ARMSPACE_IDMA_PNUM_ABS_SHIFT             28 /* inferred */
+#define HIP_ARMSPACE_IDMA_PNUM_ABS_MASK              0x1u
+#define HIP_ARMSPACE_IDMA_PNUM_ABS_INPLACE (HIP_ARMSPACE_IDMA_PNUM_ABS_MASK << HIP_ARMSPACE_IDMA_PNUM_ABS_SHIFT)
 #define HIP_ARMSPACE_IDMA_PNUM_PAGE_SHIFT            0 /* established */
-#define HIP_ARMSPACE_IDMA_PNUM_PAGE_MASK             0x1fffffffu
+#define HIP_ARMSPACE_IDMA_PNUM_PAGE_MASK             0xfffffffu
 #define HIP_ARMSPACE_IDMA_PNUM_PAGE_INPLACE (HIP_ARMSPACE_IDMA_PNUM_PAGE_MASK << HIP_ARMSPACE_IDMA_PNUM_PAGE_SHIFT)
 
 /*
@@ -33,6 +36,18 @@
  */
 /* armspace_idma_poff: rw32, space arm, reset unknown */
 #define HIP_ARMSPACE_IDMA_POFF_OFFSET                0x14u /* established */
+#define HIP_ARMSPACE_IDMA_POFF_GBR_SHIFT             16 /* inferred */
+#define HIP_ARMSPACE_IDMA_POFF_GBR_MASK              0x1u
+#define HIP_ARMSPACE_IDMA_POFF_GBR_INPLACE (HIP_ARMSPACE_IDMA_POFF_GBR_MASK << HIP_ARMSPACE_IDMA_POFF_GBR_SHIFT)
+#define HIP_ARMSPACE_IDMA_POFF_COHERENT_SHIFT        15 /* inferred */
+#define HIP_ARMSPACE_IDMA_POFF_COHERENT_MASK         0x1u
+#define HIP_ARMSPACE_IDMA_POFF_COHERENT_INPLACE (HIP_ARMSPACE_IDMA_POFF_COHERENT_MASK << HIP_ARMSPACE_IDMA_POFF_COHERENT_SHIFT)
+#define HIP_ARMSPACE_IDMA_POFF_IOMEM_SHIFT           14 /* inferred */
+#define HIP_ARMSPACE_IDMA_POFF_IOMEM_MASK            0x1u
+#define HIP_ARMSPACE_IDMA_POFF_IOMEM_INPLACE (HIP_ARMSPACE_IDMA_POFF_IOMEM_MASK << HIP_ARMSPACE_IDMA_POFF_IOMEM_SHIFT)
+#define HIP_ARMSPACE_IDMA_POFF_PSIZE_SHIFT           12 /* inferred */
+#define HIP_ARMSPACE_IDMA_POFF_PSIZE_MASK            0x3u
+#define HIP_ARMSPACE_IDMA_POFF_PSIZE_INPLACE (HIP_ARMSPACE_IDMA_POFF_PSIZE_MASK << HIP_ARMSPACE_IDMA_POFF_PSIZE_SHIFT)
 #define HIP_ARMSPACE_IDMA_POFF_OFFSET_SHIFT          2 /* established */
 #define HIP_ARMSPACE_IDMA_POFF_OFFSET_MASK           0x3ffu
 #define HIP_ARMSPACE_IDMA_POFF_OFFSET_INPLACE (HIP_ARMSPACE_IDMA_POFF_OFFSET_MASK << HIP_ARMSPACE_IDMA_POFF_OFFSET_SHIFT)
@@ -45,6 +60,22 @@
 #define HIP_ARMSPACE_IDMA_CTRL_MODE_SHIFT            0 /* established */
 #define HIP_ARMSPACE_IDMA_CTRL_MODE_MASK             0x3u
 #define HIP_ARMSPACE_IDMA_CTRL_MODE_INPLACE (HIP_ARMSPACE_IDMA_CTRL_MODE_MASK << HIP_ARMSPACE_IDMA_CTRL_MODE_SHIFT)
+
+/*
+ * ha_idma_status: input-DMA command queue and transfer status (irsaudit
+ * TEST_idma_cntrl, TEST_idmabug)
+ */
+/* armspace_idma_status: r32, space arm, reset unknown */
+#define HIP_ARMSPACE_IDMA_STATUS_OFFSET              0x24u /* established */
+#define HIP_ARMSPACE_IDMA_STATUS_DONE_SHIFT          2 /* inferred */
+#define HIP_ARMSPACE_IDMA_STATUS_DONE_MASK           0x1u
+#define HIP_ARMSPACE_IDMA_STATUS_DONE_INPLACE (HIP_ARMSPACE_IDMA_STATUS_DONE_MASK << HIP_ARMSPACE_IDMA_STATUS_DONE_SHIFT)
+#define HIP_ARMSPACE_IDMA_STATUS_CFULL_SHIFT         1 /* established */
+#define HIP_ARMSPACE_IDMA_STATUS_CFULL_MASK          0x1u
+#define HIP_ARMSPACE_IDMA_STATUS_CFULL_INPLACE (HIP_ARMSPACE_IDMA_STATUS_CFULL_MASK << HIP_ARMSPACE_IDMA_STATUS_CFULL_SHIFT)
+#define HIP_ARMSPACE_IDMA_STATUS_CEMPTY_SHIFT        0 /* established */
+#define HIP_ARMSPACE_IDMA_STATUS_CEMPTY_MASK         0x1u
+#define HIP_ARMSPACE_IDMA_STATUS_CEMPTY_INPLACE (HIP_ARMSPACE_IDMA_STATUS_CEMPTY_MASK << HIP_ARMSPACE_IDMA_STATUS_CEMPTY_SHIFT)
 
 /*
  * formerly ha_ldma_addr
@@ -96,6 +127,31 @@
  */
 /* armspace_icu_wc: rw32, space arm, reset unknown */
 #define HIP_ARMSPACE_ICU_WC_OFFSET                   0x5cu /* established */
+#define HIP_ARMSPACE_ICU_WC_DATAINV_SHIFT            8 /* inferred */
+#define HIP_ARMSPACE_ICU_WC_DATAINV_MASK             0x1u
+#define HIP_ARMSPACE_ICU_WC_DATAINV_INPLACE (HIP_ARMSPACE_ICU_WC_DATAINV_MASK << HIP_ARMSPACE_ICU_WC_DATAINV_SHIFT)
+#define HIP_ARMSPACE_ICU_WC_COUNT_SHIFT              0 /* inferred */
+#define HIP_ARMSPACE_ICU_WC_COUNT_MASK               0x3fu
+#define HIP_ARMSPACE_ICU_WC_COUNT_INPLACE (HIP_ARMSPACE_ICU_WC_COUNT_MASK << HIP_ARMSPACE_ICU_WC_COUNT_SHIFT)
+
+/*
+ * ha_icu_status: token-map status; the host sees PRIV and FORCE from the kick,
+ * the begin/end checker flags from TEST_icu
+ */
+/* armspace_icu_status: r32, space arm, reset unknown */
+#define HIP_ARMSPACE_ICU_STATUS_OFFSET               0x60u /* established */
+#define HIP_ARMSPACE_ICU_STATUS_FORCE_SHIFT          3 /* inferred */
+#define HIP_ARMSPACE_ICU_STATUS_FORCE_MASK           0x1u
+#define HIP_ARMSPACE_ICU_STATUS_FORCE_INPLACE (HIP_ARMSPACE_ICU_STATUS_FORCE_MASK << HIP_ARMSPACE_ICU_STATUS_FORCE_SHIFT)
+#define HIP_ARMSPACE_ICU_STATUS_PRIV_SHIFT           2 /* established */
+#define HIP_ARMSPACE_ICU_STATUS_PRIV_MASK            0x1u
+#define HIP_ARMSPACE_ICU_STATUS_PRIV_INPLACE (HIP_ARMSPACE_ICU_STATUS_PRIV_MASK << HIP_ARMSPACE_ICU_STATUS_PRIV_SHIFT)
+#define HIP_ARMSPACE_ICU_STATUS_BGNENDE_SHIFT        1 /* inferred */
+#define HIP_ARMSPACE_ICU_STATUS_BGNENDE_MASK         0x1u
+#define HIP_ARMSPACE_ICU_STATUS_BGNENDE_INPLACE (HIP_ARMSPACE_ICU_STATUS_BGNENDE_MASK << HIP_ARMSPACE_ICU_STATUS_BGNENDE_SHIFT)
+#define HIP_ARMSPACE_ICU_STATUS_BGNENDS_SHIFT        0 /* inferred */
+#define HIP_ARMSPACE_ICU_STATUS_BGNENDS_MASK         0x1u
+#define HIP_ARMSPACE_ICU_STATUS_BGNENDS_INPLACE (HIP_ARMSPACE_ICU_STATUS_BGNENDS_MASK << HIP_ARMSPACE_ICU_STATUS_BGNENDS_SHIFT)
 
 /*
  * formerly ha_icu_state
@@ -138,6 +194,32 @@
  */
 /* armspace_host_mbox: rw32, space arm, reset unknown */
 #define HIP_ARMSPACE_HOST_MBOX_OFFSET                0x90u /* established */
+
+/*
+ * ha_host_intr: the doorbell behind HH_INTR_STATUS bit 4; reads nonzero while a
+ * mailbox word is pending
+ */
+/* armspace_host_intr: rw32, space arm, reset unknown */
+#define HIP_ARMSPACE_HOST_INTR_OFFSET                0x94u /* established */
+#define HIP_ARMSPACE_HOST_INTR_PEND_SHIFT            0 /* inferred */
+#define HIP_ARMSPACE_HOST_INTR_PEND_MASK             0x1u
+#define HIP_ARMSPACE_HOST_INTR_PEND_INPLACE (HIP_ARMSPACE_HOST_INTR_PEND_MASK << HIP_ARMSPACE_HOST_INTR_PEND_SHIFT)
+
+/*
+ * formerly hh_gintr_info; the kernel reaches it only through the
+ * flow-controlled alias of the window (the kick)
+ */
+/* host_gintr_info: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_GINTR_INFO_OFFSET                   0x108u /* established */
+#define HIP_HOST_GINTR_INFO_FORCE_SHIFT              17 /* established */
+#define HIP_HOST_GINTR_INFO_FORCE_MASK               0x1u
+#define HIP_HOST_GINTR_INFO_FORCE_INPLACE (HIP_HOST_GINTR_INFO_FORCE_MASK << HIP_HOST_GINTR_INFO_FORCE_SHIFT)
+#define HIP_HOST_GINTR_INFO_PRIV_SHIFT               16 /* established */
+#define HIP_HOST_GINTR_INFO_PRIV_MASK                0x1u
+#define HIP_HOST_GINTR_INFO_PRIV_INPLACE (HIP_HOST_GINTR_INFO_PRIV_MASK << HIP_HOST_GINTR_INFO_PRIV_SHIFT)
+#define HIP_HOST_GINTR_INFO_ZERO_SHIFT               0 /* inferred */
+#define HIP_HOST_GINTR_INFO_ZERO_MASK                0xffffu
+#define HIP_HOST_GINTR_INFO_ZERO_INPLACE (HIP_HOST_GINTR_INFO_ZERO_MASK << HIP_HOST_GINTR_INFO_ZERO_SHIFT)
 
 /*
  * formerly hh_rtc
@@ -183,9 +265,9 @@
 #define HIP_HOST_INTR_INFO_GLOBAL_ENABLE_SHIFT       15 /* established */
 #define HIP_HOST_INTR_INFO_GLOBAL_ENABLE_MASK        0x1u
 #define HIP_HOST_INTR_INFO_GLOBAL_ENABLE_INPLACE (HIP_HOST_INTR_INFO_GLOBAL_ENABLE_MASK << HIP_HOST_INTR_INFO_GLOBAL_ENABLE_SHIFT)
-#define HIP_HOST_INTR_INFO_VECTOR_CPU_SHIFT          0 /* inferred */
-#define HIP_HOST_INTR_INFO_VECTOR_CPU_MASK           0x7fffu
-#define HIP_HOST_INTR_INFO_VECTOR_CPU_INPLACE (HIP_HOST_INTR_INFO_VECTOR_CPU_MASK << HIP_HOST_INTR_INFO_VECTOR_CPU_SHIFT)
+#define HIP_HOST_INTR_INFO_ZERO_SHIFT                0 /* inferred */
+#define HIP_HOST_INTR_INFO_ZERO_MASK                 0x7fffu
+#define HIP_HOST_INTR_INFO_ZERO_INPLACE (HIP_HOST_INTR_INFO_ZERO_MASK << HIP_HOST_INTR_INFO_ZERO_SHIFT)
 
 /*
  * formerly hh_intr_ack
@@ -247,7 +329,7 @@
 /*
  * formerly hh_arm_mbox
  */
-/* host_arm_mbox: r32, space hip_regs, reset unknown */
+/* host_arm_mbox: rw32, space hip_regs, reset unknown */
 #define HIP_HOST_ARM_MBOX_OFFSET                     0x240u /* established */
 
 /*
@@ -257,10 +339,151 @@
 #define HIP_HOST_SEQID_OFFSET                        0x248u /* established */
 
 /*
+ * formerly hh_odma_channel; only read by kpm, the firmware selects the channel
+ * through raster-bus index 0x440
+ */
+/* host_odma_channel: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_CHANNEL_OFFSET                 0x250u /* inferred */
+#define HIP_HOST_ODMA_CHANNEL_VALUE_SHIFT            0 /* inferred */
+#define HIP_HOST_ODMA_CHANNEL_VALUE_MASK             0x1u
+#define HIP_HOST_ODMA_CHANNEL_VALUE_INPLACE (HIP_HOST_ODMA_CHANNEL_VALUE_MASK << HIP_HOST_ODMA_CHANNEL_VALUE_SHIFT)
+
+/*
+ * formerly hh_pack_mode; only read by kpm, written through raster-bus index
+ * 0x441
+ */
+/* host_pack_mode: r32, space hip_regs, reset unknown */
+#define HIP_HOST_PACK_MODE_OFFSET                    0x258u /* inferred */
+#define HIP_HOST_PACK_MODE_VALUE_SHIFT               0 /* inferred */
+#define HIP_HOST_PACK_MODE_VALUE_MASK                0x7fu
+#define HIP_HOST_PACK_MODE_VALUE_INPLACE (HIP_HOST_PACK_MODE_VALUE_MASK << HIP_HOST_PACK_MODE_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma_pnum; primary output-DMA destination page, loaded through
+ * raster-bus index 0x450
+ */
+/* host_odma_pnum: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_PNUM_OFFSET                    0x260u /* inferred */
+#define HIP_HOST_ODMA_PNUM_PAGE_SHIFT                0 /* inferred */
+#define HIP_HOST_ODMA_PNUM_PAGE_MASK                 0x1fffffffu
+#define HIP_HOST_ODMA_PNUM_PAGE_INPLACE (HIP_HOST_ODMA_PNUM_PAGE_MASK << HIP_HOST_ODMA_PNUM_PAGE_SHIFT)
+
+/*
+ * formerly hh_odma_poff; primary output-DMA offset in the page with the
+ * attribute bits above it (HIP2), loaded through raster-bus index 0x451
+ */
+/* host_odma_poff: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_POFF_OFFSET                    0x268u /* inferred */
+#define HIP_HOST_ODMA_POFF_VALUE_SHIFT               0 /* inferred */
+#define HIP_HOST_ODMA_POFF_VALUE_MASK                0x1ffffu
+#define HIP_HOST_ODMA_POFF_VALUE_INPLACE (HIP_HOST_ODMA_POFF_VALUE_MASK << HIP_HOST_ODMA_POFF_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma_len; primary output-DMA length counter, loaded through
+ * raster-bus index 0x452 (irsaudit TEST_ge_hip reads a pattern back)
+ */
+/* host_odma_len: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_LEN_OFFSET                     0x270u /* established */
+#define HIP_HOST_ODMA_LEN_VALUE_SHIFT                0 /* established */
+#define HIP_HOST_ODMA_LEN_VALUE_MASK                 0xffffffffu
+#define HIP_HOST_ODMA_LEN_VALUE_INPLACE (HIP_HOST_ODMA_LEN_VALUE_MASK << HIP_HOST_ODMA_LEN_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma_total; bytes still to move on the primary channel, polled to
+ * 0 by irsaudit TEST_odma
+ */
+/* host_odma_total: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_TOTAL_OFFSET                   0x278u /* established */
+#define HIP_HOST_ODMA_TOTAL_VALUE_SHIFT              0 /* established */
+#define HIP_HOST_ODMA_TOTAL_VALUE_MASK               0xffffffffu
+#define HIP_HOST_ODMA_TOTAL_VALUE_INPLACE (HIP_HOST_ODMA_TOTAL_VALUE_MASK << HIP_HOST_ODMA_TOTAL_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma_over; primary output-DMA overflow field, cleared through
+ * raster-bus index 0x454
+ */
+/* host_odma_over: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_OVER_OFFSET                    0x280u /* inferred */
+#define HIP_HOST_ODMA_OVER_VALUE_SHIFT               0 /* inferred */
+#define HIP_HOST_ODMA_OVER_VALUE_MASK                0xfffu
+#define HIP_HOST_ODMA_OVER_VALUE_INPLACE (HIP_HOST_ODMA_OVER_VALUE_MASK << HIP_HOST_ODMA_OVER_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma_llen; primary output-DMA line length, loaded through
+ * raster-bus index 0x455
+ */
+/* host_odma_llen: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_LLEN_OFFSET                    0x288u /* inferred */
+#define HIP_HOST_ODMA_LLEN_VALUE_SHIFT               0 /* inferred */
+#define HIP_HOST_ODMA_LLEN_VALUE_MASK                0xffffffffu
+#define HIP_HOST_ODMA_LLEN_VALUE_INPLACE (HIP_HOST_ODMA_LLEN_VALUE_MASK << HIP_HOST_ODMA_LLEN_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma_stride; primary output-DMA distance between line starts,
+ * loaded through raster-bus index 0x456 (irsaudit TEST_ge_hip reads a pattern
+ * back)
+ */
+/* host_odma_stride: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA_STRIDE_OFFSET                  0x290u /* established */
+#define HIP_HOST_ODMA_STRIDE_VALUE_SHIFT             0 /* established */
+#define HIP_HOST_ODMA_STRIDE_VALUE_MASK              0xffffffffu
+#define HIP_HOST_ODMA_STRIDE_VALUE_INPLACE (HIP_HOST_ODMA_STRIDE_VALUE_MASK << HIP_HOST_ODMA_STRIDE_VALUE_SHIFT)
+
+/*
  * formerly hh_odma_flush
  */
 /* host_odma_flush: w32, space hip_regs, reset unknown */
 #define HIP_HOST_ODMA_FLUSH_OFFSET                   0x298u /* established */
+
+/*
+ * formerly hh_odma2_pnum; secondary output-DMA destination page, written by kpm
+ * setup_dma
+ */
+/* host_odma2_pnum: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA2_PNUM_OFFSET                   0x2a0u /* established */
+#define HIP_HOST_ODMA2_PNUM_PAGE_SHIFT               0 /* established */
+#define HIP_HOST_ODMA2_PNUM_PAGE_MASK                0x1fffffffu
+#define HIP_HOST_ODMA2_PNUM_PAGE_INPLACE (HIP_HOST_ODMA2_PNUM_PAGE_MASK << HIP_HOST_ODMA2_PNUM_PAGE_SHIFT)
+
+/*
+ * formerly hh_odma2_poff; secondary output-DMA offset in the page with the
+ * attribute bits above it (HIP2), written by kpm setup_dma
+ */
+/* host_odma2_poff: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA2_POFF_OFFSET                   0x2a8u /* established */
+#define HIP_HOST_ODMA2_POFF_VALUE_SHIFT              0 /* inferred */
+#define HIP_HOST_ODMA2_POFF_VALUE_MASK               0x1ffffu
+#define HIP_HOST_ODMA2_POFF_VALUE_INPLACE (HIP_HOST_ODMA2_POFF_VALUE_MASK << HIP_HOST_ODMA2_POFF_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma2_len; secondary output-DMA length in bytes, written by kpm
+ * setup_dma
+ */
+/* host_odma2_len: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA2_LEN_OFFSET                    0x2b0u /* established */
+#define HIP_HOST_ODMA2_LEN_VALUE_SHIFT               0 /* established */
+#define HIP_HOST_ODMA2_LEN_VALUE_MASK                0xffffffffu
+#define HIP_HOST_ODMA2_LEN_VALUE_INPLACE (HIP_HOST_ODMA2_LEN_VALUE_MASK << HIP_HOST_ODMA2_LEN_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma2_total; bytes still to move on the secondary channel,
+ * written by kpm setup_dma and polled to 0
+ */
+/* host_odma2_total: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA2_TOTAL_OFFSET                  0x2b8u /* established */
+#define HIP_HOST_ODMA2_TOTAL_VALUE_SHIFT             0 /* established */
+#define HIP_HOST_ODMA2_TOTAL_VALUE_MASK              0xffffffffu
+#define HIP_HOST_ODMA2_TOTAL_VALUE_INPLACE (HIP_HOST_ODMA2_TOTAL_VALUE_MASK << HIP_HOST_ODMA2_TOTAL_VALUE_SHIFT)
+
+/*
+ * formerly hh_odma2_over; secondary output-DMA overflow field, cleared by kpm
+ * setup_dma
+ */
+/* host_odma2_over: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_ODMA2_OVER_OFFSET                   0x2c0u /* established */
+#define HIP_HOST_ODMA2_OVER_VALUE_SHIFT              0 /* inferred */
+#define HIP_HOST_ODMA2_OVER_VALUE_MASK               0xfffu
+#define HIP_HOST_ODMA2_OVER_VALUE_INPLACE (HIP_HOST_ODMA2_OVER_VALUE_MASK << HIP_HOST_ODMA2_OVER_VALUE_SHIFT)
 
 /*
  * formerly hh_reset
@@ -279,6 +502,9 @@
  */
 /* host_arm_ctrl: rw32, space hip_regs, reset unknown */
 #define HIP_HOST_ARM_CTRL_OFFSET                     0x308u /* established */
+#define HIP_HOST_ARM_CTRL_CACHE_DISABLE_SHIFT        1 /* inferred */
+#define HIP_HOST_ARM_CTRL_CACHE_DISABLE_MASK         0x1u
+#define HIP_HOST_ARM_CTRL_CACHE_DISABLE_INPLACE (HIP_HOST_ARM_CTRL_CACHE_DISABLE_MASK << HIP_HOST_ARM_CTRL_CACHE_DISABLE_SHIFT)
 #define HIP_HOST_ARM_CTRL_HOST_ACCESS_SHIFT          0 /* established */
 #define HIP_HOST_ARM_CTRL_HOST_ACCESS_MASK           0x1u
 #define HIP_HOST_ARM_CTRL_HOST_ACCESS_INPLACE (HIP_HOST_ARM_CTRL_HOST_ACCESS_MASK << HIP_HOST_ARM_CTRL_HOST_ACCESS_SHIFT)
@@ -330,6 +556,137 @@
  */
 /* host_arm_unstall: w32, space hip_regs, reset unknown */
 #define HIP_HOST_ARM_UNSTALL_OFFSET                  0x328u /* established */
+
+/*
+ * formerly hh_arm_curr_addr; the ARM address of the bus cycle a stalled
+ * processor is on, read by kpm analyze_hip
+ */
+/* host_arm_curr_addr: r32, space hip_regs, reset unknown */
+#define HIP_HOST_ARM_CURR_ADDR_OFFSET                0x338u /* established */
+#define HIP_HOST_ARM_CURR_ADDR_VALUE_SHIFT           0 /* established */
+#define HIP_HOST_ARM_CURR_ADDR_VALUE_MASK            0xffffffffu
+#define HIP_HOST_ARM_CURR_ADDR_VALUE_INPLACE (HIP_HOST_ARM_CURR_ADDR_VALUE_MASK << HIP_HOST_ARM_CURR_ADDR_VALUE_SHIFT)
+
+/*
+ * formerly hh_curr_data_fm_arm; only printed raw by kpm; the word the ARM
+ * drives in the current cycle (inferred from the name)
+ */
+/* host_curr_data_fm_arm: r32, space hip_regs, reset unknown */
+#define HIP_HOST_CURR_DATA_FM_ARM_OFFSET             0x340u /* inferred */
+#define HIP_HOST_CURR_DATA_FM_ARM_VALUE_SHIFT        0 /* inferred */
+#define HIP_HOST_CURR_DATA_FM_ARM_VALUE_MASK         0xffffffffu
+#define HIP_HOST_CURR_DATA_FM_ARM_VALUE_INPLACE (HIP_HOST_CURR_DATA_FM_ARM_VALUE_MASK << HIP_HOST_CURR_DATA_FM_ARM_VALUE_SHIFT)
+
+/*
+ * formerly hh_curr_data_to_arm; only printed raw by kpm; the word presented to
+ * the ARM in the current cycle (inferred from the name)
+ */
+/* host_curr_data_to_arm: r32, space hip_regs, reset unknown */
+#define HIP_HOST_CURR_DATA_TO_ARM_OFFSET             0x348u /* inferred */
+#define HIP_HOST_CURR_DATA_TO_ARM_VALUE_SHIFT        0 /* inferred */
+#define HIP_HOST_CURR_DATA_TO_ARM_VALUE_MASK         0xffffffffu
+#define HIP_HOST_CURR_DATA_TO_ARM_VALUE_INPLACE (HIP_HOST_CURR_DATA_TO_ARM_VALUE_MASK << HIP_HOST_CURR_DATA_TO_ARM_VALUE_SHIFT)
+
+/*
+ * formerly hh_jtag_data; a write starts a boundary-scan shift, a read after the
+ * busy flag clears returns the bits shifted out
+ */
+/* host_jtag_data: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_JTAG_DATA_OFFSET                    0x350u /* established */
+#define HIP_HOST_JTAG_DATA_VALUE_SHIFT               0 /* established */
+#define HIP_HOST_JTAG_DATA_VALUE_MASK                0xffffffffu
+#define HIP_HOST_JTAG_DATA_VALUE_INPLACE (HIP_HOST_JTAG_DATA_VALUE_MASK << HIP_HOST_JTAG_DATA_VALUE_SHIFT)
+
+/*
+ * formerly hh_jtag_tms; kpm writes 31, 18 or 3 before the data word
+ */
+/* host_jtag_tms: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_JTAG_TMS_OFFSET                     0x358u /* established */
+#define HIP_HOST_JTAG_TMS_VALUE_SHIFT                0 /* established */
+#define HIP_HOST_JTAG_TMS_VALUE_MASK                 0x3fu
+#define HIP_HOST_JTAG_TMS_VALUE_INPLACE (HIP_HOST_JTAG_TMS_VALUE_MASK << HIP_HOST_JTAG_TMS_VALUE_SHIFT)
+
+/*
+ * formerly hh_jtag_ctrl; the scan chain select and, inferred, the shift length
+ * (the self-test writes 0x501, 0x505 and 0x500)
+ */
+/* host_jtag_ctrl: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_JTAG_CTRL_OFFSET                    0x360u /* established */
+#define HIP_HOST_JTAG_CTRL_CHAIN_SHIFT               5 /* established */
+#define HIP_HOST_JTAG_CTRL_CHAIN_MASK                0x3fu
+#define HIP_HOST_JTAG_CTRL_CHAIN_INPLACE (HIP_HOST_JTAG_CTRL_CHAIN_MASK << HIP_HOST_JTAG_CTRL_CHAIN_SHIFT)
+#define HIP_HOST_JTAG_CTRL_LENGTH_SHIFT              0 /* inferred */
+#define HIP_HOST_JTAG_CTRL_LENGTH_MASK               0x1fu
+#define HIP_HOST_JTAG_CTRL_LENGTH_INPLACE (HIP_HOST_JTAG_CTRL_LENGTH_MASK << HIP_HOST_JTAG_CTRL_LENGTH_SHIFT)
+
+/*
+ * formerly hh_jtag_status; kpm polls it up to 1000 times before it reports a
+ * stall
+ */
+/* host_jtag_status: r32, space hip_regs, reset unknown */
+#define HIP_HOST_JTAG_STATUS_OFFSET                  0x368u /* established */
+#define HIP_HOST_JTAG_STATUS_BUSY_SHIFT              0 /* inferred */
+#define HIP_HOST_JTAG_STATUS_BUSY_MASK               0x1u
+#define HIP_HOST_JTAG_STATUS_BUSY_INPLACE (HIP_HOST_JTAG_STATUS_BUSY_MASK << HIP_HOST_JTAG_STATUS_BUSY_SHIFT)
+
+/*
+ * formerly hh_jtag_access; hands the scan controller to the host
+ */
+/* host_jtag_access: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_JTAG_ACCESS_OFFSET                  0x370u /* established */
+#define HIP_HOST_JTAG_ACCESS_HOST_SHIFT              0 /* established */
+#define HIP_HOST_JTAG_ACCESS_HOST_MASK               0x1u
+#define HIP_HOST_JTAG_ACCESS_HOST_INPLACE (HIP_HOST_JTAG_ACCESS_HOST_MASK << HIP_HOST_JTAG_ACCESS_HOST_SHIFT)
+
+/*
+ * formerly hh_gv_err_stat1; the kernel writes 0 after every pipe reset,
+ * irsaudit TEST_hippio writes 0xffffffff, kpm reads it. Inferred: it latches
+ * the data word of the first failed command and a write re-arms the capture.
+ */
+/* host_gv_err_stat1: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_GV_ERR_STAT1_OFFSET                 0x390u /* established */
+#define HIP_HOST_GV_ERR_STAT1_DATA_SHIFT             0 /* inferred */
+#define HIP_HOST_GV_ERR_STAT1_DATA_MASK              0xffffffffu
+#define HIP_HOST_GV_ERR_STAT1_DATA_INPLACE (HIP_HOST_GV_ERR_STAT1_DATA_MASK << HIP_HOST_GV_ERR_STAT1_DATA_SHIFT)
+
+/*
+ * formerly hh_gv_err_stat2; the kernel writes 0 after every pipe reset, kpm
+ * reads it. Fields are kpm's HIP2 names; the first generation packs a different
+ * 32-bit layout here.
+ */
+/* host_gv_err_stat2: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_GV_ERR_STAT2_OFFSET                 0x398u /* established */
+#define HIP_HOST_GV_ERR_STAT2_IDMA_OV_SHIFT          8 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_IDMA_OV_MASK           0x1u
+#define HIP_HOST_GV_ERR_STAT2_IDMA_OV_INPLACE (HIP_HOST_GV_ERR_STAT2_IDMA_OV_MASK << HIP_HOST_GV_ERR_STAT2_IDMA_OV_SHIFT)
+#define HIP_HOST_GV_ERR_STAT2_PIO_OV_SHIFT           7 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_PIO_OV_MASK            0x1u
+#define HIP_HOST_GV_ERR_STAT2_PIO_OV_INPLACE (HIP_HOST_GV_ERR_STAT2_PIO_OV_MASK << HIP_HOST_GV_ERR_STAT2_PIO_OV_SHIFT)
+#define HIP_HOST_GV_ERR_STAT2_FIFO_OV_SHIFT          6 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_FIFO_OV_MASK           0x1u
+#define HIP_HOST_GV_ERR_STAT2_FIFO_OV_INPLACE (HIP_HOST_GV_ERR_STAT2_FIFO_OV_MASK << HIP_HOST_GV_ERR_STAT2_FIFO_OV_SHIFT)
+#define HIP_HOST_GV_ERR_STAT2_WORD_SHIFT             5 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_WORD_MASK              0x1u
+#define HIP_HOST_GV_ERR_STAT2_WORD_INPLACE (HIP_HOST_GV_ERR_STAT2_WORD_MASK << HIP_HOST_GV_ERR_STAT2_WORD_SHIFT)
+#define HIP_HOST_GV_ERR_STAT2_CMDP_SHIFT             4 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_CMDP_MASK              0x1u
+#define HIP_HOST_GV_ERR_STAT2_CMDP_INPLACE (HIP_HOST_GV_ERR_STAT2_CMDP_MASK << HIP_HOST_GV_ERR_STAT2_CMDP_SHIFT)
+#define HIP_HOST_GV_ERR_STAT2_CMD_SHIFT              1 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_CMD_MASK               0x7u
+#define HIP_HOST_GV_ERR_STAT2_CMD_INPLACE (HIP_HOST_GV_ERR_STAT2_CMD_MASK << HIP_HOST_GV_ERR_STAT2_CMD_SHIFT)
+#define HIP_HOST_GV_ERR_STAT2_DATAP_SHIFT            0 /* inferred */
+#define HIP_HOST_GV_ERR_STAT2_DATAP_MASK             0x1u
+#define HIP_HOST_GV_ERR_STAT2_DATAP_INPLACE (HIP_HOST_GV_ERR_STAT2_DATAP_MASK << HIP_HOST_GV_ERR_STAT2_DATAP_SHIFT)
+
+/*
+ * formerly hh_gv_overlap; kpm hipReset sets bit 0 as an alternative to a
+ * boundary-scan reset; the first generation has the bit at 0x380
+ */
+/* host_gv_overlap: rw32, space hip_regs, reset unknown */
+#define HIP_HOST_GV_OVERLAP_OFFSET                   0x3a0u /* established */
+#define HIP_HOST_GV_OVERLAP_OVERLAP_DISABLE_SHIFT    0 /* inferred */
+#define HIP_HOST_GV_OVERLAP_OVERLAP_DISABLE_MASK     0x1u
+#define HIP_HOST_GV_OVERLAP_OVERLAP_DISABLE_INPLACE (HIP_HOST_GV_OVERLAP_OVERLAP_DISABLE_MASK << HIP_HOST_GV_OVERLAP_OVERLAP_DISABLE_SHIFT)
 
 /*
  * formerly hh_tbus_status

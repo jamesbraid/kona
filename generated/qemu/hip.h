@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dcce6a52f9cfe35eb46b1d30b314bef85e1228becc0c56750a4ccf9b965e5a7d */
+/* input sha256 0e44169e053381ee1dcc0dd6abdc17e66e850eb5305c5437a1dca92581a447ad */
 /* host-interface registers */
 /* Names are KONA_HIP_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -15,13 +15,23 @@ REG32(KONA_HIP_ARMSPACE_ARM_CTRL, 0x0) /* established */
 FIELD(KONA_HIP_ARMSPACE_ARM_CTRL, VALUE, 0, 2) /* established */
 
 REG32(KONA_HIP_ARMSPACE_IDMA_PNUM, 0x10) /* established */
-FIELD(KONA_HIP_ARMSPACE_IDMA_PNUM, PAGE, 0, 29) /* established */
+FIELD(KONA_HIP_ARMSPACE_IDMA_PNUM, ABS, 28, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_IDMA_PNUM, PAGE, 0, 28) /* established */
 
 REG32(KONA_HIP_ARMSPACE_IDMA_POFF, 0x14) /* established */
+FIELD(KONA_HIP_ARMSPACE_IDMA_POFF, GBR, 16, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_IDMA_POFF, COHERENT, 15, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_IDMA_POFF, IOMEM, 14, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_IDMA_POFF, PSIZE, 12, 2) /* inferred */
 FIELD(KONA_HIP_ARMSPACE_IDMA_POFF, OFFSET, 2, 10) /* established */
 
 REG32(KONA_HIP_ARMSPACE_IDMA_CTRL, 0x20) /* established */
 FIELD(KONA_HIP_ARMSPACE_IDMA_CTRL, MODE, 0, 2) /* established */
+
+REG32(KONA_HIP_ARMSPACE_IDMA_STATUS, 0x24) /* established */
+FIELD(KONA_HIP_ARMSPACE_IDMA_STATUS, DONE, 2, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_IDMA_STATUS, CFULL, 1, 1) /* established */
+FIELD(KONA_HIP_ARMSPACE_IDMA_STATUS, CEMPTY, 0, 1) /* established */
 
 REG32(KONA_HIP_ARMSPACE_LDMA_ADDR, 0x30) /* established */
 FIELD(KONA_HIP_ARMSPACE_LDMA_ADDR, ADDR, 3, 23) /* established */
@@ -39,6 +49,14 @@ REG32(KONA_HIP_ARMSPACE_ICU_DIVERT_PC, 0x54) /* established */
 FIELD(KONA_HIP_ARMSPACE_ICU_DIVERT_PC, VECTOR, 2, 26) /* established */
 
 REG32(KONA_HIP_ARMSPACE_ICU_WC, 0x5c) /* established */
+FIELD(KONA_HIP_ARMSPACE_ICU_WC, DATAINV, 8, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_ICU_WC, COUNT, 0, 6) /* inferred */
+
+REG32(KONA_HIP_ARMSPACE_ICU_STATUS, 0x60) /* established */
+FIELD(KONA_HIP_ARMSPACE_ICU_STATUS, FORCE, 3, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_ICU_STATUS, PRIV, 2, 1) /* established */
+FIELD(KONA_HIP_ARMSPACE_ICU_STATUS, BGNENDE, 1, 1) /* inferred */
+FIELD(KONA_HIP_ARMSPACE_ICU_STATUS, BGNENDS, 0, 1) /* inferred */
 
 REG32(KONA_HIP_ARMSPACE_ICU_STATE, 0x68) /* established */
 FIELD(KONA_HIP_ARMSPACE_ICU_STATE, VALUE, 0, 2) /* established */
@@ -54,6 +72,14 @@ FIELD(KONA_HIP_ARMSPACE_ICU_ARRCNT, COUNT, 0, 16) /* established */
 
 REG32(KONA_HIP_ARMSPACE_HOST_MBOX, 0x90) /* established */
 
+REG32(KONA_HIP_ARMSPACE_HOST_INTR, 0x94) /* established */
+FIELD(KONA_HIP_ARMSPACE_HOST_INTR, PEND, 0, 1) /* inferred */
+
+REG32(KONA_HIP_HOST_GINTR_INFO, 0x108) /* established */
+FIELD(KONA_HIP_HOST_GINTR_INFO, FORCE, 17, 1) /* established */
+FIELD(KONA_HIP_HOST_GINTR_INFO, PRIV, 16, 1) /* established */
+FIELD(KONA_HIP_HOST_GINTR_INFO, ZERO, 0, 16) /* inferred */
+
 REG32(KONA_HIP_HOST_RTC, 0x200) /* established */
 FIELD(KONA_HIP_HOST_RTC, COUNT, 0, 32) /* inferred */
 
@@ -68,7 +94,7 @@ FIELD(KONA_HIP_HOST_GFIFO_LO, THRESHOLD, 1, 10) /* established */
 
 REG32(KONA_HIP_HOST_INTR_INFO, 0x220) /* established */
 FIELD(KONA_HIP_HOST_INTR_INFO, GLOBAL_ENABLE, 15, 1) /* established */
-FIELD(KONA_HIP_HOST_INTR_INFO, VECTOR_CPU, 0, 15) /* inferred */
+FIELD(KONA_HIP_HOST_INTR_INFO, ZERO, 0, 15) /* inferred */
 
 REG32(KONA_HIP_HOST_INTR_ACK, 0x228) /* established */
 
@@ -93,13 +119,56 @@ REG32(KONA_HIP_HOST_ARM_MBOX, 0x240) /* established */
 
 REG32(KONA_HIP_HOST_SEQID, 0x248) /* established */
 
+REG32(KONA_HIP_HOST_ODMA_CHANNEL, 0x250) /* inferred */
+FIELD(KONA_HIP_HOST_ODMA_CHANNEL, VALUE, 0, 1) /* inferred */
+
+REG32(KONA_HIP_HOST_PACK_MODE, 0x258) /* inferred */
+FIELD(KONA_HIP_HOST_PACK_MODE, VALUE, 0, 7) /* inferred */
+
+REG32(KONA_HIP_HOST_ODMA_PNUM, 0x260) /* inferred */
+FIELD(KONA_HIP_HOST_ODMA_PNUM, PAGE, 0, 29) /* inferred */
+
+REG32(KONA_HIP_HOST_ODMA_POFF, 0x268) /* inferred */
+FIELD(KONA_HIP_HOST_ODMA_POFF, VALUE, 0, 17) /* inferred */
+
+REG32(KONA_HIP_HOST_ODMA_LEN, 0x270) /* established */
+FIELD(KONA_HIP_HOST_ODMA_LEN, VALUE, 0, 32) /* established */
+
+REG32(KONA_HIP_HOST_ODMA_TOTAL, 0x278) /* established */
+FIELD(KONA_HIP_HOST_ODMA_TOTAL, VALUE, 0, 32) /* established */
+
+REG32(KONA_HIP_HOST_ODMA_OVER, 0x280) /* inferred */
+FIELD(KONA_HIP_HOST_ODMA_OVER, VALUE, 0, 12) /* inferred */
+
+REG32(KONA_HIP_HOST_ODMA_LLEN, 0x288) /* inferred */
+FIELD(KONA_HIP_HOST_ODMA_LLEN, VALUE, 0, 32) /* inferred */
+
+REG32(KONA_HIP_HOST_ODMA_STRIDE, 0x290) /* established */
+FIELD(KONA_HIP_HOST_ODMA_STRIDE, VALUE, 0, 32) /* established */
+
 REG32(KONA_HIP_HOST_ODMA_FLUSH, 0x298) /* established */
+
+REG32(KONA_HIP_HOST_ODMA2_PNUM, 0x2a0) /* established */
+FIELD(KONA_HIP_HOST_ODMA2_PNUM, PAGE, 0, 29) /* established */
+
+REG32(KONA_HIP_HOST_ODMA2_POFF, 0x2a8) /* established */
+FIELD(KONA_HIP_HOST_ODMA2_POFF, VALUE, 0, 17) /* inferred */
+
+REG32(KONA_HIP_HOST_ODMA2_LEN, 0x2b0) /* established */
+FIELD(KONA_HIP_HOST_ODMA2_LEN, VALUE, 0, 32) /* established */
+
+REG32(KONA_HIP_HOST_ODMA2_TOTAL, 0x2b8) /* established */
+FIELD(KONA_HIP_HOST_ODMA2_TOTAL, VALUE, 0, 32) /* established */
+
+REG32(KONA_HIP_HOST_ODMA2_OVER, 0x2c0) /* established */
+FIELD(KONA_HIP_HOST_ODMA2_OVER, VALUE, 0, 12) /* inferred */
 
 REG32(KONA_HIP_HOST_RESET, 0x300) /* established */
 FIELD(KONA_HIP_HOST_RESET, ARM_START, 1, 1) /* inferred */
 FIELD(KONA_HIP_HOST_RESET, HIP_RESET, 0, 1) /* established */
 
 REG32(KONA_HIP_HOST_ARM_CTRL, 0x308) /* established */
+FIELD(KONA_HIP_HOST_ARM_CTRL, CACHE_DISABLE, 1, 1) /* inferred */
 FIELD(KONA_HIP_HOST_ARM_CTRL, HOST_ACCESS, 0, 1) /* established */
 
 REG32(KONA_HIP_HOST_ARM_STATUS, 0x310) /* established */
@@ -117,6 +186,46 @@ FIELD(KONA_HIP_HOST_ARM_STATUS, STALL, 0, 1) /* inferred */
 REG32(KONA_HIP_HOST_ARM_STALL, 0x320) /* established */
 
 REG32(KONA_HIP_HOST_ARM_UNSTALL, 0x328) /* established */
+
+REG32(KONA_HIP_HOST_ARM_CURR_ADDR, 0x338) /* established */
+FIELD(KONA_HIP_HOST_ARM_CURR_ADDR, VALUE, 0, 32) /* established */
+
+REG32(KONA_HIP_HOST_CURR_DATA_FM_ARM, 0x340) /* inferred */
+FIELD(KONA_HIP_HOST_CURR_DATA_FM_ARM, VALUE, 0, 32) /* inferred */
+
+REG32(KONA_HIP_HOST_CURR_DATA_TO_ARM, 0x348) /* inferred */
+FIELD(KONA_HIP_HOST_CURR_DATA_TO_ARM, VALUE, 0, 32) /* inferred */
+
+REG32(KONA_HIP_HOST_JTAG_DATA, 0x350) /* established */
+FIELD(KONA_HIP_HOST_JTAG_DATA, VALUE, 0, 32) /* established */
+
+REG32(KONA_HIP_HOST_JTAG_TMS, 0x358) /* established */
+FIELD(KONA_HIP_HOST_JTAG_TMS, VALUE, 0, 6) /* established */
+
+REG32(KONA_HIP_HOST_JTAG_CTRL, 0x360) /* established */
+FIELD(KONA_HIP_HOST_JTAG_CTRL, CHAIN, 5, 6) /* established */
+FIELD(KONA_HIP_HOST_JTAG_CTRL, LENGTH, 0, 5) /* inferred */
+
+REG32(KONA_HIP_HOST_JTAG_STATUS, 0x368) /* established */
+FIELD(KONA_HIP_HOST_JTAG_STATUS, BUSY, 0, 1) /* inferred */
+
+REG32(KONA_HIP_HOST_JTAG_ACCESS, 0x370) /* established */
+FIELD(KONA_HIP_HOST_JTAG_ACCESS, HOST, 0, 1) /* established */
+
+REG32(KONA_HIP_HOST_GV_ERR_STAT1, 0x390) /* established */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT1, DATA, 0, 32) /* inferred */
+
+REG32(KONA_HIP_HOST_GV_ERR_STAT2, 0x398) /* established */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, IDMA_OV, 8, 1) /* inferred */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, PIO_OV, 7, 1) /* inferred */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, FIFO_OV, 6, 1) /* inferred */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, WORD, 5, 1) /* inferred */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, CMDP, 4, 1) /* inferred */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, CMD, 1, 3) /* inferred */
+FIELD(KONA_HIP_HOST_GV_ERR_STAT2, DATAP, 0, 1) /* inferred */
+
+REG32(KONA_HIP_HOST_GV_OVERLAP, 0x3a0) /* established */
+FIELD(KONA_HIP_HOST_GV_OVERLAP, OVERLAP_DISABLE, 0, 1) /* inferred */
 
 REG32(KONA_HIP_HOST_TBUS_STATUS, 0x3a8) /* established */
 FIELD(KONA_HIP_HOST_TBUS_STATUS, STALL, 3, 1) /* inferred */

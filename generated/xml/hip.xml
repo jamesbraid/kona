@@ -2,9 +2,9 @@
 <!-- generated from devices/hip/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 dcce6a52f9cfe35eb46b1d30b314bef85e1228becc0c56750a4ccf9b965e5a7d -->
+<!-- input sha256 0e44169e053381ee1dcc0dd6abdc17e66e850eb5305c5437a1dca92581a447ad -->
 <genxml unit="hip" prefix="HIP" title="host-interface registers">
-  <doc>Host-interface chip registers: the interrupt status register and its cause bits.</doc>
+  <doc>Host-interface chip (HIP) registers as the second generation (HIP2, the Onyx2 pipe) shows them: the register window the kernel, the PROM and the diagnostics use, the ARM-side registers the host reaches through the indirect port, and the XG words the attach code reads. Reset values are not given: no shipped software or published source depends on them. Registers no shipped program loads or stores, and the first generation's own registers, are in the unit's header comment only.</doc>
   <space name="arm" unit="byte"/>
   <space name="rbus" unit="reg"/>
   <space name="xg" unit="byte"/>
@@ -15,15 +15,26 @@
   </struct>
   <struct name="ARMSPACE_IDMA_PNUM" size="4" grade="established" register="yes" offset="0x10" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_idma_pnum</doc>
-    <field name="page" start="0" size="29" type="uint" grade="established"/>
+    <field name="abs" start="28" size="1" type="uint" grade="inferred"/>
+    <field name="page" start="0" size="28" type="uint" grade="established"/>
   </struct>
   <struct name="ARMSPACE_IDMA_POFF" size="4" grade="established" register="yes" offset="0x14" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_idma_poff</doc>
+    <field name="gbr" start="16" size="1" type="uint" grade="inferred"/>
+    <field name="coherent" start="15" size="1" type="uint" grade="inferred"/>
+    <field name="iomem" start="14" size="1" type="uint" grade="inferred"/>
+    <field name="psize" start="12" size="2" type="uint" grade="inferred"/>
     <field name="offset" start="2" size="10" type="uint" grade="established"/>
   </struct>
   <struct name="ARMSPACE_IDMA_CTRL" size="4" grade="established" register="yes" offset="0x20" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_idma_ctrl</doc>
     <field name="mode" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="ARMSPACE_IDMA_STATUS" size="4" grade="established" register="yes" offset="0x24" access="r" space="arm" reset="unknown">
+    <doc>ha_idma_status: input-DMA command queue and transfer status (irsaudit TEST_idma_cntrl, TEST_idmabug)</doc>
+    <field name="done" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="cfull" start="1" size="1" type="uint" grade="established"/>
+    <field name="cempty" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ARMSPACE_LDMA_ADDR" size="4" grade="established" register="yes" offset="0x30" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_ldma_addr</doc>
@@ -47,6 +58,15 @@
   </struct>
   <struct name="ARMSPACE_ICU_WC" size="4" grade="established" register="yes" offset="0x5c" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_icu_wc</doc>
+    <field name="datainv" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="count" start="0" size="6" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="ARMSPACE_ICU_STATUS" size="4" grade="established" register="yes" offset="0x60" access="r" space="arm" reset="unknown">
+    <doc>ha_icu_status: token-map status; the host sees PRIV and FORCE from the kick, the begin/end checker flags from TEST_icu</doc>
+    <field name="force" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="priv" start="2" size="1" type="uint" grade="established"/>
+    <field name="bgnende" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="bgnends" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="ARMSPACE_ICU_STATE" size="4" grade="established" register="yes" offset="0x68" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_icu_state</doc>
@@ -67,6 +87,16 @@
   <struct name="ARMSPACE_HOST_MBOX" size="4" grade="established" register="yes" offset="0x90" access="rw" space="arm" reset="unknown">
     <doc>formerly ha_host_mbox</doc>
   </struct>
+  <struct name="ARMSPACE_HOST_INTR" size="4" grade="established" register="yes" offset="0x94" access="rw" space="arm" reset="unknown">
+    <doc>ha_host_intr: the doorbell behind HH_INTR_STATUS bit 4; reads nonzero while a mailbox word is pending</doc>
+    <field name="pend" start="0" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_GINTR_INFO" size="4" grade="established" register="yes" offset="0x108" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_gintr_info; the kernel reaches it only through the flow-controlled alias of the window (the kick)</doc>
+    <field name="force" start="17" size="1" type="uint" grade="established"/>
+    <field name="priv" start="16" size="1" type="uint" grade="established"/>
+    <field name="zero" start="0" size="16" type="uint" grade="inferred"/>
+  </struct>
   <struct name="HOST_RTC" size="4" grade="established" register="yes" offset="0x200" access="r" space="hip_regs" reset="unknown">
     <doc>formerly hh_rtc</doc>
     <field name="count" start="0" size="32" type="uint" grade="inferred"/>
@@ -86,7 +116,7 @@
   <struct name="HOST_INTR_INFO" size="4" grade="established" register="yes" offset="0x220" access="rw" space="hip_regs" reset="unknown">
     <doc>formerly hh_intr_info</doc>
     <field name="global_enable" start="15" size="1" type="uint" grade="established"/>
-    <field name="vector_cpu" start="0" size="15" type="uint" grade="inferred"/>
+    <field name="zero" start="0" size="15" type="uint" grade="inferred"/>
   </struct>
   <struct name="HOST_INTR_ACK" size="4" grade="established" register="yes" offset="0x228" access="w" space="hip_regs" reset="unknown">
     <doc>formerly hh_intr_ack</doc>
@@ -110,14 +140,70 @@
     <field name="fifo_lo" start="1" size="1" type="uint" grade="established"/>
     <field name="fifo_hi" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="HOST_ARM_MBOX" size="4" grade="established" register="yes" offset="0x240" access="r" space="hip_regs" reset="unknown">
+  <struct name="HOST_ARM_MBOX" size="4" grade="established" register="yes" offset="0x240" access="rw" space="hip_regs" reset="unknown">
     <doc>formerly hh_arm_mbox</doc>
   </struct>
   <struct name="HOST_SEQID" size="4" grade="established" register="yes" offset="0x248" access="r" space="hip_regs" reset="unknown">
     <doc>formerly hh_seqid</doc>
   </struct>
+  <struct name="HOST_ODMA_CHANNEL" size="4" grade="inferred" register="yes" offset="0x250" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_channel; only read by kpm, the firmware selects the channel through raster-bus index 0x440</doc>
+    <field name="value" start="0" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_PACK_MODE" size="4" grade="inferred" register="yes" offset="0x258" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_pack_mode; only read by kpm, written through raster-bus index 0x441</doc>
+    <field name="value" start="0" size="7" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_ODMA_PNUM" size="4" grade="inferred" register="yes" offset="0x260" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_pnum; primary output-DMA destination page, loaded through raster-bus index 0x450</doc>
+    <field name="page" start="0" size="29" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_ODMA_POFF" size="4" grade="inferred" register="yes" offset="0x268" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_poff; primary output-DMA offset in the page with the attribute bits above it (HIP2), loaded through raster-bus index 0x451</doc>
+    <field name="value" start="0" size="17" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_ODMA_LEN" size="4" grade="established" register="yes" offset="0x270" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_len; primary output-DMA length counter, loaded through raster-bus index 0x452 (irsaudit TEST_ge_hip reads a pattern back)</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_ODMA_TOTAL" size="4" grade="established" register="yes" offset="0x278" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_total; bytes still to move on the primary channel, polled to 0 by irsaudit TEST_odma</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_ODMA_OVER" size="4" grade="inferred" register="yes" offset="0x280" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_over; primary output-DMA overflow field, cleared through raster-bus index 0x454</doc>
+    <field name="value" start="0" size="12" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_ODMA_LLEN" size="4" grade="inferred" register="yes" offset="0x288" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_llen; primary output-DMA line length, loaded through raster-bus index 0x455</doc>
+    <field name="value" start="0" size="32" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_ODMA_STRIDE" size="4" grade="established" register="yes" offset="0x290" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma_stride; primary output-DMA distance between line starts, loaded through raster-bus index 0x456 (irsaudit TEST_ge_hip reads a pattern back)</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
   <struct name="HOST_ODMA_FLUSH" size="4" grade="established" register="yes" offset="0x298" access="w" space="hip_regs" reset="unknown">
     <doc>formerly hh_odma_flush</doc>
+  </struct>
+  <struct name="HOST_ODMA2_PNUM" size="4" grade="established" register="yes" offset="0x2a0" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma2_pnum; secondary output-DMA destination page, written by kpm setup_dma</doc>
+    <field name="page" start="0" size="29" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_ODMA2_POFF" size="4" grade="established" register="yes" offset="0x2a8" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma2_poff; secondary output-DMA offset in the page with the attribute bits above it (HIP2), written by kpm setup_dma</doc>
+    <field name="value" start="0" size="17" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_ODMA2_LEN" size="4" grade="established" register="yes" offset="0x2b0" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma2_len; secondary output-DMA length in bytes, written by kpm setup_dma</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_ODMA2_TOTAL" size="4" grade="established" register="yes" offset="0x2b8" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma2_total; bytes still to move on the secondary channel, written by kpm setup_dma and polled to 0</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_ODMA2_OVER" size="4" grade="established" register="yes" offset="0x2c0" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_odma2_over; secondary output-DMA overflow field, cleared by kpm setup_dma</doc>
+    <field name="value" start="0" size="12" type="uint" grade="inferred"/>
   </struct>
   <struct name="HOST_RESET" size="4" grade="established" register="yes" offset="0x300" access="rw" space="hip_regs" reset="unknown">
     <doc>formerly hh_reset</doc>
@@ -126,6 +212,7 @@
   </struct>
   <struct name="HOST_ARM_CTRL" size="4" grade="established" register="yes" offset="0x308" access="rw" space="hip_regs" reset="unknown">
     <doc>formerly hh_arm_ctrl</doc>
+    <field name="cache_disable" start="1" size="1" type="uint" grade="inferred"/>
     <field name="host_access" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="HOST_ARM_STATUS" size="4" grade="established" register="yes" offset="0x310" access="r" space="hip_regs" reset="unknown">
@@ -146,6 +233,57 @@
   </struct>
   <struct name="HOST_ARM_UNSTALL" size="4" grade="established" register="yes" offset="0x328" access="w" space="hip_regs" reset="unknown">
     <doc>formerly hh_arm_unstall</doc>
+  </struct>
+  <struct name="HOST_ARM_CURR_ADDR" size="4" grade="established" register="yes" offset="0x338" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_arm_curr_addr; the ARM address of the bus cycle a stalled processor is on, read by kpm analyze_hip</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_CURR_DATA_FM_ARM" size="4" grade="inferred" register="yes" offset="0x340" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_curr_data_fm_arm; only printed raw by kpm; the word the ARM drives in the current cycle (inferred from the name)</doc>
+    <field name="value" start="0" size="32" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_CURR_DATA_TO_ARM" size="4" grade="inferred" register="yes" offset="0x348" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_curr_data_to_arm; only printed raw by kpm; the word presented to the ARM in the current cycle (inferred from the name)</doc>
+    <field name="value" start="0" size="32" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_JTAG_DATA" size="4" grade="established" register="yes" offset="0x350" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_jtag_data; a write starts a boundary-scan shift, a read after the busy flag clears returns the bits shifted out</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_JTAG_TMS" size="4" grade="established" register="yes" offset="0x358" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_jtag_tms; kpm writes 31, 18 or 3 before the data word</doc>
+    <field name="value" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_JTAG_CTRL" size="4" grade="established" register="yes" offset="0x360" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_jtag_ctrl; the scan chain select and, inferred, the shift length (the self-test writes 0x501, 0x505 and 0x500)</doc>
+    <field name="chain" start="5" size="6" type="uint" grade="established"/>
+    <field name="length" start="0" size="5" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_JTAG_STATUS" size="4" grade="established" register="yes" offset="0x368" access="r" space="hip_regs" reset="unknown">
+    <doc>formerly hh_jtag_status; kpm polls it up to 1000 times before it reports a stall</doc>
+    <field name="busy" start="0" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_JTAG_ACCESS" size="4" grade="established" register="yes" offset="0x370" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_jtag_access; hands the scan controller to the host</doc>
+    <field name="host" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_GV_ERR_STAT1" size="4" grade="established" register="yes" offset="0x390" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_gv_err_stat1; the kernel writes 0 after every pipe reset, irsaudit TEST_hippio writes 0xffffffff, kpm reads it. Inferred: it latches the data word of the first failed command and a write re-arms the capture.</doc>
+    <field name="data" start="0" size="32" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_GV_ERR_STAT2" size="4" grade="established" register="yes" offset="0x398" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_gv_err_stat2; the kernel writes 0 after every pipe reset, kpm reads it. Fields are kpm's HIP2 names; the first generation packs a different 32-bit layout here.</doc>
+    <field name="idma_ov" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="pio_ov" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="fifo_ov" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="word" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="cmdp" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="cmd" start="1" size="3" type="uint" grade="inferred"/>
+    <field name="datap" start="0" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="HOST_GV_OVERLAP" size="4" grade="established" register="yes" offset="0x3a0" access="rw" space="hip_regs" reset="unknown">
+    <doc>formerly hh_gv_overlap; kpm hipReset sets bit 0 as an alternative to a boundary-scan reset; the first generation has the bit at 0x380</doc>
+    <field name="overlap_disable" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="HOST_TBUS_STATUS" size="4" grade="established" register="yes" offset="0x3a8" access="rw" space="hip_regs" reset="unknown">
     <doc>formerly hh_tbus_status</doc>

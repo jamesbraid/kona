@@ -441,7 +441,7 @@
  */
 
 /*
- * HH_ARM_MBOX at 0x800240 (32 bits, read only for the host), established: the word the ARM
+ * HH_ARM_MBOX at 0x800240 (32 bits; the host reads it), established: the word the ARM
  * firmware posts to the host with its doorbell. `kona_arm_intr` (kona_intr.o) reads it at +0x24 as
  * an event code (0 text print, 0x100, 0x102 and 0x103 for the KONA_ARM_EV values) and, for a text
  * print, reads it again at +0x17c once per character after writing 0x10 to HH_INTR_STATUS to let
@@ -476,15 +476,15 @@
 #define KONA_HH_PACK_MODE                   0x258  /* register mask 0x7f */
 
 /*
- * HH_ODMA_PNUM at 0x800260 (29 bits), established in the 6.5.30m kernel:
- * the page number of the primary output-DMA destination. `kona_ge_intr` (kona_intr.o) reads it
+ * HH_ODMA_PNUM at 0x800260 (29 bits), established as a kpm table entry. Inferred: the page
+ * number of the primary output-DMA destination. `kona_ge_intr` (kona_intr.o) reads it
  * only to print it in the dump for a spurious engine event; the firmware loads the paired
  * raster-bus index 0x450 from the A_hi word of START_SELECTFEED (`arm_start_selectfeed`, 0x0c022a50). */
 #define KONA_HH_ODMA_PNUM                   0x260  /* register mask 0x1fffffff */
 
 /*
  * HIP1_HH_ODMA_POFF and HIP2_HH_ODMA_POFF at 0x800268 (twelve or seventeen bits wide), established
- * in the 6.5.30m kernel: the offset in the destination page of primary
+ * as kpm table entries. Inferred: the offset in the destination page of primary
  * output DMA, with the attribute bits above it on HIP2. `kona_ge_intr` (kona_intr.o) reads
  * it for the spurious-event dump; the firmware loads the paired index 0x451 from the A_lo word. */
 #define KONA_HIP1_HH_ODMA_POFF              0x268  /* register mask 0xfff */
@@ -547,9 +547,10 @@
 
 /*
  * HIP1_HH_ODMA2_POFF and HIP2_HH_ODMA2_POFF at 0x8002a8 (twelve or seventeen bits wide), established
- * in the 6.5.30m kernel: the in-page offset of the secondary output-DMA
- * destination, with attribute bits above it on HIP2. `kona_ge_intr` reads it for the
- * spurious-event dump (kona_intr.o); kpm's `setup_dma` (0x1001f76c) writes it. */
+ * as kpm table entries; kpm's `setup_dma` (0x1001f76c) stores the low word of the diagnostic map's
+ * address pair in it, so the register is the in-page offset of the secondary output-DMA
+ * destination (established); that attribute bits sit above it on HIP2 is inferred.
+ * `kona_ge_intr` also reads it for the spurious-event dump (kona_intr.o). */
 #define KONA_HIP1_HH_ODMA2_POFF             0x2a8  /* register mask 0xfff */
 /* HIP1 second-channel page offset: 12 bits, as HIP1_HH_ODMA_POFF. */
 
@@ -789,9 +790,10 @@
 
 /*
  * HH_TFIFO_HI at 0x8003b0 (4 bits), established: kpm 6.5.30m `hipReset` (0x10017204) writes 5
- * to it in its non-scan reset and `hipInspectionPreJtag` (0x10012834) reads it back for the dump.
+ * to it in its non-scan reset, gfxinit's loader writes 5 after the last firmware word, and
+ * `hipInspectionPreJtag` (0x10012834) reads it back for the dump.
  * What the level 5 governs: unknown: no shipped software or published source depends on it
- * beyond kpm restoring that value. Routes tried for the raster-bus FIFO level: the register
+ * beyond those two writers using that value. Routes tried for the raster-bus FIFO level: the register
  * scan, which finds no site at 0x8003b0 in the kernel, libGLcore or the X module, and the 6.5.5
  * headers. */
 #define KONA_HH_TFIFO_HI                    0x3b0  /* register mask 0xf */
@@ -928,7 +930,7 @@
 #define KONA_HIP2_PIO_HI_MASK               0x0000001f  /* shift 0 */
 
 /*
- * HIP2_HH_IDMA_HI at 0x8003b8 (7 bits, field IDMA_HI), HIP2 only, 6.5.30m. The level its seven
+ * HIP2_HH_IDMA_HI at 0x8003b8 (register mask 0x7f, field IDMA_HI bits 1-6), HIP2 only, 6.5.30m. The level its seven
  * bits set is unknown: no shipped software or published source programs or reads it. Routes tried for an input-DMA level: kpm's table
  * (name and seven-bit mask; its dump does not read it), irsaudit, the kernel's HIP2 objects,
  * the firmware and the headers. */
@@ -1003,18 +1005,21 @@
  * the pipe (reason 21). Number of entries: ((XG+0x64 bits 3-5) or 8) << 15
  * (devices/xg/README.md attach step 6). The pipe-space address of byte b of a buffer
  * starting at map index i is (i << 14) + (b & 0x3fff) for the first page.
- * INFERRED: 0x20000000 is a valid bit; the low two bits of the entry are
- * the low bits of the 4 KB frame number, which a 16 KB page leaves zero. */
+ * ESTABLISHED (kpm's entry fields, XG.h): bit 28 is INVALID, bits 29-30 the
+ * page-size code and bit 31 odd parity, so 0x20000000 is page-size code 1
+ * (the 16 KB page) and the init pattern marks every entry invalid. The low
+ * two bits of the 28-bit frame number are zero for a 16 KB page. */
 #define KONA_MAPRAM_BASE              0x100000
-#define KONA_MAPRAM_ENTRY_VALID       0x20000000
+#define KONA_MAPRAM_ENTRY_PSIZE_16K   0x20000000
 #define KONA_MAPRAM_INIT_PATTERN      0x10000000
 
 /*
  * Interrupt masks and acknowledge, ESTABLISHED from the 6.5.30m kernel
  * driver (kona_setup.o, kona_intr_hip2.o, kona_flow.o; devices/hip/README.md).
  *
- * HH_INTR_ENABLE (0x230) is written with the driver's software mask:
- *   reset value     0x100 (PARITY only), written by KONAinitialize;
+ * HH_INTR_ENABLE (0x230) is written with the driver's software mask (the
+ * chip's own reset value is UNKNOWN, devices/hip/README.md):
+ *   initial value   0x100 (PARITY only), written by KONAinitialize;
  *                   the handler ignores every interrupt while the mask is
  *                   exactly this value;
  *   running value   0xf7c, written by KONAstart: bits 2-6 and 8-11, i.e.
