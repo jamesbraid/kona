@@ -12,12 +12,14 @@ width = 8
 grade = "established"
 
 [registers.cmap_data]
+doc = "Colour-map data port: one component per write, 10 significant bits (D9-D0) in the 10-bit bus mode the firmware sets. The offset stride is one byte, so the declared width stays 8."
 offset = 0xb01
 access = "w"
 width = 8
 grade = "inferred"
 
 [registers.reg_data]
+doc = "Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port."
 offset = 0xb02
 access = "rw"
 width = 8
@@ -51,6 +53,7 @@ width = 8
 grade = "inferred"
 
 [registers.enc_ctrl_data]
+doc = "Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so how bits 9-8 arrive is unknown."
 offset = 0x1802
 access = "rw"
 width = 8
