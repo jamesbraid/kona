@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa */
+/* input sha256 fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca */
 /* video DAC and encoder indexed registers */
 #ifndef DACIDX_GEN_H
 #define DACIDX_GEN_H
@@ -88,6 +88,7 @@
 #define DACIDX_CURSOR_Y_LOW                          0x202u /* established */
 #define ENCIDX_ACTIVE                                0x15u /* established */
 #define ENCIDX_ACTIVE_END                            0x17u /* established */
+#define ENCIDX_ACTIVE_MSBS                           0x18u /* inferred */
 #define ENCIDX_ACTIVE_START                          0x16u /* established */
 #define ENCIDX_BREEZEWAY                             0x11u /* established */
 #define ENCIDX_BURST_LENGTH                          0x12u /* established */
@@ -107,6 +108,8 @@
 #define ENCIDX_KEY_D                                 0x5u /* established */
 #define ENCIDX_KEY_E                                 0x6u /* established */
 #define ENCIDX_KEY_F                                 0x7u /* established */
+#define ENCIDX_MISC_CONTROL                          0xeu /* inferred */
+#define ENCIDX_STANDARDS_CONTROL                     0xfu /* inferred */
 #define ENCIDX_SUBCARRIER_FREQ_BYTE1                 0x23u /* established */
 #define ENCIDX_SUBCARRIER_FREQ_BYTE2                 0x22u /* established */
 #define ENCIDX_SUBCARRIER_FREQ_BYTE3                 0x21u /* established */

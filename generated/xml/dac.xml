@@ -2,7 +2,7 @@
 <!-- generated from devices/dac/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ef1b2c6c687b6ee472e93de7625a03fc0cdab82acd1d24a321824d900253c631 -->
+<!-- input sha256 71456d5e57208f1b58ed1abd893d1da5291a85550393c658bb39441fb0d5aa48 -->
 <genxml unit="dac" prefix="DAC" title="video DAC and encoder ports on the display bus">
   <doc>Video DAC and encoder ports of the display bus.</doc>
   <struct name="INDEX" size="1" grade="established" register="yes" offset="0xb00" access="w" reset="unknown">
@@ -25,7 +25,7 @@
   <struct name="ENC_CMAP_ADDR" size="1" grade="inferred" register="yes" offset="0x1801" access="w" reset="unknown">
   </struct>
   <struct name="ENC_CTRL_DATA" size="1" grade="established" register="yes" offset="0x1802" access="rw" reset="unknown">
-    <doc>Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so how bits 9-8 arrive is unknown. Would be settled by the encoder part's data sheet (not held) or the display-generator board schematic. The grade covers the port and its writes; reading it back is a software expectation.</doc>
+    <doc>Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the low byte arrives; the top two bits come from register 0x18 (inferred, from the published sibling part; see dacidx). The grade covers the port and its writes; reading it back is a software expectation.</doc>
   </struct>
   <struct name="ENC_CMAP_DATA" size="1" grade="inferred" register="yes" offset="0x1803" access="rw" reset="unknown">
   </struct>

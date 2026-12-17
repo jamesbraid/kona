@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ef1b2c6c687b6ee472e93de7625a03fc0cdab82acd1d24a321824d900253c631 */
+/* input sha256 71456d5e57208f1b58ed1abd893d1da5291a85550393c658bb39441fb0d5aa48 */
 /* video DAC and encoder ports on the display bus */
 #ifndef DAC_GEN_H
 #define DAC_GEN_H
@@ -53,10 +53,10 @@
 
 /*
  * Encoder control data port: the firmware writes values up to 0x303 to
- * registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so how bits
- * 9-8 arrive is unknown. Would be settled by the encoder part's data sheet (not
- * held) or the display-generator board schematic. The grade covers the port and
- * its writes; reading it back is a software expectation.
+ * registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the
+ * low byte arrives; the top two bits come from register 0x18 (inferred, from
+ * the published sibling part; see dacidx). The grade covers the port and its
+ * writes; reading it back is a software expectation.
  */
 /* enc_ctrl_data: rw8, reset unknown */
 #define DAC_ENC_CTRL_DATA_OFFSET                     0x1802u /* established */

@@ -2,7 +2,7 @@
 <!-- generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa -->
+<!-- input sha256 fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca -->
 <genxml unit="dacidx" prefix="DACIDX" title="video DAC and encoder indexed registers">
   <doc>Indexed registers behind the video DAC and encoder ports, and the DAC cursor control word.</doc>
   <enum name="cursor_control_mode">
@@ -67,6 +67,7 @@ the channel that owns the cursor and 0 for the rest; start-up value 0. Bits
   <constant name="CURSOR_Y_LOW" value="0x202" grade="established"/>
   <constant name="ENCIDX_ACTIVE" value="0x15" grade="established"/>
   <constant name="ENCIDX_ACTIVE_END" value="0x17" grade="established"/>
+  <constant name="ENCIDX_ACTIVE_MSBS" value="0x18" grade="inferred"/>
   <constant name="ENCIDX_ACTIVE_START" value="0x16" grade="established"/>
   <constant name="ENCIDX_BREEZEWAY" value="0x11" grade="established"/>
   <constant name="ENCIDX_BURST_LENGTH" value="0x12" grade="established"/>
@@ -86,6 +87,8 @@ the channel that owns the cursor and 0 for the rest; start-up value 0. Bits
   <constant name="ENCIDX_KEY_D" value="0x5" grade="established"/>
   <constant name="ENCIDX_KEY_E" value="0x6" grade="established"/>
   <constant name="ENCIDX_KEY_F" value="0x7" grade="established"/>
+  <constant name="ENCIDX_MISC_CONTROL" value="0xe" grade="inferred"/>
+  <constant name="ENCIDX_STANDARDS_CONTROL" value="0xf" grade="inferred"/>
   <constant name="ENCIDX_SUBCARRIER_FREQ_BYTE1" value="0x23" grade="established"/>
   <constant name="ENCIDX_SUBCARRIER_FREQ_BYTE2" value="0x22" grade="established"/>
   <constant name="ENCIDX_SUBCARRIER_FREQ_BYTE3" value="0x21" grade="established"/>

@@ -76,15 +76,16 @@ expect = { mode = 1, enable = 1, interlace = 0 }
 
 [constants]
 CURSOR_COLOUR_2 = { value = 0x304, grade = "established", doc = "the diagnostic names index 0x304 CURSOR_CLR_2 (its second colour, pixel value 2); the published part calls it Cursor Color 1, and its Cursor Color 2 is 0x303" }
-CURSOR_COLOUR_BASE = { value = 0x303, grade = "inferred", doc = "six 10-bit colour values stream from here; the assignment of the six to colours is inferred" }
+CURSOR_COLOUR_BASE = { value = 0x303, grade = "inferred", doc = "six 10-bit colour values stream from here, first triple (foreground) to 0x303, second to 0x304; the stream and its order are established from the firmware and the request words, the part's colour numbering inferred from its published layout" }
 CURSOR_CONTROL = { value = 0x204, grade = "established", doc = "layout below" }
-CURSOR_IMAGE_RAM = { value = 0x400, grade = "established", doc = "image RAM select; 256 words streamed low byte first" }
+CURSOR_IMAGE_RAM = { value = 0x400, grade = "established", doc = "image RAM select, 0x400-0x7ff: 1024 bytes of 2-bit pixels (four per byte), streamed from 256 request words of four bytes, low byte first" }
 CURSOR_X_HIGH = { value = 0x201, grade = "established", doc = "cursor x, high byte" }
 CURSOR_X_LOW = { value = 0x200, grade = "established", doc = "cursor x, low byte; scaled to the channel output size" }
 CURSOR_Y_HIGH = { value = 0x203, grade = "established", doc = "cursor y, high byte" }
 CURSOR_Y_LOW = { value = 0x202, grade = "established", doc = "cursor y, low byte" }
 ENCIDX_ACTIVE = { value = 0x15, grade = "established", macro = "ENCIDX_ACTIVE" }
 ENCIDX_ACTIVE_END = { value = 0x17, grade = "established", macro = "ENCIDX_ACTIVE_END" }
+ENCIDX_ACTIVE_MSBS = { value = 0x18, grade = "inferred", macro = "ENCIDX_ACTIVE_MSBS", doc = "top two bits of registers 0x14-0x17, bits 7:6, 5:4, 3:2, 1:0; from the published sibling part" }
 ENCIDX_ACTIVE_START = { value = 0x16, grade = "established", macro = "ENCIDX_ACTIVE_START" }
 ENCIDX_BREEZEWAY = { value = 0x11, grade = "established", macro = "ENCIDX_BREEZEWAY" }
 ENCIDX_BURST_LENGTH = { value = 0x12, grade = "established", macro = "ENCIDX_BURST_LENGTH" }
@@ -100,6 +101,8 @@ ENCIDX_FRONT_PORCH = { value = 0x19, grade = "established", macro = "ENCIDX_FRON
 ENCIDX_GLOBAL_CONTROL = { value = 0x0, grade = "established", macro = "ENCIDX_GLOBAL_CONTROL", doc = "5 bits" }
 ENCIDX_HSYNC_TIP = { value = 0x10, grade = "established", macro = "ENCIDX_HSYNC_TIP" }
 ENCIDX_INTERFACE_CONTROL = { value = 0x2, grade = "established", macro = "ENCIDX_INTERFACE_CONTROL" }
+ENCIDX_MISC_CONTROL = { value = 0xe, grade = "inferred", macro = "ENCIDX_MISC_CONTROL", doc = "bit 7 enables registers 0x0e and 0x0f; firmware writes 0x81; from the published sibling part" }
+ENCIDX_STANDARDS_CONTROL = { value = 0xf, grade = "inferred", macro = "ENCIDX_STANDARDS_CONTROL", doc = "625/525 lines, PAL select, setup and gain sets; firmware writes 0xea or 0x90; from the published sibling part" }
 ENCIDX_KEY_CONTROL = { value = 0x4, grade = "established", macro = "ENCIDX_KEY_CONTROL" }
 ENCIDX_KEY_D = { value = 0x5, grade = "established", macro = "ENCIDX_KEY_D" }
 ENCIDX_KEY_E = { value = 0x6, grade = "established", macro = "ENCIDX_KEY_E" }

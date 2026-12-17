@@ -1,7 +1,7 @@
 // @generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa
+// input sha256 fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca
 // video DAC and encoder indexed registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -153,6 +153,7 @@ pub const CURSOR_Y_HIGH: u32 = 0x203; // established
 pub const CURSOR_Y_LOW: u32 = 0x202; // established
 pub const ENCIDX_ACTIVE: u32 = 0x15; // established
 pub const ENCIDX_ACTIVE_END: u32 = 0x17; // established
+pub const ENCIDX_ACTIVE_MSBS: u32 = 0x18; // inferred
 pub const ENCIDX_ACTIVE_START: u32 = 0x16; // established
 pub const ENCIDX_BREEZEWAY: u32 = 0x11; // established
 pub const ENCIDX_BURST_LENGTH: u32 = 0x12; // established
@@ -172,6 +173,8 @@ pub const ENCIDX_KEY_CONTROL: u32 = 0x4; // established
 pub const ENCIDX_KEY_D: u32 = 0x5; // established
 pub const ENCIDX_KEY_E: u32 = 0x6; // established
 pub const ENCIDX_KEY_F: u32 = 0x7; // established
+pub const ENCIDX_MISC_CONTROL: u32 = 0xe; // inferred
+pub const ENCIDX_STANDARDS_CONTROL: u32 = 0xf; // inferred
 pub const ENCIDX_SUBCARRIER_FREQ_BYTE1: u32 = 0x23; // established
 pub const ENCIDX_SUBCARRIER_FREQ_BYTE2: u32 = 0x22; // established
 pub const ENCIDX_SUBCARRIER_FREQ_BYTE3: u32 = 0x21; // established

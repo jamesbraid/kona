@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ac78ebdd30cb0e13d04cdf48c1d4ffcfe3e9b95f2efb41d86e93d8f8518c31fa",
+ "input_sha256": "fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca",
  "schema": "defs-flat/1",
  "source": "devices/dacidx/registers.toml",
  "profile": "public",
@@ -204,6 +204,14 @@
   {
    "unit": "dacidx",
    "kind": "constant",
+   "name": "ENCIDX_ACTIVE_MSBS",
+   "value": 24,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "dacidx",
+   "kind": "constant",
    "name": "ENCIDX_ACTIVE_START",
    "value": 22,
    "count": 1,
@@ -352,6 +360,22 @@
    "value": 7,
    "count": 1,
    "grade": "established"
+  },
+  {
+   "unit": "dacidx",
+   "kind": "constant",
+   "name": "ENCIDX_MISC_CONTROL",
+   "value": 14,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "dacidx",
+   "kind": "constant",
+   "name": "ENCIDX_STANDARDS_CONTROL",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred"
   },
   {
    "unit": "dacidx",

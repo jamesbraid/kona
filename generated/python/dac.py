@@ -1,7 +1,7 @@
 """generated from devices/dac/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 ef1b2c6c687b6ee472e93de7625a03fc0cdab82acd1d24a321824d900253c631
+input sha256 71456d5e57208f1b58ed1abd893d1da5291a85550393c658bb39441fb0d5aa48
 video DAC and encoder ports on the display bus"""
 
 UNIT = 'dac'

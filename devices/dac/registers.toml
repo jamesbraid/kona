@@ -55,7 +55,7 @@ width = 8
 grade = "inferred"
 
 [registers.enc_ctrl_data]
-doc = "Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so how bits 9-8 arrive is unknown. Would be settled by the encoder part's data sheet (not held) or the display-generator board schematic. The grade covers the port and its writes; reading it back is a software expectation."
+doc = "Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the low byte arrives; the top two bits come from register 0x18 (inferred, from the published sibling part; see dacidx). The grade covers the port and its writes; reading it back is a software expectation."
 offset = 0x1802
 access = "rw"
 width = 8
