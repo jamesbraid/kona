@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 523ceaa5f3ddaab09ea0cfad0cf267ceb1b592ee7342fb0b09e48b67883e033b */
+/* input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa */
 /* frame-manager registers on the display bus */
 #ifndef FM_GEN_H
 #define FM_GEN_H
@@ -17,11 +17,14 @@
 #define FM_SWAP_STROBE_STROBE_INPLACE (FM_SWAP_STROBE_STROBE_MASK << FM_SWAP_STROBE_STROBE_SHIFT)
 
 /*
- * formerly voc_did
+ * formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop
+ * writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name
+ * the display id of video output n; that 0x89 and 0x8a serve the option
+ * channels is inferred.
  */
 /* video_output_display_id: w32, space fm_regs, reset unknown */
 #define FM_VIDEO_OUTPUT_DISPLAY_ID_OFFSET            0x81u /* established */
-#define FM_VIDEO_OUTPUT_DISPLAY_ID_COUNT             8
+#define FM_VIDEO_OUTPUT_DISPLAY_ID_COUNT             10
 #define FM_VIDEO_OUTPUT_DISPLAY_ID_STRIDE            1
 #define FM_VIDEO_OUTPUT_DISPLAY_ID_DID_SHIFT         0 /* established */
 #define FM_VIDEO_OUTPUT_DISPLAY_ID_DID_MASK          0x3fu
@@ -46,7 +49,11 @@
 #define FM_FRAME_WINDOW_CONTROL_X0_INV_INPLACE (FM_FRAME_WINDOW_CONTROL_X0_INV_MASK << FM_FRAME_WINDOW_CONTROL_X0_INV_SHIFT)
 
 /*
- * formerly did_range
+ * formerly did_range. The diagnostic writes size_a = 64 and size_b = 32, the
+ * lengths of the normal display-id table (64 entries from bus 0x00) and the
+ * overlay table (32 entries from bus 0x40) it defines for the image processor,
+ * so size_a is the normal table and size_b the overlay table (inferred from the
+ * sizes; what the chip does with them is unknown).
  */
 /* display_id_range: w32, space fm_regs, reset unknown */
 #define FM_DISPLAY_ID_RANGE_OFFSET                   0x8cu /* inferred */
@@ -64,9 +71,12 @@
 #define FM_DISPLAY_ID_RANGE_SIZE_A_INPLACE (FM_DISPLAY_ID_RANGE_SIZE_A_MASK << FM_DISPLAY_ID_RANGE_SIZE_A_SHIFT)
 
 /*
- * formerly did_status
+ * formerly did_status. Bit 3 is read as set while a display-id table is still
+ * loading (the diagnostic's own routine name is fmDidLoadShifting). The
+ * diagnostic's table tests also write 2 here before reading a table back and 0
+ * after; what those writes do is unknown.
  */
-/* display_id_status: r32, space fm_regs, reset unknown */
+/* display_id_status: rw32, space fm_regs, reset unknown */
 #define FM_DISPLAY_ID_STATUS_OFFSET                  0x8du /* established */
 #define FM_DISPLAY_ID_STATUS_SHIFTING_SHIFT          3 /* established */
 #define FM_DISPLAY_ID_STATUS_SHIFTING_MASK           0x1u
@@ -90,6 +100,11 @@
 /* intr_state: w32, space fm_regs, reset unknown */
 #define FM_INTR_STATE_OFFSET                         0x8fu /* inferred */
 
+/*
+ * Raster-board configuration. Write bits 7:5 (boards) and 4:0 (option, 0, 1 or
+ * 2 from the scan-chain-detected option); read bits 10:8 (stuffing, the
+ * board-count read code: 0 four boards, 1 two, 3 or 5 one, 7 none).
+ */
 /* raster_config: rw32, space fm_regs, reset unknown */
 #define FM_RASTER_CONFIG_OFFSET                      0x90u /* established */
 #define FM_RASTER_CONFIG_STUFFING_SHIFT              8 /* established */
@@ -98,5 +113,8 @@
 #define FM_RASTER_CONFIG_BOARDS_SHIFT                5 /* established */
 #define FM_RASTER_CONFIG_BOARDS_MASK                 0x7u
 #define FM_RASTER_CONFIG_BOARDS_INPLACE (FM_RASTER_CONFIG_BOARDS_MASK << FM_RASTER_CONFIG_BOARDS_SHIFT)
+#define FM_RASTER_CONFIG_OPTION_SHIFT                0 /* inferred */
+#define FM_RASTER_CONFIG_OPTION_MASK                 0x1fu
+#define FM_RASTER_CONFIG_OPTION_INPLACE (FM_RASTER_CONFIG_OPTION_MASK << FM_RASTER_CONFIG_OPTION_SHIFT)
 
 #endif /* FM_GEN_H */

@@ -20,12 +20,12 @@ space = "fm_regs"
 strobe = { bits = [1, 0], grade = "established" }
 
 [registers.video_output_display_id]
-doc = "formerly voc_did"
+doc = "formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the display id of video output n; that 0x89 and 0x8a serve the option channels is inferred."
 offset = 0x81
 access = "w"
 width = 32
 grade = "established"
-count = 8
+count = 10
 space = "fm_regs"
 
 [registers.video_output_display_id.fields]
@@ -46,7 +46,7 @@ x1_inv = { bits = [19, 10], grade = "established" }
 x0_inv = { bits = [9, 0], grade = "established" }
 
 [registers.display_id_range]
-doc = "formerly did_range"
+doc = "formerly did_range. The diagnostic writes size_a = 64 and size_b = 32, the lengths of the normal display-id table (64 entries from bus 0x00) and the overlay table (32 entries from bus 0x40) it defines for the image processor, so size_a is the normal table and size_b the overlay table (inferred from the sizes; what the chip does with them is unknown)."
 offset = 0x8c
 access = "w"
 width = 32
@@ -62,9 +62,9 @@ size_b = { bits = [12, 7], grade = "inferred" }
 size_a = { bits = [6, 0], grade = "inferred" }
 
 [registers.display_id_status]
-doc = "formerly did_status"
+doc = "formerly did_status. Bit 3 is read as set while a display-id table is still loading (the diagnostic's own routine name is fmDidLoadShifting). The diagnostic's table tests also write 2 here before reading a table back and 0 after; what those writes do is unknown."
 offset = 0x8d
-access = "r"
+access = "rw"
 width = 32
 grade = "established"
 space = "fm_regs"
@@ -95,6 +95,7 @@ grade = "inferred"
 space = "fm_regs"
 
 [registers.raster_config]
+doc = "Raster-board configuration. Write bits 7:5 (boards) and 4:0 (option, 0, 1 or 2 from the scan-chain-detected option); read bits 10:8 (stuffing, the board-count read code: 0 four boards, 1 two, 3 or 5 one, 7 none)."
 offset = 0x90
 access = "rw"
 width = 32
@@ -104,3 +105,4 @@ space = "fm_regs"
 [registers.raster_config.fields]
 stuffing = { bits = [10, 8], grade = "established" }
 boards = { bits = [7, 5], grade = "established" }
+option = { bits = [4, 0], grade = "inferred" }

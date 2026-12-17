@@ -1,7 +1,7 @@
 // @generated from devices/fm/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 523ceaa5f3ddaab09ea0cfad0cf267ceb1b592ee7342fb0b09e48b67883e033b
+// input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa
 // frame-manager registers on the display bus
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -22,11 +22,11 @@ pub mod swap_strobe {
         }
     }
 }
-/// formerly voc_did (established)
+/// formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the (established)
 pub mod video_output_display_id {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x81;
-    pub const COUNT: u32 = 8;
+    pub const COUNT: u32 = 10;
     pub const STRIDE: u64 = 1;
     pub mod did { // bits 5:0, established
         pub const SHIFT: u32 = 0;
@@ -84,7 +84,7 @@ pub mod frame_window_control {
         }
     }
 }
-/// formerly did_range (inferred)
+/// formerly did_range. The diagnostic writes size_a = 64 and size_b = 32, the lengths of the normal display-id table (64 entries from bus 0x00) and the o (inferred)
 pub mod display_id_range {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8c;
@@ -129,7 +129,7 @@ pub mod display_id_range {
         }
     }
 }
-/// formerly did_status (established)
+/// formerly did_status. Bit 3 is read as set while a display-id table is still loading (the diagnostic's own routine name is fmDidLoadShifting). The diag (established)
 pub mod display_id_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8d;
@@ -194,7 +194,7 @@ pub mod intr_state {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8f;
 }
-/// (established)
+/// Raster-board configuration. Write bits 7:5 (boards) and 4:0 (option, 0, 1 or 2 from the scan-chain-detected option); read bits 10:8 (stuffing, the boa (established)
 pub mod raster_config {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x90;
@@ -211,6 +211,16 @@ pub mod raster_config {
     pub mod boards { // bits 7:5, established
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod option { // bits 4:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }

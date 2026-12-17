@@ -1,7 +1,7 @@
 <!-- generated from devices/fm/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 523ceaa5f3ddaab09ea0cfad0cf267ceb1b592ee7342fb0b09e48b67883e033b -->
+<!-- input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa -->
 
 # frame-manager registers on the display bus
 
@@ -22,10 +22,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `swap_strobe` | 0x80 | w | 32 |  | fm_regs | unknown | established |  |
-| `video_output_display_id` | 0x81 | w | 32 | 8 | fm_regs | unknown | established |  |
+| `video_output_display_id` | 0x81 | w | 32 | 10 | fm_regs | unknown | established |  |
 | `frame_window_control` | 0x8b | w | 32 |  | fm_regs | unknown | established |  |
 | `display_id_range` | 0x8c | w | 32 |  | fm_regs | unknown | inferred |  |
-| `display_id_status` | 0x8d | r | 32 |  | fm_regs | unknown | established |  |
+| `display_id_status` | 0x8d | rw | 32 |  | fm_regs | unknown | established |  |
 | `clock_select` | 0x8e | w | 32 |  | fm_regs | unknown | established |  |
 | `intr_state` | 0x8f | w | 32 |  | fm_regs | unknown | inferred |  |
 | `raster_config` | 0x90 | rw | 32 |  | fm_regs | unknown | established |  |
@@ -38,9 +38,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `video_output_display_id`
 
-formerly voc_did
+formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the display id of video output n; that 0x89 and 0x8a serve the option channels is inferred.
 
-Array of 8 registers, stride 1.
+Array of 10 registers, stride 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ formerly xwindow
 
 ### Register `display_id_range`
 
-formerly did_range
+formerly did_range. The diagnostic writes size_a = 64 and size_b = 32, the lengths of the normal display-id table (64 entries from bus 0x00) and the overlay table (32 entries from bus 0x40) it defines for the image processor, so size_a is the normal table and size_b the overlay table (inferred from the sizes; what the chip does with them is unknown).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ formerly did_range
 
 ### Register `display_id_status`
 
-formerly did_status
+formerly did_status. Bit 3 is read as set while a display-id table is still loading (the diagnostic's own routine name is fmDidLoadShifting). The diagnostic's table tests also write 2 here before reading a table back and 0 after; what those writes do is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -89,7 +89,10 @@ formerly did_status
 
 ### Register `raster_config`
 
+Raster-board configuration. Write bits 7:5 (boards) and 4:0 (option, 0, 1 or 2 from the scan-chain-detected option); read bits 10:8 (stuffing, the board-count read code: 0 four boards, 1 two, 3 or 5 one, 7 none).
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 10:8 | `stuffing` | established |  |  |  |
 | 7:5 | `boards` | established |  |  |  |
+| 4:0 | `option` | inferred |  |  |  |

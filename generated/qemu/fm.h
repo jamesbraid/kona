@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 523ceaa5f3ddaab09ea0cfad0cf267ceb1b592ee7342fb0b09e48b67883e033b */
+/* input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa */
 /* frame-manager registers on the display bus */
 /* Names are KONA_FM_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -15,7 +15,7 @@
 FIELD(KONA_FM_SWAP_STROBE, STROBE, 0, 2) /* established */
 
 #define KONA_FM_VIDEO_OUTPUT_DISPLAY_ID_INDEX 129 /* established */
-#define KONA_FM_VIDEO_OUTPUT_DISPLAY_ID_COUNT 8
+#define KONA_FM_VIDEO_OUTPUT_DISPLAY_ID_COUNT 10
 #define KONA_FM_VIDEO_OUTPUT_DISPLAY_ID_STRIDE 1
 FIELD(KONA_FM_VIDEO_OUTPUT_DISPLAY_ID, DID, 0, 6) /* established */
 
@@ -45,5 +45,6 @@ FIELD(KONA_FM_CLOCK_SELECT, Y0_INV, 0, 10) /* established */
 #define KONA_FM_RASTER_CONFIG_INDEX 144 /* established */
 FIELD(KONA_FM_RASTER_CONFIG, STUFFING, 8, 3) /* established */
 FIELD(KONA_FM_RASTER_CONFIG, BOARDS, 5, 3) /* established */
+FIELD(KONA_FM_RASTER_CONFIG, OPTION, 0, 5) /* inferred */
 
 #endif /* HW_KONA_FM_REGS_H */

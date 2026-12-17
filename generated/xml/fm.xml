@@ -2,15 +2,15 @@
 <!-- generated from devices/fm/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 523ceaa5f3ddaab09ea0cfad0cf267ceb1b592ee7342fb0b09e48b67883e033b -->
+<!-- input sha256 aeeabf706232b3b866e3196ed8b5711a81275d2ef47cab57cc7d9494ea96b2aa -->
 <genxml unit="fm" prefix="FM" title="frame-manager registers on the display bus">
   <doc>Frame-manager registers on the display bus: the swap strobe, the per-channel display ids and the board-level control words.</doc>
   <space name="fm_regs" unit="reg"/>
   <struct name="SWAP_STROBE" size="4" grade="established" register="yes" offset="0x80" access="w" space="fm_regs" reset="unknown">
     <field name="strobe" start="0" size="2" type="uint" grade="established"/>
   </struct>
-  <struct name="VIDEO_OUTPUT_DISPLAY_ID" size="4" grade="established" register="yes" offset="0x81" access="w" count="8" stride="1" space="fm_regs" reset="unknown">
-    <doc>formerly voc_did</doc>
+  <struct name="VIDEO_OUTPUT_DISPLAY_ID" size="4" grade="established" register="yes" offset="0x81" access="w" count="10" stride="1" space="fm_regs" reset="unknown">
+    <doc>formerly voc_did. Ten swap slots at 0x81-0x8a: the firmware's slot loop writes bus address 0x81 plus the slot number for ten slots. Slots 0-7 name the display id of video output n; that 0x89 and 0x8a serve the option channels is inferred.</doc>
     <field name="did" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="FRAME_WINDOW_CONTROL" size="4" grade="established" register="yes" offset="0x8b" access="w" space="fm_regs" reset="unknown">
@@ -21,14 +21,14 @@
     <field name="x0_inv" start="0" size="10" type="uint" grade="established"/>
   </struct>
   <struct name="DISPLAY_ID_RANGE" size="4" grade="inferred" register="yes" offset="0x8c" access="w" space="fm_regs" reset="unknown">
-    <doc>formerly did_range</doc>
+    <doc>formerly did_range. The diagnostic writes size_a = 64 and size_b = 32, the lengths of the normal display-id table (64 entries from bus 0x00) and the overlay table (32 entries from bus 0x40) it defines for the image processor, so size_a is the normal table and size_b the overlay table (inferred from the sizes; what the chip does with them is unknown).</doc>
     <field name="arg_d" start="19" size="5" type="uint" grade="unknown"/>
     <field name="arg_c" start="13" size="6" type="uint" grade="unknown"/>
     <field name="size_b" start="7" size="6" type="uint" grade="inferred"/>
     <field name="size_a" start="0" size="7" type="uint" grade="inferred"/>
   </struct>
-  <struct name="DISPLAY_ID_STATUS" size="4" grade="established" register="yes" offset="0x8d" access="r" space="fm_regs" reset="unknown">
-    <doc>formerly did_status</doc>
+  <struct name="DISPLAY_ID_STATUS" size="4" grade="established" register="yes" offset="0x8d" access="rw" space="fm_regs" reset="unknown">
+    <doc>formerly did_status. Bit 3 is read as set while a display-id table is still loading (the diagnostic's own routine name is fmDidLoadShifting). The diagnostic's table tests also write 2 here before reading a table back and 0 after; what those writes do is unknown.</doc>
     <field name="shifting" start="3" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CLOCK_SELECT" size="4" grade="established" register="yes" offset="0x8e" access="w" space="fm_regs" reset="unknown">
@@ -40,7 +40,9 @@
   <struct name="INTR_STATE" size="4" grade="inferred" register="yes" offset="0x8f" access="w" space="fm_regs" reset="unknown">
   </struct>
   <struct name="RASTER_CONFIG" size="4" grade="established" register="yes" offset="0x90" access="rw" space="fm_regs" reset="unknown">
+    <doc>Raster-board configuration. Write bits 7:5 (boards) and 4:0 (option, 0, 1 or 2 from the scan-chain-detected option); read bits 10:8 (stuffing, the board-count read code: 0 four boards, 1 two, 3 or 5 one, 7 none).</doc>
     <field name="stuffing" start="8" size="3" type="uint" grade="established"/>
     <field name="boards" start="5" size="3" type="uint" grade="established"/>
+    <field name="option" start="0" size="5" type="uint" grade="inferred"/>
   </struct>
 </genxml>
