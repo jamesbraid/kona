@@ -24,7 +24,7 @@ GDAC_EVEN_C2 = { value = 5, grade = "established", doc = "Register for colour in
 GDAC_ODD_C0 = { value = 23, grade = "established", doc = "Register for colour index 0 of an odd channel." }
 GDAC_ODD_C1 = { value = 2, grade = "established", doc = "Register for colour index 1 of an odd channel." }
 GDAC_ODD_C2 = { value = 3, grade = "established", doc = "Register for colour index 2 of an odd channel." }
-ENC_BASE = { value = 6144, grade = "established", doc = "Video encoder window: a control register file reached through an address and a data port, and a colour map with its own address and data ports (the dac unit lists the four ports). Inferred from the writers' use." }
+ENC_BASE = { value = 6144, grade = "established", doc = "Start of the four consecutive bus addresses that the firmware's encoder routines write (established): a control register file reached through an address and a data port, and a colour map with its own address and data ports (the dac unit lists the four ports). That the chip behind them is the video encoder is inferred from the routine names." }
 XMAP_CLOCK_ALT_ADDR = { value = 32768, grade = "established", doc = "Bus address of the XMAP clock select on boards whose board-type word is not zero: the same request word is written here instead of xmap_clock." }
 ATTACH_PROBE_ADDR = { value = 34816, grade = "established", doc = "Bus address of the board-set probe word the kernel reads once at attach; see the ATTACH_PROBE word. The firmware also uses this address as the data word of the I2C controller it hands to its monitor-name routine." }
 
@@ -35,7 +35,7 @@ width = 32
 grade = "established"
 space = "dg_bus"
 count = 128
-doc = "Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte to the address its first word names and then updates the frame manager's swap table when an id is named; the fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id."
+doc = "Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte (third payload word) to the address its second word names, the display id, after updating the frame manager's swap table when the first word is nonzero; the fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id."
 
 [registers.xmap_clock]
 offset = 0x1900
@@ -43,7 +43,7 @@ access = "w"
 width = 32
 grade = "established"
 space = "dg_bus"
-doc = "XMAP clock select: the request word, 0 or 1, is written here when the board-type word is zero; any other value of the request prints an error. Inferred: the value picks one of two XMAP clock sources, and the board type decides which bus address holds the control."
+doc = "XMAP clock select. Established: `DoDGRqstXMapClockSelect` writes the request word, 0 or 1, here when the board-type word is zero (to 0x8000 otherwise), and any other request value prints an error. Inferred, from the handler's name: the value picks one of two XMAP clock sources, and the board type decides which bus address holds the control."
 
 [words.ATTACH_PROBE]
 width = 32

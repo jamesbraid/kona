@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 781fda70c11d5a1d21ae0199e6358d3224b813d889cc66853234b69ec7000617 */
+/* input sha256 fac539c718e1ad1f53f959e9a43a730c2ec9dcef3a775a16ee97fb949d152702 */
 /* display generator display-bus map of the InfiniteReality pipe */
 #ifndef DG_GEN_H
 #define DG_GEN_H
@@ -12,10 +12,11 @@
 
 /*
  * Display-id mode table, one bus address per display id from 0 to 0x7f. The
- * mode request writes its mode byte to the address its first word names and
- * then updates the frame manager's swap table when an id is named; the
- * fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next
- * 0x20. Inferred: each entry steers pixels carrying that display id.
+ * mode request writes its mode byte (third payload word) to the address its
+ * second word names, the display id, after updating the frame manager's swap
+ * table when the first word is nonzero; the fatal-error path writes 0x20 to the
+ * first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels
+ * carrying that display id.
  */
 /* dispmode: w32, space dg_bus, reset unknown */
 #define DG_DISPMODE_OFFSET                           0x0u /* established */
@@ -23,9 +24,10 @@
 #define DG_DISPMODE_STRIDE                           1
 
 /*
- * XMAP clock select: the request word, 0 or 1, is written here when the
- * board-type word is zero; any other value of the request prints an error.
- * Inferred: the value picks one of two XMAP clock sources, and the board type
+ * XMAP clock select. Established: `DoDGRqstXMapClockSelect` writes the request
+ * word, 0 or 1, here when the board-type word is zero (to 0x8000 otherwise),
+ * and any other request value prints an error. Inferred, from the handler's
+ * name: the value picks one of two XMAP clock sources, and the board type
  * decides which bus address holds the control.
  */
 /* xmap_clock: w32, space dg_bus, reset unknown */

@@ -511,13 +511,22 @@ enum kona_vfo_signal {
  *    the X module's X_LOADXMAP_CONFIG word (1 when a window is created, 0
  *    when one is destroyed) through arm_x_loadxmap_config. Meaning UNKNOWN:
  *    no shipped software or published source depends on it beyond those
- *    three values (routes: both programs, the X module, the pin list).
- * 0xa: unknown: no shipped software or published source depends on it.
- *    Routes tried: the firmware, the kernel, the X module and irsaudit, none
- *    of which reads or writes it.
- * 0x10: ESTABLISHED written 0 at start-up by both programs and never
- *    otherwise; meaning UNKNOWN: no shipped software or published source
- *    depends on it (same routes).
+ *    three values (routes: both programs, the X module, the pin list). What
+ *    would settle it: the XMAP's published register description or its
+ *    netlist decode of register 9 (neither is held).
+ * 0xa: ESTABLISHED read by irsaudit's verify_xmap_crc_done (0x1013a5c0),
+ *    which writes the XMAP number to register 8 and polls this one up to 100
+ *    times for bit 1 set (INFERRED a CRC-done flag, from the function name).
+ *    The other bits are UNKNOWN: nothing tests them. The firmware, the
+ *    kernel and the X module never touch it. What would settle them: the
+ *    XMAP's published register description or its netlist decode of
+ *    register 0xa (neither is held).
+ * 0x10: ESTABLISHED written 0 at start-up by both programs; irsaudit's
+ *    DgSanityTest also writes 1 and then 0 around a read-back
+ *    (SOFTWARE EXPECTATION, devices/xmap/README.md). Meaning UNKNOWN: no
+ *    shipped software or published source depends on it. What would settle
+ *    it: the XMAP's published register description or its netlist decode of
+ *    register 0x10 (neither is held).
  * 0x12: ESTABLISHED read after the sequence above; INFERRED the read-data
  *    register.
  *
@@ -777,8 +786,9 @@ enum kona_vfo_signal {
 /*
  * KONA_DG_DISPMODE_DID: Display-id mode table, one bus address per display
  * id from 0x00 to 0x7f. Established: `arm_dispmode` (arm1.u at 0x0c013e28)
- * writes the request's mode byte to the address given by its first word and
- * calls `dgUpdateFMDidSwapTable` when an id is named; `DoDGRqstFetal` writes
+ * writes the request's third word (the mode byte) to the address given by its
+ * second word, the display id, after calling `dgUpdateFMDidSwapTable` with the
+ * first two words when the first is nonzero; `DoDGRqstFetal` writes
  * 0x20 to addresses 0x00-0x3f (at 0x0c008d8c) and 0 to 0x40-0x5f (at
  * 0x0c008dec). Inferred: each entry steers pixels carrying that display id. */
 #define KONA_DG_DISPMODE_DID(i)       (i)
@@ -1178,9 +1188,12 @@ enum kona_vfo_signal {
  * Established: arm1.u `dgConfigureVideoRequester` (at 0x0c00ef14) read-
  * modify-writes bits 6-5, 7 and 10-8, `dgEnableRequester` (at 0x0c00a968)
  * replaces bit 0 with its argument, and `dgStartupRequesters` (at
- * 0x0c005b70) sets bit 0. Inferred: bit 0 starts and stops the requester;
- * which of the remaining bits is pixel size, dither, transfer size or alpha
- * transfer is not shown by any code. */
+ * 0x0c005b70) sets bit 0. Inferred: bit 0 starts and stops the requester.
+ * The diagnostic's field table names the other bits (pixel size 6-5, dither
+ * 7, transfer size 8, alpha 9, Z 10; devices/voc/registers.md) and the
+ * firmware's writes fit those names, but no code shows what any setting does
+ * to the stream: UNKNOWN. What would settle it: a published description of
+ * the video output chip's requester (none is held). */
 #define KONA_VDRC_CONTROL             0x44
 /*
  * KONA_VDRC_MAW: VOC register 0x45, memory-access width. Established:
@@ -1399,7 +1412,10 @@ enum kona_vfo_signal {
                                                * bits 28-26 and 29. Their meaning: UNKNOWN: no
                                                * shipped software or published source depends
                                                * on it (routes: every store into the request
-                                               * in kona.so, setmon, ircombine, the firmware) */
+                                               * in kona.so, setmon, ircombine, the firmware).
+                                               * What would settle it: a published description
+                                               * of the video output chip's clock-synthesis and
+                                               * genlock blocks (none is held) */
 #define KONA_LF_TILES_PER_REQUEST     301     /* the source channel's MaxTilesPerRequest */
 #define KONA_LF_TILES_PER_LINE        302     /* the source channel's MaxTilesPerLine */
 #define KONA_LF_FIELD_LINES           303     /* 16 words each: FieldLineCount, */

@@ -1,7 +1,7 @@
 <!-- generated from devices/dg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 781fda70c11d5a1d21ae0199e6358d3224b813d889cc66853234b69ec7000617 -->
+<!-- input sha256 fac539c718e1ad1f53f959e9a43a730c2ec9dcef3a775a16ee97fb949d152702 -->
 
 # display generator display-bus map of the InfiniteReality pipe
 
@@ -26,13 +26,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `dispmode`
 
-Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte to the address its first word names and then updates the frame manager's swap table when an id is named; the fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id.
+Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte (third payload word) to the address its second word names, the display id, after updating the frame manager's swap table when the first word is nonzero; the fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id.
 
 Array of 128 registers, stride 1.
 
 ### Register `xmap_clock`
 
-XMAP clock select: the request word, 0 or 1, is written here when the board-type word is zero; any other value of the request prints an error. Inferred: the value picks one of two XMAP clock sources, and the board type decides which bus address holds the control.
+XMAP clock select. Established: `DoDGRqstXMapClockSelect` writes the request word, 0 or 1, here when the board-type word is zero (to 0x8000 otherwise), and any other request value prints an error. Inferred, from the handler's name: the value picks one of two XMAP clock sources, and the board type decides which bus address holds the control.
 
 ## Words
 
@@ -54,7 +54,7 @@ Board-set probe word, read once at attach. The kernel reads it and then the firs
 |---|---|---|---|---|
 | `ARM_WINDOW` | 0x600000 | established |  | The firmware-side window onto the display bus: bus address a is at this base plus 4 a. The firmware's bus read and write requests use it. Inferred to be the same space the kernel reaches through the address and data ports, because the cursor registers, the swap strobe and the video-DAC blocks are written by both with the same values. |
 | `ATTACH_PROBE_ADDR` | 0x8800 | established |  | Bus address of the board-set probe word the kernel reads once at attach; see the ATTACH_PROBE word. The firmware also uses this address as the data word of the I2C controller it hands to its monitor-name routine. |
-| `ENC_BASE` | 0x1800 | established |  | Video encoder window: a control register file reached through an address and a data port, and a colour map with its own address and data ports (the dac unit lists the four ports). Inferred from the writers' use. |
+| `ENC_BASE` | 0x1800 | established |  | Start of the four consecutive bus addresses that the firmware's encoder routines write (established): a control register file reached through an address and a data port, and a colour map with its own address and data ports (the dac unit lists the four ports). That the chip behind them is the video encoder is inferred from the routine names. |
 | `GDAC_BASE` | 0x1300 | established |  | Gain DAC register file: the pair of channels n is at this bus address plus GDAC_STRIDE times n. One chip carrying the gains of two channels is inferred. |
 | `GDAC_EVEN_C0` | 0xf | established |  | Register the gain write picks for colour index 0 of an even channel in a pair. |
 | `GDAC_EVEN_C1` | 0x4 | established |  | Register for colour index 1 of an even channel. |

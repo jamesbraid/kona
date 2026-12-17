@@ -1,20 +1,20 @@
 // @generated from devices/dg/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 781fda70c11d5a1d21ae0199e6358d3224b813d889cc66853234b69ec7000617
+// input sha256 fac539c718e1ad1f53f959e9a43a730c2ec9dcef3a775a16ee97fb949d152702
 // display generator display-bus map of the InfiniteReality pipe
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte to the address its first word names and th (established)
+/// Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte (third payload word) to the address its se (established)
 pub mod dispmode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x0;
     pub const COUNT: u32 = 128;
     pub const STRIDE: u64 = 1;
 }
-/// XMAP clock select: the request word, 0 or 1, is written here when the board-type word is zero; any other value of the request prints an error. Inferre (established)
+/// XMAP clock select. Established: `DoDGRqstXMapClockSelect` writes the request word, 0 or 1, here when the board-type word is zero (to 0x8000 otherwise) (established)
 pub mod xmap_clock {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1900;
