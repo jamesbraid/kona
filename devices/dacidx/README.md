@@ -41,7 +41,34 @@ Checklist: complete
 | 0x007, 0x008, 0x009, 0x00d | 0 (pixel multiplexing 1:1, PLL off) | the same routine |
 | 0x204 cursor control | 0 | 0x0c00a3e0 |
 
-The decode of 0x88 and 0xe4 against the published video DAC description is in [registers.md](registers.md#words); the part's identity is inferred. For the encoder, `DoDGRqstLoadEncoder` clears control register 0 twice and rewrites it from the master-clock-select word, writes fixed values to the mode, clock and sync registers with bit 2 of register 2 taken from the request word, loads one of two fixed 19-value tables into registers 0x10-0x23 (0x1f skipped) chosen by the master-clock-select word (the first table when it is zero, the second otherwise, and only the second leaves 0x20 in register 0x27), and ends with registers 0x26 and 0x27. The encoder's colour map is zeroed at start-up. The values of the two tables are in `arm1.u`; they are not reproduced here. The video DAC data sheet states the power-on values of the mode, command and address registers ([dac](../dac/README.md#start-up-values)); the power-on values of every other index, the cursor registers among them, are **unknown**, and no shipped software depends on them.
+The decode of 0x88 and 0xe4 against the published video DAC description is in [registers.md](registers.md#words); the part's identity is inferred. The video DAC data sheet states the power-on values of the mode, command and address registers ([dac](../dac/README.md#start-up-values)); the power-on values of every other index, the cursor registers among them, are **unknown**, and no shipped software depends on them.
+
+### Encoder load (`DoDGRqstLoadEncoder`, 0x0c0088b4)
+
+**Established** (the whole routine and both tables read value by value). Every write is an index to the encoder's control address port (0x1800) then a value to its data port (0x1802), through `dgEncoderControlWrite` (0x0c00852c), which sends both as one 32-bit store with a short delay after each. With M the master-clock-select word, which display request 43 stores (the shipped fallback command stream sends 1, so the nonzero column is the one a normal start loads), and `m` meaning M is zero:
+
+| Index | Value | Note |
+|---|---|---|
+| 0 | 0, then 0 again, then 0x19 if M is zero else 0x11 | control register 0, three writes |
+| 0x0e | 0x81 | |
+| 0x0f | 0xea if M is zero else 0x90 | |
+| 1 | 8 | |
+| 2 | bit 0 of request word 0 moved to bit 2 | the shipped combination sends 0, so 0 |
+| 3, 4 | 0 | |
+
+Then registers 0x10-0x1e and 0x20-0x23 (0x1f is skipped), nineteen values:
+
+| Registers | M zero | M nonzero |
+|---|---|---|
+| 0x10-0x13 | 0x45, 0x0d, 0x21, 0x21 | 0x3a, 0x07, 0x1f, 0x0f |
+| 0x14-0x17 | 0x16d, 0x303, 0x12b, 0x1b7 | 0x123, 0x28b, 0x105, 0x177 |
+| 0x18-0x1b | 0x75, 0x19, 0x23, 0xb5 | 0x65, 0x12, 0x1c, 0x6a |
+| 0x1c-0x1e | 0x93, 0x45, 0x61 | 0x4d, 0x3a, 0x52 |
+| 0x20-0x23 | 0x19, 0x18, 0xf3, 0x4c | 0xc7, 0xaa, 0xaa, 0x4a |
+
+The closing writes are register 0x26 = 0 and register 0x27 = 0 (M zero) or 0x20 (M nonzero), made by the routine's last write and not by either table. Request word 0 is made by the X server's combination callback as 1 when a host-side flag word is zero and 0 otherwise (`kona.so` 0x4fb37c); which flag it tests, and so what the bit-2 write means, is **unknown** (the encoder part's data sheet is not held and would settle it). That the two tables are two video standards is **inferred**, since the choice follows M and the board has a `pal_ntsc_sel` pin. The values above 0xff (registers 0x14-0x17) cannot cross the encoder's 8-bit netlist bus in one write ([dac wiring](../dac/README.md#board-wiring)); how the top bits arrive is **unknown**.
+
+**Ports.** The control index is written before every access (`dgEncoderControlRead` writes the index and reads the data port back), so no shipped software depends on whether the index advances after an access, or on its width beyond the 0x00-0x27 it uses; both are **unknown**, would be settled by the encoder part's data sheet. The encoder's colour map is zeroed at start-up by one address write of 0 (0x1801) then 768 data writes of 0 to 0x1803 (256 entries of three).
 
 
 ## Used by
