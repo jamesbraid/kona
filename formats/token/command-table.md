@@ -517,27 +517,27 @@ The payload counts are the words after the token as the client's senders store t
 
 ## 3. Routed host tokens (206)
 
-Tokens whose map entry has bit 0 set never reach a processor routine: the host interface forwards them to the geometry distributor and the engines, using the entry's fields ([entry format](#41-token-map-entry-fields)). "Form" is the entry's bit 31: geometry form carries a 3-bit count (a field of 0 reads as 8 words, inferred from the double-precision four-component tokens, whose 8 words do not fit a 3-bit count otherwise) and pass form a 5-bit count (a field of 0 reads as 32, established by the double-precision matrix tokens). "Words that follow" is that count; for vertex-attribute tokens some components ride in the token word itself, so treat the count as the map's value, not as a byte length. "Command no." is the 9-bit command number in entry bits 23:15. Grade is established where the count is a plain field and inferred where it needs the 0-reads-as-8 rule. The role names are inferred from the distributor and engine listings ([S4](#1-how-to-read-this-table)).
+Tokens whose map entry has bit 0 set never reach a processor routine: the host interface forwards them to the geometry distributor and the engines, using the entry's fields ([entry format](#41-token-map-entry-fields)). "Form" is the entry's bit 31: geometry form carries a 3-bit count (a field of 0 reads as 8 words, inferred from the double-precision four-component tokens, whose 8 words do not fit a 3-bit count otherwise) and pass form a 5-bit count (a field of 0 reads as 32, established by the double-precision matrix tokens). "Words that follow" is that count and never includes the token word: the senders store `glBegin` as the token and one zero word, and `glEnd` the same (`__glkonim_Begin` and `__glkonim_End`, each read in full), against a map count of 1, and the skip tokens pad 2, 4 and 5 words in all with counts of 1, 3 and 4. For vertex-attribute tokens some components ride in the token word itself, so treat the count as the map's value, not as a byte length. "Command no." is the 9-bit command number in entry bits 23:15. Grade is established where the count is a plain field and inferred where it needs the 0-reads-as-8 rule. The role names are inferred from the distributor and engine listings ([S4](#1-how-to-read-this-table)).
 
 
 ### 3.1 Begin, end and primitive grammar
 
 | Token | Role | Form | Legal between begin and end | Chain | Command no. | Words that follow | Grade | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| 0x003 | begin primitive: rectangle (shares the quad entry) | geometry | begin token | no | 394 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x057 | begin primitive: points | geometry | begin token | no | 388 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x058 | begin primitive: independent lines | geometry | begin token | no | 397 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x059 | begin primitive: line loop | geometry | begin token | no | 390 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x05a | begin primitive: line strip | geometry | begin token | no | 389 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x05b | begin primitive: independent triangles | geometry | begin token | no | 391 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x05c | begin primitive: triangle strip | geometry | begin token | no | 392 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x05d | begin primitive: triangle fan | geometry | begin token | no | 393 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x05e | begin primitive: independent quads | geometry | begin token | no | 394 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x05f | begin primitive: quad strip | geometry | begin token | no | 395 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x060 | begin primitive: polygon | geometry | begin token | no | 396 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x071 | end the open primitive | geometry | end token | no | 386 | 1 (the token word itself; data-invalid) | established | S1, S2, S4 |
-| 0x1a9 | swap triangle-mesh vertex (begin/end grammar) | geometry | yes | no | 387 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x1d4 | begin primitive: subdivision patch | geometry | begin token | no | 405 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
+| 0x003 | begin primitive: rectangle (shares the quad entry) | geometry | begin token | no | 394 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x057 | begin primitive: points | geometry | begin token | no | 388 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x058 | begin primitive: independent lines | geometry | begin token | no | 397 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x059 | begin primitive: line loop | geometry | begin token | no | 390 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x05a | begin primitive: line strip | geometry | begin token | no | 389 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x05b | begin primitive: independent triangles | geometry | begin token | no | 391 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x05c | begin primitive: triangle strip | geometry | begin token | no | 392 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x05d | begin primitive: triangle fan | geometry | begin token | no | 393 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x05e | begin primitive: independent quads | geometry | begin token | no | 394 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x05f | begin primitive: quad strip | geometry | begin token | no | 395 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x060 | begin primitive: polygon | geometry | begin token | no | 396 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x071 | end the open primitive | geometry | end token | no | 386 | 1 (one zero word after the token; data-invalid) | established | S1, S2, S4 |
+| 0x1a9 | swap triangle-mesh vertex (begin/end grammar) | geometry | yes | no | 387 | 1 (one zero word after the token; data-invalid) | inferred | S1, S4 |
+| 0x1d4 | begin primitive: subdivision patch | geometry | begin token | no | 405 | 1 (one zero word after the token; data-invalid) | inferred | S1, S4 |
 
 ### 3.2 Current colour
 
@@ -638,7 +638,7 @@ Each token's word count equals what the client stores: the single-float forms st
 | 0x028 | set up a 1D evaluator grid | pass | no | no | 153 | 4 | established | S1, S2, S4 |
 | 0x029 | set up a 2D evaluator grid | pass | no | no | 154 | 8 | established | S1, S2, S4 |
 | 0x02c | set up a 1D evaluator map specification | pass | no | no | 155 | 12 | inferred | S1, S4 |
-| 0x02d | set up a 2D evaluator map specification | pass | no | no | 156 | 17 | inferred | S1, S4 |
+| 0x02d | set up a 2D evaluator map specification | pass | no | no | 156 | 17 (a flag word, then four words for each of four maps; the sender `__glKonCleanUp2D` stores the token, the flag word and four `__glKonSendMapSpec2D` calls of four words) | inferred | S1, S4 |
 | 0x097 | set a material parameter (float form) | geometry | yes | no | 129 | 6 | inferred | S1, S4 |
 | 0x098 | continuation entry of the float material parameter | geometry | yes | no | 159 | 4 | inferred | S1, S4 |
 | 0x099 | set a material parameter (integer form) | geometry | yes | yes | 159 | 2 | inferred | S1, S4 |
@@ -736,38 +736,38 @@ Each token's word count equals what the client stores: the single-float forms st
 
 | Token | Role | Form | Legal between begin and end | Chain | Command no. | Words that follow | Grade | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| 0x183 | vertex-array loop entry 0 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x184 | vertex-array loop entry 1 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x185 | vertex-array loop entry 2 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x186 | vertex-array loop entry 3 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x187 | vertex-array loop entry 4 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x188 | vertex-array loop entry 5 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x189 | vertex-array loop entry 6 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x18a | vertex-array loop entry 7 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x18b | vertex-array loop entry 8 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x18c | vertex-array loop entry 9 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x18d | vertex-array loop entry 10 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x18e | vertex-array loop entry 11 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x18f | vertex-array loop entry 12 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x190 | vertex-array loop entry 13 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x191 | vertex-array loop entry 14 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x192 | vertex-array loop entry 15 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x193 | vertex-array loop entry 16 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x194 | vertex-array loop entry 17 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x195 | vertex-array loop entry 18 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x196 | vertex-array loop entry 19 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x197 | vertex-array loop entry 20 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x198 | vertex-array loop entry 21 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x199 | vertex-array loop entry 22 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x19a | vertex-array loop entry 23 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x19b | vertex-array loop entry 24 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x19c | vertex-array loop entry 25 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x19d | vertex-array loop entry 26 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x19e | vertex-array loop entry 27 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x19f | vertex-array loop entry 28 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x1a0 | vertex-array loop entry 29 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x1a1 | vertex-array loop entry 30 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x1a2 | vertex-array loop entry 31 | geometry | no | no | 0 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
+| 0x183 | vertex-array loop entry 0 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x184 | vertex-array loop entry 1 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x185 | vertex-array loop entry 2 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x186 | vertex-array loop entry 3 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x187 | vertex-array loop entry 4 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x188 | vertex-array loop entry 5 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x189 | vertex-array loop entry 6 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x18a | vertex-array loop entry 7 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x18b | vertex-array loop entry 8 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x18c | vertex-array loop entry 9 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x18d | vertex-array loop entry 10 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x18e | vertex-array loop entry 11 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x18f | vertex-array loop entry 12 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x190 | vertex-array loop entry 13 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x191 | vertex-array loop entry 14 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x192 | vertex-array loop entry 15 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x193 | vertex-array loop entry 16 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x194 | vertex-array loop entry 17 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x195 | vertex-array loop entry 18 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x196 | vertex-array loop entry 19 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x197 | vertex-array loop entry 20 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x198 | vertex-array loop entry 21 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x199 | vertex-array loop entry 22 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x19a | vertex-array loop entry 23 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x19b | vertex-array loop entry 24 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x19c | vertex-array loop entry 25 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x19d | vertex-array loop entry 26 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x19e | vertex-array loop entry 27 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x19f | vertex-array loop entry 28 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x1a0 | vertex-array loop entry 29 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x1a1 | vertex-array loop entry 30 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
+| 0x1a2 | vertex-array loop entry 31 | geometry | no | no | 0 | 1 (the map's count; the host never sends this token word; data-invalid) | inferred | S1, S4 |
 
 ### 3.11 Other routed tokens
 
@@ -784,12 +784,12 @@ Each token's word count equals what the client stores: the single-float forms st
 | 0x10b | send the lighting attribute blocks to the host's reply port (hardware-routed, no processor routine; the firmware injects it with descriptor 0x58514800 inside the push-attributes read-back bracket only when the mask has the lighting bit 0x40 (`arm_pushattrib` tests it at 0x0c039f74 and injects at 0x0c03a150), and the client's context-copy path also sends it bare, one word, as a read-back query) | pass | no | no | 162 | 1 | inferred | S1, S4, S64 |
 | 0x16a | reserved diagnostic token 0 | pass | no | no | 64 | 1 | inferred | S1, S4 |
 | 0x16b | reserved diagnostic token 1 | pass | no | no | 64 | 1 | inferred | S1, S4 |
-| 0x172 | distributor no-op padding word | pass | no | no | 96 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
+| 0x172 | distributor no-op padding word | pass | no | no | 96 | 1 (one zero pad word after the token; data-invalid) | inferred | S1, S4 |
 | 0x179 | bind a 2D mip-mapped texture (22 words) | pass | no | no | 160 | 22 | established | S1, S2, S4 |
 | 0x1bd | set the reference plane | pass | no | no | 144 | 8 | established | S1, S2, S4 |
-| 0x1d8 | skip 2 words (not data) | pass | yes | no | 192 | 1 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x1d9 | skip 4 words (not data) | pass | yes | no | 192 | 3 (the token word itself; data-invalid) | inferred | S1, S4 |
-| 0x1da | skip 5 words (not data) | pass | yes | no | 192 | 4 (the token word itself; data-invalid) | inferred | S1, S4 |
+| 0x1d8 | skip 2 words (not data) | pass | yes | no | 192 | 1 (one filler word; 2 words in all with the token; data-invalid) | inferred | S1, S4 |
+| 0x1d9 | skip 4 words (not data) | pass | yes | no | 192 | 3 (three filler words; 4 words in all with the token; data-invalid) | inferred | S1, S4 |
+| 0x1da | skip 5 words (not data) | pass | yes | no | 192 | 4 (four filler words; 5 words in all with the token; data-invalid) | inferred | S1, S4 |
 
 Token 0x10b has two senders. The firmware injects it with a fixed descriptor (0x58514800, at 0x0c03a150) inside the start-read and finish-read bracket of the push-attributes handler, only when the mask has the lighting bit 0x40 (the test is at 0x0c039f74; with mask 0x20000 the block does not run), so the bracket supplies the count word, the output-DMA target and the completion word (established, `arm_pushattrib` 0x0c039c80). The client's context-copy routine (the lighting group of `__glkonCopyContext`) sends it bare as a query with one word (0), waits on the return-data buffer and copies the lighting words (about 46 floats from buffer +8 with gaps, then 12 words per light) into its host copy (established, S64). The engine handler `mgesi_PushAttrLights` loads only the constants 0x2c7, 0x476 and 8: it writes the reply-port header 0x476, streams light-block words to the output window and closes with a zero to 0x1f4. It never programs the output-DMA registers (0x440, 0x460-0x464, 0x477), never sends a literal word 0 and writes no count word, and no firmware routine runs for the routed token, so nothing in the bare case posts the completion word. Inferred: the engine does not raise the completion word for a bare 0x10b, so the client's wait never ends (the client has no timeout path). Nothing in the shipped software completes the bare case. Unknown: the reply layout outside the bracketed push case (the client expects a light-model block then 12 words per light; the engine streams 0x23-word light blocks in eight passes, and the two are not shown to match) and whether shipped hardware ever answered it. What would settle the layout: list the words the engine handler writes for one light in each of its eight passes (the handler's listing in the geometry-engine microcode) and the source offsets the client's lighting copy loop reads for one light, and compare the two orders and counts; they agree only if the engine's per-light output is the 12 words the client reads. Whether shipped hardware ever answered it is not a question any shipped software depends on.
 
