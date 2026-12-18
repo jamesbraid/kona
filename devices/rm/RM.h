@@ -1854,7 +1854,8 @@
  * `arm_samplepattern` (0x0c03c30c) and `init_multisample` (0x0c03c468) write 24-bit words from the
  * `patterns` table at 0x0c03c734 chosen by sample count, `multisample_pop` (0x0c03c700) restores
  * one, and `init_pg` stores 0x007f6280 (address word loaded at 0x0c003810). irsaudit `init_ms_loc`
- * (0x100c0680) sets 0xc8b640, which `tbuRegReset` restores. */
+ * (0x100c0680) sets 0xc8b640, which `tbuRegReset` restores. 0xc8b640 is also the shadow word's own
+ * start-up value, which `init_pg` then replaces. */
 #define KONA_RM_PGTFPIMP_MSLOC                           0x3be0
 #define KONA_RM_PGTFPIMP_MSLOC_X0                         0,  3  /* shift, width */
 #define KONA_RM_PGTFPIMP_MSLOC_Y0                         3,  3  /* shift, width */
@@ -1877,7 +1878,7 @@
  * PGTG_SCIS (index 0x3fc2): scissor rectangle, x minimum and maximum, as fifteen-bit fields; the
  * next index holds the y range. Established in arm1.u: `resolve_scissor` writes the minimum
  * shifted left by 3 and the maximum shifted left by 18 under mask 0x3fffffff at address 0x0c018c14
- * (address word 0x01133fc3 follows for y), so kpm's fields hold pixel numbers with three fraction
+ * (address word 0x01133fc2; the y half follows at 0x0c018c38 with address word 0x01143fc3), so kpm's fields hold pixel numbers with three fraction
  * bits. irsaudit has 68 call sites for it, the first in `TEST_framebuf` (0x1006a42c), and the
  * start-up shadow value is 0x3fff8000. */
 #define KONA_RM_PGTG_SCIS                                0x3fc2
@@ -2492,7 +2493,9 @@
  * Board-side indexes that reach host-interface output registers.
  * INFERRED from value flow in arm_start_selectfeed, start_rdata,
  * __glkonSendPixelsToHost and __glkonSetupPacker (arm1.u); the host
- * names are HIP.h's.
+ * names are HIP.h's. ESTABLISHED for 0x0441, 0x0455 and 0x0456: kpm names
+ * the shadow words that hold them HT_PACK_MODE, HT_ODMA_LLEN and
+ * HT_ODMA_STRIDE (devices/rm/README.md, "Shadow word names").
  */
 #define KONA_RM_HIP_ODMA_CHANNEL            0x0440
 #define KONA_RM_HIP_PACK_MODE               0x0441
@@ -2512,7 +2515,10 @@
 /*
  * Second and later words of multi-word registers. Names ESTABLISHED in
  * irsaudit's register-name pool; index = base + n INFERRED from pool order
- * and gap counts. Field layouts UNKNOWN.
+ * and gap counts, and ESTABLISHED by kpm's shadow word names for the 18 that
+ * a shadow word holds (devices/rm/README.md). The fields of these words are
+ * the continuation fields in the first word's block above, INFERRED from
+ * kpm's record; PG_QCOLOR_1 and _2 have no field layout beyond that block.
  */
 #define KONA_RM_PG_QCOLOR_1                 0x0802
 #define KONA_RM_PG_QCOLOR_2                 0x0803

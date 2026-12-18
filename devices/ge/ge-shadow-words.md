@@ -2,7 +2,7 @@
 
 The register-state rows `0x210`-`0x268` of the host command-name table are not host tokens. Each names one of the 89 words of the raster register shadow that the ARM firmware keeps for the raster managers; the words and their start-up values are read in [rm page](../rm/README.md#shadow-word-names). This page gives one row per word: the shadow word number, the raster register it mirrors, its start-up value, the `befsh_addrs` entry that names the register, the first place arm1.u writes it, and the host tokens whose handlers write it (found by matching the functions that load the word's address constant against the handler table in `software/ucode/arm1_handlers.tsv`). That match sees only words an ARM handler loads itself. A word an ARM handler reaches by sending operands to an engine handler, which then writes the register (the alpha function is the audited case), shows as "none" or "internal routines only" even though a host token drives it; for those rows the engine-handler writers in [ge_compute.md](../../software/ucode/ge_compute.md) are the check.
 
-The role column is **inferred** from the field layout in the diagnostic tool's own raster table unless it says established; the other columns are read from the firmware image (**established**).
+The start-up column is the shadow word's initial content. The first write can store a different value (`init_pg` writes 0x007f6280 to word 21, 0x8008 to word 24 and 0x01380156 to word 27; `init_tg` writes 0xe to word 20), so a start-up value is not the state after initialisation. The role column is **inferred** from the field layout in the diagnostic tool's own raster table unless it says established; the other columns are read from the firmware image (**established**).
 
 | Word | Shadow word | Register | Start-up | `befsh_addrs` entry | First write | Host tokens that write it | Role |
 |---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ The role column is **inferred** from the field layout in the diagnostic tool's o
 | `KONA_PGTG_SIZE_1` | 17 | 0x3fd0 | 0x10 | at 0x04067c50 | at 0x0c003928 | internal routines only | Inferred: the line buffer size of the generators, the second size word, 16 after start-up. |
 | `KONA_PGTG_SIZE_2` | 18 | 0x3fd1 | 0xf | at 0x04067c54 | at 0x0c00393c | internal routines only | Inferred: the triangle buffer size, third size word, start-up 15. |
 | `KONA_PGTG_SIZE_3` | 19 | 0x3fd2 | 0xf00f | at 0x04067c58 | at 0x0c003954 | internal routines only | Inferred: the image buffer's width (bits 0-11) and height (12-23); start-up 0xf00f makes it 15 by 15. |
-| `KONA_PGTG_ENABLES` | 20 | 0x3fd3 | 0xf | at 0x04067c5c | at 0x0c0038f8 | internal routines only | Inferred from kpm raster record 0x10147f40: four one-bit switches, the texture generator (bit 0), scan conversion (1), the ZPU (2) and the draw-pixels path (3); all four are on after start-up. |
+| `KONA_PGTG_ENABLES` | 20 | 0x3fd3 | 0xf | at 0x04067c5c | at 0x0c0038f8 | internal routines only | Inferred from kpm raster record 0x10147f40: four one-bit switches, the texture generator (bit 0), scan conversion (1), the ZPU (2) and the draw-pixels path (3); all four are on in the shadow's start-up value, and `init_tg` then writes 0xe, which turns the texture generator off. |
 | `KONA_PGTFPIMP_MSLOC` | 21 | 0x3be0 | 0xc8b640 | at 0x04067c60 | at 0x0c003810 | `HP_SAMPLEPATTERN` | Inferred from kpm raster record 0x10147ba0, which is shared by the pixel generator, the texture filter and the image processor: the sub-pixel positions of multisamples zero to three, a 3-bit x and y offset each in bits 0-23; the sample-pattern handler and the multisample start-up and context-load paths write it. |
 | `KONA_PGTFPIMP_MSLOC_1` | 22 | 0x3be1 | 0x916f6f | at 0x04067c64 | at 0x0c003828 | `HP_SAMPLEPATTERN` | Inferred: the sub-pixel positions of multisamples four to seven in the same layout as the first word, the second half of the `PGTFPIMP_MSLOC` fields; the pixel-generator start-up routine writes both words with descriptor 0x584fc800. |
 | `KONA_PG_GENERAL` | 23 | 0x0800 | 0x0 | at 0x04067c68 | at 0x0c0037c0 | internal routines only | Inferred from kpm raster record 0x10148920: two mode bits, flat shading (bit 0, where kpm calls 0 on and 1 off) and the direction mask source (bit 1, packet or register); init_pg writes 1 here, turning flat shading off. |
@@ -98,7 +98,7 @@ The role column is **inferred** from the field layout in the diagnostic tool's o
 
 ## Words each host token writes
 
-The inverse of the last-but-one column, for tokens whose handler loads the address constant of a shadow word (**established**: the handler function is the one arm1.u names for the token in `software/ucode/arm1_handlers.tsv`).
+The inverse of the host-token column, for tokens whose handler loads the address constant of a shadow word (**established**: the handler function is the one arm1.u names for the token in `software/ucode/arm1_handlers.tsv`). `HP_ALPHAFUNC` is not listed: its handler sends operands to an engine handler instead of loading the address, as the `KONA_TFP_AFUNC` row says.
 
 | Host token | Shadow words written | Grade |
 |---|---|---|
