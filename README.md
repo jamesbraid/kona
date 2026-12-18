@@ -27,7 +27,8 @@ The detail is in [platforms/ir/architecture.md](platforms/ir/architecture.md).
 
 <!-- Question: where does a host command go on its way to the screen, and which
 boundaries are documented? Evidence: platforms/ir/architecture.md section 1 and
-the chip lists it cites (rm.md, hip.md, dg.md). -->
+the chip lists it cites (devices/rm/README.md, devices/hip/README.md,
+devices/dg/README.md). -->
 ```mermaid
 flowchart LR
   host["host crossbar"] -- "Crosstown/Ktown cable, 800 MB/s each way" --> XG

@@ -127,7 +127,7 @@ each store from 0xb98d onward through the arithmetic words.
 | bitmap | `do_bitmap` (0x0c02b3a4) in feedback mode writes 0x304 + 0x400 = 0x704 to operand port 0x474 (0x0c02b424-0x0c02b42c) then selects the same handler. |
 
 **Inferred:** every feedback handler writes the record as: register 0x452
-(output-DMA line length, `rm.md`) first, then the words through register
+(output-DMA line length, [rm page](../../devices/rm/README.md)) first, then the words through register
 0x476 (data port), then 0x477. In `mgesi_PassThrough` the constant 8 is loaded
 beside the 0x452 index (0x3a62-0x3a65), the byte length of two words (code and
 marker), which would fit "length of this record in bytes". For the polygon the length would
