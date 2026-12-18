@@ -3,7 +3,7 @@
  *
  * Scope: the host command tokens a client writes into the pipe and the
  * framing of a command, as seen from IRIX 6.5.30m. The geometry engines'
- * own microcode format is not covered yet (see COVERAGE.md).
+ * own microcode format is in software/ucode/ge_isa.md and ge.md, not here.
  *
  * Labels: ESTABLISHED = read directly from a binary at the cited place;
  * INFERRED = a reading with its reasoning; UNKNOWN = not settled.
@@ -12,7 +12,7 @@
  *   kpm      /usr/gfx/KONA/bin/kpm, N32 executable. Its .data holds a
  *            table of string pointers naming every command token, indexed
  *            by token value, at vaddr 0x100ba838 (617 entries). Extracted
- *            by scripts/extract_kpm_tables.py into software/diags/kpm/hp_commands.tsv.
+ *            by retools/tools/kona/extract_kpm_tables.py into software/diags/kpm/hp_commands.tsv.
  *   libGLcore /usr/gfx/arch/IP27KONA32/libGLcore.so (N32), disassembled
  *            per compilation unit under software/opengl/asm/.
  *   kernel   kona.a members under software/kernel/disasm/.
@@ -83,7 +83,7 @@
  * word (End, PushMatrix 0xd9, LoadIdentity 0xd2, Flush 0xc7).
  *
  * Fixed payloads, ESTABLISHED: software/opengl/payloads.tsv (written by
- * scripts/extract_payloads.py) lists 176 straight-line emitters covering 118
+ * retools/tools/kona/extract_payloads.py) lists 176 straight-line emitters covering 118
  * tokens with the word count and type of every payload item. Highlights:
  *   COLOR3F/NORMAL3F/VERTEX3F/TEXCOORD3F  3 floats; the 4-component forms 4
  *   *D forms                              the same count of doubles (2 words each)
@@ -113,9 +113,11 @@
  *   Color4ub 0x6e, Normal3b 0x76):
  *     word0 = c0 << 24 | (c1 & 0xff) << 16 | token,
  *     word1 = c2 << 24 | (c3 & 0xff) << 16  (bits 0-15 zero).
- *   Indexs 0x75 is the exception: token alone, then i << 16.
+ *   Indexs 0x75 and TexCoord1s 0x7e are the exception: token alone, then the
+ *   component << 16 (Indexub: << 24).
  * A signed component placed below another is masked to its width so its
- * sign bits cannot spill into the slot above.
+ * sign bits cannot spill into the slot above; the unsigned forms (Color3ub,
+ * Color4ub, Color3us, Color4us) are not masked.
  * INFERRED: the geometry engine reads a packed word as two 16-bit slots,
  * the low slot of word0 being the token; shorts fill whole slots and
  * bytes go two to the upper slot, leaving the lower slot zero.
@@ -134,8 +136,9 @@
  *
  * ESTABLISHED: names and values from kpm's table (vaddr 0x100ba838 +
  * 4 * token). Entries 0x000-0x1ff are the token set; 0x200-0x20f are
- * placeholders printed as "**** 0xN". The meaning of a token is the name
- * only, unless a comment elsewhere in this repository states its payload.
+ * placeholders printed as "**** 0xN" except 0x20f, "**** PIXELS_STARTGEID".
+ * The meaning of a token is the name only, unless a comment elsewhere in
+ * this repository states its payload.
  *
  * Tokens the kernel sends are confirmed against kona.a: 0x1dd GE_INTR
  * (kona_checkpipe), 0x1e6 DISPMODE (KONAsetdisplaymode), 0x1eb DO_IDMA
@@ -144,16 +147,19 @@
  * 0x1f2 RDATA_SETUP, 0x1f9 CONTEXT_LOAD, 0x1fc CONTEXT_DEACTIVATE and
  * 0x1fd CONTEXT_INIT (KONApcxswap). See software/kernel/include/kona_kern.h.
  *
- * Per token (comment paragraphs written by scripts/ge_token_comments.py,
- * which holds the hand-read role of each token): the kpm name and value,
+ * Per token (comment paragraphs first written by
+ * retools/tools/kona/ge_token_comments.py, now edited by hand;
+ * questions/README.md records that the generator no longer reproduces
+ * them): the kpm name and value,
  * a label, what the pipe does with the token and what its payload words
  * carry, read at the cited address of arm1.u, ge.u or ged1b.u and in the
  * sender. Then the routing facts from the tables beside the firmware: the
  * arm1.u handler the token map runs and its address, or for a routed token
  * its map entry, command number (bits 15-23), count field (bits 6-8 in the
  * geometry form, bits 6-10 otherwise) and type, and the engine handler the
- * handler table binds to that number where one is bound (software/ucode/icu_map.tsv,
- * software/ucode/hw_route.tsv, software/ucode/arm1.md, software/ucode/ged.md). "libGLcore.so f stores
+ * handler table binds to that number where one is bound
+ * (software/ucode/icu_map.tsv, software/ucode/hw_route.tsv,
+ * software/ucode/arm1.md, software/ucode/ged.md). "libGLcore.so f stores
  * n words" is the fixed payload from software/opengl/payloads.tsv. A separate
  * unlabelled paragraph above lists the engine handlers whose slots the ARM
  * handler's code loads; it names them and does not explain them. What each
@@ -173,7 +179,7 @@ enum kona_hp_token {
      * nothing: the token is refused and no payload is defined. Established:
      * the token map runs `arm_data` at arm1.u 0x0c026590, a stub that ends in
      * `arm_badcmd`. No sender found as a command token in libGLcore, the X
-     * module or the kernel commands table. tokens.tsv counts 20 kernel sites
+     * module or the kernel commands table. generated/inventory/tokens.jsonl counts 20 sites
      * for 0x000 (functions whose first stored constant is 0); not traced,
      * probably a leading zero payload word. */
     KONA_HP_DATA                         = 0x000,
@@ -196,7 +202,7 @@ enum kona_hp_token {
      * meanings from the emitter debug strings). Established: the token map
      * runs `arm_buffer_config` at arm1.u 0x0c0131a0. Sent by libGLcore.so
      * kona_writeconfig (kon_context.s); first example in
-     * generated/inventory/tokens.tsv is __glKonCreateContext. */
+     * generated/inventory/tokens.jsonl is __glKonCreateContext. */
     KONA_HP_BUFFER_CONFIG                = 0x001,
 
     /* Read at arm1.u arm_pack 0x0c03949c, table pack_cmd 0x0c039538 (16 pairs
@@ -259,11 +265,11 @@ enum kona_hp_token {
      * handler, then (in render mode) sets up the raster position or (in
      * feedback mode) the feedback pixel handler, moves the image words to the
      * engines with the pass-through counter, and ends with the move values
-     * sent to the end-of-bitmap handler. Payload variable: 7 header words,
-     * then the count in word 7 of further words: width rounded up to a
-     * multiple of 8, height, x and y origin, x origin plus x move, y origin
-     * plus y move, then the number of words that follow (image words plus
-     * one), the image size in bytes and the packed bitmap. Established: the
+     * sent to the end-of-bitmap handler. Payload variable: 7 words, the
+     * seventh being the count n of the words after them. Words 1-7: width
+     * rounded up to a multiple of 8, height, x and y origin, x origin plus x
+     * move, y origin plus y move, n (image words plus one). Then the n words:
+     * the image size in bytes and the packed bitmap. Established: the
      * token map runs `arm_bitmap_dlist` at arm1.u 0x0c02b590. Sent by
      * libGLcore.so __glkonim_Bitmap (display-list compile path, kon_pixel.s). */
     KONA_HP_BITMAP_DLIST                 = 0x005,
@@ -370,7 +376,7 @@ enum kona_hp_token {
      * the viewport. Payload 4: Scissor box: x, y, width, height as integers.
      * Established: the token map runs `arm_scissor` at arm1.u 0x0c018c90.
      * Sent by libGLcore.so __glkonim_Scissor (kon_cfuncs.s, IP27KONA32
-     * variant per tokens.tsv). */
+     * variant per generated/inventory/tokens.jsonl). */
     KONA_HP_SCISSOR                      = 0x00c,
 
     /* Read at arm1.u arm_texparameterf 0x0c026594 (b 0x0c0017f4); arm_badcmd
@@ -380,10 +386,10 @@ enum kona_hp_token {
      * Established: the map word of 0x00d leads to a lone branch at 0x0c026594
      * into arm_badcmd (read in full), so a word with this number prints both
      * token numbers, drains 100 payload words and hangs the FIFO. Inferred
-     * from kon_texture_api.s: __glkonim_TexParameterf (206 instructions, 24
+     * from kon_texture_api.s: __glkonim_TexParameterf (188 instructions, 24
      * error sites) compares the name against dozens of constants, all of
      * which end in the single call to __glKonTexParameter; that routine is
-     * 1662 instructions long, makes ten direct FIFO stores and one of them is
+     * 1539 instructions long, makes ten direct FIFO stores and one of them is
      * token 471, HP_CHANGE_POST_TEX_SCALE_BIAS (0x1d7). Parameters therefore
      * update the host texture object and reach the pipe only through the bind
      * and scale-bias tokens. */
@@ -395,7 +401,7 @@ enum kona_hp_token {
     /* `HP_TEXPARAMETERI` (0x00e). Unused texture-parameter token, integer
      * form. Established: token 0x00e is one more branch at 0x0c026598 into
      * arm_badcmd (read in full), the print-and-spin routine. Inferred from
-     * kon_texture_api.s: __glkonim_TexParameteri has 213 instructions and 23
+     * kon_texture_api.s: __glkonim_TexParameteri has 193 instructions and 23
      * error sites and funnels every legal name into the same
      * __glKonTexParameter as the float entry, so the two forms differ only in
      * how the host converts the argument. The only parameter-related word the
@@ -409,8 +415,8 @@ enum kona_hp_token {
     /* `HP_TEXIMAGE1D` (0x00f). Unused one-dimensional image-definition token.
      * Established: the map word of 0x00f is a branch at 0x0c02659c to
      * arm_badcmd (read in full). Inferred from kon_texture_api.s:
-     * __glkonim_TexImage1D is 32 instructions that accept target 3552 (the 1D
-     * target) or the proxy 0x8063, then call __glkonim_TexImage (254
+     * __glkonim_TexImage1D is 31 instructions that accept target 3552 (the 1D
+     * target) or the proxy 0x8063, then call __glkonim_TexImage (251
      * instructions). That routine saves pixel-store state with
      * __glKonPushState, reads the unpack row-length, skip-rows and
      * skip-pixels names (3314-3316) through __glkonim_PixelStorei, queries
@@ -425,9 +431,9 @@ enum kona_hp_token {
     /* `HP_TEXIMAGE2D` (0x010). Unused two-dimensional image-definition token.
      * Established: token 0x010 resolves to a branch at 0x0c0265a0 into
      * arm_badcmd (read in full). Inferred from kon_texture_api.s:
-     * __glkonim_TexImage2D is a 35-instruction wrapper accepting target 3553,
+     * __glkonim_TexImage2D is a 34-instruction wrapper accepting target 3553,
      * the proxy 0x8064 and the detail-texture target 0x8095, and it too
-     * forwards to __glkonim_TexImage, whose 254 instructions manipulate host
+     * forwards to __glkonim_TexImage, whose 251 instructions manipulate host
      * texture-object state and pixel-store settings and contain no store to
      * the command window. The image bytes are sent separately by the
      * texture-load path. */
@@ -441,7 +447,7 @@ enum kona_hp_token {
     /* `HP_TEXENVF` (0x011). Established: Forwards the parameter name to
      * engine port 0x47c and the four value words to port 0x840, then starts
      * the texture-environment handler, which validates the mode (modulate,
-     * decal, blend, replace and one extension value) and updates the engines'
+     * decal, blend, replace, replace-extension and add) and updates the engines'
      * texture-environment state. Payload 5 (pname, float, three zero words):
      * texture-environment parameter name (only 0x2200, the environment mode,
      * is sent by libGLcore through this token), a float value, three zeros.
@@ -460,7 +466,7 @@ enum kona_hp_token {
      * the texture-environment engine handler on port 0x4fc. It selects all
      * engines first. Payload 5 (pname, value, three words):
      * texture-environment parameter name, an integer value (mode or one
-     * colour word), two or three further words (zeros from TexEnvi, colour
+     * colour word), three further words (zeros from TexEnvi, colour
      * words from TexEnviv). Established: the token map runs `arm_texenvi` at
      * arm1.u 0x0c025030. Sent by libGLcore.so __glkonim_TexEnvi,
      * __glkonim_TexEnviv (kon_cfuncs.s, token 18). */
@@ -532,8 +538,9 @@ enum kona_hp_token {
      * (size, border and filter state, a table of addresses) and 15 further
      * words. Established: the token map runs `arm_texbind` at arm1.u
      * 0x0c036ae4. No sender found (searched software/opengl/asm for a store of 22;
-     * the only hits are Rect; also did not search the X modules or the
-     * kernel). */
+     * the only hits are Rect; tokens.jsonl lists no site for 0x016 in the
+     * user FIFO or kernel command port scans; the X modules were not
+     * searched separately). */
     KONA_HP_TEXBIND                      = 0x016,
 
     /* Read at arm1.u arm_feedback_type 0x0c038a6c; arm_rendermode 0x0c038a2c. */
@@ -553,7 +560,7 @@ enum kona_hp_token {
     /* `HP_SELECTBUFFER` (0x018). Unused selection-buffer token. Established:
      * the map word of 0x018 is a branch at 0x0c0265a4 into arm_badcmd (read
      * in full), so a word with this number would drain 100 words and hang.
-     * Inferred from kon_select.s: __glkonim_SelectBuffer is 70 instructions
+     * Inferred from kon_select.s: __glkonim_SelectBuffer is 66 instructions
      * with five error sites and no calls; it rejects a negative size with
      * error 1281 and a call made in selection mode (7170) or inside glBegin
      * with 1282, releases the old internal buffer and allocates a new one of
@@ -881,7 +888,7 @@ enum kona_hp_token {
     /* `HP_MAPSPEC2D` (0x02d). Inferred: Describes the active 2D evaluator
      * maps. Routed pass token (command 156, 17 words). Command 156 selects
      * handler table index 28, mgeb_EvalMapSpec2D (ueval2D.s, 122 words), the
-     * 2D map-spec handler of the evaluator module (122 words); its body was
+     * 2D map-spec handler of the evaluator module; its body was
      * not traced. Payload 17: one leading word (a flag byte from the context
      * at -28500), then for each of four 2D maps four words: record words +8,
      * +12, +4 and +44 x 4, zeros when the map is absent. Established: routed
@@ -938,7 +945,7 @@ enum kona_hp_token {
     /* `HP_PIXELTRANSFERI` (0x031). Unused integer pixel-transfer token.
      * Established: token 0x031 maps to a branch at 0x0c0265a8 into arm_badcmd
      * (read in full). Established from kon_pixel.s (the whole routine read):
-     * __glkonim_PixelTransferi is 13 instructions that convert its integer
+     * __glkonim_PixelTransferi is 14 instructions that convert its integer
      * argument with cvt.s.w and call __glkonim_PixelTransferf, which stores
      * 0x030 (HP_PIXELTRANSFERF), the parameter name and the float in several
      * parallel branches. The pipe receives every pixel-transfer setting as a
@@ -1149,8 +1156,9 @@ enum kona_hp_token {
      * and its Double, Integer and Boolean siblings never store 0x03f; the
      * shared helper kona_get stores token 76, HP_GETV (0x04c), and one word
      * (the parameter name) and then waits in __glkona_wait_rdata for the
-     * read-back, and the typed getters call that wait themselves; which of
-     * them reaches kona_get was not followed. Conversion to the requested
+     * read-back, and the typed getters call that wait themselves: all four
+     * read one 1227-record table whose kind-2 records call kona_get
+     * (software/opengl/libglcore-get-functions.md). Conversion to the requested
      * type happens on the host, so no per-type query token is needed. */
     KONA_HP_GETFLOATV                    = 0x03f,
 
@@ -1162,8 +1170,8 @@ enum kona_hp_token {
      * which reports the offending and the previous token and then drains
      * words forever. Established (read in full: the stub and arm_badcmd
      * 0x0c0017f4-0x0c001854). Inferred from kon_get.s: glGetIntegerv is
-     * __glkonim_GetIntegerv, the longest of the four typed getters (154
-     * instructions against 144 for the float and double ones); its calls are
+     * __glkonim_GetIntegerv, the longest of the four typed getters (139
+     * instructions against 130 for the float and double ones); its calls are
      * __glkona_wait_rdata and an indirect helper, and it stores no token
      * itself. The one query token in the library is kona_get's 76, HP_GETV
      * (0x04c), which carries only the parameter name. Integer conversion is
@@ -1208,7 +1216,7 @@ enum kona_hp_token {
      * Established: the map word of token 0x043 resolves to a branch at
      * 0x0c0265bc that enters arm_badcmd (stub and arm_badcmd read in full),
      * so the pipe would stall if it ever saw one. Inferred from kon_eval.s
-     * __glkonim_GetMapdv : it accepts map targets in 3472-3511 plus the two
+     * __glkonim_GetMapdv: it accepts map targets in 3472-3511 plus the two
      * deformation-map targets 0x8194 and 0x8195, returns coefficients, order
      * or domain according to the query name 0x0a00-0x0a02 (2560-2562), and
      * for the deformation targets calls __glkon_GetDeformationd. It contains
@@ -1238,8 +1246,8 @@ enum kona_hp_token {
      * Established: the map word of 0x045 is a branch at 0x0c0265c4 to
      * arm_badcmd (stub and routine read in full); a token reaching it hangs
      * the command stream after a diagnostic print. Inferred from kon_eval.s:
-     * __glkonim_GetMapiv is the longest of the map getters I measured (446
-     * instructions against 360 for the float form), as expected of a function
+     * __glkonim_GetMapiv is the longest of the map getters (393
+     * instructions against 326 for the float form), as expected of a function
      * that has to convert coefficient, order and domain values to integers
      * from host memory, and it hands the deformation maps to
      * __glkon_GetDeformationi. No FIFO store appears in it. */
@@ -1295,7 +1303,7 @@ enum kona_hp_token {
     /* `HP_GETPIXELMAPUIV` (0x049). Unused unsigned-integer pixel-map query.
      * Established: the map word of 0x049 is a branch at 0x0c0265cc that falls
      * into arm_badcmd (read in full), which would drain 100 words and hang.
-     * Inferred from kon_colortable.s: __glkonim_GetPixelMapuiv (about 135
+     * Inferred from kon_colortable.s: __glkonim_GetPixelMapuiv (126
      * instructions) compares against 3184 and 3185 and calls
      * __glkonim_GetColorTableSGI for one of the two paths, and calls
      * __glkon_get_special3 with 72, the number of HP_GETPIXELMAPFV (0x048).
@@ -1427,8 +1435,9 @@ enum kona_hp_token {
      * host-image description words (format, type, pack state, sizes)
      * libGLcore copies from its context. Established: the token map runs
      * `arm_getteximage` at arm1.u 0x0c02c298. Sent by libGLcore.so ReadTexels
-     * (kon_pixel.s) builds the 18-word block inside a KONA_DMAREAD (ioctl
-     * 10000) command list, not via the FIFO store directly. */
+     * (kon_pixel.s): the FIFO form stores token 82 and the 18 words and waits
+     * with __glkona_wait_rdata; the other form builds the same words into a
+     * KONA_DMAREAD (ioctl 10000) request (libglcore-driver-functions.md). */
     KONA_HP_GETTEXIMAGE                  = 0x052,
 
     /* Read at arm1.u arm_gettexparameterfv 0x0c0265e0 (b 0x0c0017f4);
@@ -1438,7 +1447,7 @@ enum kona_hp_token {
      * Established (read in full): the slot for 0x053 is the jump at
      * 0x0c0265e0 into arm_badcmd. Inferred from kon_texture_api.s:
      * __glkonim_GetTexParameterfv has about 60 instructions, no FIFO store
-     * and one call, to __glKonGetTexParameter, a long host-side routine (464
+     * and one call, to __glKonGetTexParameter, a long host-side routine (408
      * instructions) that compares the name against dozens of constants, many
      * of them 0x80xx and 0x81xx extension names. Texture parameters live in
      * the host texture object, so queries never leave the host. */
@@ -1463,7 +1472,7 @@ enum kona_hp_token {
     /* `HP_GETTEXLEVELPARAMETERFV` (0x055). Unused float per-level texture
      * query. Established: token 0x055 leads to a branch at 0x0c0265e8 into
      * arm_badcmd (read in full). Inferred from kon_texture_api.s:
-     * __glkonim_GetTexLevelParameterfv is an 18-instruction wrapper whose
+     * __glkonim_GetTexLevelParameterfv is a 19-instruction wrapper whose
      * only action is a call to the integer entry
      * __glkonim_GetTexLevelParameteriv, so it adds nothing for the pipe and
      * has no FIFO store of its own. Per-level answers therefore come from
@@ -1490,7 +1499,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_POINTS` (0x057). Inferred: Starts the points primitive.
      * Routed begin token (kind 1, command 388, one payload word): the
      * distributor runs the entry-4 stub at 0x10e (points.s:6), setting class
-     * register r48 = 1, handler register r62 = mgesi_Points , and the first
+     * register r48 = 1, handler register r62 = mgesi_Points, and the first
      * vertex state in r49. Payload 1 (libGLcore sends one zero word): a zero
      * placeholder word; the primitive is chosen by the token (libGLcore sends
      * token 87 + mode). Established: routed by the host interface with no ARM
@@ -1507,7 +1516,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_LINES` (0x058). Inferred: Starts the lines primitive. Routed
      * begin token (kind 1, command 397, one payload word): the distributor
      * runs the entry-13 stub at 0x379 (lines.s:6), setting class register r48
-     * = 2, handler register r62 = mgesi_LineStrip , and the first vertex
+     * = 2, handler register r62 = mgesi_LineStrip, and the first vertex
      * state in r49. Payload 1 (libGLcore sends one zero word): a zero
      * placeholder word; the primitive is chosen by the token (libGLcore sends
      * token 87 + mode). Established: routed by the host interface with no ARM
@@ -1524,7 +1533,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_LINELOOP` (0x059). Inferred: Starts the lineloop primitive.
      * Routed begin token (kind 1, command 390, one payload word): the
      * distributor runs the entry-6 stub at 0x130 (lineloop.s:6), setting
-     * class register r48 = 6, handler register r62 = mgesi_LineStrip , and
+     * class register r48 = 6, handler register r62 = mgesi_LineStrip, and
      * the first vertex state in r49. Payload 1 (libGLcore sends one zero
      * word): a zero placeholder word; the primitive is chosen by the token
      * (libGLcore sends token 87 + mode). Established: routed by the host
@@ -1541,7 +1550,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_LINESTRIP` (0x05a). Inferred: Starts the linestrip primitive.
      * Routed begin token (kind 1, command 389, one payload word): the
      * distributor runs the entry-5 stub at 0x1a2 (linestrip.s:6), setting
-     * class register r48 = 5, handler register r62 = mgesi_LineStrip , and
+     * class register r48 = 5, handler register r62 = mgesi_LineStrip, and
      * the first vertex state in r49. Payload 1 (libGLcore sends one zero
      * word): a zero placeholder word; the primitive is chosen by the token
      * (libGLcore sends token 87 + mode). Established: routed by the host
@@ -1558,7 +1567,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_TRIANGLES` (0x05b). Inferred: Starts the triangles primitive.
      * Routed begin token (kind 1, command 391, one payload word): the
      * distributor runs the entry-7 stub at 0x34b (tri.s:6), setting class
-     * register r48 = 4, handler register r62 = mgesi_Triangles , and the
+     * register r48 = 4, handler register r62 = mgesi_Triangles, and the
      * first vertex state in r49. Payload 1 (libGLcore sends one zero word): a
      * zero placeholder word; the primitive is chosen by the token (libGLcore
      * sends token 87 + mode). Established: routed by the host interface with
@@ -1575,7 +1584,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_TSTRIP` (0x05c). Inferred: Starts the tstrip primitive.
      * Routed begin token (kind 1, command 392, one payload word): the
      * distributor runs the entry-8 stub at 0x040 (tstrip.s:6), setting class
-     * register r48 = 9, handler register r62 = mgesi_TriangleStrip , and the
+     * register r48 = 9, handler register r62 = mgesi_TriangleStrip, and the
      * first vertex state in r49. Payload 1 (libGLcore sends one zero word): a
      * zero placeholder word; the primitive is chosen by the token (libGLcore
      * sends token 87 + mode). Established: routed by the host interface with
@@ -1610,7 +1619,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_QUADS` (0x05e). Inferred: Starts the quads primitive. Routed
      * begin token (kind 1, command 394, one payload word): the distributor
      * runs the entry-10 stub at 0x1e5 (quad.s:6), setting class register r48
-     * = 7, handler register r62 = mgesi_Quads , and the first vertex state in
+     * = 7, handler register r62 = mgesi_Quads, and the first vertex state in
      * r49. Payload 1 (libGLcore sends one zero word): a zero placeholder
      * word; the primitive is chosen by the token (libGLcore sends token 87 +
      * mode). Established: routed by the host interface with no ARM code,
@@ -1626,7 +1635,7 @@ enum kona_hp_token {
     /* `HP_BEGIN_QSTRIP` (0x05f). Inferred: Starts the qstrip primitive.
      * Routed begin token (kind 1, command 395, one payload word): the
      * distributor runs the entry-11 stub at 0x21a (qstrip.s:6), setting class
-     * register r48 = 8, handler register r62 = mgesi_QuadStrip , and the
+     * register r48 = 8, handler register r62 = mgesi_QuadStrip, and the
      * first vertex state in r49. Payload 1 (libGLcore sends one zero word): a
      * zero placeholder word; the primitive is chosen by the token (libGLcore
      * sends token 87 + mode). Established: routed by the host interface with
@@ -1662,7 +1671,10 @@ enum kona_hp_token {
      * fills in alpha. Established: map word 0x930850c7 is a geometry-form
      * entry for command 16 with count field 3, byte components and three
      * valid bytes in the last word, storing at vertex-record word 8
-     * (icu_map.tsv). Established: libGLcore.so `__glkonim_Color3b`, read
+     * (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0x83085067:
+     * count 1, 1 valid byte in the last word. Established: libGLcore.so
+     * `__glkonim_Color3b`, read
      * in full, puts red in bits 24-31 and green in bits 16-23 of the
      * token word, and blue in bits 24-31 of the next word, so one token
      * travels as two words. */
@@ -1719,7 +1731,9 @@ enum kona_hp_token {
      * signed shorts, scaled into the colour range, with alpha left to the
      * hardware. Established: map word 0xab0850c7 is a geometry entry for
      * command 16, count field 3, short components and two valid bytes in
-     * the last word (icu_map.tsv). Established: libGLcore.so
+     * the last word (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0xbb085067:
+     * count 1, 4 valid bytes in the last word. Established: libGLcore.so
      * `__glkonim_Color3s`, read in full, carries red in bits 16-31 of the
      * token word and green in bits 16-31 of the next word, with blue
      * masked to bits 0-15 of that word. */
@@ -1731,7 +1745,9 @@ enum kona_hp_token {
     /* `HP_COLOR3UB` (0x066). Inferred: sets the current colour from three
      * unsigned bytes mapped onto the colour range, alpha to the hardware.
      * Established: map word 0x938850c7 is a geometry entry for command
-     * 272, count field 3, byte components (icu_map.tsv). Established:
+     * 272, count field 3, byte components (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0x83885067:
+     * count 1, 1 valid byte in the last word. Established:
      * libGLcore.so `__glkonim_Color3ub`, read in full, packs red and
      * green into the token word at bits 24-31 and 16-23 under the low
      * byte 0x66, and sends blue at bits 24-31 of the following word. */
@@ -1756,6 +1772,8 @@ enum kona_hp_token {
      * unsigned shorts, normalised into the colour range with alpha from
      * the hardware. Established: map word 0xab8850c7 is a geometry entry
      * for command 272, count field 3, short components (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0xbb885067:
+     * count 1, 4 valid bytes in the last word.
      * Established: libGLcore.so `__glkonim_Color3us`, read in full,
      * places red at bits 16-31 of the token word, green at bits 16-31 of
      * the next word, and blue unmasked in its low half, so any bits of
@@ -1769,7 +1787,9 @@ enum kona_hp_token {
      * signed bytes, each scaled into the colour range; alpha comes from
      * the data. Established: map word 0x99085107 is a geometry entry for
      * command 16, count field 4, byte components and four valid bytes in
-     * the last word (icu_map.tsv). Established: libGLcore.so
+     * the last word (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0x89085067:
+     * count 1, 2 valid bytes in the last word. Established: libGLcore.so
      * `__glkonim_Color4b`, read in full, puts red in bits 24-31 and green
      * in bits 16-23 of the token word; the word after it holds blue in
      * bits 24-31 and alpha in bits 16-23. */
@@ -1785,7 +1805,7 @@ enum kona_hp_token {
      * filling missing components. Payload 8: 4 colour components (red, green,
      * blue, alpha) as double values. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0xf8485007: command
-     * 144, geometry form, count field 0 (bits 6-8), doubles. Established:
+     * 144, geometry form, count field 0 (bits 6-8, eight words), doubles. Established:
      * libGLcore.so `__glkonim_Color4d` stores 8 words after the token. Sent
      * by libGLcore.so __glkonim_Color4d and Color4dv (kon_cfuncs.s,
      * kon_sfuncs.s). */
@@ -1824,7 +1844,9 @@ enum kona_hp_token {
     /* `HP_COLOR4S` (0x06d). Inferred: sets the current colour from four
      * signed shorts, normalised into the colour range, alpha included.
      * Established: map word 0xb9085107 is a geometry entry for command
-     * 16, count field 4, short components (icu_map.tsv). Established:
+     * 16, count field 4, short components (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0xa90850a7:
+     * count 2, 2 valid bytes in the last word. Established:
      * libGLcore.so `__glkonim_Color4s`, read in full, leads with red in
      * bits 16-31 of the token word, then sends green in bits 16-31 with
      * blue in bits 0-15 as the second word, and alpha in bits 16-31 as
@@ -1837,7 +1859,9 @@ enum kona_hp_token {
     /* `HP_COLOR4UB` (0x06e). Inferred: sets the current colour from four
      * unsigned bytes mapped onto the colour range, alpha included.
      * Established: map word 0x99885107 is a geometry entry for command
-     * 272, count field 4, byte components (icu_map.tsv). Established:
+     * 272, count field 4, byte components (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0x89885067:
+     * count 1, 2 valid bytes in the last word. Established:
      * libGLcore.so `__glkonim_Color4ub`, read in full, packs red and
      * green into the token word under 0x6e, and the next word holds blue
      * at bits 24-31 and alpha at bits 16-23. */
@@ -1860,7 +1884,9 @@ enum kona_hp_token {
     /* `HP_COLOR4US` (0x070). Inferred: sets the current colour from four
      * unsigned shorts, normalised into the colour range. Established: map
      * word 0xb9885107 is a geometry entry for command 272, count field 4,
-     * short components (icu_map.tsv). Established: libGLcore.so
+     * short components (icu_map.tsv).
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0xa98850a7:
+     * count 2, 2 valid bytes in the last word. Established: libGLcore.so
      * `__glkonim_Color4us`, read in full, places red at bits 16-31 of the
      * token word, green at bits 16-31 of the second word with blue
      * unmasked in its low half, and alpha at bits 16-31 of the third
@@ -1954,7 +1980,9 @@ enum kona_hp_token {
      * normalised values; x and y packed into the upper bits of the token
      * word, z in the following word. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0x9107dac7: command
-     * 15, geometry form, count field 3 (bits 6-8), untyped words. Sent by
+     * 15, geometry form, count field 3 (bits 6-8), byte components.
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0x8107da67:
+     * count 1, 1 valid byte in the last word. Sent by
      * libGLcore.so __glkonim_Normal3b and Normal3bv (kon_cfuncs.s). */
     KONA_HP_NORMAL3B                     = 0x076,
 
@@ -1992,7 +2020,7 @@ enum kona_hp_token {
      * vertex-record word 13. Payload 3: x, y, z of the normal as integer
      * normalised values. Established: routed by the host interface with no
      * ARM code, arm1.u token-map entry 0xd907dac7: command 15, geometry form,
-     * count field 3 (bits 6-8), single floats. Established: libGLcore.so
+     * count field 3 (bits 6-8), 32-bit words. Established: libGLcore.so
      * `__glkonim_Normal3i` stores 3 words after the token. Sent by
      * libGLcore.so __glkonim_Normal3i and Normal3iv (kon_cfuncs.s,
      * kon_sfuncs.s). */
@@ -2009,7 +2037,9 @@ enum kona_hp_token {
      * normalised values; x packed into the upper 16 bits of the token word, y
      * and z in the following word. Established: routed by the host interface
      * with no ARM code, arm1.u token-map entry 0xa907dac7: command 15,
-     * geometry form, count field 3 (bits 6-8), type 1. Sent by libGLcore.so
+     * geometry form, count field 3 (bits 6-8), type 1.
+     * HP_PACK (arm_pack, pack_cmd) rewrites this entry to 0xb907da67:
+     * count 1, 4 valid bytes in the last word. Sent by libGLcore.so
      * __glkonim_Normal3s and Normal3sv (kon_cfuncs.s). */
     KONA_HP_NORMAL3S                     = 0x07a,
 
@@ -2054,7 +2084,7 @@ enum kona_hp_token {
      * vertex-record word 16. Payload 1: 1 component (s) as integer values.
      * Established: routed by the host interface with no ARM code, arm1.u
      * token-map entry 0xde096047: command 18, geometry form, count field 1
-     * (bits 6-8), single floats. Established: libGLcore.so
+     * (bits 6-8), 32-bit words. Established: libGLcore.so
      * `__glkonim_TexCoord1i` stores 1 word after the token. Sent by
      * libGLcore.so __glkonim_TexCoord1i and TexCoord1iv (kon_cfuncs.s,
      * kon_sfuncs.s). */
@@ -2067,9 +2097,9 @@ enum kona_hp_token {
      * Routed geometry attribute (kind 3, command 18, 1 component, short). The
      * idle program entry is the null loop (dist.s:13); the hardware is
      * inferred to convert, fill missing components and store it at
-     * vertex-record word 16. Payload 1: 1 component (s) as short values; the
-     * first component packed into the upper 16 bits of the token word, the
-     * rest in the following word. Established: routed by the host interface
+     * vertex-record word 16. Payload 1: 1 component (s) as a short value in the
+     * upper 16 bits of the word after the token; the token word itself
+     * carries no data. Established: routed by the host interface
      * with no ARM code, arm1.u token-map entry 0xae096047: command 18,
      * geometry form, count field 1 (bits 6-8), type 1. Established:
      * libGLcore.so `__glkonim_TexCoord1s` stores 1 word after the token. Sent
@@ -2117,7 +2147,7 @@ enum kona_hp_token {
      * vertex-record word 16. Payload 2: 2 components (s, t) as integer
      * values. Established: routed by the host interface with no ARM code,
      * arm1.u token-map entry 0xdc096087: command 18, geometry form, count
-     * field 2 (bits 6-8), single floats. Established: libGLcore.so
+     * field 2 (bits 6-8), 32-bit words. Established: libGLcore.so
      * `__glkonim_TexCoord2i` stores 2 words after the token. Sent by
      * libGLcore.so __glkonim_TexCoord2i and TexCoord2iv (kon_cfuncs.s,
      * kon_sfuncs.s). */
@@ -2134,7 +2164,7 @@ enum kona_hp_token {
      * the first component packed into the upper 16 bits of the token word,
      * the rest in the following word. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0xbc096087: command
-     * 18, geometry form, count field 2 (bits 6-8), type 1. Sent by
+     * 18, geometry form, count field 2 (bits 6-8), shorts. Sent by
      * libGLcore.so __glkonim_TexCoord2s and TexCoord2sv (kon_cfuncs.s). */
     KONA_HP_TEXCOORD2S                   = 0x082,
 
@@ -2180,7 +2210,7 @@ enum kona_hp_token {
      * vertex-record word 16. Payload 3: 3 components (s, t, r) as integer
      * values. Established: routed by the host interface with no ARM code,
      * arm1.u token-map entry 0xda0960c7: command 18, geometry form, count
-     * field 3 (bits 6-8), single floats. Established: libGLcore.so
+     * field 3 (bits 6-8), 32-bit words. Established: libGLcore.so
      * `__glkonim_TexCoord3i` stores 3 words after the token. Sent by
      * libGLcore.so __glkonim_TexCoord3i and TexCoord3iv (kon_cfuncs.s,
      * kon_sfuncs.s). */
@@ -2197,7 +2227,7 @@ enum kona_hp_token {
      * values; the first component packed into the upper 16 bits of the token
      * word, the rest in the following word. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0xaa0960c7: command
-     * 18, geometry form, count field 3 (bits 6-8), type 1. Sent by
+     * 18, geometry form, count field 3 (bits 6-8), shorts. Sent by
      * libGLcore.so __glkonim_TexCoord3s and TexCoord3sv (kon_cfuncs.s). */
     KONA_HP_TEXCOORD3S                   = 0x086,
 
@@ -2440,12 +2470,12 @@ enum kona_hp_token {
      * of the split form; its entry number k is 31, the material continuation
      * of ged.md (B[31] is the null loop in the idle class), and the data
      * words are taken in order. Payload 4: four values (the parameter values
-     * of a split material command); the map count reads as 4 (geometry entry,
-     * bits 6-8), not the 20 in icu_map.tsv. Established: routed by the host
-     * interface with no ARM code, arm1.u token-map entry 0xd84f8507: command
-     * 159, geometry form, count field 4 (bits 6-8), single floats. No sender
-     * found: tokens.tsv lists 0 sites; searched libGLcore, ddx and kernel
-     * listings for token 152 (0x98) stores and found none. */
+     * of a split material command); the map count is 4 (geometry entry, bits
+     * 6-8). Established: routed by the host interface with no ARM code,
+     * arm1.u token-map entry 0xd84f8507: command 159, geometry form, count
+     * field 4 (bits 6-8), single floats. No sender found:
+     * generated/inventory/tokens.jsonl lists 0 sites; searched libGLcore, ddx
+     * and kernel listings for token 152 (0x98) stores and found none. */
     KONA_HP_MATERIALF_cont               = 0x098,
 
     /* Read at icu_map.tsv 0x099 (entry 0xd84f808f, chain bit 3 set, bits 6-8
@@ -2459,7 +2489,7 @@ enum kona_hp_token {
      * enum and parameter name enum; the four values follow in the chained
      * entry HP_MATERIALI_cont. Established: routed by the host interface with
      * no ARM code, arm1.u token-map entry 0xd84f808f: command 159, geometry
-     * form, count field 2 (bits 6-8), single floats. No sender found:
+     * form, count field 2 (bits 6-8), 32-bit words. No sender found:
      * libGLcore __glkonim_Materialiv (kon_materiali.s) sends token 151
      * (MATERIALF) with six words instead. */
     KONA_HP_MATERIALI                    = 0x099,
@@ -2474,11 +2504,10 @@ enum kona_hp_token {
      * loads slot mgeb_Material into r71, so the engine handler applies the
      * two earlier words and these four values. Payload 4: the four parameter
      * values following face and parameter name; the map count is 4 (geometry
-     * entry, bits 6-8), not the 20 in icu_map.tsv. Established: routed by the
-     * host interface with no ARM code, arm1.u token-map entry 0xd8008507:
-     * command 1, geometry form, count field 4 (bits 6-8), single floats. No
-     * sender found: no listing stores token 154 (0x9a); Materialiv sends
-     * token 151 instead. */
+     * entry, bits 6-8). Established: routed by the host interface with no ARM
+     * code, arm1.u token-map entry 0xd8008507: command 1, geometry form,
+     * count field 4 (bits 6-8), 32-bit words. No sender found: no listing
+     * stores token 154 (0x9a); Materialiv sends token 151 instead. */
     KONA_HP_MATERIALI_cont               = 0x09a,
 
     /* Read at icu_map.tsv 0x09b (entry 0x51e0006f); ged.md register/pixel
@@ -2493,15 +2522,14 @@ enum kona_hp_token {
      * word (libGLcore sends 1 for a 1D call); the coordinates come in the
      * chained entry. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x51e0006f: command 448, count field 1
-     * (bits 6-10, 0 read as 32), single floats. No sender found: tokens.tsv
-     * lists 0 sites; libGLcore sends only the float forms (tokens 157 and
-     * 161) and the EvalPoint host routines call the EvalCoord function
-     * pointer. */
+     * (bits 6-10, 0 read as 32), register 0x28f in bits 21-30. No sender
+     * found: generated/inventory/tokens.jsonl lists 0 sites; libGLcore sends
+     * only the float forms (tokens 157 and 161) and the EvalPoint host
+     * routines call the EvalCoord function pointer. */
     KONA_HP_EVAL_COORD1D                 = 0x09b,
 
-    /* Read at icu_map.tsv 0x09c; ged_bound_table.tsv index 14
-     * (mges_NullCommand); ged_listing.txt dist.s:23-26; ge_handlers.md
-     * uevalcoord.s. */
+    /* Read at icu_map.tsv 0x09c; ged_banks.tsv k=14 (trigger.s:7);
+     * ged_listing.txt dist.s:23-26; ge_handlers.md uevalcoord.s. */
 
     /* `HP_EVAL_COORD1D_cont` (0x09c). Inferred: Carries the evaluator
      * coordinate. Routed geometry token (kind 3, command 142, entry 14, 2
@@ -2510,8 +2538,9 @@ enum kona_hp_token {
      * evaluates the map at this coordinate. Payload 2: the coordinate value
      * as double (2 words). Established: routed by the host interface with no
      * ARM code, arm1.u token-map entry 0xf8474087: command 142, geometry
-     * form, count field 2 (bits 6-8), doubles. No sender found: tokens.tsv
-     * lists 0 sites; no libGLcore listing sends the double or point forms. */
+     * form, count field 2 (bits 6-8), doubles. No sender found:
+     * generated/inventory/tokens.jsonl lists 0 sites; no libGLcore listing
+     * sends the double or point forms. */
     KONA_HP_EVAL_COORD1D_cont            = 0x09c,
 
     /* Read at icu_map.tsv 0x09d (entry 0x51e0006f); ged.md register/pixel
@@ -2526,15 +2555,14 @@ enum kona_hp_token {
      * word (libGLcore sends 1 for a 1D call); the coordinates come in the
      * chained entry. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x51e0006f: command 448, count field 1
-     * (bits 6-10, 0 read as 32), single floats. Established: libGLcore.so
-     * `__glKonEvalCoord1DGe11` stores 2 words after the token. Sent by
-     * libGLcore.so __glKonEvalCoord1DGe11 (kon_eval.s, token 157, then the
-     * count then one float). */
+     * (bits 6-10, 0 read as 32), register 0x28f in bits 21-30. Established:
+     * libGLcore.so `__glKonEvalCoord1DGe11` stores 2 words after the token.
+     * Sent by libGLcore.so __glKonEvalCoord1DGe11 (kon_eval.s, token 157,
+     * then the count then one float). */
     KONA_HP_EVAL_COORD1F                 = 0x09d,
 
-    /* Read at icu_map.tsv 0x09e; ged_bound_table.tsv index 14
-     * (mges_NullCommand); ged_listing.txt dist.s:23-26; ge_handlers.md
-     * uevalcoord.s. */
+    /* Read at icu_map.tsv 0x09e; ged_banks.tsv k=14 (trigger.s:7);
+     * ged_listing.txt dist.s:23-26; ge_handlers.md uevalcoord.s. */
 
     /* `HP_EVAL_COORD1F_cont` (0x09e). Inferred: Carries the evaluator
      * coordinate. Routed geometry token (kind 3, command 142, entry 14, 1
@@ -2560,15 +2588,14 @@ enum kona_hp_token {
      * word (libGLcore sends 2 for a 2D call); the coordinates come in the
      * chained entry. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x51e0006f: command 448, count field 1
-     * (bits 6-10, 0 read as 32), single floats. No sender found: tokens.tsv
-     * lists 0 sites; libGLcore sends only the float forms (tokens 157 and
-     * 161) and the EvalPoint host routines call the EvalCoord function
-     * pointer. */
+     * (bits 6-10, 0 read as 32), register 0x28f in bits 21-30. No sender
+     * found: generated/inventory/tokens.jsonl lists 0 sites; libGLcore sends
+     * only the float forms (tokens 157 and 161) and the EvalPoint host
+     * routines call the EvalCoord function pointer. */
     KONA_HP_EVAL_COORD2D                 = 0x09f,
 
-    /* Read at icu_map.tsv 0x0a0; ged_bound_table.tsv index 14
-     * (mges_NullCommand); ged_listing.txt dist.s:23-26; ge_handlers.md
-     * uevalcoord.s. */
+    /* Read at icu_map.tsv 0x0a0; ged_banks.tsv k=14 (trigger.s:7);
+     * ged_listing.txt dist.s:23-26; ge_handlers.md uevalcoord.s. */
 
     /* `HP_EVAL_COORD2D_cont` (0x0a0). Inferred: Carries the evaluator
      * coordinate. Routed geometry token (kind 3, command 142, entry 14, 4
@@ -2577,8 +2604,9 @@ enum kona_hp_token {
      * evaluates the map at this coordinate. Payload 4: the coordinate values
      * as double (4 words). Established: routed by the host interface with no
      * ARM code, arm1.u token-map entry 0xf8474107: command 142, geometry
-     * form, count field 4 (bits 6-8), doubles. No sender found: tokens.tsv
-     * lists 0 sites; no libGLcore listing sends the double or point forms. */
+     * form, count field 4 (bits 6-8), doubles. No sender found:
+     * generated/inventory/tokens.jsonl lists 0 sites; no libGLcore listing
+     * sends the double or point forms. */
     KONA_HP_EVAL_COORD2D_cont            = 0x0a0,
 
     /* Read at icu_map.tsv 0x0a1 (entry 0x51e0006f); ged.md register/pixel
@@ -2593,15 +2621,14 @@ enum kona_hp_token {
      * word (libGLcore sends 2 for a 2D call); the coordinates come in the
      * chained entry. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x51e0006f: command 448, count field 1
-     * (bits 6-10, 0 read as 32), single floats. Established: libGLcore.so
-     * `__glKonEvalCoord2DGe11` stores 3 words after the token. Sent by
-     * libGLcore.so __glKonEvalCoord2DGe11 (kon_eval.s, token 161, then the
-     * count then two floats). */
+     * (bits 6-10, 0 read as 32), register 0x28f in bits 21-30. Established:
+     * libGLcore.so `__glKonEvalCoord2DGe11` stores 3 words after the token.
+     * Sent by libGLcore.so __glKonEvalCoord2DGe11 (kon_eval.s, token 161,
+     * then the count then two floats). */
     KONA_HP_EVAL_COORD2F                 = 0x0a1,
 
-    /* Read at icu_map.tsv 0x0a2; ged_bound_table.tsv index 14
-     * (mges_NullCommand); ged_listing.txt dist.s:23-26; ge_handlers.md
-     * uevalcoord.s. */
+    /* Read at icu_map.tsv 0x0a2; ged_banks.tsv k=14 (trigger.s:7);
+     * ged_listing.txt dist.s:23-26; ge_handlers.md uevalcoord.s. */
 
     /* `HP_EVAL_COORD2F_cont` (0x0a2). Inferred: Carries the evaluator
      * coordinate. Routed geometry token (kind 3, command 142, entry 14, 2
@@ -2627,15 +2654,14 @@ enum kona_hp_token {
      * word (libGLcore sends 1 for a 1D call); the coordinates come in the
      * chained entry. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x51e0006f: command 448, count field 1
-     * (bits 6-10, 0 read as 32), single floats. No sender found: tokens.tsv
-     * lists 0 sites; libGLcore sends only the float forms (tokens 157 and
-     * 161) and the EvalPoint host routines call the EvalCoord function
-     * pointer. */
+     * (bits 6-10, 0 read as 32), register 0x28f in bits 21-30. No sender
+     * found: generated/inventory/tokens.jsonl lists 0 sites; libGLcore sends
+     * only the float forms (tokens 157 and 161) and the EvalPoint host
+     * routines call the EvalCoord function pointer. */
     KONA_HP_EVAL_POINT1                  = 0x0a3,
 
-    /* Read at icu_map.tsv 0x0a4; ged_bound_table.tsv index 14
-     * (mges_NullCommand); ged_listing.txt dist.s:23-26; ge_handlers.md
-     * uevalcoord.s. */
+    /* Read at icu_map.tsv 0x0a4; ged_banks.tsv k=14 (trigger.s:7);
+     * ged_listing.txt dist.s:23-26; ge_handlers.md uevalcoord.s. */
 
     /* `HP_EVAL_POINT1_cont` (0x0a4). Inferred: Carries the evaluator
      * coordinate. Routed geometry token (kind 3, command 142, entry 14, 1
@@ -2644,8 +2670,9 @@ enum kona_hp_token {
      * the map at this coordinate. Payload 1: the coordinate value as float (1
      * word). Established: routed by the host interface with no ARM code,
      * arm1.u token-map entry 0xd8474047: command 142, geometry form, count
-     * field 1 (bits 6-8), single floats. No sender found: tokens.tsv lists 0
-     * sites; no libGLcore listing sends the double or point forms. */
+     * field 1 (bits 6-8), single floats. No sender found:
+     * generated/inventory/tokens.jsonl lists 0 sites; no libGLcore listing
+     * sends the double or point forms. */
     KONA_HP_EVAL_POINT1_cont             = 0x0a4,
 
     /* Read at icu_map.tsv 0x0a5 (entry 0x51e0006f); ged.md register/pixel
@@ -2660,15 +2687,14 @@ enum kona_hp_token {
      * word (libGLcore sends 2 for a 2D call); the coordinates come in the
      * chained entry. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x51e0006f: command 448, count field 1
-     * (bits 6-10, 0 read as 32), single floats. No sender found: tokens.tsv
-     * lists 0 sites; libGLcore sends only the float forms (tokens 157 and
-     * 161) and the EvalPoint host routines call the EvalCoord function
-     * pointer. */
+     * (bits 6-10, 0 read as 32), register 0x28f in bits 21-30. No sender
+     * found: generated/inventory/tokens.jsonl lists 0 sites; libGLcore sends
+     * only the float forms (tokens 157 and 161) and the EvalPoint host
+     * routines call the EvalCoord function pointer. */
     KONA_HP_EVAL_POINT2                  = 0x0a5,
 
-    /* Read at icu_map.tsv 0x0a6; ged_bound_table.tsv index 14
-     * (mges_NullCommand); ged_listing.txt dist.s:23-26; ge_handlers.md
-     * uevalcoord.s. */
+    /* Read at icu_map.tsv 0x0a6; ged_banks.tsv k=14 (trigger.s:7);
+     * ged_listing.txt dist.s:23-26; ge_handlers.md uevalcoord.s. */
 
     /* `HP_EVAL_POINT2_cont` (0x0a6). Inferred: Carries the evaluator
      * coordinate. Routed geometry token (kind 3, command 142, entry 14, 2
@@ -2678,8 +2704,8 @@ enum kona_hp_token {
      * as float (2 words). Established: routed by the host interface with no
      * ARM code, arm1.u token-map entry 0xd8474087: command 142, geometry
      * form, count field 2 (bits 6-8), single floats. No sender found:
-     * tokens.tsv lists 0 sites; no libGLcore listing sends the double or
-     * point forms. */
+     * generated/inventory/tokens.jsonl lists 0 sites; no libGLcore listing
+     * sends the double or point forms. */
     KONA_HP_EVAL_POINT2_cont             = 0x0a6,
 
     /* Read at arm1.u arm_edgeflag 0x0c015c7c. */
@@ -2887,14 +2913,14 @@ enum kona_hp_token {
      * (slot 89 mgeb_UserClipPlane). */
 
     /* `HP_CLIPPLANE` (0x0b4). Established: Sends the plane number to the data
-     * port on engine select 10, then the eight equation words through routed
-     * descriptor 0x78601000, and finally starts mgeb_UserClipPlane on all
-     * engines through port 0x4f8. Does no validation of its own. Payload 9:
-     * Clip plane number (0x3000-0x3005) followed by the plane equation as
-     * four doubles (eight words). Established: the token map runs
-     * `arm_clipplane` at arm1.u 0x0c018cc0. Sent by libGLcore.so
-     * __glkonim_ClipPlane (kon_cfuncs.s): token 180, plane enum, four
-     * doubles; emitter range-checks 0x3000-0x3005. */
+     * port after selecting all engines (port 0x428), then the eight equation
+     * words through routed descriptor 0x78601000, and finally starts
+     * mgeb_UserClipPlane on all engines through port 0x4f8. Does no
+     * validation of its own. Payload 9: Clip plane number (0x3000-0x3005)
+     * followed by the plane equation as four doubles (eight words).
+     * Established: the token map runs `arm_clipplane` at arm1.u 0x0c018cc0.
+     * Sent by libGLcore.so __glkonim_ClipPlane (kon_cfuncs.s): token 180,
+     * plane enum, four doubles; emitter range-checks 0x3000-0x3005. */
     KONA_HP_CLIPPLANE                    = 0x0b4,
 
     /* Read at arm1.u arm_colormaterial 0x0c016c70; colormaterial_front
@@ -2952,7 +2978,7 @@ enum kona_hp_token {
      * 1 (plus 4 in the chained entry): fog parameter name (enum); the value
      * and padding follow in HP_FOGI_cont. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0x58401049: command
-     * 128, count field 1 (bits 6-10, 0 read as 32), single floats. Sent by
+     * 128, count field 1 (bits 6-10, 0 read as 32), 32-bit words. Sent by
      * libGLcore.so __glkonim_Fogi and __glkonim_Fogiv (kon_cfuncs.s, token
      * 184). */
     KONA_HP_FOGI                         = 0x0b8,
@@ -2968,7 +2994,7 @@ enum kona_hp_token {
      * rebuild. Payload 4: the integer value then three zero words (Fogiv:
      * four integer values). Established: routed by the host interface with no
      * ARM code, arm1.u token-map entry 0x58015101: command 2, count field 4
-     * (bits 6-10, 0 read as 32), single floats; engine handler `mgeb_Fogi`
+     * (bits 6-10, 0 read as 32), 32-bit words; engine handler `mgeb_Fogi`
      * (index 2 of the handler table). Sent by libGLcore.so __glkonim_Fogi,
      * __glkonim_Fogiv (kon_cfuncs.s: the words after the parameter name). */
     KONA_HP_FOGI_cont                    = 0x0b9,
@@ -3152,10 +3178,11 @@ enum kona_hp_token {
 
     /* `HP_FLUSH` (0x0c7). Inferred: Asks the pipe to flush. Routed pass token
      * (command 130, 1 word, entry 2): in the idle class entry 2 is the null
-     * loop (dist.s:13), so no engine handler is named. Right after the token
-     * and its word, libGLcore loads from user address 0x10100 and discards
-     * the value. That address is the hub real-time counter, not the pipe:
-     * map_rtc (IP27KONA32 libGLcore.so 0x0d948750, called from
+     * loop (dist.s:13), so no engine handler is named (index 2 of the handler
+     * table is mgeb_Fogi, which arm1.md rules out for this token). Right
+     * after the token and its word, libGLcore loads from user address 0x10100
+     * and discards the value. That address is the hub real-time counter, not
+     * the pipe: map_rtc (IP27KONA32 libGLcore.so 0x0d948750, called from
      * MakeCurrentRead at 0x0d949498) asks syssgi(13) for the counter's
      * physical address, maps that page of /dev/mmem read-only at fixed user
      * address 0x10000, and prints an error and returns 0 unless the counter
@@ -3169,7 +3196,7 @@ enum kona_hp_token {
      * the counter page answers it. Payload 1 (libGLcore sends one zero word):
      * a zero placeholder word. Established: routed by the host interface with
      * no ARM code, arm1.u token-map entry 0x58410051: command 130, count
-     * field 1 (bits 6-10, 0 read as 32), single floats. Established:
+     * field 1 (bits 6-10, 0 read as 32), 32-bit words. Established:
      * libGLcore.so `__glkonim_Flush` stores 1 word after the token. Sent by
      * libGLcore.so __glkonim_Flush (kon_modes.s): token 199, a zero word,
      * then a load from the counter at 0x10100. */
@@ -3181,11 +3208,11 @@ enum kona_hp_token {
      * ARM-side stack (underflow sets a GL stack-underflow error), copies
      * shadow words back for every group bit saved in the mask, and calls the
      * per-group pop helpers (color, depth, enable, fog, light, line,
-     * multisample, polygon, scissor, stencil, texture, transform, sprite)
-     * which re-establish engine state. Payload 1 (zero): dummy zero;
-     * libGLcore sends 0. Established: the token map runs `arm_popattrib` at
-     * arm1.u 0x0c03a8dc. Sent by libGLcore.so __glkonim_PopAttrib
-     * (kon_attrib.s) stores token 200 then 0. */
+     * multisample, point, polygon, scissor, stencil, texture, transform,
+     * sprite, viewport) which re-establish engine state. Payload 1 (zero):
+     * dummy zero; libGLcore sends 0. Established: the token map runs
+     * `arm_popattrib` at arm1.u 0x0c03a8dc. Sent by libGLcore.so
+     * __glkonim_PopAttrib (kon_attrib.s) stores token 200 then 0. */
     KONA_HP_POPATTRIB                    = 0x0c8,
 
     /* Engine handlers whose slots the code of `arm_pushattrib` loads, in
@@ -3249,7 +3276,7 @@ enum kona_hp_token {
      * 3-bit code for each into the stencil operation fields (bits 0-8) of the
      * depth register, mapping zero to 4 and invert (0x150a) to 5 and using
      * the low bits for the others. Payload 3: Stencil fail, depth fail and
-     * depth pass operations (enums 0x1e00-0x1e03, 0x1e0a invert, 0 zero).
+     * depth pass operations (enums 0x1e00-0x1e03, 0x150a invert, 0 zero).
      * Established: the token map runs `arm_stencilop` at arm1.u 0x0c0149b8.
      * Sent by libGLcore.so __glkonim_StencilOp (kon_cfuncs.s, token 205). */
     KONA_HP_STENCILOP                    = 0x0cd,
@@ -3284,7 +3311,8 @@ enum kona_hp_token {
      * `mgeb_MultMatrix_Modelview`, `mgeb_Ortho_Modelview`,
      * `mgeb_PopMatrix_Modelview`, `mgeb_PushMatrix_Modelview`,
      * `mgeb_Rotate_Modelview`, `mgeb_Scale_Modelview`,
-     * `mgeb_LoadIdentity_Projection`, `mgeb_LoadMatrix_Projection`,
+     * `mgeb_Translate_Modelview`, `mgeb_LoadIdentity_Projection`,
+     * `mgeb_LoadMatrix_Projection`,
      * `mgeb_Frustum_Projection`, `mgeb_MultMatrix_Projection`,
      * `mgeb_Ortho_Projection`, `mgeb_PopMatrix_Projection`,
      * `mgeb_PushMatrix_Projection`, `mgeb_Rotate_Projection`,
@@ -3311,7 +3339,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d1; ged_bound_table.tsv index 5; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Frustum_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_FRUSTUM` (0x0d1). Inferred: Matrix command. Routed pass token
      * (command 133, 12 words, double). Command 133 selects handler table
@@ -3330,10 +3358,10 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d2; ged_bound_table.tsv index 3; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_LoadIdentity_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_LOADIDENTITY` (0x0d2). Inferred: Matrix command. Routed pass token
-     * (command 131, 1 words, float). Command 131 selects handler table index
+     * (command 131, 1 word, float). Command 131 selects handler table index
      * 3, mgeb_LoadIdentity_Modelview while the matrix mode is modelview;
      * arm_matrixmode rebinds indexes 3-12 for projection and texture, and in
      * colour mode the ARM runs its own handler. The engine resets the current
@@ -3349,7 +3377,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d3; ged_bound_table.tsv index 4; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_LoadMatrix_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_LOADMATRIXF` (0x0d3). Inferred: Matrix command. Routed pass token
      * (command 196, 16 words, float). Command 196 selects handler table index
@@ -3368,7 +3396,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d4; ged_bound_table.tsv index 4; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_LoadMatrix_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_LOADMATRIXD` (0x0d4). Inferred: Matrix command. Routed pass token
      * (command 196, 32 words, double). Command 196 selects handler table
@@ -3387,7 +3415,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d5; ged_bound_table.tsv index 6; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_MultMatrix_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_MULTMATRIXF` (0x0d5). Inferred: Matrix command. Routed pass token
      * (command 198, 16 words, float). Command 198 selects handler table index
@@ -3406,7 +3434,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d6; ged_bound_table.tsv index 6; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_MultMatrix_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_MULTMATRIXD` (0x0d6). Inferred: Matrix command. Routed pass token
      * (command 198, 32 words, double). Command 198 selects handler table
@@ -3425,7 +3453,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d7; ged_bound_table.tsv index 7; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Ortho_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_ORTHO` (0x0d7). Inferred: Matrix command. Routed pass token
      * (command 135, 12 words, double). Command 135 selects handler table
@@ -3444,17 +3472,17 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d8; ged_bound_table.tsv index 8; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_PopMatrix_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_POPMATRIX` (0x0d8). Inferred: Matrix command. Routed pass token
-     * (command 8, 1 words, integer). Command 8 selects handler table index 8,
+     * (command 8, 1 word, integer). Command 8 selects handler table index 8,
      * mgeb_PopMatrix_Modelview while the matrix mode is modelview;
      * arm_matrixmode rebinds indexes 3-12 for projection and texture, and in
      * colour mode the ARM runs its own handler. The engine pops the matrix
      * stack, restoring the saved matrix. Payload 1 (libGLcore sends one zero
      * word): none. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x58045041: command 8, count field 1 (bits
-     * 6-10, 0 read as 32), single floats; engine handler
+     * 6-10, 0 read as 32), 32-bit words; engine handler
      * `mgeb_PopMatrix_Modelview` (index 8 of the handler table). Established:
      * libGLcore.so `__glkonim_PopMatrix` stores 1 word after the token. Sent
      * by libGLcore.so __glkonim_PopMatrix (kon_cfuncs.s, token 216). */
@@ -3462,17 +3490,17 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0d9; ged_bound_table.tsv index 9; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_PushMatrix_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_PUSHMATRIX` (0x0d9). Inferred: Matrix command. Routed pass token
-     * (command 9, 1 words, integer). Command 9 selects handler table index 9,
+     * (command 9, 1 word, integer). Command 9 selects handler table index 9,
      * mgeb_PushMatrix_Modelview while the matrix mode is modelview;
      * arm_matrixmode rebinds indexes 3-12 for projection and texture, and in
      * colour mode the ARM runs its own handler. The engine pushes a copy of
      * the current matrix onto the stack. Payload 1 (libGLcore sends one zero
      * word): none. Established: routed by the host interface with no ARM
      * code, arm1.u token-map entry 0x5804d041: command 9, count field 1 (bits
-     * 6-10, 0 read as 32), single floats; engine handler
+     * 6-10, 0 read as 32), 32-bit words; engine handler
      * `mgeb_PushMatrix_Modelview` (index 9 of the handler table).
      * Established: libGLcore.so `__glkonim_PushMatrix` stores 1 word after
      * the token. Sent by libGLcore.so __glkonim_PushMatrix (kon_cfuncs.s,
@@ -3481,7 +3509,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0da; ged_bound_table.tsv index 10; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Rotate_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_ROTATED` (0x0da). Inferred: Matrix command. Routed pass token
      * (command 202, 8 words, double). Command 202 selects handler table index
@@ -3500,7 +3528,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0db; ged_bound_table.tsv index 10; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Rotate_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_ROTATEF` (0x0db). Inferred: Matrix command. Routed pass token
      * (command 202, 4 words, float). Command 202 selects handler table index
@@ -3519,7 +3547,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0dc; ged_bound_table.tsv index 11; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Scale_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_SCALED` (0x0dc). Inferred: Matrix command. Routed pass token
      * (command 203, 6 words, double). Command 203 selects handler table index
@@ -3537,7 +3565,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0dd; ged_bound_table.tsv index 11; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Scale_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_SCALEF` (0x0dd). Inferred: Matrix command. Routed pass token
      * (command 203, 3 words, float). Command 203 selects handler table index
@@ -3555,7 +3583,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0de; ged_bound_table.tsv index 12; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Translate_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_TRANSLATED` (0x0de). Inferred: Matrix command. Routed pass token
      * (command 204, 6 words, double). Command 204 selects handler table index
@@ -3574,7 +3602,7 @@ enum kona_hp_token {
 
     /* Read at icu_map.tsv 0x0df; ged_bound_table.tsv index 12; ge_handlers.md
      * matrixfunc.S; ge_listing/matrixfunc.S.lst mgeb_Translate_Modelview;
-     * arm1_firmware.md line 144 (matrix_vector, arm_matrixmode). */
+     * arm1_firmware.md (matrix_vector, arm_matrixmode). */
 
     /* `HP_TRANSLATEF` (0x0df). Inferred: Matrix command. Routed pass token
      * (command 204, 3 words, float). Command 204 selects handler table index
@@ -3592,7 +3620,7 @@ enum kona_hp_token {
     KONA_HP_TRANSLATEF                   = 0x0df,
 
     /* Read at icu_map.tsv 0x0e0 (entry 0x5846d441); ged_bound_table.tsv (no
-     * index 13); tokens.tsv sites 0. */
+     * index 13); generated/inventory/tokens.jsonl sites 0. */
 
     /* `HP_WRAM2CRAM` (0x0e0). Inferred: Routed pass token (command 141, 17
      * words) whose handler table index 13 is not written by the firmware at
@@ -3600,10 +3628,10 @@ enum kona_hp_token {
      * from work memory to colour memory in the engines. Payload 17 by the map
      * entry: not determined; no sender found. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0x5846d441: command
-     * 141, count field 17 (bits 6-10, 0 read as 32), single floats. No sender
-     * found: tokens.tsv lists 0 sites; searched libGLcore asm, ddx asm and
-     * kernel disasm for token 224 stores (hits for 224 are unrelated
-     * constants). */
+     * 141, count field 17 (bits 6-10, 0 read as 32), 32-bit words. No sender
+     * found: generated/inventory/tokens.jsonl lists 0 sites; searched
+     * libGLcore asm, ddx asm and kernel disasm for token 224 stores (hits for
+     * 224 are unrelated constants). */
     KONA_HP_WRAM2CRAM                    = 0x0e0,
 
     /* Read at icu_map.tsv 0x0e1 (entry 0x58474041); ged_bound_table.tsv index
@@ -3611,14 +3639,15 @@ enum kona_hp_token {
 
     /* `HP_GEPASSCMD` (0x0e1). Inferred: Passes one word through. Routed pass
      * token (command 142, 1 word): handler table index 14 holds
-     * mges_NullCommand, so the engine handler itself does nothing with it;
-     * any effect would come from the pass-control bits of the map entry.
-     * Payload 1 by the map entry: one command word to hand to the geometry
-     * engines (inferred from the name); no sender found. Established: routed
-     * by the host interface with no ARM code, arm1.u token-map entry
-     * 0x58474041: command 142, count field 1 (bits 6-10, 0 read as 32),
-     * single floats. No sender found: tokens.tsv lists 0 sites; no listing
-     * stores token 225 as a command. */
+     * mges_NullCommand, but arm1.md lists this token among those whose own
+     * program picks the handler, so the handler is not established; any
+     * effect would come from the pass-control bits of the map entry. Payload
+     * 1 by the map entry: one command word to hand to the geometry engines
+     * (inferred from the name); no sender found. Established: routed by the
+     * host interface with no ARM code, arm1.u token-map entry 0x58474041:
+     * command 142, count field 1 (bits 6-10, 0 read as 32), 32-bit words. No
+     * sender found: generated/inventory/tokens.jsonl lists 0 sites; no
+     * listing stores token 225 as a command. */
     KONA_HP_GEPASSCMD                    = 0x0e1,
 
     /* Read at icu_map.tsv 0x0e2 (0x5847c8c1, count 3); ged_bound_table.tsv
@@ -3641,7 +3670,7 @@ enum kona_hp_token {
      * tbus_write_word 0x0c036408: mode 0, data, then register << 16 ORed with
      * data bits 32 and up). Established: routed by the host interface with no
      * ARM code, arm1.u token-map entry 0x5847c8c1: command 143, count field 3
-     * (bits 6-10, 0 read as 32), single floats; engine handler `mgesi_TBUS_1`
+     * (bits 6-10, 0 read as 32), 32-bit words; engine handler `mgesi_TBUS_1`
      * (index 15 of the handler table). Sent by irsaudit fcTbusWrite
      * 0x1013e81c (token, then three words); kona.a kona_video
      * KONAschedswapbuf (kona_video.text.s 0xc80-0xca0, swap mode 2 only):
@@ -3663,7 +3692,7 @@ enum kona_hp_token {
      * __glkonim_Viewport (kon_cfuncs.s, token 227). */
     KONA_HP_VIEWPORT                     = 0x0e3,
 
-    /* Read at arm1.u arm_seterror 0x0c015500; arm1.u arm_geterror 0x0c038570
+    /* Read at arm1.u arm_seterror 0x0c015500; arm1.u arm_geterror 0x0c03852c
      * (reads and clears the pair). */
 
     /* `HP_SETERROR` (0x0e4). Established: Keeps only the first error: if the
@@ -3808,15 +3837,16 @@ enum kona_hp_token {
      * scale and bias. Routed pass token (command 161, 4 words). Command 161
      * selects handler table index 33, mgebi_TextureScaleBias (texture.S,
      * 'texture binding, scale and bias'), which installs the scale and bias;
-     * its body was not traced. Payload 4: a zero word, then three words read
-     * from the texture object at offsets 496, 500 and 504 (post-texture scale
-     * and bias values). Established: routed by the host interface with no ARM
-     * code, arm1.u token-map entry 0x5850d901: command 161, count field 4
-     * (bits 6-10, 0 read as 32), single floats; engine handler
-     * `mgebi_TextureScaleBias` (index 33 of the handler table). Established:
-     * libGLcore.so `loadPostTextureScaleBias` stores 4 words after the token.
-     * Sent by libGLcore.so loadPostTextureScaleBias (kon_texture_api.s, token
-     * 237). */
+     * its body was not traced (ge_modules.tsv: four operand words to
+     * texture-manager register words). Payload 4: a zero word, then three
+     * words read from the texture object at offsets 496, 500 and 504
+     * (post-texture scale and bias values). Established: routed by the host
+     * interface with no ARM code, arm1.u token-map entry 0x5850d901: command
+     * 161, count field 4 (bits 6-10, 0 read as 32), 32-bit words; engine
+     * handler `mgebi_TextureScaleBias` (index 33 of the handler table).
+     * Established: libGLcore.so `loadPostTextureScaleBias` stores 4 words
+     * after the token. Sent by libGLcore.so loadPostTextureScaleBias
+     * (kon_texture_api.s, token 237). */
     KONA_HP_LOAD_POST_TEX_SCALE_BIAS     = 0x0ed,
 
     /* Read at arm1.u arm_getlinemodedist 0x0c02a7cc. */
@@ -4061,7 +4091,7 @@ enum kona_hp_token {
      * unconditional jump to arm_badcmd, so slot 0x0fe refuses its token like
      * the other copy slots. Inferred from kon_texture_api.s:
      * __glkonim_CopyTexSubImage1DEXT is 27 instructions for target 3552
-     * forwarding to __glkonim_CopyTexSubImage (443 instructions), which calls
+     * forwarding to __glkonim_CopyTexSubImage (438 instructions), which calls
      * __glkonim_CopyTexImage2DEXT, __glKonGetTexParameter and
      * __glKonSetNoModeState and stores no token itself. The pixel transfer is
      * carried by the generic copy token 0x0fd that __glKonCopyTexImage
@@ -4100,7 +4130,7 @@ enum kona_hp_token {
      * store is a context-struct field in __glKonCreateContext (not the FIFO).
      * The X module passes 8192 (= 0x100 x 32) to a helper in the konStereo*
      * functions as an argument; it looks like a buffer size and was not
-     * traced. */
+     * traced (the helper's use of that argument would settle it). */
     KONA_HP_DATA_1                       = 0x100,
 
     /* Read at arm1.u arm_copytexsubimage2d 0x0c026604 (b 0x0c0017f4);
@@ -4109,7 +4139,7 @@ enum kona_hp_token {
     /* `HP_COPYTEXSUBIMAGE2D` (0x101). Unused two-dimensional sub-image copy
      * token. Established: token 0x101 maps to a branch at 0x0c026604 into
      * arm_badcmd (read in full). Inferred from kon_texture_api.s:
-     * __glkonim_CopyTexSubImage2DEXT (31 instructions, target 3553 and the
+     * __glkonim_CopyTexSubImage2DEXT (30 instructions, target 3553 and the
      * 0x8095 detail target) forwards to the same __glkonim_CopyTexSubImage as
      * the 1D entry, and that routine calls __glKonSetNoModeState around
      * __glKonGetTexParameter queries before delegating the transfer; the
@@ -4464,8 +4494,8 @@ enum kona_hp_token {
      * glPixelTexGenSGIX is a three-instruction jump through the dispatch slot
      * at 5164($zero), the display-list compiler and executor have cases for
      * it, and no __glkonim_ routine of that name exists, so nothing in the
-     * library can build the word. Whether the dispatch slot is filled was not
-     * traced. */
+     * library can build the word. Whether the dispatch slot is filled is open: the
+     * store that fills offset 5164 of the dispatch table would settle it. */
     KONA_HP_PIXELTEXGEN                  = 0x11a,
 
     /* Engine handlers whose slots the code of `arm_polygonoffsetext` loads,
@@ -4500,7 +4530,7 @@ enum kona_hp_token {
     /* `HP_TEXSUBIMAGE2D` (0x11d). Unused two-dimensional sub-image token.
      * Established (read in full): slot 0x11d, the second of the sub-image
      * refusals, is the jump at 0x0c026618 straight into arm_badcmd. Inferred
-     * from kon_texture_api.s: __glkonim_TexSubImage2DEXT is 34 instructions
+     * from kon_texture_api.s: __glkonim_TexSubImage2DEXT is 33 instructions
      * (targets 3553 and 0x8095) ending in the same __glkonim_TexSubImage as
      * the 1D and 3D entries; that routine contains no FIFO store and prints
      * through fprintf on one internal error path, which shows it is host
@@ -4526,8 +4556,8 @@ enum kona_hp_token {
     /* `HP_TEXIMAGE3D` (0x11f). Unused three-dimensional image-definition
      * token. Established (read in full): nothing executes for 0x11f except
      * the jump at 0x0c026620 into arm_badcmd. Inferred from
-     * kon_texture_api.s: __glkonim_TexImage3DEXT is 27 instructions accepting
-     * 0x806f and the proxy 0x8070, delegating to __glkonim_TexImage (254
+     * kon_texture_api.s: __glkonim_TexImage3DEXT is 26 instructions accepting
+     * 0x806f and the proxy 0x8070, delegating to __glkonim_TexImage (251
      * instructions, no FIFO store). Three-dimensional textures are therefore
      * defined on the host exactly as 1D and 2D ones are, and the pipe learns
      * about them only when texels are loaded or the object is bound. */
@@ -4564,8 +4594,8 @@ enum kona_hp_token {
     /* `HP_GENTEXTURES1D` (0x122). Unused one-dimensional texture-name token.
      * Established: token 0x122 maps to a branch at 0x0c02662c into arm_badcmd
      * (read in full). Inferred from kon_texture_api.s:
-     * __glkonim_GenTexturesEXT (155 instructions, four error sites) clears a
-     * 544-byte host name table with bzero and calls
+     * __glkonim_GenTexturesEXT (149 instructions, two error sites) zeroes a
+     * 544-byte host texture object per name with bzero and calls
      * __glkonim_GenTexturesEXT_Slow when the fast table is exhausted; it
      * contains no FIFO store. Names are allocated on the host and the pipe
      * first hears of one when it is bound. */
@@ -4604,8 +4634,9 @@ enum kona_hp_token {
      * (read in full): the routine for 0x125 is the lone jump at 0x0c026638
      * into arm_badcmd; the delete and bind slots after it do the same.
      * Inferred from kon_texture_api.s: __glkonim_IsTextureEXT is a
-     * 42-instruction lookup in the host name table with two error sites and
-     * no call at all, so the answer is a pure host query and the token has no
+     * 39-instruction lookup in the host name table through the shared texture
+     * state's find function (one indirect call) with one error site and no
+     * FIFO store, so the answer is a pure host query and the token has no
      * use. */
     KONA_HP_ISTEXTURE                    = 0x125,
 
@@ -4615,7 +4646,7 @@ enum kona_hp_token {
     /* `HP_DELETETEXTURES` (0x126). Unused texture-delete token. Established:
      * token 0x126 maps to a branch at 0x0c02663c into arm_badcmd (read in
      * full). Inferred from kon_texture_api.s: __glkonim_DeleteTexturesEXT
-     * (261 instructions) walks the names, frees objects with
+     * (240 instructions) walks the names, frees objects with
      * __glKonFreeTextureObj and releases cached texture-memory use through
      * subtractTexTableUsage, whose FIFO token is
      * HP_TEX_ARM_CACHE_INDEX_INVALID (0x1e0). Deletion reaches the pipe as
@@ -4628,7 +4659,7 @@ enum kona_hp_token {
     /* `HP_BINDTEXTURE` (0x127). Unused texture-bind token. Established (read
      * in full): 0x127 ends the texture-name run with a bare jump to
      * arm_badcmd at 0x0c026640. Inferred from kon_texture_api.s:
-     * __glkonim_BindTextureEXT (235 instructions, five error sites) switches
+     * __glkonim_BindTextureEXT (215 instructions, three error sites) switches
      * on targets 0x8170 and 0x844d-0x844f among others, calls
      * __glKonDeleteTextureObj on two paths and stores nothing itself; the
      * pipe sees a bind through the texture-bind tokens (0x178, 0x179 and
@@ -4644,15 +4675,15 @@ enum kona_hp_token {
     /* `HP_X_INIT` (0x128). Inferred: On a real board the three words are read
      * and ignored and the geometry kept in ARM RAM 0x40-0x45 is used; the
      * handler resets the X state, clears the frame buffer once per depth step
-     * (8, 16, 32 or
-     * 64), sends mgeb_XContextInitialize with width-1 and height-1, replies
+     * (8, 16, 32 or 64), sends mgeb_XContextInitialize with width-1 and
+     * height-1, replies
      * through the read-back registers with a count of 3 then width, height
      * and depth, and loads ERAM with a 12-word initial block. Payload 3:
      * screen width, screen height, pixel-depth code 0-3 (a code outside that
      * range makes the handler print a bad-depth message). Established: the
      * token map runs `arm_x_init` at arm1.u 0x0c03d2c8, and the X modules
-     * send it once from `kon_InitHW` (kona.so 0x53ebf0: width at FIFO + 0x2500, height and depth at FIFO + 0;
-     * konal.so, konad.so, konas.so: immediate 296) with the screen width,
+     * send it once from `kon_InitHW` (kona.so 0x53ebf0: width at FIFO + 0x2500,
+     * height and depth at FIFO + 0; konal.so, konad.so, konas.so: immediate 296) with the screen width,
      * height and the pipe's depth word. Not in libGLcore or kernel
      * commands.tsv. */
     KONA_HP_X_INIT                       = 0x128,
@@ -4775,10 +4806,9 @@ enum kona_hp_token {
      * 0x11f/0x11e flush; the 0xdeadfeed form clears bits 11-8 of bus word
      * 0xc104, sets bits 8-7 of 0xc006, copies the table straight into bus
      * window 0xf000 and restores the two registers. Payload XMAP form: 4
-     * (address, count 2, two values); external form: 2 + count (0xdeadfeed,
-     * count, count packed words): XMAP form: gamma RAM address, count, 12-bit
-     * values; external form: marker 0xdeadfeed, word count, 10:10:10 packed
-     * gamma entries. Established: the token map runs `arm_x_loadgamma` at
+     * words (gamma RAM address, count 2, two 12-bit values); external form:
+     * 2 + count words (marker 0xdeadfeed, word count, then 10:10:10 packed
+     * gamma entries). Established: the token map runs `arm_x_loadgamma` at
      * arm1.u 0x0c03d6fc. Sent by kona.so (X module) konStore24DCColors,
      * konInstall24DCColormap, unnamed function at 0x498ff0; setmon (per
      * devices/dg/README.md); stores the first payload word at the FIFO pointer + 32 x
@@ -4797,7 +4827,7 @@ enum kona_hp_token {
      * 260 image words): cursor slot address (slot x 260), then 260 cursor
      * image words. Established: the token map runs `arm_x_loadcursor` at
      * arm1.u 0x0c03d9c4. Sent by kona.so (X module) konInit (the 9728 site)
-     * and the helper at 0x526140 named in software/opengl/opengl.md:86-89; stores the
+     * and the helper at 0x526140 named in the cursor section of software/opengl/opengl.md; stores the
      * first payload word at the FIFO pointer + 32 x token and the rest at
      * offset 0. */
     KONA_HP_X_LOADCURSOR                 = 0x130,
@@ -4881,8 +4911,9 @@ enum kona_hp_token {
      * sets up the texture-filter chip when the kind is nonzero (and the
      * packer when it is 2), then writes a register-path descriptor and 0.
      * Payload 7: word 0 transfer kind (bits 0-3) and direct-write flag (bit
-     * 4; set means the rows do not come through the command stream); word 1 engine output module; word 2 conversion/packer code; word 3
-     * and 6 values passed to the distributor and engine setup; words 4 and 5
+     * 4; set means the rows do not come through the command stream); word 1
+     * engine output module; word 2 conversion/packer code; words 3 and 6
+     * values passed to the distributor and engine setup; words 4 and 5
      * transfer width and height. Established: the token map runs
      * `arm_x_pix_setup` at arm1.u 0x0c034ac4. Sent by kona.so (X module)
      * kon_loadNfbBitmapGC, kon_loadNfbOpaqueBitmapGC, kon_loadPixmapGC,
@@ -5250,8 +5281,8 @@ enum kona_hp_token {
      * holds words 3 to 7. Routes tried: hw_route.tsv, ged_route.tsv, ged.md,
      * the handler listings and the X module senders. The map word and count
      * are read from the token table (arm1.u entry 0x58400201, bits 6-10 = 8,
-     * with 0 read as 32). The store offset comes from the earlier X module
-     * note; the stores were not re-read for this entry. */
+     * with 0 read as 32). The eight routines each add 10528 (0x2920) to the
+     * FIFO pointer in kon.s (an addiu, then the store). */
     KONA_HP_X_DATA8                      = 0x149,
 
     /* Read at icu_map.tsv 0x14a; hw_route.tsv; ged.md how an entry is chosen;
@@ -5999,7 +6030,7 @@ enum kona_hp_token {
      * 32, mgebi_Bind2dMipmapTexture, which reads exactly 22 operand words
      * (operands 0-21). It loads the 2D mip-map texture description (addresses
      * and sizes) into the engine texture state; the register details are not
-     * decoded. Payload 22: a texture-binding record: six words from the
+     * decoded (handler listing: software/ucode/ge_handlers.md). Payload 22: a texture-binding record: six words from the
      * texture object (offsets +72,+76,+80,+84,+516,+524) followed by sixteen
      * words copied from the array the object points to at +252. Established:
      * routed by the host interface with no ARM code, arm1.u token-map entry
@@ -6544,7 +6575,7 @@ enum kona_hp_token {
      * and payload. Established: the token map runs `arm_video_cmd` at arm1.u
      * 0x0c006398. Established: libGLcore.so `ChannelRect` stores 10 words
      * after the token. Sent by libGLcore.so ChannelRect (command 20, 8 words)
-     * and ChannelRectSync (command 78, 2 words) in kon_context.s; X server
+     * and ChannelRectSync (command 78, 2 words, 4 stored) in kon_context.s; X server
      * modules (dg.md). */
     KONA_HP_VIDEO_CMD                    = 0x1a6,
 
@@ -6634,8 +6665,8 @@ enum kona_hp_token {
      * Sent by libGLcore __glkonSendPackedVertexV3F
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after; also sent by
+     * __glkonim_SubdivPatchSGIX for its 3-float vertex format. */
     KONA_HP_PVERTEX_V3F                  = 0x1ab,
 
     /* Read at icu_map.tsv 0x1ac; ged.md how an entry is chosen; libGLcore
@@ -6657,8 +6688,8 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_C4UB
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after; also sent by
+     * __glkonim_SubdivPatchSGIX for its 4-float vertex format. */
     KONA_HP_PVERTEX_V3F_C4UB             = 0x1ac,
 
     /* Read at icu_map.tsv 0x1ad; ged.md how an entry is chosen; libGLcore
@@ -6672,7 +6703,7 @@ enum kona_hp_token {
      * is a complete vertex with the listed attributes: the distributor
      * assembles it into the current primitive, so one token replaces separate
      * vertex, colour, normal and texture-coordinate commands. Payload 4: x,
-     * y, z floats, then one packed normal word (three signed shorts) (one
+     * y, z floats, then one packed normal word (two signed shorts, bit 0 replaced by the third one's sign bit) (one
      * packed vertex taken from the interleaved arrays; 64-bit stores pair two
      * words, high word first). Established: routed by the host interface with
      * no ARM code, arm1.u token-map entry 0xd8674107: command 206, geometry
@@ -6680,8 +6711,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_N3S
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_N3S              = 0x1ad,
 
     /* Read at icu_map.tsv 0x1ae; ged.md how an entry is chosen; libGLcore
@@ -6703,8 +6733,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_C4UB_N3S
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_C4UB_N3S         = 0x1ae,
 
     /* Read at icu_map.tsv 0x1af; ged.md how an entry is chosen; libGLcore
@@ -6725,8 +6754,8 @@ enum kona_hp_token {
      * single floats. Sent by libGLcore __glkonSendPackedVertexV3F_T2F
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after; also sent by
+     * __glkonim_SubdivPatchSGIX for its 5-float vertex format. */
     KONA_HP_PVERTEX_V3F_T2F              = 0x1af,
 
     /* Read at icu_map.tsv 0x1b0; ged.md how an entry is chosen; libGLcore
@@ -6748,8 +6777,8 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_C4UB_T2F
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after; also sent by
+     * __glkonim_SubdivPatchSGIX for its 6-float vertex format. */
     KONA_HP_PVERTEX_V3F_C4UB_T2F         = 0x1b0,
 
     /* Read at icu_map.tsv 0x1b1; ged.md how an entry is chosen; libGLcore
@@ -6771,8 +6800,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_N3S_T2F
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_N3S_T2F          = 0x1b1,
 
     /* Read at icu_map.tsv 0x1b2; ged.md how an entry is chosen; libGLcore
@@ -6794,8 +6822,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_C4UB_N3S_T2F
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_C4UB_N3S_T2F     = 0x1b2,
 
     /* Read at icu_map.tsv 0x1b3; ged.md how an entry is chosen; libGLcore
@@ -6817,8 +6844,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_T2S
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_T2S              = 0x1b3,
 
     /* Read at icu_map.tsv 0x1b4; ged.md how an entry is chosen; libGLcore
@@ -6840,8 +6866,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_C4UB_T2S
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_C4UB_T2S         = 0x1b4,
 
     /* Read at icu_map.tsv 0x1b5; ged.md how an entry is chosen; libGLcore
@@ -6863,8 +6888,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_N3S_T2S
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_N3S_T2S          = 0x1b5,
 
     /* Read at icu_map.tsv 0x1b6; ged.md how an entry is chosen; libGLcore
@@ -6886,8 +6910,7 @@ enum kona_hp_token {
      * __glkonSendPackedVertexV3F_C4UB_N3S_T2S
      * (software/opengl/asm/KONA.IP27/kon_spvertarray.s), per vertex inside a
      * glBegin set up by __glKonSendPackedVertex, which sends HP_PVERTEX_SETUP
-     * (439) first and HP_PVERTEX_CLEANUP (463) after; also used by
-     * __glkonim_SubdivPatchSGIX for the T2F forms. */
+     * (439) first and HP_PVERTEX_CLEANUP (463) after. */
     KONA_HP_PVERTEX_V3F_C4UB_N3S_T2S     = 0x1b6,
 
     /* Read at arm1.u arm_pvertex_setup 0x0c039ac8-0x0c039b98. */
@@ -7450,12 +7473,14 @@ enum kona_hp_token {
     KONA_HP_SWAP_CNTRL                   = 0x1db,
 
     /* Read at arm1.u arm_f3_war 0x0c022380; arm_do_idma reads it at
-     * 0x0c0230f8; init_arm sets it to 1 (0x0c001c50). */
+     * 0x0c0230f8; the image holds 1 and init_arm clears it to 0
+     * (0x0c001c50). */
 
     /* `HP_F3_WAR` (0x1dc). Established: Stores the word at the work-around
      * flag next to the engine-to-host record (0x04046fe4); arm_do_idma tests
-     * that flag when chunking an input DMA and, per arm1_firmware.md:41,
-     * waits for the queue to drain between chunks when it is set. Payload 1:
+     * that flag when chunking an input DMA and, per the HA_IDMA_STATUS row of
+     * arm1_firmware.md, waits for the queue to drain between chunks when it is
+     * set. Payload 1:
      * a flag word. Established: the token map runs `arm_f3_war` at arm1.u
      * 0x0c022380. No sender found (not in libGLcore, kernel command table or
      * X module stores). */
@@ -7485,8 +7510,8 @@ enum kona_hp_token {
      * registers 0x453, 0x454, 0x452,
      * 0x450, 0x451. Established: the token map runs `arm_mem_resume` at
      * arm1.u 0x0c024954. Sent by kona.a kona_mem.o kona_mem_resume
-     * (kona_mem_resume sends the words the suspend record held,
-     * kernel.md:262). */
+     * (kona_mem_resume sends the words the suspend record held; see
+     * software/kernel/kernel.md, "Commands the driver sends"). */
     KONA_HP_MEM_RESUME                   = 0x1de,
 
     /* Read at arm1.u arm_mem_suspend 0x0c0248a0. */
@@ -7684,7 +7709,8 @@ enum kona_hp_token {
      * so the names there are corroborated by the tool's own use. `KonWGWrite` waits
      * until the word at +16904 of the pipe window pointer, masked with
      * 0xffe, is below 1501, then stores one word (inferred: a FIFO fill
-     * level; the store path chosen by a mode word was not read in full). */
+     * level), at window offset 12 or 0 by CPU board class (read in full in
+     * software/userland/pipe-tool-functions.md). */
     KONA_HP_EEPROM_OP                    = 0x1ec,
 
     /* Read at arm1.u arm_dmapool_setup 0x0c022398. */
@@ -7782,7 +7808,7 @@ enum kona_hp_token {
      * +0..+12, R+60, R+40, R+44). Established: the token map runs
      * `arm_validate_clip` at arm1.u 0x0c018168. Sent by
      * kona.a(kona_context.o) KONAvalidateclip and kona_act_pcx;
-     * software/kernel/include/kona_kern.h lines 136-138. */
+     * software/kernel/include/kona_kern.h (kona_act_pcx, step 1). */
     KONA_HP_VALIDATE_CLIP                = 0x1f3,
 
     /* Read at arm1.u arm_validate_bank 0x0c013d30 (resolve_banks 0x0c01392c). */
@@ -7794,8 +7820,9 @@ enum kona_hp_token {
      * and read drawables (halfwords at offset 18 of each, sign-extended).
      * Established: the token map runs `arm_validate_bank` at arm1.u
      * 0x0c013d30. Sent by kona.a(kona_context.o) kona_act_pcx and
-     * KONAvalidateclip (kona_context.s lines near token 500); devices/dg/README.md line
-     * 48; kona_kern.h lines 142-145. */
+     * KONAvalidateclip (token 500 in kona_context.s), and kona_video.o
+     * KONAschedswapbuf (devices/dg/README.md, "Buffer swap and retrace wait");
+     * kona_kern.h (kona_act_pcx, step 3). */
     KONA_HP_VALIDATE_BANK                = 0x1f4,
 
     /* Read at arm1.u arm_start_selectfeed 0x0c022a50. */
@@ -8077,7 +8104,9 @@ enum kona_kpm_spare_token {
      * map (built by arm1.u at 0x0c001c60) has 512 entries and ends at 0x1ff.
      * Established: slot 0x10f is the high half of the address word
      * 0x010f087f, a write to raster register 0x87f that the shadow does not
-     * keep, loaded at arm1.u 0x0c02926c and 0x0c035a90. */
+     * keep, loaded at arm1.u 0x0c02926c and 0x0c035a90. The `arm_slop` debug
+     * loop's 16th pass also forms this high half, sending register 0x3fce
+     * (befsh_addrs entry 0x04067c48). */
     KONA_HP_KPM_PIXELS_STARTGEID         = 0x20f,
 };
 
@@ -8087,9 +8116,11 @@ enum kona_kpm_spare_token {
  * host-interface registers rather than commands. ESTABLISHED: entry 0x210 + i
  * names the raster register that word i of the geometry board's 89-word
  * register shadow mirrors (befsh_addrs[i] in arm1.u, software/ucode/befshadow.tsv).
- * All 89 agree: 79 names carry exactly the kpm raster index the shadow word
- * holds, the seven PGTG_ZRECT_1.._7 entries are the base register plus one to
- * seven (the suffix rule of devices/rm/README.md), and the three host-interface names
+ * All 89 agree: 68 names carry exactly the kpm raster index the shadow word
+ * holds, the eighteen numbered extensions (PGTG_SCIS_1, PGTG_ZRECT_1.._7,
+ * PGTG_DRECT_1 and _2, PGTG_SIZE_1.._3, PGTFPIMP_MSLOC_1, PG_STIPPLE_1.._3,
+ * IMP_WMASK_BIT_1) are a kpm base register plus the number (the suffix rule
+ * of devices/rm/README.md), and the three host-interface names
  * HT_PACK_MODE, HT_ODMA_LLEN and HT_ODMA_STRIDE sit on shadow words 0-2, the
  * raster-bus indexes 0x441, 0x455 and 0x456. So 0x210 + i is 0x100 plus the
  * address word's high half 0x110 + i that the ARM sends for that shadow word
