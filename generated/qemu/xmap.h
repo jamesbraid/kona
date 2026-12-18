@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4f82a6ccfea15fc36054de7106a59fe71123a82df6c79783e29fefa2bea8772f */
+/* input sha256 94ee8069231eaf394c779c849352bb417b477b275a01ac9d56a7827ec1abafbd */
 /* XMAP registers and the words written through them */
 /* Names are KONA_XMAP_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
