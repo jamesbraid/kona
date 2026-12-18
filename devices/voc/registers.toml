@@ -1,9 +1,10 @@
-# Imported from the former KONA_VOC_DECODE.h. Review the sources and grades, then maintain by hand.
+# Per-register sources are the evidence column of formats/token/command-table.md section 6.5.
 unit = "voc"
 prefix = "VOC"
 title = "video-output chip (VOC) registers"
 doc = "Video-output chip registers of channel id 0 on the display bus."
 from = "back-end definitions table, formats/token/command-table.md section 6.5"
+public_from = ["command-table.md section 6.5"]
 
 [spaces.voc_regs]
 unit = "reg"
@@ -13,6 +14,7 @@ offset = 0x200
 access = "r"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.status.fields]
@@ -44,6 +46,7 @@ offset = 0x201
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.control.fields]
@@ -84,6 +87,7 @@ offset = 0x202
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.dbuf_request.fields]
@@ -94,6 +98,7 @@ offset = 0x203
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.req_window.fields]
@@ -106,6 +111,7 @@ offset = 0x204
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.req_origin.fields]
@@ -118,6 +124,7 @@ offset = 0x205
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.req_size.fields]
@@ -129,6 +136,7 @@ offset = 0x206
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.seq_control.fields]
@@ -151,6 +159,7 @@ offset = 0x207
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.seq_initial.fields]
@@ -165,6 +174,7 @@ offset = 0x208
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.genlock_vphase.fields]
@@ -179,6 +189,7 @@ offset = 0x209
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.state_table.fields]
@@ -193,6 +204,7 @@ offset = 0x20a
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.line_type_a.fields]
@@ -203,6 +215,7 @@ offset = 0x20b
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.line_type_b.fields]
@@ -214,6 +227,7 @@ offset = 0x20c
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 count = 8
 space = "voc_regs"
 
@@ -225,6 +239,7 @@ offset = 0x214
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pixel_blank.fields]
@@ -237,6 +252,7 @@ offset = 0x230
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pfd_control.fields]
@@ -271,6 +287,7 @@ offset = 0x231
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.seq_high]
@@ -278,6 +295,7 @@ offset = 0x232
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pfd_diag]
@@ -285,6 +303,7 @@ offset = 0x233
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pfd_diag.fields]
@@ -296,6 +315,7 @@ offset = 0x234
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.frame_duration.fields]
@@ -306,6 +326,7 @@ offset = 0x243
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.sync_detect_control.fields]
@@ -320,6 +341,7 @@ offset = 0x244
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.req_control.fields]
@@ -351,6 +373,7 @@ offset = 0x245
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.tiles_per_row.fields]
@@ -361,6 +384,7 @@ offset = 0x247
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, dg register list"
 space = "voc_regs"
 
 [registers.line_start.fields]
@@ -373,6 +397,7 @@ offset = 0x248
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, dg register list"
 space = "voc_regs"
 
 [registers.line_middle.fields]
@@ -386,6 +411,7 @@ offset = 0x249
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, dg register list"
 space = "voc_regs"
 
 [registers.line_end.fields]
@@ -398,6 +424,7 @@ offset = 0x24a
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pan.fields]
@@ -414,6 +441,7 @@ offset = 0x24b
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.z_request.fields]
@@ -425,6 +453,7 @@ offset = 0x250
 access = "rw"
 width = 32
 grade = "inferred"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 count = 8
 space = "voc_regs"
 
@@ -438,6 +467,7 @@ offset = 0x258
 access = "rw"
 width = 32
 grade = "inferred"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 count = 8
 space = "voc_regs"
 
@@ -451,6 +481,7 @@ offset = 0x260
 access = "rw"
 width = 32
 grade = "inferred"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 count = 8
 space = "voc_regs"
 
@@ -471,6 +502,7 @@ offset = 0x270
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pll_control.fields]
@@ -485,6 +517,7 @@ offset = 0x271
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pll_address.fields]
@@ -495,6 +528,7 @@ offset = 0x272
 access = "r"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pll_readback.fields]
@@ -505,6 +539,7 @@ offset = 0x273
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.pll_data.fields]
@@ -515,6 +550,7 @@ offset = 0x281
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.genlock_hclock.fields]
@@ -534,6 +570,7 @@ offset = 0x282
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.genlock_line_ratio.fields]
@@ -553,6 +590,7 @@ offset = 0x283
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.hmask2.fields]
@@ -564,6 +602,7 @@ offset = 0x284
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.backporch_clamp.fields]
@@ -576,6 +615,7 @@ offset = 0x28a
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.fifo_control.fields]
@@ -590,6 +630,7 @@ offset = 0x28b
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.fifo_pointer.fields]
@@ -601,6 +642,7 @@ offset = 0x28d
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.sac_control.fields]
@@ -612,6 +654,7 @@ offset = 0x28f
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
 space = "voc_regs"
 
 [registers.scaler_control.fields]
@@ -651,6 +694,7 @@ offset = 0x290
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.x_coeff_max.fields]
@@ -661,6 +705,7 @@ offset = 0x291
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.x_slope.fields]
@@ -671,6 +716,7 @@ offset = 0x292
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.x_delta.fields]
@@ -681,6 +727,7 @@ offset = 0x293
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 count = 4
 space = "voc_regs"
 
@@ -692,6 +739,7 @@ offset = 0x297
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.y_coeff_max.fields]
@@ -702,6 +750,7 @@ offset = 0x298
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.y_slope.fields]
@@ -712,6 +761,7 @@ offset = 0x299
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 space = "voc_regs"
 
 [registers.y_delta.fields]
@@ -722,6 +772,7 @@ offset = 0x29a
 access = "rw"
 width = 32
 grade = "established"
+from = "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
 count = 4
 space = "voc_regs"
 

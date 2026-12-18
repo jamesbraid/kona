@@ -1,7 +1,7 @@
 """generated from devices/voc/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de
+input sha256 c92a8cdcc00312e543d8c981f32bb1d6356168244eaffad4289121823ed01b7b
 video-output chip (VOC) registers"""
 
 UNIT = 'voc'

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de",
+ "input_sha256": "c92a8cdcc00312e543d8c981f32bb1d6356168244eaffad4289121823ed01b7b",
  "schema": "defs-flat/1",
  "source": "devices/voc/registers.toml",
  "profile": "public",
@@ -17,7 +17,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -25,7 +26,8 @@
    "name": "status.int_host",
    "hi": 24,
    "lo": 24,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -33,7 +35,8 @@
    "name": "status.int_vdrc",
    "hi": 23,
    "lo": 23,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -41,7 +44,8 @@
    "name": "status.int_ext_frame",
    "hi": 22,
    "lo": 22,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -49,7 +53,8 @@
    "name": "status.int_ext_sync_detect",
    "hi": 21,
    "lo": 21,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -57,7 +62,8 @@
    "name": "status.int_ext_sync_loss",
    "hi": 20,
    "lo": 20,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -65,7 +71,8 @@
    "name": "status.int_fifo_under",
    "hi": 19,
    "lo": 19,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -73,7 +80,8 @@
    "name": "status.int_fifo_over",
    "hi": 18,
    "lo": 18,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -81,7 +89,8 @@
    "name": "status.fs_colour_field",
    "hi": 17,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -89,7 +98,8 @@
    "name": "status.vdrc_enable",
    "hi": 13,
    "lo": 13,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -97,7 +107,8 @@
    "name": "status.xmapreg_load",
    "hi": 12,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -105,7 +116,8 @@
    "name": "status.impreg_load",
    "hi": 11,
    "lo": 11,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -113,7 +125,8 @@
    "name": "status.stereo_out",
    "hi": 10,
    "lo": 10,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -121,7 +134,8 @@
    "name": "status.line_start",
    "hi": 9,
    "lo": 9,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -129,7 +143,8 @@
    "name": "status.video_active",
    "hi": 8,
    "lo": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -137,7 +152,8 @@
    "name": "status.frame_start",
    "hi": 7,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -145,7 +161,8 @@
    "name": "status.field",
    "hi": 6,
    "lo": 6,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -153,7 +170,8 @@
    "name": "status.field_start",
    "hi": 5,
    "lo": 5,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -161,7 +179,8 @@
    "name": "status.trisync",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -169,7 +188,8 @@
    "name": "status.cblank",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -177,7 +197,8 @@
    "name": "status.csync",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -185,7 +206,8 @@
    "name": "status.vsync",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -193,7 +215,8 @@
    "name": "status.hsync",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -206,7 +229,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -214,7 +238,8 @@
    "name": "control.pixel_mux",
    "hi": 11,
    "lo": 9,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -278,7 +303,8 @@
    "name": "control.ie_host",
    "hi": 8,
    "lo": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -286,7 +312,8 @@
    "name": "control.ie_vdrc",
    "hi": 7,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -294,7 +321,8 @@
    "name": "control.ie_ext_frame",
    "hi": 6,
    "lo": 6,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -302,7 +330,8 @@
    "name": "control.ie_ext_sync_detect",
    "hi": 5,
    "lo": 5,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -310,7 +339,8 @@
    "name": "control.ie_ext_sync_loss",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -318,7 +348,8 @@
    "name": "control.ie_fifo_under",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -326,7 +357,8 @@
    "name": "control.ie_fifo_over",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -334,7 +366,8 @@
    "name": "control.dbuf_mode",
    "hi": 1,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -375,7 +408,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -383,7 +417,8 @@
    "name": "dbuf_request.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -396,7 +431,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -404,7 +440,8 @@
    "name": "req_window.width_groupxels_m1",
    "hi": 14,
    "lo": 5,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -412,7 +449,8 @@
    "name": "req_window.channel",
    "hi": 4,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -425,7 +463,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -433,7 +472,8 @@
    "name": "req_origin.x_groupxel",
    "hi": 21,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -441,7 +481,8 @@
    "name": "req_origin.y",
    "hi": 11,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -454,7 +495,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -462,7 +504,8 @@
    "name": "req_size.width_groupxels",
    "hi": 21,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -470,7 +513,8 @@
    "name": "req_size.height",
    "hi": 11,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -483,7 +527,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -491,7 +536,8 @@
    "name": "seq_control.reset_rate",
    "hi": 12,
    "lo": 9,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -499,7 +545,8 @@
    "name": "seq_control.line_edge_select",
    "hi": 8,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -507,7 +554,8 @@
    "name": "seq_control.clear_state_pointer",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -515,7 +563,8 @@
    "name": "seq_control.reset_source",
    "hi": 2,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -544,7 +593,8 @@
    "name": "seq_control.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -557,7 +607,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -565,7 +616,8 @@
    "name": "seq_initial.vphase_count",
    "hi": 31,
    "lo": 19,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -573,7 +625,8 @@
    "name": "seq_initial.tristate_vsync",
    "hi": 18,
    "lo": 18,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -581,7 +634,8 @@
    "name": "seq_initial.tristate_hsync",
    "hi": 17,
    "lo": 17,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -589,7 +643,8 @@
    "name": "seq_initial.tristate_csync",
    "hi": 16,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -597,7 +652,8 @@
    "name": "seq_initial.initial_levels",
    "hi": 13,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -610,7 +666,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -618,7 +675,8 @@
    "name": "genlock_vphase.hysteresis_enable",
    "hi": 29,
    "lo": 29,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -626,7 +684,8 @@
    "name": "genlock_vphase.hysteresis_width",
    "hi": 28,
    "lo": 26,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -634,7 +693,8 @@
    "name": "genlock_vphase.external_vphase",
    "hi": 25,
    "lo": 13,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -642,7 +702,8 @@
    "name": "genlock_vphase.internal_vphase",
    "hi": 12,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -655,7 +716,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -663,7 +725,8 @@
    "name": "state_table.odd_line_type",
    "hi": 31,
    "lo": 27,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -671,7 +734,8 @@
    "name": "state_table.odd_repeat",
    "hi": 26,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -679,7 +743,8 @@
    "name": "state_table.even_line_type",
    "hi": 15,
    "lo": 11,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -687,7 +752,8 @@
    "name": "state_table.even_repeat",
    "hi": 10,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -700,7 +766,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -708,7 +775,8 @@
    "name": "line_type_a.edge_mask_lo",
    "hi": 31,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -721,7 +789,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -729,7 +798,8 @@
    "name": "line_type_b.length_m3",
    "hi": 30,
    "lo": 18,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -737,7 +807,8 @@
    "name": "line_type_b.edge_mask_hi",
    "hi": 17,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -750,7 +821,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -758,7 +830,8 @@
    "name": "edge_slot.position",
    "hi": 12,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -771,7 +844,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -779,7 +853,8 @@
    "name": "pixel_blank.enable",
    "hi": 16,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -787,7 +862,8 @@
    "name": "pixel_blank.last",
    "hi": 15,
    "lo": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -795,7 +871,8 @@
    "name": "pixel_blank.first",
    "hi": 7,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -808,7 +885,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -816,7 +894,8 @@
    "name": "pfd_control.line_count_hi",
    "hi": 29,
    "lo": 26,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -824,7 +903,8 @@
    "name": "pfd_control.csync_source",
    "hi": 25,
    "lo": 24,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -853,7 +933,8 @@
    "name": "pfd_control.line_count",
    "hi": 23,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -861,7 +942,8 @@
    "name": "pfd_control.precision",
    "hi": 15,
    "lo": 5,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -869,7 +951,8 @@
    "name": "pfd_control.frame_select",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -877,7 +960,8 @@
    "name": "pfd_control.clock_select",
    "hi": 3,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -913,7 +997,8 @@
    "name": "pfd_control.flip",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -921,7 +1006,8 @@
    "name": "pfd_control.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -934,7 +1020,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -947,7 +1034,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -960,7 +1048,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -968,7 +1057,8 @@
    "name": "pfd_diag.previous",
    "hi": 23,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -976,7 +1066,8 @@
    "name": "pfd_diag.duration",
    "hi": 11,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -989,7 +1080,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -997,7 +1089,8 @@
    "name": "frame_duration.duration",
    "hi": 19,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1010,7 +1103,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1018,7 +1112,8 @@
    "name": "sync_detect_control.frame_ref_select",
    "hi": 18,
    "lo": 18,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1026,7 +1121,8 @@
    "name": "sync_detect_control.frames_on",
    "hi": 17,
    "lo": 15,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1034,7 +1130,8 @@
    "name": "sync_detect_control.frames_off",
    "hi": 14,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1042,7 +1139,8 @@
    "name": "sync_detect_control.line_count",
    "hi": 11,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1050,7 +1148,8 @@
    "name": "sync_detect_control.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1063,7 +1162,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1071,7 +1171,8 @@
    "name": "req_control.interlaced_cursor",
    "hi": 23,
    "lo": 23,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1079,7 +1180,8 @@
    "name": "req_control.arbiter_status",
    "hi": 22,
    "lo": 22,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1087,7 +1189,8 @@
    "name": "req_control.fifo_balance",
    "hi": 21,
    "lo": 11,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1095,7 +1198,8 @@
    "name": "req_control.transfer_z",
    "hi": 10,
    "lo": 10,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1103,7 +1207,8 @@
    "name": "req_control.transfer_alpha",
    "hi": 9,
    "lo": 9,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1111,7 +1216,8 @@
    "name": "req_control.transfer_size",
    "hi": 8,
    "lo": 8,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1119,7 +1225,8 @@
    "name": "req_control.dither",
    "hi": 7,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1127,7 +1234,8 @@
    "name": "req_control.pixel_size",
    "hi": 6,
    "lo": 5,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1163,7 +1271,8 @@
    "name": "req_control.request_done",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1171,7 +1280,8 @@
    "name": "req_control.ext_request",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1179,7 +1289,8 @@
    "name": "req_control.ext_request_enable",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1187,7 +1298,8 @@
    "name": "req_control.read_enable",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1195,7 +1307,8 @@
    "name": "req_control.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1208,7 +1321,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1216,7 +1330,8 @@
    "name": "tiles_per_row.tiles",
    "hi": 4,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1229,7 +1344,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1237,7 +1353,8 @@
    "name": "line_start.valid",
    "hi": 14,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1245,7 +1362,8 @@
    "name": "line_start.groupxels_m1",
    "hi": 13,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1253,7 +1371,8 @@
    "name": "line_start.tiles_m1",
    "hi": 2,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1266,7 +1385,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1274,7 +1394,8 @@
    "name": "line_middle.repeat_count",
    "hi": 22,
    "lo": 15,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1282,7 +1403,8 @@
    "name": "line_middle.valid",
    "hi": 14,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1290,7 +1412,8 @@
    "name": "line_middle.groupxels_m1",
    "hi": 13,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1298,7 +1421,8 @@
    "name": "line_middle.tiles_m1",
    "hi": 2,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1311,7 +1435,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1319,7 +1444,8 @@
    "name": "line_end.valid",
    "hi": 14,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1327,7 +1453,8 @@
    "name": "line_end.groupxels_m1",
    "hi": 13,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1335,7 +1462,8 @@
    "name": "line_end.tiles_m1",
    "hi": 2,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list"
   },
   {
    "unit": "voc",
@@ -1348,7 +1476,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1356,7 +1485,8 @@
    "name": "pan.pixel_offset",
    "hi": 7,
    "lo": 6,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1364,7 +1494,8 @@
    "name": "pan.groupxel_offset",
    "hi": 5,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1377,7 +1508,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1385,7 +1517,8 @@
    "name": "z_request.enable",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1393,7 +1526,8 @@
    "name": "z_request.field_count",
    "hi": 3,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1406,7 +1540,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1414,7 +1549,8 @@
    "name": "field_start0.skip",
    "hi": 23,
    "lo": 20,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1422,7 +1558,8 @@
    "name": "field_start0.first_tile",
    "hi": 19,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1430,7 +1567,8 @@
    "name": "field_start0.start_line",
    "hi": 6,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1443,7 +1581,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1451,7 +1590,8 @@
    "name": "field_start1.skip",
    "hi": 23,
    "lo": 20,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1459,7 +1599,8 @@
    "name": "field_start1.first_tile",
    "hi": 19,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1467,7 +1608,8 @@
    "name": "field_start1.start_line",
    "hi": 6,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1480,7 +1622,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1488,7 +1631,8 @@
    "name": "field_pattern.next_cursor_offset",
    "hi": 27,
    "lo": 24,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1496,7 +1640,8 @@
    "name": "field_pattern.active_lines",
    "hi": 23,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1504,7 +1649,8 @@
    "name": "field_pattern.colour3",
    "hi": 11,
    "lo": 10,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1512,7 +1658,8 @@
    "name": "field_pattern.eye3",
    "hi": 9,
    "lo": 9,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1520,7 +1667,8 @@
    "name": "field_pattern.colour2",
    "hi": 8,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1528,7 +1676,8 @@
    "name": "field_pattern.eye2",
    "hi": 6,
    "lo": 6,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1536,7 +1685,8 @@
    "name": "field_pattern.colour1",
    "hi": 5,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1544,7 +1694,8 @@
    "name": "field_pattern.eye1",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1552,7 +1703,8 @@
    "name": "field_pattern.colour0",
    "hi": 2,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1560,7 +1712,8 @@
    "name": "field_pattern.eye0",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1573,7 +1726,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1581,7 +1735,8 @@
    "name": "pll_control.exec_write_external",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1589,7 +1744,8 @@
    "name": "pll_control.exec_write_internal",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1597,7 +1753,8 @@
    "name": "pll_control.exec_read",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1605,7 +1762,8 @@
    "name": "pll_control.auto_update",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1613,7 +1771,8 @@
    "name": "pll_control.ready",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1626,7 +1785,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1634,7 +1794,8 @@
    "name": "pll_address.address",
    "hi": 3,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1647,7 +1808,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1655,7 +1817,8 @@
    "name": "pll_readback.value",
    "hi": 10,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1668,7 +1831,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1676,7 +1840,8 @@
    "name": "pll_data.value",
    "hi": 10,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1689,7 +1854,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1697,7 +1863,8 @@
    "name": "genlock_hclock.h_divider",
    "hi": 11,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1705,7 +1872,8 @@
    "name": "genlock_hclock.auto_clock",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1713,7 +1881,8 @@
    "name": "genlock_hclock.source",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1740,7 +1909,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1748,7 +1918,8 @@
    "name": "genlock_line_ratio.divider",
    "hi": 21,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1756,7 +1927,8 @@
    "name": "genlock_line_ratio.line_length",
    "hi": 13,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1764,7 +1936,8 @@
    "name": "genlock_line_ratio.edge",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1791,7 +1964,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1799,7 +1973,8 @@
    "name": "hmask2.width",
    "hi": 25,
    "lo": 13,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1807,7 +1982,8 @@
    "name": "hmask2.start",
    "hi": 12,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1820,7 +1996,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1828,7 +2005,8 @@
    "name": "backporch_clamp.width",
    "hi": 21,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1836,7 +2014,8 @@
    "name": "backporch_clamp.delay",
    "hi": 13,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1844,7 +2023,8 @@
    "name": "backporch_clamp.edge",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1857,7 +2037,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1865,7 +2046,8 @@
    "name": "fifo_control.int_source_odd",
    "hi": 15,
    "lo": 15,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1873,7 +2055,8 @@
    "name": "fifo_control.ext_control_enable",
    "hi": 14,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1881,7 +2064,8 @@
    "name": "fifo_control.field_reset_enable",
    "hi": 13,
    "lo": 13,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1889,7 +2073,8 @@
    "name": "fifo_control.frame_reset_enable",
    "hi": 12,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1897,7 +2082,8 @@
    "name": "fifo_control.high_water",
    "hi": 11,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg README, dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1910,7 +2096,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1918,7 +2105,8 @@
    "name": "fifo_pointer.read_ptr",
    "hi": 21,
    "lo": 11,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1926,7 +2114,8 @@
    "name": "fifo_pointer.write_ptr",
    "hi": 10,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1939,7 +2128,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1947,7 +2137,8 @@
    "name": "sac_control.output_enable",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1955,7 +2146,8 @@
    "name": "sac_control.input_enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -1968,7 +2160,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -1976,7 +2169,8 @@
    "name": "scaler_control.first_field_inhibit",
    "hi": 20,
    "lo": 19,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -1984,7 +2178,8 @@
    "name": "scaler_control.vminify_kick",
    "hi": 18,
    "lo": 15,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -1992,7 +2187,8 @@
    "name": "scaler_control.enc_stereo_mode",
    "hi": 14,
    "lo": 14,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2000,7 +2196,8 @@
    "name": "scaler_control.enc_frame_mode",
    "hi": 13,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2036,7 +2233,8 @@
    "name": "scaler_control.fifo_read_clock",
    "hi": 11,
    "lo": 11,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2044,7 +2242,8 @@
    "name": "scaler_control.enc_fb_write_clock_enable",
    "hi": 10,
    "lo": 10,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2052,7 +2251,8 @@
    "name": "scaler_control.enc_field_dominance",
    "hi": 9,
    "lo": 9,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2060,7 +2260,8 @@
    "name": "scaler_control.field_out_select",
    "hi": 8,
    "lo": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2068,7 +2269,8 @@
    "name": "scaler_control.interlace",
    "hi": 7,
    "lo": 7,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2076,7 +2278,8 @@
    "name": "scaler_control.seg_preload",
    "hi": 6,
    "lo": 5,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2084,7 +2287,8 @@
    "name": "scaler_control.x_magnify_start_pair",
    "hi": 4,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2092,7 +2296,8 @@
    "name": "scaler_control.y_filter",
    "hi": 3,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2100,7 +2305,8 @@
    "name": "scaler_control.x_filter",
    "hi": 1,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: irsaudit RegInfo tables, dg_requests.md"
   },
   {
    "unit": "voc",
@@ -2134,7 +2340,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2142,7 +2349,8 @@
    "name": "x_coeff_max.value",
    "hi": 19,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2155,7 +2363,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2163,7 +2372,8 @@
    "name": "x_slope.value",
    "hi": 20,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2176,7 +2386,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2184,7 +2395,8 @@
    "name": "x_delta.value",
    "hi": 23,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2197,7 +2409,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2205,7 +2418,8 @@
    "name": "x_seg_start.value",
    "hi": 23,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2218,7 +2432,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2226,7 +2441,8 @@
    "name": "y_coeff_max.value",
    "hi": 19,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2239,7 +2455,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2247,7 +2464,8 @@
    "name": "y_slope.value",
    "hi": 20,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2260,7 +2478,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2268,7 +2487,8 @@
    "name": "y_delta.value",
    "hi": 23,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2281,7 +2501,8 @@
    "stride": 1,
    "space": "voc_regs",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",
@@ -2289,7 +2510,8 @@
    "name": "y_seg_start.value",
    "hi": 23,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.5: dg register list, irsaudit RegInfo tables"
   },
   {
    "unit": "voc",

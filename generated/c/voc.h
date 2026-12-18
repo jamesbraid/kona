@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2bb9eda42d5fe8a85d1fe5904578425cf87053066f7c801d4e303febab5331de */
+/* input sha256 c92a8cdcc00312e543d8c981f32bb1d6356168244eaffad4289121823ed01b7b */
 /* video-output chip (VOC) registers */
 #ifndef VOC_GEN_H
 #define VOC_GEN_H
@@ -10,7 +10,8 @@
 #include <stdint.h>
 
 
-/* status: r32, space voc_regs, reset unknown */
+/* status: r32, space voc_regs, reset unknown; command-table.md section 6.5: dg
+ * README, dg register list, irsaudit RegInfo tables */
 #define VOC_STATUS_OFFSET                            0x200u /* established */
 #define VOC_STATUS_INT_HOST_SHIFT                    24 /* established */
 #define VOC_STATUS_INT_HOST_MASK                     0x1u
@@ -79,7 +80,8 @@
 #define VOC_STATUS_HSYNC_MASK                        0x1u
 #define VOC_STATUS_HSYNC_INPLACE (VOC_STATUS_HSYNC_MASK << VOC_STATUS_HSYNC_SHIFT)
 
-/* control: rw32, space voc_regs, reset unknown */
+/* control: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, dg register list, irsaudit RegInfo tables */
 #define VOC_CONTROL_OFFSET                           0x201u /* established */
 #define VOC_CONTROL_PIXEL_MUX_SHIFT                  9 /* established */
 #define VOC_CONTROL_PIXEL_MUX_MASK                   0x7u
@@ -121,13 +123,15 @@
 #define VOC_CONTROL_DBUF_MODE_COPY_SWAP              2 /* established */
 #define VOC_CONTROL_DBUF_MODE_COPY_FRAME             3 /* established */
 
-/* dbuf_request: rw32, space voc_regs, reset unknown */
+/* dbuf_request: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: irsaudit RegInfo tables */
 #define VOC_DBUF_REQUEST_OFFSET                      0x202u /* established */
 #define VOC_DBUF_REQUEST_ENABLE_SHIFT                0 /* established */
 #define VOC_DBUF_REQUEST_ENABLE_MASK                 0x1u
 #define VOC_DBUF_REQUEST_ENABLE_INPLACE (VOC_DBUF_REQUEST_ENABLE_MASK << VOC_DBUF_REQUEST_ENABLE_SHIFT)
 
-/* req_window: rw32, space voc_regs, reset unknown */
+/* req_window: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_REQ_WINDOW_OFFSET                        0x203u /* established */
 #define VOC_REQ_WINDOW_WIDTH_GROUPXELS_M1_SHIFT      5 /* established */
 #define VOC_REQ_WINDOW_WIDTH_GROUPXELS_M1_MASK       0x3ffu
@@ -141,7 +145,8 @@
  * 21:12 and y in bits 11:0, or 0 when its first two channel arguments are
  * equal.
  */
-/* req_origin: rw32, space voc_regs, reset unknown */
+/* req_origin: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_REQ_ORIGIN_OFFSET                        0x204u /* established */
 #define VOC_REQ_ORIGIN_X_GROUPXEL_SHIFT              12 /* established */
 #define VOC_REQ_ORIGIN_X_GROUPXEL_MASK               0x3ffu
@@ -154,7 +159,8 @@
  * Requester window size. The firmware's window loader writes the width in
  * groupxels (rounded up) in bits 21:12 and the height in lines in bits 11:0.
  */
-/* req_size: rw32, space voc_regs, reset unknown */
+/* req_size: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, irsaudit RegInfo tables */
 #define VOC_REQ_SIZE_OFFSET                          0x205u /* established */
 #define VOC_REQ_SIZE_WIDTH_GROUPXELS_SHIFT           12 /* established */
 #define VOC_REQ_SIZE_WIDTH_GROUPXELS_MASK            0x3ffu
@@ -163,7 +169,8 @@
 #define VOC_REQ_SIZE_HEIGHT_MASK                     0xfffu
 #define VOC_REQ_SIZE_HEIGHT_INPLACE (VOC_REQ_SIZE_HEIGHT_MASK << VOC_REQ_SIZE_HEIGHT_SHIFT)
 
-/* seq_control: rw32, space voc_regs, reset unknown */
+/* seq_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_SEQ_CONTROL_OFFSET                       0x206u /* established */
 #define VOC_SEQ_CONTROL_RESET_RATE_SHIFT             9 /* established */
 #define VOC_SEQ_CONTROL_RESET_RATE_MASK              0xfu
@@ -184,7 +191,8 @@
 #define VOC_SEQ_CONTROL_ENABLE_MASK                  0x1u
 #define VOC_SEQ_CONTROL_ENABLE_INPLACE (VOC_SEQ_CONTROL_ENABLE_MASK << VOC_SEQ_CONTROL_ENABLE_SHIFT)
 
-/* seq_initial: rw32, space voc_regs, reset unknown */
+/* seq_initial: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_SEQ_INITIAL_OFFSET                       0x207u /* established */
 #define VOC_SEQ_INITIAL_VPHASE_COUNT_SHIFT           19 /* established */
 #define VOC_SEQ_INITIAL_VPHASE_COUNT_MASK            0x1fffu
@@ -202,7 +210,8 @@
 #define VOC_SEQ_INITIAL_INITIAL_LEVELS_MASK          0x3fffu
 #define VOC_SEQ_INITIAL_INITIAL_LEVELS_INPLACE (VOC_SEQ_INITIAL_INITIAL_LEVELS_MASK << VOC_SEQ_INITIAL_INITIAL_LEVELS_SHIFT)
 
-/* genlock_vphase: rw32, space voc_regs, reset unknown */
+/* genlock_vphase: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_GENLOCK_VPHASE_OFFSET                    0x208u /* established */
 #define VOC_GENLOCK_VPHASE_HYSTERESIS_ENABLE_SHIFT   29 /* established */
 #define VOC_GENLOCK_VPHASE_HYSTERESIS_ENABLE_MASK    0x1u
@@ -220,7 +229,8 @@
 /*
  * State-table port; each word holds two states, the even state first.
  */
-/* state_table: rw32, space voc_regs, reset unknown */
+/* state_table: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_STATE_TABLE_OFFSET                       0x209u /* established */
 #define VOC_STATE_TABLE_ODD_LINE_TYPE_SHIFT          27 /* established */
 #define VOC_STATE_TABLE_ODD_LINE_TYPE_MASK           0x1fu
@@ -238,13 +248,15 @@
 /*
  * Selected line type, word A: the edge mask for edges 0-31.
  */
-/* line_type_a: rw32, space voc_regs, reset unknown */
+/* line_type_a: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_LINE_TYPE_A_OFFSET                       0x20au /* established */
 #define VOC_LINE_TYPE_A_EDGE_MASK_LO_SHIFT           0 /* established */
 #define VOC_LINE_TYPE_A_EDGE_MASK_LO_MASK            0xffffffffu
 #define VOC_LINE_TYPE_A_EDGE_MASK_LO_INPLACE (VOC_LINE_TYPE_A_EDGE_MASK_LO_MASK << VOC_LINE_TYPE_A_EDGE_MASK_LO_SHIFT)
 
-/* line_type_b: rw32, space voc_regs, reset unknown */
+/* line_type_b: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_LINE_TYPE_B_OFFSET                       0x20bu /* established */
 #define VOC_LINE_TYPE_B_LENGTH_M3_SHIFT              18 /* established */
 #define VOC_LINE_TYPE_B_LENGTH_M3_MASK               0x1fffu
@@ -253,7 +265,8 @@
 #define VOC_LINE_TYPE_B_EDGE_MASK_HI_MASK            0x3ffffu
 #define VOC_LINE_TYPE_B_EDGE_MASK_HI_INPLACE (VOC_LINE_TYPE_B_EDGE_MASK_HI_MASK << VOC_LINE_TYPE_B_EDGE_MASK_HI_SHIFT)
 
-/* edge_slot: rw32, space voc_regs, reset unknown */
+/* edge_slot: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, irsaudit RegInfo tables */
 #define VOC_EDGE_SLOT_OFFSET                         0x20cu /* established */
 #define VOC_EDGE_SLOT_COUNT                          8
 #define VOC_EDGE_SLOT_STRIDE                         1
@@ -261,7 +274,8 @@
 #define VOC_EDGE_SLOT_POSITION_MASK                  0x1fffu
 #define VOC_EDGE_SLOT_POSITION_INPLACE (VOC_EDGE_SLOT_POSITION_MASK << VOC_EDGE_SLOT_POSITION_SHIFT)
 
-/* pixel_blank: rw32, space voc_regs, reset unknown */
+/* pixel_blank: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_PIXEL_BLANK_OFFSET                       0x214u /* established */
 #define VOC_PIXEL_BLANK_ENABLE_SHIFT                 16 /* established */
 #define VOC_PIXEL_BLANK_ENABLE_MASK                  0x1u
@@ -273,7 +287,8 @@
 #define VOC_PIXEL_BLANK_FIRST_MASK                   0xffu
 #define VOC_PIXEL_BLANK_FIRST_INPLACE (VOC_PIXEL_BLANK_FIRST_MASK << VOC_PIXEL_BLANK_FIRST_SHIFT)
 
-/* pfd_control: rw32, space voc_regs, reset unknown */
+/* pfd_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_PFD_CONTROL_OFFSET                       0x230u /* established */
 #define VOC_PFD_CONTROL_LINE_COUNT_HI_SHIFT          26 /* established */
 #define VOC_PFD_CONTROL_LINE_COUNT_HI_MASK           0xfu
@@ -307,13 +322,16 @@
 #define VOC_PFD_CONTROL_ENABLE_MASK                  0x1u
 #define VOC_PFD_CONTROL_ENABLE_INPLACE (VOC_PFD_CONTROL_ENABLE_MASK << VOC_PFD_CONTROL_ENABLE_SHIFT)
 
-/* seq_low: rw32, space voc_regs, reset unknown */
+/* seq_low: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, irsaudit RegInfo tables */
 #define VOC_SEQ_LOW_OFFSET                           0x231u /* established */
 
-/* seq_high: rw32, space voc_regs, reset unknown */
+/* seq_high: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, irsaudit RegInfo tables */
 #define VOC_SEQ_HIGH_OFFSET                          0x232u /* established */
 
-/* pfd_diag: rw32, space voc_regs, reset unknown */
+/* pfd_diag: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, irsaudit RegInfo tables */
 #define VOC_PFD_DIAG_OFFSET                          0x233u /* established */
 #define VOC_PFD_DIAG_PREVIOUS_SHIFT                  12 /* established */
 #define VOC_PFD_DIAG_PREVIOUS_MASK                   0xfffu
@@ -322,13 +340,15 @@
 #define VOC_PFD_DIAG_DURATION_MASK                   0xfffu
 #define VOC_PFD_DIAG_DURATION_INPLACE (VOC_PFD_DIAG_DURATION_MASK << VOC_PFD_DIAG_DURATION_SHIFT)
 
-/* frame_duration: rw32, space voc_regs, reset unknown */
+/* frame_duration: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_FRAME_DURATION_OFFSET                    0x234u /* established */
 #define VOC_FRAME_DURATION_DURATION_SHIFT            0 /* established */
 #define VOC_FRAME_DURATION_DURATION_MASK             0xfffffu
 #define VOC_FRAME_DURATION_DURATION_INPLACE (VOC_FRAME_DURATION_DURATION_MASK << VOC_FRAME_DURATION_DURATION_SHIFT)
 
-/* sync_detect_control: rw32, space voc_regs, reset unknown */
+/* sync_detect_control: rw32, space voc_regs, reset unknown; command-table.md
+ * section 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_SYNC_DETECT_CONTROL_OFFSET               0x243u /* established */
 #define VOC_SYNC_DETECT_CONTROL_FRAME_REF_SELECT_SHIFT 18 /* established */
 #define VOC_SYNC_DETECT_CONTROL_FRAME_REF_SELECT_MASK 0x1u
@@ -346,7 +366,8 @@
 #define VOC_SYNC_DETECT_CONTROL_ENABLE_MASK          0x1u
 #define VOC_SYNC_DETECT_CONTROL_ENABLE_INPLACE (VOC_SYNC_DETECT_CONTROL_ENABLE_MASK << VOC_SYNC_DETECT_CONTROL_ENABLE_SHIFT)
 
-/* req_control: rw32, space voc_regs, reset unknown */
+/* req_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_REQ_CONTROL_OFFSET                       0x244u /* established */
 #define VOC_REQ_CONTROL_INTERLACED_CURSOR_SHIFT      23 /* established */
 #define VOC_REQ_CONTROL_INTERLACED_CURSOR_MASK       0x1u
@@ -392,13 +413,15 @@
 #define VOC_REQ_CONTROL_ENABLE_MASK                  0x1u
 #define VOC_REQ_CONTROL_ENABLE_INPLACE (VOC_REQ_CONTROL_ENABLE_MASK << VOC_REQ_CONTROL_ENABLE_SHIFT)
 
-/* tiles_per_row: rw32, space voc_regs, reset unknown */
+/* tiles_per_row: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_TILES_PER_ROW_OFFSET                     0x245u /* established */
 #define VOC_TILES_PER_ROW_TILES_SHIFT                0 /* established */
 #define VOC_TILES_PER_ROW_TILES_MASK                 0x1fu
 #define VOC_TILES_PER_ROW_TILES_INPLACE (VOC_TILES_PER_ROW_TILES_MASK << VOC_TILES_PER_ROW_TILES_SHIFT)
 
-/* line_start: rw32, space voc_regs, reset unknown */
+/* line_start: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, dg register list */
 #define VOC_LINE_START_OFFSET                        0x247u /* established */
 #define VOC_LINE_START_VALID_SHIFT                   14 /* established */
 #define VOC_LINE_START_VALID_MASK                    0x1u
@@ -410,7 +433,8 @@
 #define VOC_LINE_START_TILES_M1_MASK                 0x7u
 #define VOC_LINE_START_TILES_M1_INPLACE (VOC_LINE_START_TILES_M1_MASK << VOC_LINE_START_TILES_M1_SHIFT)
 
-/* line_middle: rw32, space voc_regs, reset unknown */
+/* line_middle: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, dg register list */
 #define VOC_LINE_MIDDLE_OFFSET                       0x248u /* established */
 #define VOC_LINE_MIDDLE_REPEAT_COUNT_SHIFT           15 /* established */
 #define VOC_LINE_MIDDLE_REPEAT_COUNT_MASK            0xffu
@@ -425,7 +449,8 @@
 #define VOC_LINE_MIDDLE_TILES_M1_MASK                0x7u
 #define VOC_LINE_MIDDLE_TILES_M1_INPLACE (VOC_LINE_MIDDLE_TILES_M1_MASK << VOC_LINE_MIDDLE_TILES_M1_SHIFT)
 
-/* line_end: rw32, space voc_regs, reset unknown */
+/* line_end: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, dg register list */
 #define VOC_LINE_END_OFFSET                          0x249u /* established */
 #define VOC_LINE_END_VALID_SHIFT                     14 /* established */
 #define VOC_LINE_END_VALID_MASK                      0x1u
@@ -437,7 +462,8 @@
 #define VOC_LINE_END_TILES_M1_MASK                   0x7u
 #define VOC_LINE_END_TILES_M1_INPLACE (VOC_LINE_END_TILES_M1_MASK << VOC_LINE_END_TILES_M1_SHIFT)
 
-/* pan: rw32, space voc_regs, reset unknown */
+/* pan: rw32, space voc_regs, reset unknown; command-table.md section 6.5: dg
+ * README, irsaudit RegInfo tables */
 #define VOC_PAN_OFFSET                               0x24au /* established */
 #define VOC_PAN_PIXEL_OFFSET_SHIFT                   6 /* established */
 #define VOC_PAN_PIXEL_OFFSET_MASK                    0x3u
@@ -446,7 +472,8 @@
 #define VOC_PAN_GROUPXEL_OFFSET_MASK                 0x3fu
 #define VOC_PAN_GROUPXEL_OFFSET_INPLACE (VOC_PAN_GROUPXEL_OFFSET_MASK << VOC_PAN_GROUPXEL_OFFSET_SHIFT)
 
-/* z_request: rw32, space voc_regs, reset unknown */
+/* z_request: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * irsaudit RegInfo tables */
 #define VOC_Z_REQUEST_OFFSET                         0x24bu /* established */
 #define VOC_Z_REQUEST_ENABLE_SHIFT                   4 /* established */
 #define VOC_Z_REQUEST_ENABLE_MASK                    0x1u
@@ -455,7 +482,8 @@
 #define VOC_Z_REQUEST_FIELD_COUNT_MASK               0xfu
 #define VOC_Z_REQUEST_FIELD_COUNT_INPLACE (VOC_Z_REQUEST_FIELD_COUNT_MASK << VOC_Z_REQUEST_FIELD_COUNT_SHIFT)
 
-/* field_start0: rw32, space voc_regs, reset unknown */
+/* field_start0: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_FIELD_START0_OFFSET                      0x250u /* inferred */
 #define VOC_FIELD_START0_COUNT                       8
 #define VOC_FIELD_START0_STRIDE                      1
@@ -469,7 +497,8 @@
 #define VOC_FIELD_START0_START_LINE_MASK             0x7fu
 #define VOC_FIELD_START0_START_LINE_INPLACE (VOC_FIELD_START0_START_LINE_MASK << VOC_FIELD_START0_START_LINE_SHIFT)
 
-/* field_start1: rw32, space voc_regs, reset unknown */
+/* field_start1: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_FIELD_START1_OFFSET                      0x258u /* inferred */
 #define VOC_FIELD_START1_COUNT                       8
 #define VOC_FIELD_START1_STRIDE                      1
@@ -483,7 +512,8 @@
 #define VOC_FIELD_START1_START_LINE_MASK             0x7fu
 #define VOC_FIELD_START1_START_LINE_INPLACE (VOC_FIELD_START1_START_LINE_MASK << VOC_FIELD_START1_START_LINE_SHIFT)
 
-/* field_pattern: rw32, space voc_regs, reset unknown */
+/* field_pattern: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_FIELD_PATTERN_OFFSET                     0x260u /* inferred */
 #define VOC_FIELD_PATTERN_COUNT                      8
 #define VOC_FIELD_PATTERN_STRIDE                     1
@@ -518,7 +548,8 @@
 #define VOC_FIELD_PATTERN_EYE0_MASK                  0x1u
 #define VOC_FIELD_PATTERN_EYE0_INPLACE (VOC_FIELD_PATTERN_EYE0_MASK << VOC_FIELD_PATTERN_EYE0_SHIFT)
 
-/* pll_control: rw32, space voc_regs, reset unknown */
+/* pll_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_PLL_CONTROL_OFFSET                       0x270u /* established */
 #define VOC_PLL_CONTROL_EXEC_WRITE_EXTERNAL_SHIFT    4 /* established */
 #define VOC_PLL_CONTROL_EXEC_WRITE_EXTERNAL_MASK     0x1u
@@ -536,25 +567,29 @@
 #define VOC_PLL_CONTROL_READY_MASK                   0x1u
 #define VOC_PLL_CONTROL_READY_INPLACE (VOC_PLL_CONTROL_READY_MASK << VOC_PLL_CONTROL_READY_SHIFT)
 
-/* pll_address: rw32, space voc_regs, reset unknown */
+/* pll_address: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_PLL_ADDRESS_OFFSET                       0x271u /* established */
 #define VOC_PLL_ADDRESS_ADDRESS_SHIFT                0 /* established */
 #define VOC_PLL_ADDRESS_ADDRESS_MASK                 0xfu
 #define VOC_PLL_ADDRESS_ADDRESS_INPLACE (VOC_PLL_ADDRESS_ADDRESS_MASK << VOC_PLL_ADDRESS_ADDRESS_SHIFT)
 
-/* pll_readback: r32, space voc_regs, reset unknown */
+/* pll_readback: r32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_PLL_READBACK_OFFSET                      0x272u /* established */
 #define VOC_PLL_READBACK_VALUE_SHIFT                 0 /* established */
 #define VOC_PLL_READBACK_VALUE_MASK                  0x7ffu
 #define VOC_PLL_READBACK_VALUE_INPLACE (VOC_PLL_READBACK_VALUE_MASK << VOC_PLL_READBACK_VALUE_SHIFT)
 
-/* pll_data: rw32, space voc_regs, reset unknown */
+/* pll_data: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg README, irsaudit RegInfo tables */
 #define VOC_PLL_DATA_OFFSET                          0x273u /* established */
 #define VOC_PLL_DATA_VALUE_SHIFT                     0 /* established */
 #define VOC_PLL_DATA_VALUE_MASK                      0x7ffu
 #define VOC_PLL_DATA_VALUE_INPLACE (VOC_PLL_DATA_VALUE_MASK << VOC_PLL_DATA_VALUE_SHIFT)
 
-/* genlock_hclock: rw32, space voc_regs, reset unknown */
+/* genlock_hclock: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_GENLOCK_HCLOCK_OFFSET                    0x281u /* established */
 #define VOC_GENLOCK_HCLOCK_H_DIVIDER_SHIFT           2 /* established */
 #define VOC_GENLOCK_HCLOCK_H_DIVIDER_MASK            0x3ffu
@@ -568,7 +603,8 @@
 #define VOC_GENLOCK_HCLOCK_SOURCE_EXTERNAL           0 /* established */
 #define VOC_GENLOCK_HCLOCK_SOURCE_INTERNAL           1 /* established */
 
-/* genlock_line_ratio: rw32, space voc_regs, reset unknown */
+/* genlock_line_ratio: rw32, space voc_regs, reset unknown; command-table.md
+ * section 6.5: dg README, irsaudit RegInfo tables */
 #define VOC_GENLOCK_LINE_RATIO_OFFSET                0x282u /* established */
 #define VOC_GENLOCK_LINE_RATIO_DIVIDER_SHIFT         14 /* established */
 #define VOC_GENLOCK_LINE_RATIO_DIVIDER_MASK          0xffu
@@ -582,7 +618,8 @@
 #define VOC_GENLOCK_LINE_RATIO_EDGE_FALLING          0 /* established */
 #define VOC_GENLOCK_LINE_RATIO_EDGE_RISING           1 /* established */
 
-/* hmask2: rw32, space voc_regs, reset unknown */
+/* hmask2: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * irsaudit RegInfo tables */
 #define VOC_HMASK2_OFFSET                            0x283u /* established */
 #define VOC_HMASK2_WIDTH_SHIFT                       13 /* established */
 #define VOC_HMASK2_WIDTH_MASK                        0x1fffu
@@ -591,7 +628,8 @@
 #define VOC_HMASK2_START_MASK                        0x1fffu
 #define VOC_HMASK2_START_INPLACE (VOC_HMASK2_START_MASK << VOC_HMASK2_START_SHIFT)
 
-/* backporch_clamp: rw32, space voc_regs, reset unknown */
+/* backporch_clamp: rw32, space voc_regs, reset unknown; command-table.md
+ * section 6.5: irsaudit RegInfo tables */
 #define VOC_BACKPORCH_CLAMP_OFFSET                   0x284u /* established */
 #define VOC_BACKPORCH_CLAMP_WIDTH_SHIFT              14 /* established */
 #define VOC_BACKPORCH_CLAMP_WIDTH_MASK               0xffu
@@ -603,7 +641,8 @@
 #define VOC_BACKPORCH_CLAMP_EDGE_MASK                0x1u
 #define VOC_BACKPORCH_CLAMP_EDGE_INPLACE (VOC_BACKPORCH_CLAMP_EDGE_MASK << VOC_BACKPORCH_CLAMP_EDGE_SHIFT)
 
-/* fifo_control: rw32, space voc_regs, reset unknown */
+/* fifo_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg README, dg register list, irsaudit RegInfo tables */
 #define VOC_FIFO_CONTROL_OFFSET                      0x28au /* established */
 #define VOC_FIFO_CONTROL_INT_SOURCE_ODD_SHIFT        15 /* established */
 #define VOC_FIFO_CONTROL_INT_SOURCE_ODD_MASK         0x1u
@@ -621,7 +660,8 @@
 #define VOC_FIFO_CONTROL_HIGH_WATER_MASK             0xfffu
 #define VOC_FIFO_CONTROL_HIGH_WATER_INPLACE (VOC_FIFO_CONTROL_HIGH_WATER_MASK << VOC_FIFO_CONTROL_HIGH_WATER_SHIFT)
 
-/* fifo_pointer: rw32, space voc_regs, reset unknown */
+/* fifo_pointer: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: irsaudit RegInfo tables */
 #define VOC_FIFO_POINTER_OFFSET                      0x28bu /* established */
 #define VOC_FIFO_POINTER_READ_PTR_SHIFT              11 /* established */
 #define VOC_FIFO_POINTER_READ_PTR_MASK               0x7ffu
@@ -630,7 +670,8 @@
 #define VOC_FIFO_POINTER_WRITE_PTR_MASK              0x7ffu
 #define VOC_FIFO_POINTER_WRITE_PTR_INPLACE (VOC_FIFO_POINTER_WRITE_PTR_MASK << VOC_FIFO_POINTER_WRITE_PTR_SHIFT)
 
-/* sac_control: rw32, space voc_regs, reset unknown */
+/* sac_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: irsaudit RegInfo tables */
 #define VOC_SAC_CONTROL_OFFSET                       0x28du /* established */
 #define VOC_SAC_CONTROL_OUTPUT_ENABLE_SHIFT          1 /* established */
 #define VOC_SAC_CONTROL_OUTPUT_ENABLE_MASK           0x1u
@@ -639,7 +680,8 @@
 #define VOC_SAC_CONTROL_INPUT_ENABLE_MASK            0x1u
 #define VOC_SAC_CONTROL_INPUT_ENABLE_INPLACE (VOC_SAC_CONTROL_INPUT_ENABLE_MASK << VOC_SAC_CONTROL_INPUT_ENABLE_SHIFT)
 
-/* scaler_control: rw32, space voc_regs, reset unknown */
+/* scaler_control: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: irsaudit RegInfo tables, dg_requests.md */
 #define VOC_SCALER_CONTROL_OFFSET                    0x28fu /* established */
 #define VOC_SCALER_CONTROL_FIRST_FIELD_INHIBIT_SHIFT 19 /* established */
 #define VOC_SCALER_CONTROL_FIRST_FIELD_INHIBIT_MASK  0x3u
@@ -688,25 +730,29 @@
 #define VOC_SCALER_CONTROL_X_FILTER_MINIFY           1 /* established */
 #define VOC_SCALER_CONTROL_X_FILTER_MAGNIFY          2 /* established */
 
-/* x_coeff_max: rw32, space voc_regs, reset unknown */
+/* x_coeff_max: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg register list, irsaudit RegInfo tables */
 #define VOC_X_COEFF_MAX_OFFSET                       0x290u /* established */
 #define VOC_X_COEFF_MAX_VALUE_SHIFT                  0 /* established */
 #define VOC_X_COEFF_MAX_VALUE_MASK                   0xfffffu
 #define VOC_X_COEFF_MAX_VALUE_INPLACE (VOC_X_COEFF_MAX_VALUE_MASK << VOC_X_COEFF_MAX_VALUE_SHIFT)
 
-/* x_slope: rw32, space voc_regs, reset unknown */
+/* x_slope: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg register list, irsaudit RegInfo tables */
 #define VOC_X_SLOPE_OFFSET                           0x291u /* established */
 #define VOC_X_SLOPE_VALUE_SHIFT                      0 /* established */
 #define VOC_X_SLOPE_VALUE_MASK                       0x1fffffu
 #define VOC_X_SLOPE_VALUE_INPLACE (VOC_X_SLOPE_VALUE_MASK << VOC_X_SLOPE_VALUE_SHIFT)
 
-/* x_delta: rw32, space voc_regs, reset unknown */
+/* x_delta: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg register list, irsaudit RegInfo tables */
 #define VOC_X_DELTA_OFFSET                           0x292u /* established */
 #define VOC_X_DELTA_VALUE_SHIFT                      0 /* established */
 #define VOC_X_DELTA_VALUE_MASK                       0xffffffu
 #define VOC_X_DELTA_VALUE_INPLACE (VOC_X_DELTA_VALUE_MASK << VOC_X_DELTA_VALUE_SHIFT)
 
-/* x_seg_start: rw32, space voc_regs, reset unknown */
+/* x_seg_start: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg register list, irsaudit RegInfo tables */
 #define VOC_X_SEG_START_OFFSET                       0x293u /* established */
 #define VOC_X_SEG_START_COUNT                        4
 #define VOC_X_SEG_START_STRIDE                       1
@@ -714,25 +760,29 @@
 #define VOC_X_SEG_START_VALUE_MASK                   0xffffffu
 #define VOC_X_SEG_START_VALUE_INPLACE (VOC_X_SEG_START_VALUE_MASK << VOC_X_SEG_START_VALUE_SHIFT)
 
-/* y_coeff_max: rw32, space voc_regs, reset unknown */
+/* y_coeff_max: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg register list, irsaudit RegInfo tables */
 #define VOC_Y_COEFF_MAX_OFFSET                       0x297u /* established */
 #define VOC_Y_COEFF_MAX_VALUE_SHIFT                  0 /* established */
 #define VOC_Y_COEFF_MAX_VALUE_MASK                   0xfffffu
 #define VOC_Y_COEFF_MAX_VALUE_INPLACE (VOC_Y_COEFF_MAX_VALUE_MASK << VOC_Y_COEFF_MAX_VALUE_SHIFT)
 
-/* y_slope: rw32, space voc_regs, reset unknown */
+/* y_slope: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg register list, irsaudit RegInfo tables */
 #define VOC_Y_SLOPE_OFFSET                           0x298u /* established */
 #define VOC_Y_SLOPE_VALUE_SHIFT                      0 /* established */
 #define VOC_Y_SLOPE_VALUE_MASK                       0x1fffffu
 #define VOC_Y_SLOPE_VALUE_INPLACE (VOC_Y_SLOPE_VALUE_MASK << VOC_Y_SLOPE_VALUE_SHIFT)
 
-/* y_delta: rw32, space voc_regs, reset unknown */
+/* y_delta: rw32, space voc_regs, reset unknown; command-table.md section 6.5:
+ * dg register list, irsaudit RegInfo tables */
 #define VOC_Y_DELTA_OFFSET                           0x299u /* established */
 #define VOC_Y_DELTA_VALUE_SHIFT                      0 /* established */
 #define VOC_Y_DELTA_VALUE_MASK                       0xffffffu
 #define VOC_Y_DELTA_VALUE_INPLACE (VOC_Y_DELTA_VALUE_MASK << VOC_Y_DELTA_VALUE_SHIFT)
 
-/* y_seg_start: rw32, space voc_regs, reset unknown */
+/* y_seg_start: rw32, space voc_regs, reset unknown; command-table.md section
+ * 6.5: dg register list, irsaudit RegInfo tables */
 #define VOC_Y_SEG_START_OFFSET                       0x29au /* established */
 #define VOC_Y_SEG_START_COUNT                        4
 #define VOC_Y_SEG_START_STRIDE                       1
