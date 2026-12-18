@@ -6,7 +6,7 @@ Not re-checked here: the IP27KONA and IP27KONA64 builds that [rm page](README.md
 
 ## Answer
 
-The clamp is asymmetric, -1024 to 1023, and the routine halves the value while it lies outside -128 to 127, counting the halvings. [The command-table row](../../formats/token/command-table.md) and [verify-corrections.md](../../formats/token/verify-corrections.md) carry the same reading.
+The clamp is asymmetric, -1024 to 1023, and the routine halves the value while it lies outside -128 to 127, counting the halvings. [The command-table row](../../formats/token/command-table.md) carries the same reading.
 
 ## Evidence
 

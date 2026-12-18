@@ -210,7 +210,7 @@ Facts (**inferred**):
 - Claimed interpolation: linear, bilinear, bicubic; optional sharpening of magnified lines, points and text; scaling horizontal-only or vertical-only; granularity of a line or one, two or four pixels; per window or per region (border, centre, focus).
 - No widths, register addresses, ratios or mark values.
 
-Bearing: the buffered-then-latched coefficient register is the pattern to look for in the VOC resize registers 0x28f-0x294 that `dgResize` writes ([dg.md](../../devices/dg/README.md)): a shadow write and a swap-time copy would show as two register sets. Not checked in this pass.
+Bearing: the buffered-then-latched coefficient register is the pattern to look for in the VOC resize registers 0x28f-0x294 that `dgResize` writes ([dg.md](../../devices/dg/README.md)): a shadow write and a swap-time copy would show as two register sets. Not checked.
 
 ## 11. US 6,147,695, combining multiple video streams
 
@@ -225,7 +225,7 @@ Facts (**inferred**, since a patent):
 - The video output controller applies the magnification; the display-ID table selects per-window behaviour.
 - The patent gives no filter taps, widths or water-mark values.
 
-Bearing: the overlay-then-base multiplex after the colour-index look-up is the order to look for in the XMAP chips of the display generator ([dg.md](../../devices/dg/README.md)). Not checked in this pass.
+Bearing: the overlay-then-base multiplex after the colour-index look-up is the order to look for in the XMAP chips of the display generator ([dg.md](../../devices/dg/README.md)). Not checked.
 
 ## 12. US 6,329,996, synchronising graphics pipelines
 
@@ -234,7 +234,7 @@ Bearing: the overlay-then-base multiplex after the colour-index look-up is the o
 - Covers: several pipes in a daisy chain; no register names.
 - Match: feature-level. The same wired-AND swap-ready line is in source 1 (the paper, section 2.9).
 
-Facts (**inferred**): each pipe has three state bits, current, next and ready-disable; the host names the next pipe by setting its next bit and sets ready-disable on the others so that only the chosen pipe drives the local swap-ready; the global swap-ready is the AND of every pipe's local signal; the chosen pipe waits for the global signal and then swaps at the next vertical sync; pipes without the next bit pass through. Bearing: the three bits are the model for the DG swap-ready, genlock and pass-through registers listed in [DG.h](../../devices/dg/DG.h). Not matched to registers in this pass.
+Facts (**inferred**): each pipe has three state bits, current, next and ready-disable; the host names the next pipe by setting its next bit and sets ready-disable on the others so that only the chosen pipe drives the local swap-ready; the global swap-ready is the AND of every pipe's local signal; the chosen pipe waits for the global signal and then swaps at the next vertical sync; pipes without the next bit pass through. Bearing: the three bits are the model for the DG swap-ready, genlock and pass-through registers listed in [DG.h](../../devices/dg/DG.h). Not matched to registers.
 
 ## 13. US 5,438,654, sharpening texture imagery
 

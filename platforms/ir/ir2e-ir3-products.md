@@ -2,7 +2,7 @@
 
 Worked 2026-11-10 against a shallow kona clone. This file is the only change in its commit. All text below is in
 the author's own words; citations are binary+offset, document+page, capture description or message id. No IRIX
-source text was read for this pass, and no restricted archive item was opened.
+source text was read, and no restricted archive item was opened.
 
 Releases examined: 6.5.0 (6.5.0 base) and 6.5.30. No IR3-era (6.5.7 to 6.5.17) overlay was available, so "IR3-era
 binaries" means 6.5.30, which is IR2E, IR3 and IR4 aware. 6.5.0 predates all of them and is useful as a negative
@@ -11,7 +11,7 @@ control (below).
 Grades: E = established (read in a binary, or a verbatim published capture), I = inferred (reasoning given),
 U = unknown (what would settle it is stated).
 
-Binaries read this pass (6.5.30 unless noted): `kona.a(kona_edtinit_hip2.o)` `kona_attach` 0xed4 (and the 6.5.0
+Binaries read (6.5.30 unless noted): `kona.a(kona_edtinit_hip2.o)` `kona_attach` 0xed4 (and the 6.5.0
 copy), `usr/gfx/ucode/KONA/arm1.u` `init_kona_jtag_chain` 0x0c01ac3c, `init_config` 0x0c01d8a0, `dg_board_id`
 0x0c01d2d0, `dgGetBoardConfig` 0x0c00d200, `DoDGRqstQueryMonitorName` 0x0c00d5cc, `init_imp` region 0x0c003bcc;
 the 6.5.0 `arm1.u` `init_kona_jtag_chain` 0x0c018c18; `tport.bin`; `sbin/hinv` (inventory-type to text
@@ -25,7 +25,7 @@ two-RM dump, and two IR4 captures. Usenet, message ids in brackets: [40C20497.1D
 `hinv -m`; [38f35a0a.0402270839.392df64b@posting.google.com] and [403fd58a@derwent.nt.tas.gov.au] irsaudit part
 numbers on an RM10 (IR3) pipe; [98rhjd$1g8a$1@fido.engr.sgi.com] SGI product table; [3AAE90E6.1E626857@sgi.com]
 hinv versus marketing names; [3BD47C81.4B6AF6B7@mce.com] GE16-4 sold for "IR2"; [352BAB85.6A6E@neiddd.com] and 16
-sibling copies, an IR2 `gfxinfo -v`. (The archive search service was unavailable for this pass, so I fetched the
+sibling copies, an IR2 `gfxinfo -v`. (The archive search service was unavailable, so the author fetched the
 same messages raw from a public mail archive. Message ids are the stable handle.)
 
 One correction to what the kona architecture notes say today: `platforms/ir/architecture.md` section 7 lists
@@ -96,8 +96,8 @@ Grades: values 0,1,2,4,5,6 and both decision tables E. Value 3: E that nothing s
 Settle value 3 with: the base-I/O or node PROM graphics install path (not held; the IP27 PROM image is only
 string-read elsewhere), or an overlay's `arm1.u` of 6.5.2 to 6.5.17 (not held). Low priority; no capture shows it.
 
-**Closed as unknown (2026-12-10): no shipped binary or published document decides what stored board set 3.** Routes tried
-for this pass, all negative for a store of 3: every store to pipe state +244 in the IP27 and IP35 `kona.a`
+**Closed as unknown (2026-12-10): no shipped binary or published document decides what stored board set 3.** Routes tried,
+all negative for a store of 3: every store to pipe state +244 in the IP27 and IP35 `kona.a`
 (`kona_attach` stores 1, 2, 4, 5 and 6 only, at 0x122c, 0x1344, 0x1354, 0x1368 and 0x1394, re-read as instructions; nothing else in the archive
 stores that offset); the firmware's word-0 stores (0, 1, 2, 4, 5, 6); `irsaudit`'s own copy (`TEST_sysprobe` keeps 0, 1 or 2); the
 node PROM (6.156 and 6.210 images) and the IP27 kernel, which carry no board-set text at all; and the symbolic names in every held binary,
@@ -227,7 +227,7 @@ but the test is bit 10; and IR3 and IR4 carry the same DG5-2 part (030-1242-001)
 word (0x1002), so the two-bit code is not a DG part number. Bit 10 for Reality could be a stuffing-code alias of the
 frame-manager status register, bits 10:8 (display-bus 0x90), but nothing shows it. Settle with a trace of the two
 reads on real hardware, or the frame-manager chip's decode table (bridge ASIC, not available). Settling this needs a
-hardware trace, which this pass did not make: this is two reads at attach.
+hardware trace, which has not been made: this is two reads at attach.
 
 ### Telling IR2, IR2E and Reality (not RealityEngine) apart
 
