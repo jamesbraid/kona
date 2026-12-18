@@ -4750,7 +4750,7 @@
 "ge_register_write":["established writes its first argument the geometry engine register number to distributor register # call at # then writes its second argument the value to register # call at # and returns zero"],
 "ge_symbols":["id is the label table the listings and handler entries name code by", "id lists # labels with instruction addresses in the id range"],
 "ged":["id is a ghidra extension for the distributor program id id the # word program the arm loads into the distributor at start up"],
-"ged1b.u":["id is the geometry distributor s program and dispatch tables not an engine program", "id itself its line table and its two tables"],
+"ged1b.u":["id is the geometry distributor s program and dispatch tables not an engine program", "id itself its line table and its two tables", "id s code segment is # # bit words # bytes not # byte records and its second segment byte address # is the # word table block the firmware loads after the program"],
 "gedReset":["established if the distributor is mapped writes # then either writes # and the selected reset value at # or reports failure and calls id with the saved engine selector"],
 "gedSequencer":["established calls id with a # a unknown a unknown a unknown id at #", "established the # byte routine initializes a ge diagnostic descriptor emits the setup sequence # # # # and zero through calls at # # and writes the generated six word record at offsets # # # # and # stores at # #"],
 "gedStateDrain":["established obtains a diagnostic transfer for the distributor state programs the dma registers reads distributor select data pairs through offsets # and # and writes the captured state into the dump section"],
