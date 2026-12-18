@@ -70,4 +70,4 @@ IP27 also blocks error-interrupt number 8 on the Hub for the whole attached time
 | What mode 2 and the overflow field do in the Bedrock (the arguments' arithmetic is read, above) | `kona_attach`, `hub_widget_reset`, IP35 `hub_setup_prb` | a Hub or Bedrock description |
 | Bedrock meaning of the graphics-register fields and the missing valid bit | both `kona_fc_attach` bodies | a Bedrock description |
 | Why IP35 does not block error interrupt 8 | both bodies | the error-interrupt map of each Hub |
-| Whether any release shipped an IP21 `kona.a`, which would hold `KONAT` | the 6.2, 6.5.0 and 6.5.22 media and the 6.5.23 and 6.5.24 install databases list none | an IP21 kernel object from a 6.2 patch or a 6.5.x overlay disc not held |
+| Whether any release shipped an IP21 `kona.a`, which would hold `KONAT` | the 6.2, 6.5.0 and 6.5.22 media and the 6.5.23 and 6.5.24 install databases list none, and the 6.5.22 IP21 installation kernel has no kona code | an IP21 kernel object from a 6.2 patch or a 6.5.x overlay disc not held |

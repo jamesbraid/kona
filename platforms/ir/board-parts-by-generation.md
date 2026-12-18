@@ -49,7 +49,7 @@ A "-" is `gfxinfo`'s marker for an absent board. **Established** for what each c
   | Host | Board name | Where it is read | Rating |
   |---|---|---|---|
   | IP19 (R4400 Onyx and Challenge) | `KONA` | `usr/cpu/sysgen/IP19boot/kona.a` of IRIX 6.5.22 (SHA-256 `be0cab5e3ea4a98bddb40edeb8a6f6d8786af029a70f433a03ee13de570ec685`), member `kona_edtinit.o`, `.rodata` +0x70 (member file offset +0x12c8) | Established |
-  | IP21 (R8000 Onyx, TFP) | `KONAT` | the IRIX 6.5.5 driver source defines it for the IP21 build; no `kona.a` for IP21 is on any medium held | Established for the source, **unknown** in a binary and in a capture |
+  | IP21 (R8000 Onyx, TFP) | `KONAT` | the IRIX 6.5.5 driver source defines it for the IP21 build; no `kona.a` for IP21 is on any medium held, and the 6.5.22 IP21 installation kernel lacks the graphics driver (no `kona` string in it, against 630 lines in the IP19 and IP25 ones) | Established for the source, **unknown** in a binary and in a capture |
   | IP25 (R10000 Onyx and Challenge) | `KONAS` | `usr/cpu/sysgen/IP25boot/kona.a` of IRIX 6.5.22 (SHA-256 `2a92a1f720f474d0146c1ea7b9d7b47e194465434c95b76e7ac3d55f62cafe16`), `kona_edtinit.o`, `.rodata` +0x70 (member file offset +0x1260) | Established |
   | IP27 | `KONAL` | 6.5.30m and 6.5.22 `kona.a` | Established |
   | IP35 | `KONAD` | 6.5.30m and 6.5.22 `kona.a` | Established |
