@@ -2,14 +2,14 @@
 <!-- generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca -->
-<genxml unit="dacidx" prefix="DACIDX" title="video DAC and encoder indexed registers">
+<!-- input sha256 07a7be967b9422969d4ec1d721562e69ca7764c5c15b8b79552aea1c5601ee5b -->
+<genxml unit="dacidx" prefix="DACIDX" title="video DAC and encoder indexed registers" from="command-table.md section 6.6">
   <doc>Indexed registers behind the video DAC and encoder ports, and the DAC cursor control word.</doc>
   <enum name="cursor_control_mode">
     <value name="x11" value="1" grade="established"/>
     <value name="xga" value="2" grade="established"/>
   </enum>
-  <struct name="COMMAND_1" size="1" grade="inferred">
+  <struct name="COMMAND_1" size="1" grade="inferred" from="published description of the part the DAC matches">
     <doc>Command register 1 (index 0x005 above), 8 bits. Start-up value 0x88: bits 7:6 = 2
 (24-bit bypass colour), bit 3 = 1 (exposes the address register's high byte,
 which the 0x200, 0x300 and 0x400 index spaces need), bits 5:4 = 0 (palette
@@ -28,7 +28,7 @@ to confirm it.</doc>
       <expect field="bypass_colour" value="2"/>
     </test>
   </struct>
-  <struct name="COMMAND_2" size="1" grade="inferred">
+  <struct name="COMMAND_2" size="1" grade="inferred" from="published description of the part the DAC matches">
     <doc>Command register 2 (index 0x006 above), 8 bits. Start-up value 0xe4: bits 7:4 =
 14 (24-bit true colour), bit 3 = 0 (no pedestal), bit 2 = 1 (sync on green).
 The same start-up routine zeroes indexes 0x007, 0x008, 0x009 and 0x00d, which
@@ -44,7 +44,7 @@ settles the part.</doc>
       <expect field="colour_mode" value="14"/>
     </test>
   </struct>
-  <struct name="CURSOR_CONTROL" size="1" grade="established">
+  <struct name="CURSOR_CONTROL" size="1" grade="established" from="published description of the part the DAC matches">
     <doc>Cursor control (index 0x204 above). The kernel writes 5 (X11 mode, enabled) for
 the channel that owns the cursor and 0 for the rest; start-up value 0. Bits
 7:4 are zero.</doc>

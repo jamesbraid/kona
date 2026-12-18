@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca",
+ "input_sha256": "07a7be967b9422969d4ec1d721562e69ca7764c5c15b8b79552aea1c5601ee5b",
  "schema": "defs-flat/1",
  "source": "devices/dacidx/registers.toml",
  "profile": "public",
@@ -11,7 +11,8 @@
    "kind": "word",
    "name": "COMMAND_1",
    "width": 8,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -19,7 +20,8 @@
    "name": "COMMAND_1.bypass_colour",
    "hi": 7,
    "lo": 6,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -27,7 +29,8 @@
    "name": "COMMAND_1.palette_select",
    "hi": 5,
    "lo": 4,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -35,7 +38,8 @@
    "name": "COMMAND_1.addr_high",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -43,14 +47,16 @@
    "name": "COMMAND_1.calibrate",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
    "kind": "word",
    "name": "COMMAND_2",
    "width": 8,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -58,7 +64,8 @@
    "name": "COMMAND_2.colour_mode",
    "hi": 7,
    "lo": 4,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -66,7 +73,8 @@
    "name": "COMMAND_2.pedestal",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -74,14 +82,16 @@
    "name": "COMMAND_2.sync_on_green",
    "hi": 2,
    "lo": 2,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
    "kind": "word",
    "name": "CURSOR_CONTROL",
    "width": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -89,7 +99,8 @@
    "name": "CURSOR_CONTROL.interlace",
    "hi": 3,
    "lo": 3,
-   "grade": "established"
+   "grade": "established",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -97,7 +108,8 @@
    "name": "CURSOR_CONTROL.enable",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
@@ -105,21 +117,24 @@
    "name": "CURSOR_CONTROL.mode",
    "hi": 1,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "published description of the part the DAC matches"
   },
   {
    "unit": "dacidx",
    "kind": "enum_value",
    "name": "CURSOR_CONTROL.mode.x11",
    "value": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
    "kind": "enum_value",
    "name": "CURSOR_CONTROL.mode.xga",
    "value": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -127,7 +142,8 @@
    "name": "CURSOR_COLOUR_2",
    "value": 772,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -135,7 +151,8 @@
    "name": "CURSOR_COLOUR_BASE",
    "value": 771,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -143,7 +160,8 @@
    "name": "CURSOR_CONTROL",
    "value": 516,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -151,7 +169,8 @@
    "name": "CURSOR_IMAGE_RAM",
    "value": 1024,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -159,7 +178,8 @@
    "name": "CURSOR_X_HIGH",
    "value": 513,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -167,7 +187,8 @@
    "name": "CURSOR_X_LOW",
    "value": 512,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -175,7 +196,8 @@
    "name": "CURSOR_Y_HIGH",
    "value": 515,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -183,7 +205,8 @@
    "name": "CURSOR_Y_LOW",
    "value": 514,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -191,7 +214,8 @@
    "name": "ENCIDX_ACTIVE",
    "value": 21,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -199,7 +223,8 @@
    "name": "ENCIDX_ACTIVE_END",
    "value": 23,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -207,7 +232,8 @@
    "name": "ENCIDX_ACTIVE_MSBS",
    "value": 24,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -215,7 +241,8 @@
    "name": "ENCIDX_ACTIVE_START",
    "value": 22,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -223,7 +250,8 @@
    "name": "ENCIDX_BREEZEWAY",
    "value": 17,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -231,7 +259,8 @@
    "name": "ENCIDX_BURST_LENGTH",
    "value": 18,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -239,7 +268,8 @@
    "name": "ENCIDX_BURST_PHASE_LSB",
    "value": 38,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -247,7 +277,8 @@
    "name": "ENCIDX_BURST_PHASE_MSB",
    "value": 39,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -255,7 +286,8 @@
    "name": "ENCIDX_COLOUR_BACK_PORCH",
    "value": 19,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -263,7 +295,8 @@
    "name": "ENCIDX_COLOUR_BAR_LENGTH",
    "value": 30,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -271,7 +304,8 @@
    "name": "ENCIDX_EQUALIZE_HIGH",
    "value": 27,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -279,7 +313,8 @@
    "name": "ENCIDX_EQUALIZE_LOW",
    "value": 26,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -287,7 +322,8 @@
    "name": "ENCIDX_EXT_COLOUR_BACK_PORCH",
    "value": 20,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -295,7 +331,8 @@
    "name": "ENCIDX_FORMAT_CONTROL",
    "value": 1,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -303,7 +340,8 @@
    "name": "ENCIDX_FRONT_PORCH",
    "value": 25,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -311,7 +349,8 @@
    "name": "ENCIDX_GLOBAL_CONTROL",
    "value": 0,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -319,7 +358,8 @@
    "name": "ENCIDX_HSYNC_TIP",
    "value": 16,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -327,7 +367,8 @@
    "name": "ENCIDX_INTERFACE_CONTROL",
    "value": 2,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -335,7 +376,8 @@
    "name": "ENCIDX_KEY_CONTROL",
    "value": 4,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -343,7 +385,8 @@
    "name": "ENCIDX_KEY_D",
    "value": 5,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -351,7 +394,8 @@
    "name": "ENCIDX_KEY_E",
    "value": 6,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -359,7 +403,8 @@
    "name": "ENCIDX_KEY_F",
    "value": 7,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -367,7 +412,8 @@
    "name": "ENCIDX_MISC_CONTROL",
    "value": 14,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -375,7 +421,8 @@
    "name": "ENCIDX_STANDARDS_CONTROL",
    "value": 15,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -383,7 +430,8 @@
    "name": "ENCIDX_SUBCARRIER_FREQ_BYTE1",
    "value": 35,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -391,7 +439,8 @@
    "name": "ENCIDX_SUBCARRIER_FREQ_BYTE2",
    "value": 34,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -399,7 +448,8 @@
    "name": "ENCIDX_SUBCARRIER_FREQ_BYTE3",
    "value": 33,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -407,7 +457,8 @@
    "name": "ENCIDX_SUBCARRIER_FREQ_BYTE4",
    "value": 32,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -415,7 +466,8 @@
    "name": "ENCIDX_VIDEO_PHASE_LSB",
    "value": 36,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -423,7 +475,8 @@
    "name": "ENCIDX_VIDEO_PHASE_MSB",
    "value": 37,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -431,7 +484,8 @@
    "name": "ENCIDX_VSYNC_HIGH",
    "value": 29,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -439,7 +493,8 @@
    "name": "ENCIDX_VSYNC_LOW",
    "value": 28,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -447,7 +502,8 @@
    "name": "PIXEL_MASK",
    "value": 4,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -455,7 +511,8 @@
    "name": "START_UP_A",
    "value": 5,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   },
   {
    "unit": "dacidx",
@@ -463,7 +520,8 @@
    "name": "START_UP_B",
    "value": 6,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "command-table.md section 6.6"
   }
  ]
 }

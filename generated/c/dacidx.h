@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca */
+/* input sha256 07a7be967b9422969d4ec1d721562e69ca7764c5c15b8b79552aea1c5601ee5b */
 /* video DAC and encoder indexed registers */
 #ifndef DACIDX_GEN_H
 #define DACIDX_GEN_H
@@ -21,7 +21,7 @@
  * because the part's identity is: no shipped code reads the part's ID register
  * to confirm it.
  */
-/* word COMMAND_1: 8 bits */
+/* word COMMAND_1: 8 bits; published description of the part the DAC matches */
 #define DACIDX_COMMAND_1_WIDTH                       8 /* inferred */
 #define DACIDX_COMMAND_1_BYPASS_COLOUR_SHIFT         6 /* inferred */
 #define DACIDX_COMMAND_1_BYPASS_COLOUR_MASK          0x3u
@@ -46,7 +46,7 @@
  * reason as command register 1; only a read of the ID register on a real board
  * settles the part.
  */
-/* word COMMAND_2: 8 bits */
+/* word COMMAND_2: 8 bits; published description of the part the DAC matches */
 #define DACIDX_COMMAND_2_WIDTH                       8 /* inferred */
 #define DACIDX_COMMAND_2_COLOUR_MODE_SHIFT           4 /* inferred */
 #define DACIDX_COMMAND_2_COLOUR_MODE_MASK            0xfu
@@ -64,7 +64,8 @@
  * the channel that owns the cursor and 0 for the rest; start-up value 0. Bits
  * 7:4 are zero.
  */
-/* word CURSOR_CONTROL: 8 bits */
+/* word CURSOR_CONTROL: 8 bits; published description of the part the DAC
+ * matches */
 #define DACIDX_CURSOR_CONTROL_WIDTH                  8 /* established */
 #define DACIDX_CURSOR_CONTROL_INTERLACE_SHIFT        3 /* established */
 #define DACIDX_CURSOR_CONTROL_INTERLACE_MASK         0x1u

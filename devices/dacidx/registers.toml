@@ -1,9 +1,10 @@
-# Imported from the former KONA_DACIDX_DECODE.h. Review the sources and grades, then maintain by hand.
+# Sources: per item, else the command table section 6.6 evidence; grades as the README states them.
 unit = "dacidx"
 prefix = "DACIDX"
 title = "video DAC and encoder indexed registers"
 doc = "Indexed registers behind the video DAC and encoder ports, and the DAC cursor control word."
-from = "back-end definitions table, formats/token/command-table.md section 6.6"
+from = "command-table.md section 6.6"
+public_from = ["command-table.md section 6.6", "published description of the part"]
 
 [words.COMMAND_1]
 width = 8

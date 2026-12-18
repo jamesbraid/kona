@@ -1,7 +1,7 @@
 """generated from devices/dacidx/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 fdcb5be6ee987418e9810fe36cd37f29207394893885881e7a05e90e068cf7ca
+input sha256 07a7be967b9422969d4ec1d721562e69ca7764c5c15b8b79552aea1c5601ee5b
 video DAC and encoder indexed registers"""
 
 UNIT = 'dacidx'
