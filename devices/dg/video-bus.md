@@ -1,6 +1,6 @@
 # The KONA video bus: board identity, the GPI test pattern and the enable path
 
-A second pass at the pipe's video-in path ([video-in.md](video-in.md)). It identifies what drives the bus, writes the diagnostic's 196-word expected pattern as a generator, settles what turns the video forms of the pixel handlers on, and checks which shipped products use the bus on an Onyx2 or Onyx 3000. First configuration only (IRIX 6.5.30m, `arm1.u`, `irsaudit`, `libGLcore.so`/`libGL.so` IP27KONA builds); published documents are cited by number and page or section.
+Covers the pipe's video-in path ([video-in.md](video-in.md)). It identifies what drives the bus, writes the diagnostic's 196-word expected pattern as a generator, settles what turns the video forms of the pixel handlers on, and checks which shipped products use the bus on an Onyx2 or Onyx 3000. First configuration only (IRIX 6.5.30m, `arm1.u`, `irsaudit`, `libGLcore.so`/`libGL.so` IP27KONA builds); published documents are cited by number and page or section.
 
 Grades: **established** (read in full from the routine or document), **inferred** (reasoned, with the reason), **unknown** (with what would settle it). No hardware was used. **No system the owner has can test any of this:** the owner's SGI machines are an Origin 350 and an Octane2 (VPro); neither has a KONA pipe, a Sirius board or a pipe video bus, so every hardware proposal below is not runnable on them.
 

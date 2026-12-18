@@ -107,7 +107,7 @@ each store from 0xb98d onward through the arithmetic words.
   2^-20. The constants are loaded straight into the staging registers that the
   float multiply-adds in the same routine read. The per-operand binding is not
   traced, so which constant meets which coordinate is read from the routine's
-  shape and the command table's earlier reading, not from a register trace.
+  shape and the command table's reading, not from a register trace.
 - **Inferred:** the 0.0625 is a subpixel-to-pixel conversion (window x and y
   in 1/16 pixel units) and the 2^-20 a conversion of a 20-bit-fraction depth
   to [0,1). The meaning of the input units is not stated in any file read.

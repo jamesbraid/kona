@@ -75,7 +75,7 @@ The kernel (`kona_enable_dac_cursor`, `kona_video_intr`) writes the cursor contr
 
 ## Quirks
 
-- The cursor control word's "4 then 2" write to register 0 of each DAC block is the two-byte index 0x204; an earlier reading took it for a write to display-bus address 0x22, which no code issues ([dac-cursor.md](dac-cursor.md#2-what-is-display-bus-address-0x22)).
+- The cursor control word's "4 then 2" write to register 0 of each DAC block is the two-byte index 0x204, not a write to display-bus address 0x22, which no code issues ([dac-cursor.md](dac-cursor.md#2-what-is-display-bus-address-0x22)).
 - The diagnostic names indexed 0x304 `CURSOR_CLR_2`, but it is the part's cursor colour 1; the diagnostic's numbering is its own.
 - The diagnostic's table mask for the pixel mask is 0x3ff but the read-back compares eight bits, so the register is eight bits wide.
 - The diagnostic writes the index as one 32-bit word equal to the block address plus the register number rather than as two byte writes; how the high byte arrives is **unknown** ([dac-cursor.md](dac-cursor.md#unknowns-with-tests)).

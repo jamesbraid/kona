@@ -16,7 +16,7 @@ The other buses on the same chip, **established** by name and width: an external
 
 **Established** (the method). Within one form (below), take each record bit and compare it with each W bit over all the form's non-padding words. Most record bits equal one W bit, or its inverse, in every word or in at least 99.5% of them. [ge_wiring.tsv](ge_wiring.tsv) gives the source and agreement count for all 256 record bits in each of the 15 forms. A record bit that follows no single W bit is marked decoded: it is a function of several W bits.
 
-So the record is a decoded control word. Each field of W lands, unchanged, at a fixed place in the record, and the form selects which W bits go where. An earlier reading took the record bytes as fields and found their values unrelated to W ([ge_u_bitmap.tsv](ge_u_bitmap.tsv)); fields do not sit on byte boundaries, which explains that result.
+So the record is a decoded control word. Each field of W lands, unchanged, at a fixed place in the record, and the form selects which W bits go where. The record bytes are not fields: fields do not sit on byte boundaries, so their values look unrelated to W ([ge_u_bitmap.tsv](ge_u_bitmap.tsv)).
 
 ## The program files
 
@@ -229,7 +229,7 @@ The record group R88-72 (`seq` in the listings) and R209-199 (`cc`) control the 
 
 **Established** (by count, production `ge.u`): the end of a command has the eight-word shadow of a return. Of the 499 group-31 R88 transfers followed by a `ge_symbols` label within nine words, 497 have the label at the ninth word, and 443 of those put work in at least one of words five to eight. `mMatrixMultCCW` is one: its last seven stores (0xedf-0xee5) sit in words one to seven after the transfer at 0xede, and three of them (0xee3-0xee5) lie past a four-word shadow.
 
-This replaces the earlier reading that every code-4 transfer to address 0 is the end of a command: that holds for group 31 only.
+A code-4 transfer to address 0 ends a command in group 31 only.
 
 ## Operations, conditions and FIFOs
 
