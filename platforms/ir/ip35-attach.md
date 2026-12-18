@@ -13,7 +13,7 @@ Both archives are from the same 6.5.30m install: `usr/cpu/sysgen/IP35boot/kona.a
 | Member | Result |
 |---|---|
 | `gfx_io_space`, `kona_attach`, `kona_context`, `kona_crash`, `kona_ddrn`, `kona_debug`, `kona_dma`, `kona_frs`, `kona_genlock`, `kona_geprint`, `kona_info`, `kona_intr`, `kona_ioctl`, `kona_mapram_hip2`, `kona_mem`, `kona_nclops`, `kona_sched`, `kona_setup`, `kona_share`, `kona_stubs`, `kona_video` | identical in every dumped section and in the relocated disassembly (21) |
-| `kona_edtinit` | identical `.text`; the only difference is in `.rodata`, the board-name string, `KONAL` on IP27 and `KONAD` on IP35 |
+| `kona_edtinit` | identical `.text`; the only difference is in `.rodata`, the board-name string, `KONAL` on IP27 and `KONAD` on IP35 (the IP19 and IP25 builds hold `KONA` and `KONAS` in the same place and the IP21 build `KONAT`; see [board-parts-by-generation.md](board-parts-by-generation.md#which-tool-prints-which-name)) |
 | `kona_flow`, `kona_intr_hip2`, `kona_timeout` | one change: a halfword read from a fixed kernel address, `0xffffffffffffc420` on IP27 and `0xffffffffffffc428` on IP35 (6, 6 and 2 sites). It is the current processor's number in the per-processor page, which is 8 bytes later in the IP35 kernel (**inferred**: `kona_fc_attach` multiplies it by 16 to index a table of per-processor records) |
 | `kona_map` | `KONAunmapgfx` clears eight 8-byte slots at record offsets 104 to 160 on IP35 where IP27 clears the two at 104 and 112; same processor-number offset change. What the slots hold is unknown; no register is touched |
 | `kona_edtinit_hip2` | node shift 33, a different board-record match, and a Hub set-up call (below) |
@@ -70,3 +70,4 @@ IP27 also blocks error-interrupt number 8 on the Hub for the whole attached time
 | What mode 2 and the overflow field do in the Bedrock (the arguments' arithmetic is read, above) | `kona_attach`, `hub_widget_reset`, IP35 `hub_setup_prb` | a Hub or Bedrock description |
 | Bedrock meaning of the graphics-register fields and the missing valid bit | both `kona_fc_attach` bodies | a Bedrock description |
 | Why IP35 does not block error interrupt 8 | both bodies | the error-interrupt map of each Hub |
+| Whether any release shipped an IP21 `kona.a`, which would hold `KONAT` | the 6.2, 6.5.0 and 6.5.22 media and the 6.5.23 and 6.5.24 install databases list none | an IP21 kernel object from a 6.2 patch or a 6.5.x overlay disc not held |

@@ -137,7 +137,7 @@ Per window and per context, set-up repeats through the buffer-configuration hand
 | Frame buffer per RM | 80 MB | 40 MB (inferred) | 80 MB | 80 MB | up to 2.5 GB | 80 MB (inferred) |
 | Raster-memory budget per RM, 32-bit words | 5 x 2^22 | half of that | 5 x 2^22 | 5 x 2^22 | 5 x 2^27 | 5 x 2^22 (same class as IR2) |
 | Texture size code in the slot word | 1 or 2 | 1 or 2 | 2 | 4 | 6 | 2 (inferred) |
-| Kernel board name | `KONA`, `KONAS` | `KONAL` | `KONAL` | `KONAL` or `KONAD` | `KONAD` | not held |
+| Kernel board name | `KONA` (IP19), `KONAT` (IP21), `KONAS` (IP25) | `KONAL` | `KONAL` | `KONAL` or `KONAD` | `KONAD` | not held |
 
 The IR2E column rests on the board-set decode and a product table and `hinv` capture, with no IR2E `gfxinfo` or netlist ([IR2E and IR3 products](../../platforms/ir/ir2e-ir3-products.md#124-product-rows)): the set, RM9 part number and 64 MB are established, the rest **inferred**; its RM identity word differs from IR3's, so the firmware does not map it to set 5. The grades: chip counts and netlists established; the board-set-to-product mapping, the 80 MB per RM unit and the 32-bit word unit **inferred** from published figures; the IR3 chip counts come from a published capture, not a netlist; Reality's 40 MB is **inferred** from its halved budget and the published 80 MB limit of a two-RM Reality deskside ([what the published manuals add](README.md#what-the-published-manuals-add)). No netlist is held for the IR3 board: `rm10` (10 `imp8dc`) is the IR4 board's, and IR3 has twenty image processors.
 

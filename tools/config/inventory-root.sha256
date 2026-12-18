@@ -1,4 +1,6 @@
 b76d2f209cf803457f861a924f1710628d36a34ca92163dc97617017768dee51  usr/bin/X11/xsetmon
+be0cab5e3ea4a98bddb40edeb8a6f6d8786af029a70f433a03ee13de570ec685  usr/cpu/sysgen/IP19boot/kona.a
+2a92a1f720f474d0146c1ea7b9d7b47e194465434c95b76e7ac3d55f62cafe16  usr/cpu/sysgen/IP25boot/kona.a
 28186f9362dcd19ec0e590d1bd4e449e2bde31515fc38e2b192f4539d3c753d3  usr/cpu/sysgen/IP27boot/gfx.o
 edd7c445a60b89a05338c44bc8e4bc94722aa1d34711327bf60d5e8529fd03b7  usr/cpu/sysgen/IP27boot/gfxs.a
 8e7edd0d5959335c420cae98f412f1b5168b0d2cc38fa599a6d24fbfdddd80bb  usr/cpu/sysgen/IP27boot/gfxstubs.a

@@ -141,6 +141,10 @@ The 6.5 Foundation 1 disc carries the same KONA files under the paths in section
 (IP27KONA, IP27KONA32, IP27KONA64 and the older IP19/IP25 variants). Section 5 gives the
 debug level. It has no VPro.
 
+## 3a. IRIX 6.5.22, IP19 and IP25 kernels
+
+`usr/cpu/sysgen/IP19boot/kona.a` (335268 bytes, SHA-256 `be0cab5e3ea4a98bddb40edeb8a6f6d8786af029a70f433a03ee13de570ec685`) and `usr/cpu/sysgen/IP25boot/kona.a` (333604 bytes, SHA-256 `2a92a1f720f474d0146c1ea7b9d7b47e194465434c95b76e7ac3d55f62cafe16`) are the driver archives of the Onyx and Challenge hosts, unpacked from the IRIX 6.5.22 Overlays 1 disc (`eoe_6522m`, subsystem `eoe.sw.gfx`) with `tools/extract-irix media` of the Origami repository. 6.5.22 is the last release that ships them. They name the pipe `KONA` (IP19) and `KONAS` (IP25): [board names by host](../platforms/ir/board-parts-by-generation.md#which-tool-prints-which-name). The 6.5.0 base-media builds of the same two archives (SHA-256 `e829ee4d42e8f920fcd7ab895aa1420b794ac5876fd2bc8747dd31d67e8cf151` and `dcf5e20bf1ffebcfaa30adcd25dd5d90e5fafc55ed8c6d35bbc5520716b678a3`) are cross-checks and are not pinned, because `root/` holds one file per path.
+
 ## 4. Symlinks
 
 These blocks list the committed symlinks. `archives` lines are `ARCHIVE LINKDIR`: the

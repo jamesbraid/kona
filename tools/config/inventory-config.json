@@ -101,6 +101,8 @@
       "group": "kernel",
       "role": "board-kernel",
       "paths": [
+        "usr/cpu/sysgen/IP19boot/kona.a",
+        "usr/cpu/sysgen/IP25boot/kona.a",
         "usr/cpu/sysgen/IP27boot/kona.a",
         "usr/cpu/sysgen/IP35boot/kona.a"
       ]
