@@ -1,4 +1,4 @@
-{"doc":"devices/ge/GE.h:179","grade":"understood","row":0,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:185","grade":"understood","row":0,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:348","grade":"understood","row":1,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:359","grade":"understood","row":2,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:382","grade":"understood","row":3,"section":"","state":"Done"}
@@ -21,7 +21,7 @@
 {"doc":"devices/hip/HIP.h:810","grade":"understood","row":20,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:830","grade":"understood","row":21,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:78","grade":"understood","row":22,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:179","grade":"understood","row":23,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:185","grade":"understood","row":23,"section":"","state":"Done"}
 {"doc":"software/kernel/kernel.md#pipe-memory-pools-and-their-descriptors","grade":"understood","row":24,"section":"Pipe memory pools and their descriptors","state":"Done"}
 {"doc":"devices/hip/HIP.h:130","grade":"understood","row":25,"section":"","state":"Done"}
 {"doc":"devices/hip/HIP.h:137","grade":"understood","row":26,"section":"","state":"Done"}

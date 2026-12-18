@@ -1,5 +1,5 @@
 {
-  "checklist_key": "c82312f0fc82b3c55deea0ddbbba7e8b9c75a0ce30894cbaa3295821c6e67794",
+  "checklist_key": "718b71b3a2a51acb773684f13b9baaeddf4560d253664bb3dec1676a727f14ff",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -2638,7 +2638,7 @@
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 614,
-      "understood_with_open": 11
+      "understood_with_open": 12
     },
     {
       "audited_date": "2026-10-29",
