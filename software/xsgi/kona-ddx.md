@@ -6538,7 +6538,7 @@ The 137 functions below have different bytes in `usr/lib/X11/dyDDX/konad.so` and
   Against `konal.so`: 1 of 34; immediates only; low halves: 1; first at +0x8; gp 0x98810 and 0x98830.
 - `cfb32FillBoxTileOdd` (konad.so, address 0x5074c0, 56 bytes): **established.** Wrapper with no test of its own: it calls
   `cfb32FillBoxTile32sCopy` with its first six arguments unchanged and the seventh and eighth set to 3 and -1 (n32 registers a6 and
-  a7), then returns that call's result. The raster-op test the earlier text described is not in this body. Against `konal.so`: 1 of
+  a7), then returns that call's result. The raster-op test is not in this body. Against `konal.so`: 1 of
   14; immediates only; low halves: 1; first at +0x8; gp 0x98780 and 0x987a0.
 - `nfbSaveAreas` (konad.so, address 0x507500, 80 bytes): **inferred.** Save-under hook that calls `nfbDoBitBltSP` with its five
   arguments rotated: the arguments (a0, a1, a2, a3, a4) go out as (a0, a4, a1, a2, a3), followed by 3 and -1 as the sixth and

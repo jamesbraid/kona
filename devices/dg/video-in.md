@@ -12,7 +12,7 @@ Grades and citations as in the genlock page. Library lookups (`techpubs`, `irix-
 | Which DG option takes video in? | Sirius (the PAB2 board), a first-generation option. The X module refuses it on an Onyx2 | established (checker string "Onyx2 does not support Sirius option board") |
 | Does the pipe have a video-in path at all? | Yes: a video bus. The firmware has video forms of copy-pixels, copy-to-texture and read-pixels, a `SetupVbus`/`StartVbus` distributor sequence and a "GPI vid-bus interface" the diagnostics test with output DMA | established (firmware and `irsaudit`) |
 | What uses it? | Only a GLX video-source path (`glXCreateGLXVideoSourceSGIX`) that loads `libvl.so`, and the firmware token `HP_VIDEO_SOURCE` that `libGLcore` sends. No kernel driver code, no DG register and no shipped KONA tool starts a transfer | established (absence for the driver) |
-| What enables the video forms? | `HP_READBUFFER_CONFIG` with level -3, sent by `kona_readconfig` for a video-source read drawable; see [video-bus.md](video-bus.md) (this corrects the earlier text here, which said no sender was found) | established |
+| What enables the video forms? | `HP_READBUFFER_CONFIG` with level -3, sent by `kona_readconfig` for a video-source read drawable; see [video-bus.md](video-bus.md) | established |
 
 ## 1. The DG and its options
 

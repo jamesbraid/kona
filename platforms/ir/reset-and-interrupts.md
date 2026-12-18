@@ -1,6 +1,6 @@
 # Reset and interrupt semantics a miniport needs
 
-What the shipped IRIX 6.5.30m software does to reset the pipe, to take its interrupts and to recover it after a hang, collected into one place for a driver that is not IRIX, with each open question stated against the evidence that would settle it. The register-level detail stays in [the XG page](../../devices/xg/README.md) and [the host-interface page](../../devices/hip/README.md); this page adds what was read for the gaps a miniport design met, and says where the earlier text was incomplete.
+What the shipped IRIX 6.5.30m software does to reset the pipe, to take its interrupts and to recover it after a hang, collected into one place for a driver that is not IRIX, with each open question stated against the evidence that would settle it. The register-level detail stays in [the XG page](../../devices/xg/README.md) and [the host-interface page](../../devices/hip/README.md); this page adds what was read for the gaps a miniport design met, .
 
 Ratings are the six of the QEMU manual-page rules. **Software expectation** is what a shipped binary does or assumes, read from its disassembly (kernel `kona.a` of IP27 and IP35, `gfxinit`, `ireeprom`, `arm1.u`, the committed disassembly of the IP27 kernel object): it is not a statement about silicon. **Inferred** gives its reasoning. **Unknown** gives the routes tried. **Established** is kept for published documents and file bytes. No hardware was read and nothing was run.
 

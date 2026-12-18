@@ -1146,7 +1146,7 @@
 "KONA_SDB_TABLE_DESC":["count # name table offset #"],
 "KONA_SDB_TYPE_BOOL":["int holding # or #"],
 "KONA_SDB_TYPE_STRING":["u length bytes padded to #"],
-"KONA_SELECT_CURSOR":["crosshair id sets the screen s current slot screen private # to # and selects mode # id with address # and hot spot # #", "established arm side id # and id # in id", "established buffer layout helpers # and #", "established id # id id # the static helpers # # and #", "first word slot x # then # words from the cursor record s buffer its # then id with #", "the mode goes to cursor register # and the address to # at the next video interrupt so the address in # is the same slot x # the cursor load used", "the module builds it helper # or # when the record at # exists and its byte # is non zero id # # re read on id the earlier text had the two swapped"],
+"KONA_SELECT_CURSOR":["crosshair id sets the screen s current slot screen private # to # and selects mode # id with address # and hot spot # #", "established arm side id # and id # in id", "established buffer layout helpers # and #", "established id # id id # the static helpers # # and #", "first word slot x # then # words from the cursor record s buffer its # then id with #", "the mode goes to cursor register # and the address to # at the next video interrupt so the address in # is the same slot x # the cursor load used", "the module builds it helper # or # when the record at # exists and its byte # is non zero id # # re read on id"],
 "KONA_SYNC_SEL_COMPOSITE":["type # composite on a colour port"],
 "KONA_SYNC_SEL_HORIZONTAL":["composite ttl on the aux port"],
 "KONA_SYNC_SEL_NONE":["refused on the aux port"],

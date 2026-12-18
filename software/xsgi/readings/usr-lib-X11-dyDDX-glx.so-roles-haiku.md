@@ -960,7 +960,7 @@ a stripped big-endian MIPS image (ELF header flags 0x20000022). Callees go throu
   **Inferred.** Loads the four bytes at offsets 0 to 3 of the request, zero-extended, and passes them as a0 to a3 to the unnamed target at gp-0x69a8. Each field is a single byte, so no reversal is needed.
 
 - `__glXDisp_PointParameterfSGIS` in `usr/lib/X11/dyDDX/glx.so` at 0xed1970
-  **Inferred.** Passes the word at offset 0 in a0 and the float at offset 4 in f13 to the unnamed target at gp-0x69cc, with no reversal. The name points to the point-parameter float request, which this pass does not confirm.
+  **Inferred.** Passes the word at offset 0 in a0 and the float at offset 4 in f13 to the unnamed target at gp-0x69cc, with no reversal. The name points to the point-parameter float request, which is not confirmed here.
 
 - `PanoramiXVisualsCleanup` in `usr/lib/X11/dyDDX/glx.so` at 0xed1710
   **Inferred.** Frees the per-screen visual arrays and clears their pointers and counts. It loops over the count at offset 0x44 of the object at gp-0x6f24, calling the unnamed free routine at gp-0x6f28 on each array pointer at gp-0x6f4c and zeroing that slot. It then frees and zeroes a fixed set of global pointers and their counts, and walks the table at gp-0x6f78 freeing each sub-array.
@@ -1169,7 +1169,7 @@ Not decoded: the unnamed local routines at 0xee9c90, 0xee69f0 and 0xee36a0, whos
 
 Chunk 002:
 
-These routines are longer than fifteen minutes of reading for this pass and were not described: `__glXDispSwap_Frustum` (1124 bytes), `glxGetFBConfigs` (3760 bytes), `__glXDispSwap_ConvolutionParameterivEXT` (484 bytes), `glx_rt_DispSwapGetTexGeniv` (1040 bytes), `glx_rt_DispGetDoublev` (608 bytes), `glx_rt_DispSwapGetMinmaxParameterfv` (1040 bytes), `__glXDispSwap_TexEnviv` (484 bytes), `__glXDispSwap_TexImage2D` (1252 bytes), `glxSwapRenderLarge` (2148 bytes), `__glXDispSwap_TexImage1D` (1240 bytes), `__glXDispSwap_SpriteParameterivSGIX` (396 bytes).
+These routines are longer than fifteen minutes of reading and were not described: `__glXDispSwap_Frustum` (1124 bytes), `glxGetFBConfigs` (3760 bytes), `__glXDispSwap_ConvolutionParameterivEXT` (484 bytes), `glx_rt_DispSwapGetTexGeniv` (1040 bytes), `glx_rt_DispGetDoublev` (608 bytes), `glx_rt_DispSwapGetMinmaxParameterfv` (1040 bytes), `__glXDispSwap_TexEnviv` (484 bytes), `__glXDispSwap_TexImage2D` (1252 bytes), `glxSwapRenderLarge` (2148 bytes), `__glXDispSwap_TexImage1D` (1240 bytes), `__glXDispSwap_SpriteParameterivSGIX` (396 bytes).
 
 Chunk 008:
 

@@ -38,10 +38,8 @@ adopt are under "Proposed command-table rows".
    remainder relies on it. Inferred for lines (sender design); inferred for
    points and rectangles (from the sender code); nothing shows it for polylines.
 8. The sender's word counts after the token for 0x15b, 0x15c, 0x15d and 0x15e
-   are 1, 7, 2 and 7 (established, all four X server builds). An earlier
-   statement of 2, 7, 2, 7 was wrong for 0x15b: it took the map's count of 2,
-   or the two points a remainder draws once its preload is counted, for the
-   words sent. The map counts are 2, 12, 2, 12 and are not the sender's
+   are 1, 7, 2 and 7 (established, all four X server builds). Do not take the map's count of 2, or the two points a remainder draws once its
+   preload is counted, for the words sent. The map counts are 2, 12, 2, 12 and are not the sender's
    framing for any of the four. See the next section. No firmware handler
    reads a count for these tokens: all four are routed in hardware, and the
    map-word count field (bits 6-10 of entries 0x58584881, 0x58584b01,
@@ -251,12 +249,12 @@ word, then a graphics-context-independent state token whose effect is visible,
 and the same with a second payload word. A pipe that takes the map's count
 would swallow the state token in the first stream.
 
-**Wrong earlier claims.** "0x15b is two words": wrong for the sender (one).
+**Word counts.** The sender sends 0x15b as one word, not two.
 "0x15d is two words": right as a wire count, but its source pointer is odd
-(see section 6). The command table's single-form note said the single forms
-carry two points because the segment count is the operand count minus one; that
-is right, but those points are the preload plus the token, not two words after
-it. The old opengl.md row's "2, 7, 2, 7" is corrected to 1, 7, 2, 7.
+(see section 6). The command table's single-form note says the single forms
+carry two points because the segment count is the operand count minus one; those
+points are the preload plus the token, not two words after
+it. 
 
 ## 4-5. Polyline last vertex and closing vertex
 
