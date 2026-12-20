@@ -1,0 +1,13 @@
+# Old findings of lint-headings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+devices/rm/raster-rules.md	heading-dated	3	existing when the check was added
+formats/token/clip-texgen-doubles.md	heading-dated	1	existing when the check was added
+platforms/ir/ir2e-ir3-products.md	label-line	1	existing when the check was added
+questions/README.md	heading-dated	12	existing when the check was added
+questions/README.md	label-line	1	existing when the check was added
+references/documents/published-sources.md	label-line	1	existing when the check was added
+software/diags/irsaudit-releases.md	heading-check-record	1	existing when the check was added
+software/diags/irsaudit-releases.md	label-line	3	existing when the check was added
+software/diags/irsaudit.md	label-line	1	existing when the check was added
+software/userland/setup-tools.md	label-line	1	existing when the check was added
+software/video/display-formats.md	label-line	1	existing when the check was added
+software/xsgi/kona-ddx.md	label-line	3	existing when the check was added
