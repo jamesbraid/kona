@@ -437,7 +437,7 @@ The firmware handler keeps the words and `dgLoadChannelGenlockParams` writes VOC
 | 90 | `DoDGRqstDVPMult2Freq` | 1 | 0x3400, 0xcd00 |
 | 91, 92 | `DoDGRqstVBOBCommand`, `DoDGRqstGetVBOBReply` | 42, 1 | I2C messages to the VBOB option |
 
-**Established** (`i2c_init`, `i2c_start`, `i2c_stop`, `i2c_sendbyte`, `i2c_recvbyte`, `read_edid`). The I2C controller is two bus words at an address the code takes from a variable: a data word and a control word. The control values written are 0x80, 0xc1, 0xc5, 0xc3 and 0x40, and the set-up writes 0x50, 0x1c and 0x14 to the data word between control writes 0x80 and 0xa0. **Inferred:** a PCF8584-style controller (0xc5 start, 0xc3 stop, 0xc1 idle), from the values matching that part's control bits.
+**Established** (`i2c_init`, `i2c_start`, `i2c_stop`, `i2c_sendbyte`, `i2c_recvbyte`, `read_edid`). The I2C controller is two bus words at an address the code takes from a variable: a data word and a control word. The control values written are 0x80, 0xc1, 0xc5, 0xc3 and 0x40, and the set-up writes 0x50, 0x1c and 0x14 to the data word between control writes 0x80 and 0xa0. **Inferred:** a PCF8584-style controller (0xc5 start, 0xc3 stop, 0xc1 idle), from the values matching that part's S1 control bits in the Philips PCF8584 datasheet (Library `datasheets/pcf8584-i2c-bus-controller-philips.pdf`); the 0x80, own address, 0xa0, clock 0x1c, 0xc1 order of the set-up is the datasheet's own initialisation sequence. No source names the part on the board.
 
 ### Helper functions
 
