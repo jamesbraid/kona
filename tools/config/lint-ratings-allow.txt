@@ -9,8 +9,6 @@ devices/rm/raster-rules.md	table-cell	4	existing when the check was added
 formats/token/command-table.md	table-cell	67	existing when the check was added
 formats/token/fog-polymode-smoothing.md	table-cell	10	existing when the check was added
 formats/token/volume-detail-sharpen.md	table-cell	12	existing when the check was added
-platforms/ir/ir2e-ir3-products.md	marker-label	1	existing when the check was added
-platforms/ir/ir4-against-ir3.md	table-cell	2	existing when the check was added
 platforms/ir/non-irix-driver.md	table-cell	4	existing when the check was added
 platforms/ir/quick-answers.md	partial-list	1	existing when the check was added
 platforms/ir/xsgi-events-and-manager-messages.md	partial-list	1	existing when the check was added
