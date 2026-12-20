@@ -9,7 +9,7 @@ Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and 
 
 Unit `xg`, macro prefix `XG`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

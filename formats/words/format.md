@@ -9,7 +9,7 @@ Bit layouts of the multi-field words of the host command stream, and the engine 
 
 Unit `words`, macro prefix `WORD`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

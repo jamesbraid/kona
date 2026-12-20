@@ -9,7 +9,7 @@ Header words of the shipped microcode files, the tags the host loader and the AR
 
 Unit `ucode`, macro prefix `UCODE`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

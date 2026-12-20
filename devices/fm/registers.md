@@ -9,7 +9,7 @@ Frame-manager registers on the display bus: the swap strobe, the per-channel dis
 
 Unit `fm`, macro prefix `FM`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

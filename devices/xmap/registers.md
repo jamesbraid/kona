@@ -10,7 +10,7 @@ XMAP direct registers, indirect-memory ports and the words written through them.
 Unit `xmap`, macro prefix `XMAP`.
 Default source: command-table.md sections 6.3, 6.4 and 7.1 to 7.5.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

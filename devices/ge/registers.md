@@ -9,7 +9,7 @@ Two register sets of the geometry engine (GE11): the control and status register
 
 Unit `ge`, macro prefix `GE`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
