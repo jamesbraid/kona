@@ -10,10 +10,10 @@ Labels follow [AGENTS.md](../../AGENTS.md): **established** (read in full, with 
 
 | # | Question | Answer | Grade |
 |---|---|---|---|
-| 1 | Can the gold signatures decide the rules? | Not with what is held. Register widths and the covered buses are known; polynomial, seed, gating and the bit order of the covered words are in silicon and appear in no software. | widths and buses established; polynomial unknown |
-| 2 | 1/256 to 1/8 reduction | Truncate or round: unknown. The engine's own float-to-1/256 step rounds to nearest, ties to even. | reduction unknown; engine step inferred |
+| 1 | Can the gold signatures decide the rules? | Not with what is held. Register widths and the covered buses are known; polynomial, seed, gating and the bit order of the covered words are in silicon and appear in no software. | established (widths and buses); unknown (polynomial) |
+| 2 | 1/256 to 1/8 reduction | Truncate or round: unknown. The engine's own float-to-1/256 step rounds to nearest, ties to even. | unknown (reduction); inferred (engine step) |
 | 3 | Edge tie owner | No source states it. The only board-derived hint (the kernel's rectangle fill) favours right and top. | inferred, weak, coupled to the sample position |
-| 4 | Guard band | Four factors in engine words 0x71-0x74, built by the viewport handler from four offsets the ARM firmware computes. The band reaches the edge of the padded window region, or is exactly the viewport. | arithmetic established; meaning inferred |
+| 4 | Guard band | Four factors in engine words 0x71-0x74, built by the viewport handler from four offsets the ARM firmware computes. The band reaches the edge of the padded window region, or is exactly the viewport. | established (arithmetic); inferred (meaning) |
 | 5 | Near and far clip, colour and depth rounding | Clip is single precision, exact planes, Sutherland-Hodgman. Depth store is a leading-ones floating word. Colour and depth rounding in the raster chips: unknown. | clip established; store layout established for the clear path; rounding unknown |
 
 ## 1. The CRC route

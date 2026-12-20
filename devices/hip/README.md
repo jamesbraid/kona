@@ -556,7 +556,7 @@ The load is ten sections. Each load address is the one the loader writes to `HH_
 | 7 | `ged1b.u`, second chunk | 0xf0a-0x1749 | ARM 0x4096b44 | established |
 | 8 | `ge11.u`, first chunk | 0x79-0x22b48 | ARM 0x4097384 | established |
 | 9 | `ge11.u`, second chunk | 0x22b51-0xb732c | ARM 0x40b9e54 | established |
-| 10 | section directory, 56 words | after section 3 | ARM 0x40953d8 | address established; field names inferred |
+| 10 | section directory, 56 words | after section 3 | ARM 0x40953d8 | established (address); inferred (field names) |
 
 Section 4 is the ARM's reset code. Its eleven words zero 128 words over ARM 0xa00000-0xa00fe0 and branch to the image's linked base plus its entry offset (`arm1.u` header words 10 and 3). The ARM first runs after the write to `HH_ARM_UNSTALL` (0x328), which the loader makes last; that order is **inferred**.
 
