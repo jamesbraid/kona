@@ -46,9 +46,9 @@ The method: pair each `ge.hex` word W with the record of the same address in `ge
 - Which record bytes a W bit reaches depends on the form. In form 15, the first 32-bit word of the record equals W[31:0] in all 4610 words. In form 14, record bytes 3 and 2 equal W[7:0] and W[15:8] in all 14833 words. Across forms, W[66:62] mostly changes record byte 8, W[60:56] byte 10, W[42:38] byte 12 and W[50:44] byte 9 (see the table for counts and exceptions).
 - For most other bytes in most forms, no contiguous run of W bits up to 8 wide reproduces the byte value (for example record byte 12 versus W[42:38] matches 0 of 4610 form-15 words), although flipping a bit changes only that byte.
 
-**Inferred:** the `ge.u` record is a decoded form of the instruction, with one byte per control field, and the decoding is not an identity for most fields. It may be a lookup (for example a one-hot or encoded-to-index conversion by the assembler), which the single-bit method cannot invert. The record bytes' value ranges (byte 8 has up to 133 distinct values in form 7, byte 5 only 2) fit that reading.
+**Inferred (byte-level reading):** the `ge.u` record is a decoded form of the instruction, with one byte per control field, and the decoding is not an identity for most fields. It may be a lookup (for example a one-hot or encoded-to-index conversion by the assembler), which the single-bit method cannot invert. The record bytes' value ranges (byte 8 has up to 133 distinct values in form 7, byte 5 only 2) fit that reading.
 
-**Superseded:** the record is a bit-level decoded control word, not one byte per field; [ge_isa.md](ge_isa.md) maps every record bit to its W bit per form. The paragraph below is kept for the byte-level evidence.
+The record is in fact a bit-level decoded control word, not one byte per field; [ge_isa.md](ge_isa.md) maps every record bit to its W bit per form. The byte-level evidence above shows why no byte-per-field decode fits.
 
 **Unknown (byte-level reading):** the value mapping of each byte and the meaning of the forms. A decoder of `ge.hex` fields from the instruction-set text in the build string table, or the `gefields.h` field names referenced by the line table, would settle it; the line table names the file but not its contents.
 
