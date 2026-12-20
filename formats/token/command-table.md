@@ -18,14 +18,14 @@ The names are role names in plain words, written for someone who transcribes the
 | S4 | [routed tokens](../../devices/ge/ge-routed-tokens.md) and [hardware-routed tokens](../../software/ucode/arm1.md#hardware-routed-tokens-from-command-number-to-engine-handler) |
 | S5 | [display requests one by one](../../software/ucode/dg_requests.md) and [display requests](../../devices/dg/README.md#display-requests) |
 | S6 | [XMAP registers, memories and the fast list](../../devices/dg/README.md#xmap-registers-memories-and-the-fast-list) |
-| S7 | [cursor](../../devices/dg/README.md#cursor), [cursor memory](../../devices/dg/README.md#cursor-memory) and the display back end answers, question 1 ([open questions](../../questions/README.md#display-back-end-cursor-display-ids-colour-path-gamma-pages-overlays-2026-11-07)) |
+| S7 | [cursor](../../devices/dg/README.md#cursor), [cursor memory](../../devices/dg/README.md#cursor-memory) and the display back end answers, question 1 ([open questions](../../questions/README.md#display-back-end-cursor-display-ids-colour-path-gamma-pages-overlays)) |
 | S8 | the display back end answers, question 2: display-id window kinds, mode byte and pixel layouts (same section) |
 | S9 | [colour maps and gamma tables](../../devices/dg/README.md#colour-maps-and-gamma-tables) and the display back end answers, questions 3 and 4 |
 | S10 | [the firmware's display-bus window](../../devices/dg/README.md#the-firmwares-display-bus-window) |
 | S11 | [VOC registers](../../devices/dg/README.md#voc-registers), [the video-format load](../../devices/dg/README.md#the-loadformat-request-383-words) and [the video requester](../../devices/dg/README.md#the-video-requester) |
 | S12 | [the register-write word](../../devices/rm/README.md#the-register-write-word), [the 89-word register shadow](../../devices/rm/README.md#the-89-word-register-shadow) and [shadow word map](../../devices/ge/ge-shadow-words.md) |
 | S13 | [DG.h](../../devices/dg/DG.h), the XMAP and video DAC register list |
-| S14 | the architecture-plan answers, question 13: the window and clip set-up request ([open questions](../../questions/README.md#kona-architecture-plan-open-hardware-questions-2026-11-07)) and the display microcode listing [arm1.s](../../software/ucode/arm1.s) |
+| S14 | the architecture-plan answers, question 13: the window and clip set-up request ([open questions](../../questions/README.md#kona-architecture-plan-open-hardware-questions)) and the display microcode listing [arm1.s](../../software/ucode/arm1.s) |
 | S15 | the diagnostic's raster register field table ([raster_registers.tsv](../../software/diags/kpm/raster_registers.tsv)) and [RM.h](../../devices/rm/RM.h) |
 | S16 | [the command stream as the ARM reads it](../../devices/hip/README.md#the-command-stream-as-the-arm-firmware-reads-it) and [HIP.h](../../devices/hip/HIP.h) |
 | S17 | [buffer swap and retrace wait](../../devices/dg/README.md#buffer-swap-and-retrace-wait) |

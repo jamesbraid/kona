@@ -6,7 +6,7 @@ Each entry gives the owning file, the routes already tried and the next route to
 
 The "Next route" cells below were converted from requests for measurements on a running pipe and still describe that measurement. Each owner rewrites its section into software routes and works through them.
 
-## Route triage (2026-11-01)
+## Route triage
 
 Each open entry below carries a route tag. The tag says what can settle it:
 
@@ -170,7 +170,7 @@ Route c, recorded only:
 
 ---
 
-## Published sources, route tried (2026-10-29)
+## Published sources, route tried
 
 Papers, technical reports and patents were searched for every open entry below; [published-sources.md](../references/documents/published-sources.md) holds the identity and facts of each source. Result by entry, so no later reader repeats the route:
 
@@ -182,7 +182,7 @@ Papers, technical reports and patents were searched for every open entry below; 
 - [software now] **Clip-map registers** (`TM_DRAW_CLIP_OFFSET`, `TM_DRAW_CLIP_BKPT` in [RM.h](../devices/rm/RM.h)): the clip-map patent and the paper support the readings (offset pair, stack-to-pyramid break point, 16 levels), inferred.
 - [software now] **Display-generator state tables** ([dg page](../devices/dg/README.md)): the video-format patent gives the roles of line-type, line-count, line-length and signal tables (inferred).
 
-## Manual disagreements (2026-10-30)
+## Manual disagreements
 
 Places where two published SGI documents, or a document and a binary, say different things. The documents are stored under [references/documents/](../references/documents/README.md); page numbers are PDF page indexes. Each entry names the routes tried and the next route. No hardware is available, so every next route is software or published text.
 
@@ -190,7 +190,7 @@ Places where two published SGI documents, or a document and a binary, say differ
 |---|---|---|---|
 | [software now] Which RM each InfiniteReality generation carries: the Onyx2 technical report says InfiniteReality is GE14 with RM7 and InfiniteReality2 is GE16 with RM9 (source 3); the hardware developer handbook's hinv table lists InfiniteReality for Onyx as "4 GEs, RM6" and InfiniteReality2 for Onyx as "4 GEs, RM7", and Onyx2 as GE14 with RM7/TM7 or RM8 (PDF p. 85, 274-275). The DPLEX guide's `gfxinfo` shows a GE14 system with one RM7 called `KONAL` graphics. | [rm page](../devices/rm/README.md#board-sets-and-pipe-configurations) | The three documents; the netlist names in [rm page](../devices/rm/README.md#chips-on-each-board) (`rm6`, `rm7`, `rm8`, `rm10`, `rm11`, `ge12_*`, `ge14_*`). The handbook is dated May 1997 and names generations by the first-Onyx board sets, so the two are probably describing different products under one marketing name, **inferred**. | Map each hinv graphics name to the `board type` word and `gfxinfo` string the 6.5.30 tools print for it. |
 
-## Display back end: cursor, display ids, colour path, gamma pages, overlays (2026-11-07)
+## Display back end: cursor, display ids, colour path, gamma pages, overlays
 
 Five questions about the display path (InfiniteReality2 on Onyx2, one pipe), each previously inferred from one window-manager trace. Answered from the 6.5.30m X server modules (`kona.so`; `konal.so` and the others share the readings), the visual tables in `konavis.so`, the display microcode (`arm1.u`), `irsaudit` and the published papers. Grades follow the rest of this file. One correction up front: the binaries contain no field of the display id "bits 7:2" (question 2), and the earlier order for the cursor (question 3) holds only for the DAC cursor.
 
@@ -213,7 +213,7 @@ Five questions about the display path (InfiniteReality2 on Onyx2, one pipe), eac
 - *Established (the software contract):* three layers. Each overlay or popup visual advertises a frame-buffer layer (main 0, overlay 1, popup 2) and, for the transparent forms, a transparent pixel of 0; opaque overlays (visual flag 0x40000) advertise none. The X server reserves colour-map entry 0 in overlay and underlay colour maps. The id's mode byte carries an "opaque" bit (0x10) for those visuals.
 - *Inferred:* popup over overlay over main, with overlay or popup pixel value 0 letting the lower layer through and any other value replacing it; an opaque overlay replaces the whole window. This is the advertised X contract; the hardware choice is read nowhere in software. *Unknown:* whether the per-pixel zero test happens in the XMAP from the mode byte (likely, given the opaque bit) and how a window's overlay planes pair with the id of the main window beneath. The 15-bit RGB overlay's transparency rule is also unread.
 
-## Vertex-bus contents, colour interpolation and window-coordinate rounding (2026-11-07)
+## Vertex-bus contents, colour interpolation and window-coordinate rounding
 
 Three questions about vertex set-up (InfiniteReality2 on Onyx2, one pipe), answered from the 6.5.30m geometry microcode listings ([software/ucode/ge_listing/](../software/ucode/ge_listing/)), the diagnostic's vertex writers ([rm page](../devices/rm/README.md#primitive-set-up-happens-in-the-pixel-generator)) and the published papers ([published-sources.md](../references/documents/published-sources.md)). Grades: established (read from a binary or stated by a paper), inferred (reasoned, reasoning given), unknown. No hardware was used. The geometry engines only store floats; the float-to-fixed step and everything after it is chip hardware with no program, so the chip-side parts of these questions can only be bounded here.
 
@@ -238,9 +238,9 @@ Three questions about vertex set-up (InfiniteReality2 on Onyx2, one pipe), answe
 
 Where this lives for the next reader: the packet fields are in [rm page](../devices/rm/README.md#primitive-set-up-happens-in-the-pixel-generator), the routines in [ge_compute.md](../software/ucode/ge_compute.md#perspective-divide-and-viewport-uscreen2s).
 
-## KONA architecture plan: open hardware questions (2026-11-07)
+## KONA architecture plan: open hardware questions
 
-Fourteen architecture questions (InfiniteReality2, one pipe), triaged against what the committed reverse engineering already holds. One line each. Established means read from a shipped binary, the display microcode or a published paper; inferred means reasoned from those, with the reasoning in the cited section; unknown means no read binary or published text reaches it. No new binary reading was done here, and no hardware was used. Questions 4 to 8 and 11 reuse the answers in [display back end](#display-back-end-cursor-display-ids-colour-path-gamma-pages-overlays-2026-11-07) rather than re-deriving them. Routines are described by role rather than by name, as in the sections above.
+Fourteen architecture questions (InfiniteReality2, one pipe), triaged against what the committed reverse engineering already holds. One line each. Established means read from a shipped binary, the display microcode or a published paper; inferred means reasoned from those, with the reasoning in the cited section; unknown means no read binary or published text reaches it. No new binary reading was done here, and no hardware was used. Questions 4 to 8 and 11 reuse the answers in [display back end](#display-back-end-cursor-display-ids-colour-path-gamma-pages-overlays) rather than re-deriving them. Routines are described by role rather than by name, as in the sections above.
 
 1. **Set-up arithmetic. Inferred for the reduction, unknown for the rest (rechecked 2026-11-08, no new evidence).** Vertices arrive as unsigned 12.8 (established), the report's 8 x 8 sub-pixel accuracy implies the 1/256 fraction is cut to a 1/8 grid inside the pixel generator (inferred); the plane-equation widths and the reference point are not stated anywhere read ([rm page](../devices/rm/README.md#primitive-set-up-happens-in-the-pixel-generator)).
 2. **Window-coordinate rounding at the float-to-fix converter.** Engine side answered: the engine subtracts the constant 49152.0 (control word 0xc4), see [command-table.md](../formats/token/command-table.md#77-window-and-clip-set-up-request-token-0x1f3-eleven-words). Converter chip bit extraction: no software reads it (route d, hardware only; the converter has no program).
@@ -270,18 +270,18 @@ Fourteen architecture questions (InfiniteReality2, one pipe), triaged against wh
 
 Candidates for a dedicated pass later: question 6 (the DAC cursor image, readable if a caller of the cursor-load request exists in the X module or a diagnostic), question 13 (the read-back companion of the window and clip request), question 12 (trace which registers the word 19 record field reaches), and question 3 (confirm the sign-to-code step if a chip description turns up). Questions 1, 2, 5, 7, 9 and 11 are raster-chip or XMAP behaviour with no program to read and are likely to stay unknown.
 
-## Raster rules open items (2026-11-17)
+## Raster rules open items
 
 Findings and routes tried are in [devices/rm/raster-rules.md](../devices/rm/raster-rules.md). What is still open, with the next route:
 
-1. **CRC polynomial, seed and sampling of the chip signature registers.** Unknown: no shipped software holds it. Routes tried: `jtcrc_*` readers (bit copies only), the `*_crc_info` register tables (widths only), the gold files, the netlists (pin names only), and a search over the five exactly known vector streams for any degree-64 polynomial with an unknown seed, trailer and final xor (word subsets, 64 bit-order pairs, update steps of 1 to 64, lanes, chunked words, mode bits folded in at any two positions): no match, with a planted-polynomial self-test passing ([raster-rules.md](../devices/rm/raster-rules.md#search-for-the-raster-bus-signature-arithmetic-2026-11-18)). The whole harness sequence is now read and executed ([words around a vector file](../devices/rm/raster-rules.md#the-words-around-a-vector-file-and-the-crc-control-2026-11-18)): every vector file except `tex2d_detail` gets the same 122-write prefix and the same one-write trailer, so the negative result stands; `hip_tbus_crc_mode` is 0 in every collection; `rm_crc_reg` is about 100000 writes of IRIX `random` values, not a short stream. Left: what mode 0 samples and whether the host interface adds cycles of its own (no software route; chip documentation or a netlist with the CRC logic would settle both), and IRIX's `random` (read it from `libc.so.1`, which would make `rm_crc_reg` and the random-vertex tests exact inputs). A wider search would have to model hardware-side bus cycles, which nothing read so far constrains.
+1. **CRC polynomial, seed and sampling of the chip signature registers.** Unknown: no shipped software holds it. Routes tried: `jtcrc_*` readers (bit copies only), the `*_crc_info` register tables (widths only), the gold files, the netlists (pin names only), and a search over the five exactly known vector streams for any degree-64 polynomial with an unknown seed, trailer and final xor (word subsets, 64 bit-order pairs, update steps of 1 to 64, lanes, chunked words, mode bits folded in at any two positions): no match, with a planted-polynomial self-test passing ([raster-rules.md](../devices/rm/raster-rules.md#search-for-the-raster-bus-signature-arithmetic)). The whole harness sequence is now read and executed ([words around a vector file](../devices/rm/raster-rules.md#the-words-around-a-vector-file-and-the-crc-control)): every vector file except `tex2d_detail` gets the same 122-write prefix and the same one-write trailer, so the negative result stands; `hip_tbus_crc_mode` is 0 in every collection; `rm_crc_reg` is about 100000 writes of IRIX `random` values, not a short stream. Left: what mode 0 samples and whether the host interface adds cycles of its own (no software route; chip documentation or a netlist with the CRC logic would settle both), and IRIX's `random` (read it from `libc.so.1`, which would make `rm_crc_reg` and the random-vertex tests exact inputs). A wider search would have to model hardware-side bus cycles, which nothing read so far constrains.
 2. **1/256 to 1/8 vertex reduction (truncate or round) and the tie owner.** Unknown. Routes tried: geometry microcode, firmware, diagnostic, manuals and published papers. Next: item 1, then the `crc_imptest1` rectangle (whole-pixel edges) and its random fractional vertices.
 3. **Window set-up bias and the guard-band factor values for a real window.** The arithmetic that makes engine words 0x71-0x74 is read; the bias word was not found in a recording. Next: find the route by which the kernel's clip request reaches the pipe, then read the bias from a boot recording of the model or from the kernel's request builder.
 4. **Reciprocal and reciprocal-square-root seed tables.** Four data points only; a midpoint-rounded 7-bit table fits the two reciprocal points. Next: any further diagnostic expected value that passes through the seed unit.
 5. **Depth and colour rounding into the stored words.** Unknown; the image-processor DRAM-bus signatures cover the stored words once item 1 is solved.
 6. **Coordinates of `fog`, `rm_crc_tri`, `rm_crc_pgtest` and `rm_crc_pgtest1`.** Not traced: they go through helpers. Next: read the helpers to see whether they send fractional vertices.
 
-## Raster reference open items (2026-11-18)
+## Raster reference open items
 
 Row ids refer to [devices/rm/raster-reference.md](../devices/rm/raster-reference.md). Rows already open in the section above (CRC, snap, tie, guard-band bias, seed tables, depth and colour rounding) are not repeated. Each item below is unknown with the routes tried in its row; "next" is the cheapest route left.
 
@@ -347,7 +347,7 @@ Answered in [rm page](../devices/rm/README.md); the open items are the paragraph
 
 **Option-board channels in the video-control extension (2026-11-11).** The slot numbers of the option channels, the checker's refusals for option boards and the source of `gfxinfo`'s option line are answered and moved to [dg page](../devices/dg/README.md#option-board-channel-slots-and-what-the-software-refuses). Still open: (1) answered and moved to [dg page](../devices/dg/README.md#where-the-records-channel-count-and-option-type-come-from): the firmware writes the `dg` words and the option numbering is a fixed translation. (2) How `konal.so` numbers the channels it reports through `XSGIvcQueryChannelInfo` and what `physicalID` each carries (a client scans them for the id 0xc6 to find the GVO channel); routes tried: the combination loader, the checker, `konAttachXvc`; next route: the callbacks `konAttachXvc` hands to the extension. (3) Whether any DG5-8 with an option board shipped; routes tried: the owner's guides' connector tables and the checker's refusals (all three option boards need a two-channel board); next route: the Onyx2 option-board installation guides for GVO and TVO.
 
-## Rows audit: GE, DG, display tables, RM display and OpenGL (2026-10-29)
+## Rows audit: GE, DG, display tables, RM display and OpenGL
 
 Where this slice stands. Each row still partial names its blocker so the next reader can take it.
 
@@ -648,7 +648,7 @@ Leads from posts, forum threads and a talk. Each was checked against the shipped
 - [hardware only] HN frame scheduler: run the frame scheduler with a vertical-retrace interrupt; the period must follow the video format.
 - [hardware only] GLUT videoresize and shadowmap: run both demos on an IR system; videoresize must change the scanned-out size.
 
-## Open after the driver-facing reading (2026-11-28)
+## Open after the driver-facing reading
 
 Each entry names the routes already tried; the pages linked hold the evidence.
 
@@ -672,7 +672,7 @@ Each entry names the routes tried and the next route. They were found by compari
 11. **G4: colour-map entry widening to the 12-bit gamma index.** Replication of the top two bits is inferred from the diagnostic's address legaliser, not measured. Routes tried: X server loaders, `irsaudit` loaders and legaliser, netlists, the published papers, the Library (no XMAP or ADV716x datasheet). Next: the marker-gamma-page probe in [devices/dac/display-chain-rounding.md](../devices/dac/display-chain-rounding.md#1-widening-the-colour-map-output-to-the-gamma-index), or a datasheet for the XMAP if one is ever found.
 12. **DG5-2 format load: which request Inferno sends and what channel 1 does afterwards.** Still unknown: that Inferno sends the combination request, and what physical channel 1 shows after its re-enable. The answered parts are in [combination-files.md](../devices/dg/combination-files.md) and [dg/README.md](../devices/dg/README.md#loading-a-format-per-channel-or-as-a-combination). Routes tried: the Xsgi request handlers, the `konal.so` record and combination callbacks, `gfxinfo` and log evidence of the model. Next: Inferno's video-control import list, a protocol or `XVC_DEBUG` trace of its start-up, the combination file it loads, then the channel loop's tail in the combination callback.
 
-## Link credit value for part 0xc102 (2026-12-10)
+## Link credit value for part 0xc102
 
 The node PROM's credit table gives 4 credits for part `0xc102`, and the classifier writes 3 into the same `WIDGET_CONTROL` field (bits 12 to 15) of the widget. Both are in [prom-classifier.md](../devices/xg/prom-classifier.md#the-link-credit-table). Which value the link uses is unknown.
 

@@ -1,4 +1,4 @@
-# User clip planes, coordinate generation and double-precision colour (2026-11-10)
+# User clip planes, coordinate generation and double-precision colour
 
 Five open questions about the pipe, answered from the firmware image
 (`software/ucode/arm1.s`, `software/ucode/arm1_functions.md`), the geometry-engine listings
