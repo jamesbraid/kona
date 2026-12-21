@@ -5,9 +5,7 @@ server's polyline commands (tokens 0x15b-0x15e). Sources: `software/xsgi/kona.so
 (IRIX 6.5.30m, via `software/xsgi/asm/kona/kon/kon.s`; addresses below are `kona.so`
 virtual addresses), the pipe firmware `software/ucode/KONA/arm1.u`, the engine program
 `software/ucode/KONA/ge.u` / `ge.hex` (listings in `software/ucode/ge_listing/`).
-Grades: **established** (read from bytes),
-**inferred** (reasoned, reasoning given), **unknown** (with the test that
-would settle it). `formats/token/command-table.md` is not edited here; the rows to
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. `formats/token/command-table.md` is not edited here; the rows to
 adopt are under "Proposed command-table rows".
 
 ## Answers in one line each

@@ -4,7 +4,7 @@ The display-format files of the board (`.vfo` video formats and `.cmb` combinati
 
 The cross-board view (which boards use this container, where the files sit on the media, the compiler and the programs that read them) is in kudzu `software/video/video-format-files.md`; an independent reading of `sdbutil` agrees with the container below.
 
-Sources: the 6.5.30m binary `usr/lib/X11/dyDDX/konal.so` (the X module an IP27 system loads), read with `objdump` and a GOT-resolving annotator; addresses below are its file addresses. The same functions with the same sizes are in `kona.so`, `konad.so` and `konas.so` ([kona-ddx.md](../xsgi/kona-ddx.md#symbol-database-reader-and-writer)). Labels: **established** (read from the code and checked on all 104 container files), **inferred** (a reading with its reason).
+Sources: the 6.5.30m binary `usr/lib/X11/dyDDX/konal.so` (the X module an IP27 system loads), read with `objdump` and a GOT-resolving annotator; addresses below are its file addresses. The same functions with the same sizes are in `kona.so`, `konad.so` and `konas.so` ([kona-ddx.md](../xsgi/kona-ddx.md#symbol-database-reader-and-writer)). Labels: **established** (read from the code and checked on all 104 container files), **inferred** (a reading with its reason). **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so are **approximation** and **unknown**.
 
 ## Which routines read the files
 

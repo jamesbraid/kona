@@ -4,9 +4,7 @@ Five open questions about the pipe, answered from the firmware image
 (`software/ucode/arm1.s`, `software/ucode/arm1_functions.md`), the geometry-engine listings
 (`software/ucode/ge_listing/`), the client senders in libGLcore (`software/opengl/asm/`) and
 the existing notes in `software/ucode/ge_compute.md`. Everything is in the repository's
-own words. Grades follow `AGENTS.md`: established means read directly from a
-binary at the cited place; inferred means a reasoned reading, with the
-reasoning; unknown names what would settle it.
+own words. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 `formats/token/command-table.md` is not edited here. The proposed rows below use its
 column layout and are for its single writer to apply. Where a row cites

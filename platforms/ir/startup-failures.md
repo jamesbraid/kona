@@ -4,7 +4,7 @@ What each of four messages from an IRIX 6.5.30m InfiniteReality pipe means in th
 
 Binaries: the IP35 `usr/cpu/sysgen/IP35boot/kona.a` members `kona_ddrn.o`, `kona_crash.o`, `kona_intr.o`, `kona_timeout.o`, `kona_setup.o`, `kona_ioctl.o`, and `usr/gfx/gfxinit` (the same file as `gfxinfo`, N32), with the `arm1.u` firmware. The IP35 text sections of `kona_ddrn.o`, `kona_crash.o`, `kona_intr.o`, `kona_setup.o` and `kona_ioctl.o` disassemble to the same instructions as the IP27 members (compared after stripping addresses); `kona_timeout.o` differs in one absolute load, the address of the debugger flag. Offsets below are `.text` offsets of those members. No IRIX source was read for this page.
 
-Ratings: **established** (the whole routine read in the binary), **software expectation** (what the driver assumes the hardware does; no hardware was read), **inferred** (reasoning given), **unknown** (routes tried, and what would settle it).
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## 1. What "mopup" waits for
 

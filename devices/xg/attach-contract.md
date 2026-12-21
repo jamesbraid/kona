@@ -2,7 +2,7 @@
 
 What a driver needs from the XG widget beyond its register list: the order the shipped software brings a pipe up, what it expects of the pipe at each step, what happens when a step fails, how long it waits, which revisions differ, how the widget is wired and which computations touch it. The register facts are in [README.md](README.md) and [registers.md](registers.md); this page collects the rest under one heading each and links to the owner of every fact it does not state.
 
-Ratings follow the README: **established** is read in full from a shipped binary or a published document (a statement about what that software does or says, not about silicon), **software expectation** is what a driver, firmware or other shipped software does or assumes, read from the routine named, **inferred** gives its reasoning, **unknown** names the routes tried. Nothing here was run on a pipe.
+Ratings follow the README: **established** is read in full from a shipped binary or a published document (a statement about what that software does or says, not about silicon), **software expectation** is what a driver, firmware or other shipped software does or assumes, read from the routine named, **inferred** gives its reasoning, **unknown** names the routes tried. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Nothing here was run on a pipe.
 
 ## Reset values
 

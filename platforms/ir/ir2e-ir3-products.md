@@ -8,8 +8,7 @@ Releases examined: 6.5.0 (6.5.0 base) and 6.5.30. No IR3-era (6.5.7 to 6.5.17) o
 binaries" means 6.5.30, which is IR2E, IR3 and IR4 aware. 6.5.0 predates all of them and is useful as a negative
 control (below).
 
-Grades: E = established (read in a binary, or a verbatim published capture), I = inferred (reasoning given),
-U = unknown (what would settle it is stated).
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
 
 Binaries read (6.5.30 unless noted): `kona.a(kona_edtinit_hip2.o)` `kona_attach` 0xed4 (and the 6.5.0
 copy), `usr/gfx/ucode/KONA/arm1.u` `init_kona_jtag_chain` 0x0c01ac3c, `init_config` 0x0c01d8a0, `dg_board_id`

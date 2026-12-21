@@ -15,8 +15,7 @@ applications disc (SHA-256
 `usr/demos/General_Demos/cycles/cycles`, an N32 dynamic executable; the
 6.5.30 media extraction holds no demos, so this is the only copy read, and
 that it equals the copy on the run's disk is unchecked).
-Grades: **established** (read from bytes), **inferred** (reasoned, reasoning
-given), **unknown** (with the test that would settle it).
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 `formats/token/command-table.md` is not edited here; the rows to adopt are under
 "Proposed command-table rows".
 

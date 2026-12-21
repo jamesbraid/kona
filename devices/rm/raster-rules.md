@@ -4,7 +4,7 @@ Scope: five questions an emulator author needs answered about InfiniteReality2 r
 
 The full per-stage table, covering colour, depth, stencil, alpha test, blend, fog, texture, lines, points, multisample and dither, is in [raster-reference.md](raster-reference.md); this page keeps the arguments for the first five questions.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** (read in full, with place), **inferred** (reasoning given) and **unknown**. "Software expectation" below means established as what the shipped software sends or expects, not proof of what the chip does. The chip-side parts of every rule are inside chips that have no program, so they can only be bounded.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. "Software expectation" below means established as what the shipped software sends or expects, not proof of what the chip does. The chip-side parts of every rule are inside chips that have no program, so they can only be bounded.
 
 ## Answers at a glance
 
