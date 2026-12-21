@@ -2,7 +2,7 @@
 
 The 13 graphics-context words (token 0x129) and 7 pixel set-up words (token 0x136) the X server sends for a plain 8-bit and a 24-bit visual, what each means, and how a driver that is not IRIX builds them for its own drawing state. It answers one question from the NT design and completes the part of [non-irix-driver.md](non-irix-driver.md#3-x-pixel-grammar) that said the words could only be replayed. The field-by-field register layouts are already in [command-table.md](../../formats/token/command-table.md#78-x-graphics-context-load-token-0x129-thirteen-words-and-its-companion-loads); this page adds the values and the rules that produce them.
 
-Labels are **established** (read in full or run, with address), **inferred** or **unknown**. No hardware was read.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No hardware was read.
 
 ## How the values were obtained
 

@@ -2,7 +2,7 @@
 
 A list of what a Windows OpenGL client driver for an InfiniteReality pipe has to supply, judged from what IRIX 6.5.30m's GL stack does: `libGL.so` and the KONA build of `libGLcore.so` in the process, and the kernel's `kona.a` and `rrm.o` underneath. It is a map of work and of what is already read, not a design and not a full answer. Every row points at the page that holds the evidence.
 
-Labels: **established** (read in full, address or page given), **inferred** (reasoned, reasoning given), **unknown**. "Minimum" is always **inferred**: no shipped software is a minimal driver, so a minimum is what the shipped paths suggest is enough.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. "Minimum" is always **inferred**: no shipped software is a minimal driver, so a minimum is what the shipped paths suggest is enough.
 
 Exposure: no IRIX source was read for this page. It rests on pages of this repository and on the shipped binaries they cite.
 

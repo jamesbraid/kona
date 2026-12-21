@@ -2,7 +2,7 @@
 
 What the shipped software tells us about the TVO option board of the InfiniteReality3 and 4 display generator, which the published guides call the HD GVO (high-definition graphics-to-video out) when it is combined with a video breakout box: how it is detected, what the firmware writes to the display bus for it, the serial command packets it sends to the breakout box, and what the host software checks. First configuration only: IRIX 6.5.30m installs of the X modules, `setmon`, `gfxinfo`, `irsaudit` and `ircombine`, and the display-generator firmware `arm1.u`. It is the TVO counterpart of [gvo-option.md](gvo-option.md); the GVO and the TVO are different boards with different channel ids.
 
-Grades: **established** (read in full from a routine or table, cited; for software this is what the software requires or does, not what hardware does), **inferred** (reasoned, with the reason), **unknown** with what would settle it. No hardware was used. Addresses are ARM addresses of `arm1.u` 6.5.30m (listing in [arm1.s](../../software/ucode/arm1.s)) unless a file is named; display-bus words are the ARM address minus 0x600000, divided by 4.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No hardware was used. Addresses are ARM addresses of `arm1.u` 6.5.30m (listing in [arm1.s](../../software/ucode/arm1.s)) unless a file is named; display-bus words are the ARM address minus 0x600000, divided by 4.
 
 ## 1. Names
 

@@ -2,7 +2,7 @@
 
 The pixel formats the X server exports for an InfiniteReality pipe, per pixel-depth class and board-set family. [framebuffer-depth-and-visuals.md](../../platforms/ir/framebuffer-depth-and-visuals.md) says how a depth class is chosen and what the tables hold in outline; this page lists them. Read from `usr/lib/X11/dyDDX/konavis.so` of IRIX 6.5.30m by [tools/konavis_visuals.py](../../tools/konavis_visuals.py), which writes one row per visual to [visuals/konavis-imp9.tsv](visuals/konavis-imp9.tsv), [visuals/konavis-imp8c.tsv](visuals/konavis-imp8c.tsv) and [visuals/konavis-imp8.tsv](visuals/konavis-imp8.tsv) and checks, for every entry, that the depth records add up to the visual count, that each depth record's count equals the number of rows with that plane count and that the capability lists number one per visual and fill the byte size the entry states. Those checks pass for all twelve entries.
 
-Labels: **established** (the value is in the file), **inferred** (reasoning given), **unknown** (routes tried).
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Which table a pipe uses
 

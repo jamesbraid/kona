@@ -2,7 +2,7 @@
 
 The packets a driver that is not IRIX sends, in order, from a started ARM to the first fill on the desktop, with the words of each and which program sends them under IRIX. It also says which parts of the pixel mode, colour map and gamma state no host packet sets, because the firmware or the X server does. The step-by-step reading is in [non-irix-driver.md](non-irix-driver.md#6-from-a-freshly-started-arm-to-the-first-fill); this page does not repeat its derivations, and corrects its statement about gamma.
 
-Labels are **established** (read in full, with address), **inferred** (reasoning given) or **unknown** (routes tried, and what would settle it). IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host, unless a row says otherwise. No hardware was read and nothing here was run on a pipe.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host, unless a row says otherwise. No hardware was read and nothing here was run on a pipe.
 
 ## Short answer
 

@@ -2,7 +2,7 @@
 
 What a driver must send to mark the pixels a window owns, and what the pipe compares per pixel afterwards. Most of the facts were already in [command-table.md](../../formats/token/command-table.md) sections 7.6, 7.7, 7.8 and 10 and in [kona-ddx.md](../../software/xsgi/kona-ddx.md). This page reads the one routine that was only summarised there in full, and puts the answer in the order a driver needs it.
 
-Labels are **established** (read in full from a binary, with address), **inferred** or **unknown**. Everything is for IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host. No hardware was read.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Everything is for IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host. No hardware was read.
 
 ## Answer first
 
