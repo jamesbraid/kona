@@ -119,7 +119,7 @@
  * KONA_DG_SWAP_STROBE: Frame-manager register 0x80, the swap strobe.
  * Established: kona_video.o writes 2 here from `kona_swap_complete` (at
  * 0x26c, once per matching buffer) and from `kona_video_intr` (at 0x1bf4,
- * when no buffer is pending and the global channel word is -1); arm1.u
+ * when the first swap-ready line slot is empty and the global channel word is -1, once per video interrupt); arm1.u
  * `DoDGRqstFetal` (at 0x0c00942c and 0x0c009458) reads it back and rewrites
  * it with bit 0 cleared and bit 1 set. Inferred: bit 1 pulses a swap-done
  * acknowledge to the frame manager when a buffer swap finishes or a video
