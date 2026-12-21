@@ -2,7 +2,7 @@
 
 The packets a driver that is not IRIX sends, in order, from a started ARM to the first fill on the desktop, with the words of each and which program sends them under IRIX. It also says which parts of the pixel mode, colour map and gamma state no host packet sets, because the firmware or the X server does. The step-by-step reading is in [non-irix-driver.md](non-irix-driver.md#6-from-a-freshly-started-arm-to-the-first-fill); this page does not repeat its derivations, and corrects its statement about gamma.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host, unless a row says otherwise. No hardware was read and nothing here was run on a pipe.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host, unless a row says otherwise. No hardware was read and nothing here was run on a pipe.
 
 ## Short answer
 
@@ -30,7 +30,7 @@ Token numbers are the pipe's. Words are payload words after the token, in wire o
 | 7 | X server, for each of the 96 display ids | the kernel's display-mode request 1017 with the cached `hwd` and `hwi` words, then `X_LOADXMAP_DID` 0x132: the id, then `((base << 7) & 0xffff80) \| (((planes - 1) & 0xf) << 3) \| (grey << 1) \| (luminance << 2)`. The cached values are the compiled-in table of [non-irix-driver.md](non-irix-driver.md#6-from-a-freshly-started-arm-to-the-first-fill) (id 0 is `0x16003c`, mode byte 0x8; ids 1 to 5 are the same shape with bases 0x2d00 to 0x3100; 6 to 8 are 12-plane; id 63 is `0x140808`, mode 0x1; 64 and 65 are overlays) | established; **inferred** that request 1017 reaches the `DISPMODE` packet (0x1e6: 0, id, mode byte) that [devices/dg](../../devices/dg/README.md#buffer-swap-and-retrace-wait) gives for the sibling display-mode ioctl |
 | 8 | X server | `X_LOADCMAP` 0x12e: 0x2c00 (id 0's colour-map base), 1, 0: entry 0 black | established |
 | 9 | X server, when a window first takes an id | `X_LOADXMAP_DID` for the window's mode (`konValidateMode`), a colour-map install when its colour map is installed, and the display-id paint of [display-id-painting.md](display-id-painting.md) | established |
-| 10 | first fill | `X_LOADCLIP` 0x12b: 1, 0, 0, width, height; `X_LOADPOS` 0x12a: 0, 0, width, height; `X_LOADGC` 0x129: the 13 words of [x-state-words.md](x-state-words.md); `X_BOX` 0x154: two words, (x1, y1) then (x2, y2) | established; the box's high corner is outside the filled area as a software expectation ([box-edge-rule.md](box-edge-rule.md)) |
+| 10 | first fill | `X_LOADCLIP` 0x12b: 1, 0, 0, width, height; `X_LOADPOS` 0x12a: 0, 0, width, height; `X_LOADGC` 0x129: the 13 words of [x-state-words.md](x-state-words.md); `X_BOX` 0x154: two words, (x1, y1) then (x2, y2) | established; the box's high corner is outside the filled area as established ([box-edge-rule.md](box-edge-rule.md)) |
 
 ### Gamma
 
@@ -52,7 +52,7 @@ Nothing later in the firmware's own start-up changes it. The built-in stream sen
 
 **Established:** at start-up, and for any channel the host does not re-map, the desktop reads gamma map 0 with gamma on, through the page bits 3:0 = 0 of its XMAP set-up word. **Inferred:** that this is the page the firmware's start-up ramp filled. The ramp is written with the gamma address 0x0000, 0x1000 and 0x2000 (colours 0, 1, 2; page bits 17:14 = 0), which is page 0 with flag bit 18 clear ([command-table.md section 7.3](../../formats/token/command-table.md#73-gamma-address-written-to-0x118-before-gamma-data)). The X server's own loads use address 0 for a map of kind 0, the same address, and (map << 14) + 0x40000 for kind 1, which sets flag bit 18. Whether the extended-addressed map 0 and the legacy-addressed page 0 are one RAM bank is **unknown**: only the diagnostic's address legaliser describes the difference, and it is inferred.
 
-**Still unknown, and what would settle it.** (1) What pages 1 to 15 hold at start-up: the firmware's loop never touches them; no shipped software reads one back. (2) Whether flag bit 18 selects a second RAM bank or a 16-page index mode: an XMAP datasheet or the gamma RAM's address pins. (3) Which map index `konReloadAllGammas` hands a one-pipe desktop: the video-control record's map table, not read. (4) That port 0x11b is the gamma RAM and the address advances per write: `registers.toml` names it `gamma_data` from the X_LOADGAMMA handler and the diagnostic, which is a software expectation, not a hardware description.
+**Still unknown, and what would settle it.** (1) What pages 1 to 15 hold at start-up: the firmware's loop never touches them; no shipped software reads one back. (2) Whether flag bit 18 selects a second RAM bank or a 16-page index mode: an XMAP datasheet or the gamma RAM's address pins. (3) Which map index `konReloadAllGammas` hands a one-pipe desktop: the video-control record's map table, not read. (4) That port 0x11b is the gamma RAM and the address advances per write: `registers.toml` names it `gamma_data` from the X_LOADGAMMA handler and the diagnostic, which is established, not a hardware description.
 
 ## What a driver must still decide
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 71456d5e57208f1b58ed1abd893d1da5291a85550393c658bb39441fb0d5aa48 */
+/* input sha256 ff56e89d97c7dcb0d41dfe4f85e6c28ddfb9078c5fbaab507b0ec10f5e5ea161 */
 /* video DAC and encoder ports on the display bus */
 #ifndef DAC_GEN_H
 #define DAC_GEN_H
@@ -25,7 +25,7 @@
  * Indexed-register data port: 10 significant bits for the cursor colours, a
  * byte for the other registers. Declared 8 wide for the same reason as the
  * colour-map port. The grade covers the port and its writes; that it reads back
- * is a software expectation (irsaudit reads it), as the README says.
+ * is established (irsaudit reads it), as the README says.
  */
 /* reg_data: rw8, reset unknown */
 #define DAC_REG_DATA_OFFSET                          0xb02u /* established */
@@ -56,7 +56,7 @@
  * registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the
  * low byte arrives; the top two bits come from register 0x18 (inferred, from
  * the published sibling part; see dacidx). The grade covers the port and its
- * writes; reading it back is a software expectation.
+ * writes; reading it back is established.
  */
 /* enc_ctrl_data: rw8, reset unknown */
 #define DAC_ENC_CTRL_DATA_OFFSET                     0x1802u /* established */

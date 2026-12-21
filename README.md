@@ -5,7 +5,7 @@ drives it.
 
 It's all read from IRIX 6.5.30 on an Onyx2 with one InfiniteReality2 pipe, plus SGI's manuals and published
 papers. No IR3 or IR4 binaries are held yet. Every fact notes the binary and offset it came from and whether
-it's established, observed, software expectation, inferred, approximation or unknown.
+it's established, inferred or unknown.
 
 ## What's covered
 
@@ -84,7 +84,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 655 | 59 | 127 | 469 | 71.6 | - |
-| functions | 34795 | 2218 | 22822 | 9755 | 28.0 | 54669 (18664) |
+| functions | 34795 | 2218 | 22823 | 9754 | 28.0 | 54669 (18663) |
 | mmio | 53 | 0 | 0 | 53 | 100.0 | - |
 | tokens | 617 | 0 | 0 | 617 | 100.0 | - |
 | ioctls | 55 | 0 | 1 | 54 | 98.2 | - |

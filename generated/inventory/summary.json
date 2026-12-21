@@ -3678,18 +3678,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 91,
+      "done": 90,
       "grades": {
-        "located": 154,
+        "located": 155,
         "named-only": 4,
         "no-software-dependency": 0,
-        "understood": 91,
+        "understood": 90,
         "undocumented": 0
       },
       "multi_unit": 0,
       "out_of_scope": 0,
-      "partial": 154,
-      "pct_done": "36.5",
+      "partial": 155,
+      "pct_done": "36.1",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "98.4",
       "reused": 0,
@@ -3698,8 +3698,8 @@
       "table": "functions in usr/gfx/setmon",
       "templated": 140,
       "to_do": 4,
-      "understood_distinct": 86,
-      "understood_with_open": 24
+      "understood_distinct": 85,
+      "understood_with_open": 23
     },
     {
       "address_unknown": 0,
@@ -3945,18 +3945,18 @@
       "audited_real_pct": "90.0",
       "audited_sample": 20,
       "copies": 54669,
-      "copies_done": 18664,
-      "done": 9755,
+      "copies_done": 18663,
+      "done": 9754,
       "grades": {
-        "located": 22822,
+        "located": 22823,
         "named-only": 2212,
         "no-software-dependency": 3,
-        "understood": 9752,
+        "understood": 9751,
         "undocumented": 6
       },
       "multi_unit": 126,
       "out_of_scope": 0,
-      "partial": 22822,
+      "partial": 22823,
       "pct_done": "28.0",
       "pct_done_copies": "34.1",
       "pct_mentioned": "100.0",
@@ -3967,8 +3967,8 @@
       "table": "functions",
       "templated": 30055,
       "to_do": 2218,
-      "understood_distinct": 7791,
-      "understood_with_open": 720
+      "understood_distinct": 7790,
+      "understood_with_open": 719
     },
     {
       "done": 6132,

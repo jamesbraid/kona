@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ebec236264122b5b0b30ec3f8493c70bd441204a56cd07a4f1d91f29cbc46bea */
+/* input sha256 c74ad97c5a5db785cce3c583f4d8356f9928b941a81c6945b1b32ddccc4dca5b */
 /* GE11 geometry-engine diagnostic and special registers of the InfiniteReality
  * pipe */
 #ifndef GE_GEN_H

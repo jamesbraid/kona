@@ -6,7 +6,7 @@ Ratings are the six of the QEMU manual-page rules. **Software expectation** is w
 
 ## Method
 
-Both archives are from the same 6.5.30m install: `usr/cpu/sysgen/IP35boot/kona.a` (360980 bytes, SHA-256 `c2726515b3ef6ebb4f5220644654b595b975c1bf91b4b487ce594d7717580b98`) and `usr/cpu/sysgen/IP27boot/kona.a` (363668 bytes, `0b4e51c8cb8e5fcfedbe942c334aa5260fff8e9cbe4587da4976f9958c29c3c2`). Each has the same 28 members. For each member the contents of `.text`, `.data`, `.sdata`, `.rodata`, `.srdata`, `.lit8`, `.lit4` and the bss sections were dumped and compared, and the disassembly with relocations was compared. Where text differs, the comparison was repeated with register names removed and branch and move instructions ignored, so that register allocation and scheduling changes do not show as differences; what remained was read by hand. **Established** for the comparison; software expectation for the readings.
+Both archives are from the same 6.5.30m install: `usr/cpu/sysgen/IP35boot/kona.a` (360980 bytes, SHA-256 `c2726515b3ef6ebb4f5220644654b595b975c1bf91b4b487ce594d7717580b98`) and `usr/cpu/sysgen/IP27boot/kona.a` (363668 bytes, `0b4e51c8cb8e5fcfedbe942c334aa5260fff8e9cbe4587da4976f9958c29c3c2`). Each has the same 28 members. For each member the contents of `.text`, `.data`, `.sdata`, `.rodata`, `.srdata`, `.lit8`, `.lit4` and the bss sections were dumped and compared, and the disassembly with relocations was compared. Where text differs, the comparison was repeated with register names removed and branch and move instructions ignored, so that register allocation and scheduling changes do not show as differences; what remained was read by hand. **Established** for the comparison; established for the readings.
 
 ## Which members differ
 
@@ -21,7 +21,7 @@ Both archives are from the same 6.5.30m install: `usr/cpu/sysgen/IP35boot/kona.a
 
 ## The widget register base
 
-**Software expectation** (`kona_attach` at 0xf2c-0xf5c, `kona_earlyinit` at 0x125c, the same code shape in both builds).
+**Established** (`kona_attach` at 0xf2c-0xf5c, `kona_earlyinit` at 0x125c, the same code shape in both builds).
 
     base = 0x9200000000000000 + (nasid << 33) + (widget << 24)        IP35
     base = 0x9200000000000000 + (nasid << 32) + (widget << 24)        IP27

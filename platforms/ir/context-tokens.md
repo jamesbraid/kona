@@ -1,6 +1,6 @@
 # The context tokens: what the pipe does with each and what the driver waits for
 
-How the pipe firmware (`arm1.u`, IRIX 6.5.30m) handles the six kernel-only context tokens and what the IRIX kernel waits for after sending each. The tokens are privileged: every handler tests bit 2 of the status word at ARM 0x200060 (`PRIV`, set by the `0x30000` or `0x10000` kick of [command-cut-short.md](command-cut-short.md)) and, when it is clear, prints "Command privilege violation", treats the token as a bad command and spins in `arm_badcmd` (0x0c0017f4). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run on a pipe.
+How the pipe firmware (`arm1.u`, IRIX 6.5.30m) handles the six kernel-only context tokens and what the IRIX kernel waits for after sending each. The tokens are privileged: every handler tests bit 2 of the status word at ARM 0x200060 (`PRIV`, set by the `0x30000` or `0x10000` kick of [command-cut-short.md](command-cut-short.md)) and, when it is clear, prints "Command privilege violation", treats the token as a bad command and spins in `arm_badcmd` (0x0c0017f4). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Nothing was run on a pipe.
 
 | Token | Handler (`arm1.u`) | Payload | What the handler does |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 [gl-command-map.md](gl-command-map.md) found 505 public GL entry points in the N32 `libGLcore.so` of IRIX 6.5.30m (`usr/gfx/arch/IP27KONA32/`). Its mechanical pass gave 199 a single known token, 102 a path-dependent token set, and left 204 "located": they send through helpers, or send nothing. This page says what those 204 do, by family, in the order the first textured, lit triangle and `glFinish` need them. It answers request K7 of the NT 4.0 InfiniteReality design (graphics-kona section 9). [gl-located-families.tsv](gl-located-families.tsv) is the per-entry table: one row per located entry with its family, what it sends, a label and the page that holds the reading.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The readings behind the rows are in [libglcore-driver-functions.md](libglcore-driver-functions.md), [libglcore-functions.md](libglcore-functions.md), [libglcore-get-functions.md](libglcore-get-functions.md) and [opengl.md](opengl.md); the word layouts of the tokens are in [command-table.md](../../formats/token/command-table.md). Token names are those of [GE.h](../../devices/ge/GE.h).
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. The readings behind the rows are in [libglcore-driver-functions.md](libglcore-driver-functions.md), [libglcore-functions.md](libglcore-functions.md), [libglcore-get-functions.md](libglcore-get-functions.md) and [opengl.md](opengl.md); the word layouts of the tokens are in [command-table.md](../../formats/token/command-table.md). Token names are those of [GE.h](../../devices/ge/GE.h).
 
 ## What the 204 are
 

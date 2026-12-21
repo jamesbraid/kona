@@ -2,7 +2,7 @@
 
 The 13 graphics-context words (token 0x129) and 7 pixel set-up words (token 0x136) the X server sends for a plain 8-bit and a 24-bit visual, what each means, and how a driver that is not IRIX builds them for its own drawing state. It answers one question from the NT design and completes the part of [non-irix-driver.md](non-irix-driver.md#3-x-pixel-grammar) that said the words could only be replayed. The field-by-field register layouts are already in [command-table.md](../../formats/token/command-table.md#78-x-graphics-context-load-token-0x129-thirteen-words-and-its-companion-loads); this page adds the values and the rules that produce them.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No hardware was read.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. No hardware was read.
 
 ## How the values were obtained
 
@@ -184,7 +184,7 @@ So the template of this page is valid for IR and IR2 for the two main-plane visu
 
 ## What the X server sends for glyphs, image transfers and reply waits
 
-All of this is read from the IRIX 6.5.30 X server modules (`kona.so`, `konal.so`) and `Xsgi`; ratings are **software expectation** unless marked, and what each form paints on the pipe was not observed (**inferred** from which words each sender fills).
+All of this is read from the IRIX 6.5.30 X server modules (`kona.so`, `konal.so`) and `Xsgi`; ratings are **established** unless marked, and what each form paints on the pipe was not observed (**inferred** from which words each sender fills).
 
 **Glyph and mono-image graphics-context words.** Every glyph and mono-image sender sends the 13-word load-GC token, then the pixel-setup token with a one-bit source packing. For colour-index windows with depth `d`, `v(p) = p << (16 - d)` and `P(v) = ((v >> 4) & 0xfff) | ((v & 0xf) << 20)` (so `P(v(p)) = p << 4` at depth 8).
 

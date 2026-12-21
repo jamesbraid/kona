@@ -2,7 +2,7 @@
 
 Read 2026-11-28 against kona at fb7d66a5. Scope: beyond the kernel's read of display-bus selector 0x8800 (bits 1:0 = 2), where do the IRIX 6.5.30 kernel, the pipe firmware, `gfxinit`, the X server loadables and the GL libraries treat an InfiniteReality4 pipe (board set 6, RM11 with TM9) differently from an InfiniteReality3 pipe (board set 5, RM10)? Nothing here was run on a pipe.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Basis words: *binary* (a shipped file and address under `root/`), *capture* (published `gfxinfo` or `hinv` output), *RE note* (an existing page of this repository, named).
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Basis words: *binary* (a shipped file and address under `root/`), *capture* (published `gfxinfo` or `hinv` output), *RE note* (an existing page of this repository, named).
 
 Binaries read (6.5.30m): `usr/cpu/sysgen/IP35boot/kona.a` (disassembled whole), `usr/gfx/ucode/KONA/arm1.u` through `software/ucode/arm1.s`, `usr/gfx/gfxinit` (string search), `usr/lib/X11/dyDDX/{kona,konad,konal,konas}.so` and `konavis.so`, `usr/gfx/arch/IP35KONA32/libGLcore.so` and `libGL.so`. The IRIX 6.5.5 `kona_if.h` header gives the record layout (own words below); it predates IR3 and IR4, so no source covers the board sets above 4. No 6.5.7 to 6.5.17 overlay is held.
 

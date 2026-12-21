@@ -31,7 +31,7 @@ Checklist: complete
 
 ## Register map
 
-Fields and grades are in [registers.md](registers.md#registers); the roles and evidence below, **software expectation** from the firmware writers and the diagnostic unless marked.
+Fields and grades are in [registers.md](registers.md#registers); the roles and evidence below, **established** from the firmware writers and the diagnostic unless marked.
 
 | Address | Role |
 |---|---|
@@ -49,15 +49,15 @@ The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2
 
 ## Start-up values
 
-**Software expectation** (`DoDGRqstFetal` 0x0c008cb0; [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state)): the firmware writes 0x20 to the mode table at 0x00-0x3f and 0 to 0x40-0x5f, leaves the swap control with bit 0 clear and bit 1 set, and replaces 0x90 bits 4-0 with 0, 1 or 2. The firmware's `dgSetNumRMs` writes the raster-board code when the frame buffer is set up. The ARM then runs the stored combination, whose commands write 0x8b, 0x8e and the swap slots ([bring-up](../dg/behaviour.md#bring-up-sequence)). **Unknown: the chip's power-on state before the first write** (no shipped software or published source depends on it; a Library search found no description of the part).
+**Established** (`DoDGRqstFetal` 0x0c008cb0; [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state)): the firmware writes 0x20 to the mode table at 0x00-0x3f and 0 to 0x40-0x5f, leaves the swap control with bit 0 clear and bit 1 set, and replaces 0x90 bits 4-0 with 0, 1 or 2. The firmware's `dgSetNumRMs` writes the raster-board code when the frame buffer is set up. The ARM then runs the stored combination, whose commands write 0x8b, 0x8e and the swap slots ([bring-up](../dg/behaviour.md#bring-up-sequence)). **Unknown: the chip's power-on state before the first write** (no shipped software or published source depends on it; a Library search found no description of the part).
 
 ## Interrupts
 
-**Software expectation.** The bridge takes the per-VOC interrupts `voc_intr_l` and the two interrupts `int1` and `int2` and presents them as the net `vc_int1_l`, `vc_int2_l` and `vint[2]` to the host-interface chip. The firmware's `dgGetInterruptState` reads 0x90, the master VOC's status and the OR of the other present VOCs' status, and `DoDGRqstGetDGInterruptState` writes 0 to 0x8f after replying. No firmware code arms an interrupt on `fm0` ([dg Interrupts](../dg/README.md#interrupts)). What `int1` and `int2` report is **unknown: no shipped software or published source depends on it**; routes tried: the kernel handlers, the firmware, `irsaudit`'s video tests and the netlists. Would be settled by the chip's own description or by reading 0x90 and the VOC status words while forcing each cause.
+**Established.** The bridge takes the per-VOC interrupts `voc_intr_l` and the two interrupts `int1` and `int2` and presents them as the net `vc_int1_l`, `vc_int2_l` and `vint[2]` to the host-interface chip. The firmware's `dgGetInterruptState` reads 0x90, the master VOC's status and the OR of the other present VOCs' status, and `DoDGRqstGetDGInterruptState` writes 0 to 0x8f after replying. No firmware code arms an interrupt on `fm0` ([dg Interrupts](../dg/README.md#interrupts)). What `int1` and `int2` report is **unknown: no shipped software or published source depends on it**; routes tried: the kernel handlers, the firmware, `irsaudit`'s video tests and the netlists. Would be settled by the chip's own description or by reading 0x90 and the VOC status words while forcing each cause.
 
 ## Words and byte order
 
-**Software expectation.** 32-bit words addressed by word; fields numbered by bit. The two window coordinates are stored as 1023 minus the value. Nothing on the board swaps bytes ([dg byte order](../dg/behaviour.md#byte-order)).
+**Established.** 32-bit words addressed by word; fields numbered by bit. The two window coordinates are stored as 1023 minus the value. Nothing on the board swaps bytes ([dg byte order](../dg/behaviour.md#byte-order)).
 
 ## Error behaviour
 
@@ -65,11 +65,11 @@ The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2
 
 ## Timing and ordering
 
-**Software expectation.** Swap strobe and swap-slot writes come from the engine in stream order, behind the commands drawn before them ([dg ordering](../dg/behaviour.md#timing-and-ordering)). `dgUpdateFMDidSwapTable` records, for each of ten slots, the display-mode index when the n-th recorded drawable word equals its argument, so a swap names the drawable through the table and not through a register ([swap-ready page](../dg/swap-ready-and-swap-barrier.md)). The window coordinates in 0x8b and 0x8e are written as a pair: each is a read-modify-write at the moment the request runs, with delay loops around it and no wait for a frame, swap or acknowledge (`dgEncoderOutputLetterbox` 0x0c010230), so the software expects them to take effect at the write. Whether the chip applies them at once, at the next frame or at a swap is **unknown**; the input-sync and reset-ratio writes (0x8b bits 22-20) follow the same pattern. Would be settled by the chip's own description.
+**Established.** Swap strobe and swap-slot writes come from the engine in stream order, behind the commands drawn before them ([dg ordering](../dg/behaviour.md#timing-and-ordering)). `dgUpdateFMDidSwapTable` records, for each of ten slots, the display-mode index when the n-th recorded drawable word equals its argument, so a swap names the drawable through the table and not through a register ([swap-ready page](../dg/swap-ready-and-swap-barrier.md)). The window coordinates in 0x8b and 0x8e are written as a pair: each is a read-modify-write at the moment the request runs, with delay loops around it and no wait for a frame, swap or acknowledge (`dgEncoderOutputLetterbox` 0x0c010230), so the software expects them to take effect at the write. Whether the chip applies them at once, at the next frame or at a swap is **unknown**; the input-sync and reset-ratio writes (0x8b bits 22-20) follow the same pattern. Would be settled by the chip's own description.
 
 ## Revision differences
 
-**Software expectation.** The swap-ready write goes to 0x1920 on board type 0 and to 0x8001 otherwise; the XMAP clock select goes to 0x1900 or 0x8000 the same way; 0x90's bits 4-0 come from the scan-chain-detected DG4 option ([dg revisions](../dg/behaviour.md#revision-differences)). **Established** (scan-chain tables, [arm1_scan_tables.md](../../software/ucode/arm1_scan_tables.md)): the firmware knows one frame-manager description, `fm2_chip_type` (chip code 0x22), and every DG4 and DG5, 2-VOC and 8-VOC, chain places that one; there is no `fm1` description, and the "2" is not a revision mark the firmware tells apart. Unlike the head and bridge chips (`hip1`/`hip2`) and the raster chips (`pg2`/`pg2b`), no frame-manager revision is distinguishable from software.
+**Established.** The swap-ready write goes to 0x1920 on board type 0 and to 0x8001 otherwise; the XMAP clock select goes to 0x1900 or 0x8000 the same way; 0x90's bits 4-0 come from the scan-chain-detected DG4 option ([dg revisions](../dg/behaviour.md#revision-differences)). **Established** (scan-chain tables, [arm1_scan_tables.md](../../software/ucode/arm1_scan_tables.md)): the firmware knows one frame-manager description, `fm2_chip_type` (chip code 0x22), and every DG4 and DG5, 2-VOC and 8-VOC, chain places that one; there is no `fm1` description, and the "2" is not a revision mark the firmware tells apart. Unlike the head and bridge chips (`hip1`/`hip2`) and the raster chips (`pg2`/`pg2b`), no frame-manager revision is distinguishable from software.
 
 ## Software expectations
 

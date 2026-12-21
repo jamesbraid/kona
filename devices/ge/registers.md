@@ -1,7 +1,7 @@
 <!-- generated from devices/ge/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ebec236264122b5b0b30ec3f8493c70bd441204a56cd07a4f1d91f29cbc46bea -->
+<!-- input sha256 c74ad97c5a5db785cce3c583f4d8356f9928b941a81c6945b1b32ddccc4dca5b -->
 
 # GE11 geometry-engine diagnostic and special registers of the InfiniteReality pipe
 
@@ -9,7 +9,7 @@ Two register sets of the geometry engine (GE11): the control and status register
 
 Unit `ge`, macro prefix `GE`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -68,7 +68,7 @@ Execution control. The firmware's engine start-up writes 1 after loading microco
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 5 | `inval` | established |  |  |  |
-| 4 | `uclat` | established |  |  | Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (a software expectation for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it. |
+| 4 | `uclat` | established |  |  | Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (established for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it. |
 | 3 | `bpstall` | established |  |  |  |
 | 2 | `bpset` | established |  |  |  |
 | 1 | `sstep` | established |  |  |  |

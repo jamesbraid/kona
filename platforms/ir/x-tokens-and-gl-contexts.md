@@ -2,7 +2,7 @@
 
 What the pipe does when an X drawing or load token arrives while a GL context is the one the pipe runs, and what happens across a switch between two GL contexts. No shipped software or published source states the interaction as a rule, so most of this page is what the pieces say when read together; each row says how it is known.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host. No hardware was read.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. IRIX 6.5.30m, one InfiniteReality2 pipe on an IP27 host. No hardware was read.
 
 ## Answer first
 

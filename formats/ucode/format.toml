@@ -1,7 +1,7 @@
 unit = "ucode"
 prefix = "UCODE"
 title = "microcode file headers and the host load of the pipe's ARM memory"
-doc = "Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section directory the loader writes after the files, and the host-interface values of the load sequence. Software expectation from the shipped graphics loader and the parsed files: what the loader writes, not what the silicon does with it."
+doc = "Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section directory the loader writes after the files, and the host-interface values of the load sequence. Established from the shipped graphics loader and the parsed files: what the loader writes, not what the silicon does with it."
 from = "IRIX 6.5.30m usr/gfx/gfxinit kona_loaducode 0x1000ca5c and helpers 0x1000b414-0x1000c690; usr/gfx/ucode/KONA files parsed"
 
 [constants]

@@ -4,7 +4,7 @@ Two questions about the pipe, answered from the IRIX 6.5.30m
 binaries in `root/` and from published GL behaviour. First configuration only:
 one IP27 Onyx2, one InfiniteReality2 pipe.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here edits `formats/token/command-table.md`; section 3 holds the
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Nothing here edits `formats/token/command-table.md`; section 3 holds the
 rows to apply there.
 
 ## 1. What the pipe writes into a feedback buffer

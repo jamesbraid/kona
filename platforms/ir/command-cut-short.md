@@ -2,7 +2,7 @@
 
 A command cut short by a bug check swallows the words that follow it, and only an exact zero pad or a forced privileged packet recovers it. This page says what the pipe does with a half-sent command, what the IRIX kernel does when it has to cut into a stream, and what a Windows NT driver can safely do. It answers one question from the NT design; the loader, textport and X grammar are in [non-irix-driver.md](non-irix-driver.md). Only InfiniteReality is covered; the VPro and IMPACT halves of the same question belong to their own workspaces.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources: `usr/gfx/ucode/KONA/arm1.u` (IRIX 6.5.30m, addresses are ARM addresses, see [arm1.s](../../software/ucode/arm1.s)); `kona.a` in `IP27boot` (`kona_context.o`, `kona_ddrn.o`, `kona_setup.o`, `kona_sched.o`); the `konal.so` and `kona.so` X modules; the 6.5.5 `sys/kona*.h` headers. No hardware was read and nothing here was run on a pipe.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Sources: `usr/gfx/ucode/KONA/arm1.u` (IRIX 6.5.30m, addresses are ARM addresses, see [arm1.s](../../software/ucode/arm1.s)); `kona.a` in `IP27boot` (`kona_context.o`, `kona_ddrn.o`, `kona_setup.o`, `kona_sched.o`); the `konal.so` and `kona.so` X modules; the 6.5.5 `sys/kona*.h` headers. No hardware was read and nothing here was run on a pipe.
 
 ## Short answer
 

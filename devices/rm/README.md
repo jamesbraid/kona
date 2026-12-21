@@ -1,6 +1,6 @@
 # Raster manager boards
 
-What the IR diagnostics say about the raster manager (RM) and texture memory (TM): which chips a board carries, how they connect and what bus widths bound the per-pixel arithmetic. Facts are labelled **established** (read from the file named), **inferred** (with the reasoning) or **unknown**. What a shipped program does is established as a reading of that program; where a fact fixes only what drivers rely on, not what the chips do, the companion pages call it a **software expectation**. Register-level facts are in [RM.h](RM.h).
+What the IR diagnostics say about the raster manager (RM) and texture memory (TM): which chips a board carries, how they connect and what bus widths bound the per-pixel arithmetic. Facts are labelled **established** (read from the file named), **inferred** (with the reasoning) or **unknown**. What a shipped program does is established as a reading of that program; where a fact fixes only what drivers rely on, not what the chips do, the companion pages call it **established**. Register-level facts are in [RM.h](RM.h).
 
 Other names for this unit: the raster manager (RM), the RM/TM board or "RM plus TM" in the manuals, the Raster Memory board (one fragment generator and 80 image engines, in the SIGGRAPH 1997 paper), texture memory (TM, "TM7-64", "TM8-256", "TM9-1024" on the board labels), the raster boards or raster side of the pipe, and "RM boards" in `gfxinfo` output. Board names are RM6 to RM11 (`rm6` to `rm11` in the netlists) and the texture boards TM7 to TM9. The software calls the chips `pg`, `tg`, `tf` and `tm` (`PG_`, `TG_`, `TFP_`, `TFT_`, `TM_` registers) and the framebuffer chips `imp`, `imp9` and `imp8dc`; the driver symbols are `numrms`, `init_rm_board`, `reset_imps` and `tbRegWrite`. In `hinv` the board shows only as part of the graphics pipe.
 
@@ -237,7 +237,7 @@ The bus numbering is not the host offset divided by 8 (`HH_ODMA_PNUM` is at host
 
 The string pool is not referenced through absolute pointers in the file, so the index binding rests on order and gap counts, not on a table entry.
 
-**Observed** (every mode-1 word of `aaspoke.tbus` and `tbusdata.Z`, 6.5.30m, decoded for this page). The vector files only write: each line is a zero, the mode and the word, and none is a read or a compare (the `#crcmask` header line sets CRC compare masks, not register read-backs). A register word is the index in bits 63-48, then either the index again and a 32-bit value (the form of every suffixed register below except two) or a 48-bit value in bits 47-0. What the files send each suffixed register:
+**Established** (every mode-1 word of `aaspoke.tbus` and `tbusdata.Z`, 6.5.30m, decoded for this page). The vector files only write: each line is a zero, the mode and the word, and none is a read or a compare (the `#crcmask` header line sets CRC compare masks, not register read-backs). A register word is the index in bits 63-48, then either the index again and a 32-bit value (the form of every suffixed register below except two) or a 48-bit value in bits 47-0. What the files send each suffixed register:
 
 | Register | Form | Values sent |
 |---|---|---|

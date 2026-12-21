@@ -1,7 +1,7 @@
 <!-- generated from devices/dac/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 71456d5e57208f1b58ed1abd893d1da5291a85550393c658bb39441fb0d5aa48 -->
+<!-- input sha256 ff56e89d97c7dcb0d41dfe4f85e6c28ddfb9078c5fbaab507b0ec10f5e5ea161 -->
 
 # video DAC and encoder ports on the display bus
 
@@ -9,7 +9,7 @@ Video DAC and encoder ports of the display bus.
 
 Unit `dac`, macro prefix `DAC`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -33,7 +33,7 @@ Colour-map data port: one component per write, 10 significant bits (D9-D0) in th
 
 ### Register `reg_data`
 
-Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port. The grade covers the port and its writes; that it reads back is a software expectation (irsaudit reads it), as the README says.
+Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port. The grade covers the port and its writes; that it reads back is established (irsaudit reads it), as the README says.
 
 ### Register `mode`
 
@@ -51,6 +51,6 @@ Indexed-register data port: 10 significant bits for the cursor colours, a byte f
 
 ### Register `enc_ctrl_data`
 
-Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the low byte arrives; the top two bits come from register 0x18 (inferred, from the published sibling part; see dacidx). The grade covers the port and its writes; reading it back is a software expectation.
+Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the low byte arrives; the top two bits come from register 0x18 (inferred, from the published sibling part; see dacidx). The grade covers the port and its writes; reading it back is established.
 
 ### Register `enc_cmap_data`

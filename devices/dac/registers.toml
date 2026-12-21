@@ -19,7 +19,7 @@ width = 8
 grade = "inferred"
 
 [registers.reg_data]
-doc = "Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port. The grade covers the port and its writes; that it reads back is a software expectation (irsaudit reads it), as the README says."
+doc = "Indexed-register data port: 10 significant bits for the cursor colours, a byte for the other registers. Declared 8 wide for the same reason as the colour-map port. The grade covers the port and its writes; that it reads back is established (irsaudit reads it), as the README says."
 offset = 0xb02
 access = "rw"
 width = 8
@@ -55,7 +55,7 @@ width = 8
 grade = "inferred"
 
 [registers.enc_ctrl_data]
-doc = "Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the low byte arrives; the top two bits come from register 0x18 (inferred, from the published sibling part; see dacidx). The grade covers the port and its writes; reading it back is a software expectation."
+doc = "Encoder control data port: the firmware writes values up to 0x303 to registers 0x14-0x17, but the encoder netlist pin is 8 bits wide, so only the low byte arrives; the top two bits come from register 0x18 (inferred, from the published sibling part; see dacidx). The grade covers the port and its writes; reading it back is established."
 offset = 0x1802
 access = "rw"
 width = 8

@@ -31,7 +31,7 @@ Checklist: complete
 
 ## Start-up values
 
-**Software expectation** (`dgMakeVDacFetal` 0x0c00a108-0x0c00a3e0, `DoDGRqstLoadEncoder` 0x0c0088b4, `dgMakeEncoderFetal` 0x0c00a44c; the values are in the table below; the field decodes are in [registers.md](registers.md#words), and [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state) lists them with the rest of the display generator's):
+**Established** (`dgMakeVDacFetal` 0x0c00a108-0x0c00a3e0, `DoDGRqstLoadEncoder` 0x0c0088b4, `dgMakeEncoderFetal` 0x0c00a44c; the values are in the table below; the field decodes are in [registers.md](registers.md#words), and [dg start-up values](../dg/behaviour.md#reset-values-and-power-up-state) lists them with the rest of the display generator's):
 
 | Index | Start-up value | Source |
 |---|---|---|

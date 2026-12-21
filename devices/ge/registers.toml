@@ -26,7 +26,7 @@ go = { bits = [0, 0], grade = "established" }
 sstep = { bits = [1, 1], grade = "established" }
 bpset = { bits = [2, 2], grade = "established" }
 bpstall = { bits = [3, 3], grade = "established" }
-uclat = { bits = [4, 4], grade = "established", doc = "Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (a software expectation for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it." }
+uclat = { bits = [4, 4], grade = "established", doc = "Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (established for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it." }
 inval = { bits = [5, 5], grade = "established" }
 
 [[registers.execution_control.tests]]

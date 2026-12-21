@@ -2,7 +2,7 @@
 
 What the host writes to tell the pipe where a window is, which of its two buffers is on display and when to swap, with the value each word takes and what the firmware does with it. First configuration (IP27 Onyx2, one InfiniteReality2 pipe, IRIX 6.5.30m). Read from `kona.a` (`kona_video.o` `KONAschedswapbuf` +0x6e8, `kona_context.o` `kona_act_pcx` +0x124 and `KONAvalidateclip` +0xec8), `rrm.o` (`RRM_SwapBuf`, `RRM_LoadDisplayMode`, `RRM_MGR_SwapBuf`, `validate_pane_clip`, `bind_pane`; listing in [software/kernel/disasm/rrm](../../software/kernel/disasm/rrm/rrm.text.s)), `kona.so` (`konValidateClip`) and `arm1.u` (listing in [arm1.s](../../software/ucode/arm1.s)). The packet framing is the kick sequence of [kona_kern.h](../../software/kernel/include/kona_kern.h): kick 0x30000 before the token, 0x10000 before the payload, 0 at the end, with the flow-control attach around each.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## The bank packet
 

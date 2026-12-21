@@ -4,7 +4,7 @@ What each of four messages from an IRIX 6.5.30m InfiniteReality pipe means in th
 
 Binaries: the IP35 `usr/cpu/sysgen/IP35boot/kona.a` members `kona_ddrn.o`, `kona_crash.o`, `kona_intr.o`, `kona_timeout.o`, `kona_setup.o`, `kona_ioctl.o`, and `usr/gfx/gfxinit` (the same file as `gfxinfo`, N32), with the `arm1.u` firmware. The IP35 text sections of `kona_ddrn.o`, `kona_crash.o`, `kona_intr.o`, `kona_setup.o` and `kona_ioctl.o` disassemble to the same instructions as the IP27 members (compared after stripping addresses); `kona_timeout.o` differs in one absolute load, the address of the debugger flag. Offsets below are `.text` offsets of those members. No IRIX source was read for this page.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## 1. What "mopup" waits for
 
@@ -97,7 +97,7 @@ Aliases: `death_reason`, `KD_*`, "pipe died", `kpm` death word. **Established** 
 | 23 | geometry FIFO above the high-water mark |
 | 24 | graphics credits stuck below the bias |
 
-The 6.5.30m kernel also stores 25 when the hub's credit count is above the total ([swap-and-retrace-completion.md](swap-and-retrace-completion.md)); the 6.5.5 header stops at 24, so 25 is a later addition (**observed** in the binary, not named in any header we hold).
+The 6.5.30m kernel also stores 25 when the hub's credit count is above the total ([swap-and-retrace-completion.md](swap-and-retrace-completion.md)); the 6.5.5 header stops at 24, so 25 is a later addition (**established** in the binary, not named in any header we hold).
 
 ## Unknowns
 

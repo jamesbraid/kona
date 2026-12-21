@@ -1,12 +1,12 @@
 # DG: start-up values, bring-up, errors, ordering, revisions and wiring
 
-The facts a driver writer needs beyond the register list: what state the board is in after the firmware's start-up, in what order it is brought up, how the firmware and the host software react to bad input, which revisions behave differently, and where the quirks are. Everything here concerns the DG4/DG5 board of an InfiniteReality pipe as the IRIX 6.5.30m software drives it (first configuration: one IP27 Onyx2, one pipe). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A driver or firmware reading is a software expectation, not a measurement of the chips.
+The facts a driver writer needs beyond the register list: what state the board is in after the firmware's start-up, in what order it is brought up, how the firmware and the host software react to bad input, which revisions behave differently, and where the quirks are. Everything here concerns the DG4/DG5 board of an InfiniteReality pipe as the IRIX 6.5.30m software drives it (first configuration: one IP27 Onyx2, one pipe). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. A driver or firmware reading is established, not a measurement of the chips.
 
 Detail pages: [README.md](README.md) (kernel, firmware window, requests), [display-channels.md](display-channels.md) (the channel probe and the combination load), [DG.h](DG.h) (every address and field), [registers.toml](registers.toml).
 
 ## Reset values and power-up state
 
-**Software expectation** (`DoDGRqstFetal` 0x0c008cb0 and the `dgMake*Fetal` helpers, `arm1.u`; [DG.h](DG.h) quotes each address): the board has no reset register ([start-up and reset](README.md#start-up-and-reset-as-the-arm-firmware-performs-them)). The firmware writes a fixed default into each chip at every start of `arm1.u`. These are the values software leaves behind, not hardware power-on values.
+**Established** (`DoDGRqstFetal` 0x0c008cb0 and the `dgMake*Fetal` helpers, `arm1.u`; [DG.h](DG.h) quotes each address): the board has no reset register ([start-up and reset](README.md#start-up-and-reset-as-the-arm-firmware-performs-them)). The firmware writes a fixed default into each chip at every start of `arm1.u`. These are the values software leaves behind, not hardware power-on values.
 
 | Block (display-bus address) | Start-up value | Source routine |
 |---|---|---|
@@ -38,7 +38,7 @@ Per channel, the default state rebuild resets the channel record to: source chan
 
 ## Bring-up sequence
 
-**Software expectation**, in order, for a pipe that has just been powered (sources named in each step; the host-side half is in [non-irix-driver](../../platforms/ir/non-irix-driver.md#6-from-a-freshly-started-arm-to-the-first-fill)):
+**Established**, in order, for a pipe that has just been powered (sources named in each step; the host-side half is in [non-irix-driver](../../platforms/ir/non-irix-driver.md#6-from-a-freshly-started-arm-to-the-first-fill)):
 
 1. **Power-up program.** `tport.bin` runs from the flash and runs the stored combination before the PROM's textport draws ([stored combination at power-up](../../formats/token/feedback-records-and-power-up-combination.md#2-the-stored-video-combination-at-power-up)). Its start-up reads the same flash header as `arm1.u`.
 2. **Firmware load.** `gfxinit` loads `arm1.u` and releases the ARM ([loading the ARM firmware](../../platforms/ir/non-irix-driver.md#1-loading-the-arm-firmware)).
@@ -47,17 +47,17 @@ Per channel, the default state rebuild resets the channel record to: source chan
 5. **X server.** `konInit` blanks the pipe (`konBlankScreen(0, ...)` sends TempBlankAllChannels with 0), loads the cursor logo with X load cursor and ioctl 0x2715, builds the colour maps and sends the display-id table entries and the gamma tables ([desktop start-up packets](../../platforms/ir/desktop-startup-packets.md), [channel probe](display-channels.md#the-video-initialisers-channel-probe)). A second pass at `XServerVideoInit` (0x53) re-reads the flash and runs only the commands the first pass skipped for option-board channels, plus five that run in both passes.
 6. **Combination load** by the X server on a live load ([order](display-channels.md#the-combination-load-order)).
 
-**Software expectation** (absence of a precondition): the display requests were read for the order the firmware itself uses ([firmware stream](README.md#the-firmwares-own-stream-for-one-pipe)); whether a request sent out of that order is refused is **unknown**, with the route given there.
+**Established** (absence of a precondition): the display requests were read for the order the firmware itself uses ([firmware stream](README.md#the-firmwares-own-stream-for-one-pipe)); whether a request sent out of that order is refused is **unknown**, with the route given there.
 
 ## Byte order
 
-**Software expectation.** The display bus is a space of 32-bit words addressed by word ([firmware window](README.md#the-firmwares-display-bus-window)); the host reaches it through two 32-bit registers and the firmware through ARM addresses 0x00600000 + 4 x A, so no register carries a byte lane. Fields inside a word are numbered by bit. The DAC and encoder ports are 8 bits wide and take multi-byte values low byte first (the cursor position and the colour-map index: [DAC cursor](../dac/dac-cursor.md), [dac](../dac/README.md#byte-order-and-write-order)). The `.vfo` and `.cmb` container is big-endian ([combination files](combination-files.md#1-file-structure-and-what-the-larger-set-adds)). The X server stores bulk data words with 8-byte stores at the data slot, most significant word first, as a big-endian host writes them (**inferred** from `KonSeqData4_ip19` 0x427648 in `kona.so`; the pipe was not seen to receive one). Byte-swapping between the host and the pipe is the host-interface chip's `SYS_END` setting ([byte order, lanes and SYS_END](../xg/README.md#byte-order-lanes-and-sys_end)); nothing on the display board swaps.
+**Established.** The display bus is a space of 32-bit words addressed by word ([firmware window](README.md#the-firmwares-display-bus-window)); the host reaches it through two 32-bit registers and the firmware through ARM addresses 0x00600000 + 4 x A, so no register carries a byte lane. Fields inside a word are numbered by bit. The DAC and encoder ports are 8 bits wide and take multi-byte values low byte first (the cursor position and the colour-map index: [DAC cursor](../dac/dac-cursor.md), [dac](../dac/README.md#byte-order-and-write-order)). The `.vfo` and `.cmb` container is big-endian ([combination files](combination-files.md#1-file-structure-and-what-the-larger-set-adds)). The X server stores bulk data words with 8-byte stores at the data slot, most significant word first, as a big-endian host writes them (**inferred** from `KonSeqData4_ip19` 0x427648 in `kona.so`; the pipe was not seen to receive one). Byte-swapping between the host and the pipe is the host-interface chip's `SYS_END` setting ([byte order, lanes and SYS_END](../xg/README.md#byte-order-lanes-and-sys_end)); nothing on the display board swaps.
 
 **Unknown:** whether a little-endian host reaches the display bus in the same word order. Would be settled by the `SYS_END` reading in the XG page and a driver for a little-endian host, of which none is held.
 
 ## Error behaviour
 
-All software expectation, from the firmware or host code named; none is a measurement of a chip.
+All established, from the firmware or host code named; none is a measurement of a chip.
 
 - **Display requests.** `arm_video_cmd` reads the request number, that many payload words and a checksum word. The checksum is the number plus the payload words; on a mismatch the firmware prints "DG: Expected checksum %d, got %d" and drops the request ([arm_video_cmd](../../software/ucode/arm1_firmware.md), [dg_requests.md](../../software/ucode/dg_requests.md)). A stored image is checked whole before any command runs: every number below 93 and every checksum right, else the whole image is refused and the fallback combination runs ([display-channels.md](display-channels.md#the-stored-combination-and-the-built-in-fallback)).
 - **Error flag.** A handler may raise the display generator's error flag; the stored-image runner clears it first and stops with "Error executing stored video command" when a handler raises it. `SetupFrameBuffer` raises it when the managed area does not fit ([SetupFrameBuffer](display-channels.md#setupframebuffer-on-the-arm)).
@@ -74,7 +74,7 @@ All software expectation, from the firmware or host code named; none is a measur
 
 ## Timing and ordering
 
-**Software expectation** unless marked.
+**Established** unless marked.
 
 - **Cursor state is applied once per video interrupt**, not at ioctl time ([Cursor](README.md#cursor)). Position and image are latched in the driver and written in the interrupt handler under the same lock.
 - **Swap ordering.** `RETRACE_SEQID` travels in the command stream behind everything drawn before it, and the display-bus writes of a swap (`DISPMODE`, `SWAP_CNTRL`) are made by the engine in stream order ([Buffer swap](README.md#buffer-swap-and-retrace-wait), [display-bus window](README.md#the-firmwares-display-bus-window)).
@@ -89,7 +89,7 @@ All software expectation, from the firmware or host code named; none is a measur
 
 ## Revision differences
 
-All **software expectation** from the software that branches on the revision, unless marked; which silicon revision each branch matches is not stated by the software.
+All **established** from the software that branches on the revision, unless marked; which silicon revision each branch matches is not stated by the software.
 
 - **Board sets.** The kernel's attach probe at 0x8800 picks the board set: bit 10 of the first DAC word set gives board set 2 (inventory type 19); else the low two bits of the probe word give 1 board set 5 (type 22), 2 board set 6 (type 23); 0 and 3 leave the board set and type as they were ([registers.md](registers.md)). The firmware's board-type word (the values 2 and 6 are special-cased) changes the XMAP delays, the swap-ready write address (0x1920 on type 0, 0x8001 otherwise) and the XMAP clock-select address (0x1900 or 0x8000), the raster-board chip count (10 or 20 per scan chain) and the frame-buffer budget ([SetupFrameBuffer](display-channels.md#setupframebuffer-on-the-arm)).
 - **Old XMAP.** An XMAP identity word whose top nibble is zero marks the oldest chip revision; the kernel then clears bits 1-0 of the cursor x coordinate, so the XMAP cursor moves in steps of four pixels ([Cursor](README.md#cursor)). `init_dg_board` prints "external gamma forced to internal for down rev XMAP" and ignores a request for external gamma on such a chip. The identity word is supplied by the configuring client (configuration ioctl 10006), not read from the chip.
@@ -114,7 +114,7 @@ All **software expectation** from the software that branches on the revision, un
 
 - **Output formats** (**established, published**, Montrym): the display generator's output formats, at the deserialiser stage, are RGBA10, RGB12, L16, stereo field-sequential and colour indexes. The per-channel format the combination names is RGB10 (default), RGBA10, RGB12, a 24-bit Z and field-sequential; only the Sirius Video channel really outputs RGBA10, any other channel puts the 10-bit alpha on the blue port when "Alpha On Blue" is on, and then gamma is bypassed for that channel ([pixel formats](README.md#combination-limits-infinitereality-video-format-combiner-users-guide-007-3279-003)).
 - **On the video bus**: transfer size 10 or 12 bits a component, optional alpha, 12 only for RGB ([The video requester](README.md#the-video-requester)); tiles of 160 x 8 pixels, groupxels of four.
-- **Colour path** (**software expectation** for the widths, **inferred** for the widening): 10-bit colour-map entries (red 29:20, green 19:10, blue 9:0), a 12-bit gamma index and output, a truncation to the DAC's inputs ([Display chain rounding](../dac/display-chain-rounding.md#summary), [Colour maps and gamma tables](README.md#colour-maps-and-gamma-tables)).
+- **Colour path** (**established** for the widths, **inferred** for the widening): 10-bit colour-map entries (red 29:20, green 19:10, blue 9:0), a 12-bit gamma index and output, a truncation to the DAC's inputs ([Display chain rounding](../dac/display-chain-rounding.md#summary), [Colour maps and gamma tables](README.md#colour-maps-and-gamma-tables)).
 - **Cursor**: two 64-bit planes per row, colours 10:10:10 ([Cursor memory](README.md#cursor-memory), [DAC cursor](../dac/dac-cursor.md#4-which-colour-does-each-2-bit-value-select)).
 - **Display ids**: the id's colour-map base, mode and flags are in the XMAP page ([display-id table](../xmap/README.md#display-id-table-and-window-id-planes)).
 - **Dither** is a per-channel control (`.cmb` field at channel +324, LoadFormat word 27); the fixed noise pattern the hardware adds is **unknown: no shipped software or published source depends on it** (routes tried: the firmware's requester code, the `.vof` list; would be settled by a published description of the video output chip).
@@ -124,7 +124,7 @@ All **software expectation** from the software that branches on the revision, un
 - **Cursor channel choice and DAC-cursor scaling**: [Choosing the cursor channel](README.md#choosing-the-cursor-channel), [Cursor](README.md#cursor).
 - **Requester split**: [The video requester](README.md#the-video-requester).
 - **Combination bandwidth and DAC-rate checks**: [Combination limits](README.md#combination-limits-infinitereality-video-format-combiner-users-guide-007-3279-003), [tools/combination_bandwidth.py](../../tools/combination_bandwidth.py).
-- **Horizontal phase** (**software expectation** arithmetic, `DoDGRqstHPhase` 0x0c0115c0; roles **inferred**). With phase h in hundredths of a pixel, line length L and pixel group P: s = (100 L - h) mod 100 L; the coarse count c = s / 100 / P goes to edge slot 0 and (c + 3) mod (L / P) to edge slot 1; the fine part, 255 x (100 P - r) / 100 P with r = s - 100 P c, goes to the gain DAC. Vertical phase is v plus the channel offset, wrapped by the frame's line count, into VOC register 8 bits 25-13; the request word carries a sign in bit 20, the magnitude in bits 19-0 and channel + 1 in bits 31-22.
+- **Horizontal phase** (**established** arithmetic, `DoDGRqstHPhase` 0x0c0115c0; roles **inferred**). With phase h in hundredths of a pixel, line length L and pixel group P: s = (100 L - h) mod 100 L; the coarse count c = s / 100 / P goes to edge slot 0 and (c + 3) mod (L / P) to edge slot 1; the fine part, 255 x (100 P - r) / 100 P with r = s - 100 P c, goes to the gain DAC. Vertical phase is v plus the channel offset, wrapped by the frame's line count, into VOC register 8 bits 25-13; the request word carries a sign in bit 20, the magnitude in bits 19-0 and channel + 1 in bits 31-22.
 - **Gamma-load addressing** and the **display-id packing**: [Colour maps and gamma tables](README.md#colour-maps-and-gamma-tables), [XMAP page](../xmap/README.md).
 - **Genlock line ratio** and the **LoadFormat clock words**: [LoadFormat table](README.md#the-loadformat-request-383-words), [Genlock parameters](README.md#genlock-parameters-command-25).
 

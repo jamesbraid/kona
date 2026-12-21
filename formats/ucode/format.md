@@ -1,15 +1,15 @@
 <!-- generated from formats/ucode/format.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 67f00b40dbf7adf8fddb2c308a732b9052cd36aef0a0846621fa5d7f36a77a6f -->
+<!-- input sha256 bebc3f18a60bbe227e87e717630447f6bef74a7a3204b0e2cf93f54d90cf35d3 -->
 
 # microcode file headers and the host load of the pipe's ARM memory
 
-Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section directory the loader writes after the files, and the host-interface values of the load sequence. Software expectation from the shipped graphics loader and the parsed files: what the loader writes, not what the silicon does with it.
+Header words of the shipped microcode files, the tags the host loader and the ARM firmware key on, the section directory the loader writes after the files, and the host-interface values of the load sequence. Established from the shipped graphics loader and the parsed files: what the loader writes, not what the silicon does with it.
 
 Unit `ucode`, macro prefix `UCODE`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

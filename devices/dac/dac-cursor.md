@@ -4,7 +4,7 @@ Four questions about the video DAC's hardware cursor, answered from the
 published register description of the part the DAC matches, the shipped kernel
 module, the X server module and the diagnostic.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Sources
 
