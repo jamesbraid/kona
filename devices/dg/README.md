@@ -708,7 +708,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 665c6c47ee41 on 2026-12-21: 16 gaps fixed, 18 hardware-only, 16 model approximations listed below. Partial: the software pages this page links (`dg.md`, `dg_requests.md`, the kernel and X server function references, the userland and diagnostic pages) were read only where this page and its detail pages cite them; the detail pages and the comment blocks of DG.h were read in full against the QEMU model (the `#define` values in DG.h were not re-derived) at e1b4d9889483.
+Last read at d99f9a1ea8e1 on 2026-12-21: 17 gaps fixed, 18 hardware-only, 16 model approximations listed below. Partial: the `#define` values in DG.h were not re-derived from the kernel binaries; the detail pages and DG.h's comment blocks were read in full against the QEMU model at e1b4d9889483, and the software pages this page links were read where this page and its detail pages cite them.
 
 - Interrupt bit 3: the model raises it once per retrace of head 0 at 60 Hz, once a frame for a field-sequential format; this page infers one per retrace or field.
 - Retrace tag `HH_SEQID`: the model sets it when the pipe performs the `0x1e7` token, not at the next retrace; this page leaves the timing unknown.
