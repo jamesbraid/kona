@@ -5,7 +5,7 @@ drives it.
 
 It's all read from IRIX 6.5.30 on an Onyx2 with one InfiniteReality2 pipe, plus SGI's manuals and published
 papers. No IR3 or IR4 binaries are held yet. Every fact notes the binary and offset it came from and whether
-it's established, inferred or still unknown.
+it's established, observed, software expectation, inferred, approximation or unknown.
 
 ## What's covered
 

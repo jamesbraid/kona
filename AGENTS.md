@@ -10,7 +10,7 @@ InfiniteReality (IR, IR2, IR3, IR4) is the high-end pipe of Onyx2 and Onyx 3000.
 
 The reference install holds a kernel driver, three `libGLcore.so` ABIs (o32, N32, 64-bit), IrisGL libraries, six X server modules and a microcode directory. [platforms/ir/architecture.md](platforms/ir/architecture.md) maps the whole pipe.
 
-Every fact is labelled **established** (read in full from a binary, the IRIX source or a published document, with function, offset or path), **inferred** (a reasoned reading, with the reasoning) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other reimplementations. The block names XG, HIP, GE, RM/TM, DG and ARM are names from the software, not findings: each role stays unknown until a labelled description replaces it.
+Every fact is labelled **established** (read in full from a binary, the IRIX source or a published document, with function, offset or path), **observed** (what a published capture or dump from real hardware shows, for that machine only), **software expectation** (what shipped software or a public driver, read in full, expects the chip to do; it says the code is established, not the silicon), **inferred** (a reasoned reading, with the reasoning), **approximation** (a simplification with its limit stated) or **unknown**. Anything unlabelled is unknown. Do not fill gaps from memory, from other SGI graphics families or from other reimplementations. The block names XG, HIP, GE, RM/TM, DG and ARM are names from the software, not findings: each role stays unknown until a labelled description replaces it.
 
 ## Binaries
 

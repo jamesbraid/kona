@@ -2,7 +2,7 @@
 
 Which X events the shipped X server (`Xsgi`, `glx.so`, `kona.so`, `konal.so`) sends for buffer swaps, swap groups, swap barriers, video sync and genlock, what makes it send each, and the path from a pipe interrupt through the kernel to the server. It answers an emulator whose Inferno player spins in Xlib waiting for an X event while the pipe's `HH_SEQID` already equals the last retrace tag. First configuration only (IP27 Onyx2, one InfiniteReality2 pipe, IRIX 6.5.30m); `konal.so` is the module this pipe loads and `kona.so` has the same code at other addresses. Companion pages: [swap and retrace completion](swap-and-retrace-completion.md), [swap-ready and the swap barrier](../../devices/dg/swap-ready-and-swap-barrier.md), [genlock and lock status](../../devices/dg/genlock-and-lock-status.md).
 
-Ratings as on the swap page: **established** (the whole routine read), **software expectation**, **inferred**, **unknown** (routes tried, and what would settle it). Addresses are in the named module's own address space. The extension constants come from the shipped headers `X11/extensions/XSGIvc.h` and `XSGIvcproto.h` and the kernel header `sys/rrm.h` (names only).
+Ratings as on the swap page: **established** (the whole routine read). The other five are in [AGENTS.md](../../AGENTS.md); an unknown lists the routes tried and what would settle it. Addresses are in the named module's own address space. The extension constants come from the shipped headers `X11/extensions/XSGIvc.h` and `XSGIvcproto.h` and the kernel header `sys/rrm.h` (names only).
 
 ## Answer
 

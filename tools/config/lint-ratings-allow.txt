@@ -1,14 +1,9 @@
 # Old findings of lint-ratings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
-COVERAGE.md	partial-list	1	existing when the check was added
-devices/dac/display-chain-rounding.md	partial-list	1	existing when the check was added
 devices/dac/display-chain-rounding.md	table-cell	1	existing when the check was added
 devices/ge/algorithms.md	table-cell	3	existing when the check was added
-devices/rm/behaviour.md	partial-list	1	existing when the check was added
 devices/rm/raster-rules.md	table-cell	1	existing when the check was added
 formats/token/command-table.md	table-cell	31	existing when the check was added
 formats/token/fog-polymode-smoothing.md	table-cell	10	existing when the check was added
 formats/token/volume-detail-sharpen.md	table-cell	1	existing when the check was added
 platforms/ir/non-irix-driver.md	table-cell	4	existing when the check was added
-platforms/ir/quick-answers.md	partial-list	1	existing when the check was added
-platforms/ir/xsgi-events-and-manager-messages.md	partial-list	1	existing when the check was added
 platforms/ir/xsgi-events-and-manager-messages.md	table-cell	2	existing when the check was added

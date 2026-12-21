@@ -1,6 +1,6 @@
 # Quick answers: where the common InfiniteReality questions are settled
 
-Each row is a question people have asked of this repository, the short answer with its rating, and the page that holds the evidence. Ratings are established, software expectation, inferred and unknown, as in the other pages. Where the answer is unknown, the page named says what was tried and what would settle it.
+Each row is a question people have asked of this repository, the short answer with its rating, and the page that holds the evidence. Ratings are established, observed, software expectation, inferred, approximation and unknown, as in the other pages. Where the answer is unknown, the page named says what was tried and what would settle it.
 
 ## Host interface, flow control and interrupts
 

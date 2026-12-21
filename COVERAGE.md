@@ -1,6 +1,6 @@
 # KONA coverage map
 
-Map of what the InfiniteReality (KONA) workspace has covered. It is the index later readers fill: each row is one area of one block. Block names follow `AGENTS.md`; a block's facts are labelled established, inferred or unknown in its header and docs, and this file says how far each area has got.
+Map of what the InfiniteReality (KONA) workspace has covered. It is the index later readers fill: each row is one area of one block. Block names follow `AGENTS.md`; a block's facts are labelled established, observed, software expectation, inferred, approximation or unknown in its header and docs, and this file says how far each area has got.
 
 <!-- inventory:begin -->
 ## Measured coverage
