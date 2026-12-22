@@ -1,38 +1,20 @@
 # kona
 
-Notes on SGI InfiniteReality (KONA), the graphics pipe in the Onyx2 and Onyx 3000, and the IRIX code that
-drives it.
+Notes on SGI InfiniteReality, the graphics pipe in the Onyx2, Onyx 3000 and Onyx 350, and the IRIX code that
+drives it. IRIX calls it KONA.
 
-InfiniteReality is SGI's high-end 3D graphics system, introduced in 1996 for the Onyx and built through 2005. This
-repository covers the generations that run on the Onyx2 and Onyx 3000: InfiniteReality2 (Onyx2), InfiniteReality2E and
-InfiniteReality3 (rack Onyx2 and Onyx 3000) and InfiniteReality4 (Onyx 350). A pipe is one geometry board
-(GE), one, two or four raster manager boards (RM, with texture memory on the RM or a separate TM board) and one display
-generator board (DG). IRIX calls the pipe KONA in file and module names.
+InfiniteReality came out in 1996 for the Onyx. This repo covers the later generations, InfiniteReality2, 3 and 4.
 
-| Block | Public name | What it does | Name source and rating |
-|---|---|---|---|
-| XG | Xtalk widget | The pipe's connection to the host crossbar, over the Crosstown/Ktown cable | kernel driver; established |
-| HIP | Host Interface Processor | Receives the command stream by programmed I/O or DMA, routes tokens, runs display-list DMA and returns readback. An ARM-architecture core (established, disassembled firmware) runs the firmware | Kilgard paper uses the shipped name; established (published) |
-| ged | Transform Engine Distributor (TED) | Maps command tokens to engine microcode and hands work to the least busy engine | Kilgard paper; the shipped name differs, so the pairing is inferred |
-| ge | Transform Engine (TE) in the paper, Geometry Engine in the board names (GE12, GE14, GE16) | Microcoded floating-point engines: transform, lighting, clipping, pixel-path stages. One to four per GE board | Kilgard paper; pairing inferred |
-| bef | Back End FIFO (BEF) | Reorders the engines' output into one stream for the raster boards; the shipped chip also keeps the register shadow used for context switches (inferred) | Kilgard paper uses the shipped name; established (published) |
-| pg | Pixel Generator (PG) | Scan conversion, colour and depth interpolation, antialiasing coverage | Kilgard paper; established (published) |
-| tg | Texture Generator (TG) | Per-fragment texture coordinates, broadcast to the texture memory chips | Kilgard paper; established (published) |
-| tm | Texture Memory (TM) ASIC | Texel lookup in its SDRAMs; eight per RM | Kilgard paper; established (published) |
-| tf | Texture Fragment (TF) ASIC | Texture filtering, texture environment, fog and the alpha test; four per RM | Kilgard paper; established (published) |
-| imp | Image Memory Processor (IMP) | Owns the frame buffer; blending, stencil, depth and accumulation | Kilgard paper; established (published) |
-| voc | Video Output Channel (VOC) ASIC | Requests pixels from the IMPs for each video output | Kilgard paper; established (published) |
-| xmap, dac | XMAP and DAC are the shipped names | Four chips de-interleave the pixel streams and add the cursor; the DACs then drive the video outputs | shipped software; the paper describes the same stage without names |
+A pipe is three kinds of board. The geometry board takes the host's commands: the Host Interface Processor (HIP),
+which runs an ARM core, a distributor that hands work to up to four Geometry Engines, and the Back End FIFO that
+merges their output. One, two or four Raster Manager boards draw: the Pixel Generator scan-converts, the Texture
+Generator and Texture Memory chips fetch texels, the Texture Fragment chips filter them, and the Image Memory
+Processors own the frame buffer. The Display Generator board's VOC, XMAP and DAC chips turn the frame buffer into
+video.
 
-Sources: Kilgard, "Realizing OpenGL: Two Implementations of One Architecture" (Graphics Hardware 1997) uses the same
-chip names as the IRIX netlists and firmware for the raster side, and Montrym et al., "InfiniteReality: A Real-Time
-Graphics System" (SIGGRAPH 97) describes the first-generation boards under other chip names (scan converter, texel
-address calculator and so on). Both are copied under [references/documents/](references/documents/README.md). The
-second paper's names are matched to ours by role only; [devices/rm](devices/rm/README.md) rates each pairing.
-
-It's all read from IRIX 6.5.30 on an Onyx2 with one InfiniteReality2 pipe, plus SGI's manuals and published
-papers. No IR3 or IR4 binaries are held yet. Every fact notes the binary and offset it came from and whether
-it's established, inferred or unknown.
+It's all read from IRIX 6.5.30 on an Onyx2 with one InfiniteReality2 pipe, plus SGI's manuals and the two
+papers SGI published on it. No IR3 or IR4 binaries are held yet. Every fact notes the binary and offset it came
+from and whether it's established, inferred or unknown.
 
 ## What's covered
 
@@ -78,9 +60,7 @@ flowchart LR
   HIP -- "video-controller bus, 8-bit" --> DG
 ```
 
-The names pg, tg, tf, tm and imp come from the shipped netlists and match Kilgard's paper, which expands them as in
-the table. No binary writes the expansions out, and the register-prefix to chip pairings are inferred
-([devices/rm/](devices/rm/README.md)).
+pg, tg, tm, tf and imp are the chips' short names in the netlists.
 
 ## Using it
 
@@ -136,5 +116,5 @@ Thanks to -
 * Dominik Behr ([@techomancer](https://github.com/techomancer)) for [gr2](https://github.com/techomancer/gr2)
   and [gr4](https://github.com/techomancer/gr4), where the layout and working style come from
 * John Montrym and the rest of the InfiniteReality team, whose SIGGRAPH 97 paper lays out the
-  whole pipe
+  whole pipe, and Mark Kilgard, whose 1997 paper names the raster chips
 * Everyone keeping SGI manuals, `hinv` dumps and IRIX media online
