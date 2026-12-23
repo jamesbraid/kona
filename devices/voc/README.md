@@ -126,3 +126,9 @@ The timing sequencer is a table machine: 14 signals, 50 edge slots (4 4 8 6 6 2 
 - [Display tables: video formats, combinations, VOF sources and the option-board image](../../software/ucode/dg.md)
 - [Display-generator requests one by one](../../software/ucode/dg_requests.md)
 - [tport.bin: a second ARM image with the display-generator code](../../software/ucode/tport.md)
+
+## Cold read
+
+Last read at bdc966718490 on 2026-12-23: 0 gaps fixed, 7 hardware-only, 1 model approximations listed below. Partial: the pixel-multiplex list and the 32/42-bit budget were not checked against registers.toml; the linked command-table and dg pages were not opened; the QEMU model was compared only for register storage.
+
+- The GVO model keeps the VOC register file as plain stored words (`hw/misc/sgi-kona-gvo.c` at 6880f215d5ca), so register 0x00 never carries the FRAME_START level and the master-sync wait in `dgSyncWithMasterVoc` times out, which the firmware tolerates.
