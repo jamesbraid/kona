@@ -2239,6 +2239,7 @@ the one behind the applications' `Reel(n)` log line.
 entering `GL_SELECT` sends token 25 (0x19) and the mode, and opens a select feed; the name calls go down the
 pipe as tokens 0x10c, 0xc3 and 0x10d; leaving the mode finishes the feed (token 0x1f6) and waits for event
 0x100. The pipe writes the hit records into host memory by DMA, and `ResolveSelect` turns them into the records
-the application reads. **Inferred:** so the pick needs primitives to be clipped and culled against the pick
+the application reads. The routines are in `IP27KONA32/libGLcore.so`: `ResolveSelect` at 0xd95d220.
+**Inferred:** so the pick needs primitives to be clipped and culled against the pick
 volume in the geometry engine, records written by that DMA and the completion event with the correct count of
 unwritten bytes. It reads back no pixels.
