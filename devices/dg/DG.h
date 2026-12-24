@@ -684,7 +684,7 @@ enum kona_vfo_signal {
  * Gamma address in 0x18, ESTABLISHED (irsaudit load_gamma_table 0x1013bbd4,
  * load_full_gamma 0x1013bf80, make_gamma_addr_legal 0x1013c214; kona.so
  * konStore24DCColors): bits 11-0 entry (load_full_gamma loads 4 x 1024),
- * bits 13-12 colour (0 red, 1 green, 2 blue; 3 is turned into 2), bits
+ * bits 13-12 colour (0 red, 1 green, 2 blue; 3 is turned into 1), bits
  * 17-14 page, bit 18 a flag the irsaudit callers pass as 0. Page and entry
  * make 16 bits, the width of each of the XMAP's three gamma-RAM address buses
  * (xmap_gam_ad_red/green/blue). An entry is a 12-bit value: the X module
@@ -790,7 +790,9 @@ enum kona_vfo_signal {
  * second word, the display id, after calling `dgUpdateFMDidSwapTable` with the
  * first two words when the first is nonzero; `DoDGRqstFetal` writes
  * 0x20 to addresses 0x00-0x3f (at 0x0c008d8c) and 0 to 0x40-0x5f (at
- * 0x0c008dec). Inferred: each entry steers pixels carrying that display id. */
+ * 0x0c008dec), then ends by writing all ones and then 0 to address 0 (at
+ * 0x0c0095c0-0x0c009604). Inferred: each entry steers pixels carrying that
+ * display id. */
 #define KONA_DG_DISPMODE_DID(i)       (i)
 /*
  * KONA_DG_FM_SWAP_STROBE: Frame-manager register 0x80, the swap control
@@ -1085,7 +1087,7 @@ enum kona_vfo_signal {
 #define KONA_VOC_VOF_INITIAL          0x07
 #define KONA_VOF_DISABLE_HV_SYNC      0x60000
 /*
- * KONA_VOC_08: VOC register 8, line-length limits. Established:
+ * KONA_VOC_08: VOC register 8, vertical phase and hysteresis fields. Established:
  * `DoDGRqstLoadFormat` (arm1.u at 0x0c00b974) writes request words 297 to
  * 300 into bits 12-0, 25-13, 28-26 and 29, and `dgAdjustVPhase` (at
  * 0x0c01197c) reads it. Inferred: the 13-bit fields are the maximum line

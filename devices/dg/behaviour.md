@@ -10,12 +10,16 @@ Detail pages: [README.md](README.md) (kernel, firmware window, requests), [displ
 
 | Block (display-bus address) | Start-up value | Source routine |
 |---|---|---|
-| display-id mode table, `0x00`-`0x3f` | `0x20` | `DoDGRqstFetal` 0x0c008d8c |
+| display-id mode table, `0x00`-`0x3f` | `0x20` (entry 0 is rewritten at the end, last row of the `DoDGRqstFetal` writes below) | `DoDGRqstFetal` 0x0c008d8c |
 | display-id mode table, `0x40`-`0x5f` | 0 | `DoDGRqstFetal` 0x0c008dec |
 | display-id mode table, `0x60`-`0x7e` | not written | `DoDGRqstFetal` stops at `0x5f` |
 | display-id mode table, `0x7f` | not written at start-up; each retrace sequence leaves 6 | `arm_retrace_seqid` 0x0c013f5c |
 | swap control `0x80` | bit 0 clear, bit 1 set | `DoDGRqstFetal` 0x0c009458 |
-| frame-manager `0x90` bits 4-0 | 0, 1 or 2 from the scan-chain-detected DG4 option | `DoDGRqstFetal` 0x0c00940c |
+| frame-manager `0x90` bits 4-0 | from the option type: on a DG4, 1 for types 1 and 2 and 0 for 7; on a DG5, 2 for 3 and 6, 1 for 4 and 5 and 0 for 7 | `DoDGRqstFetal` 0x0c00940c |
+| XMAP gamma memory page 0 | for n = 0, 1, 2: n << 12 to bus `0x118`, then 0 to 4095 to `0x11b` (an identity ramp in three colours) | `DoDGRqstFetal` 0x0c008e20-0x0c008ec8 |
+| bus word `0x1711` | `0xff` | `DoDGRqstFetal` ([arm1_functions.md](../../software/ucode/arm1_functions.md)) |
+| swap-ready drive | DG4: 1 to `0x1920`; DG5: `0x5800` to `0x8400`, then 1 to `0x8001` | `DoDGRqstFetal` 0x0c009488-0x0c0095c0 |
+| display-id mode word 0, rewritten last | `0xffffffff`, then 0 | `DoDGRqstFetal` 0x0c0095c0-0x0c009604 |
 | XMAP registers 0x0, 0x3, 0x5-0x9, 0x10 | 0 | `dgMakeXmapFetal` 0x0c0097d4 |
 | XMAP 0xc (display-id compare) | 2 | 0x0c0099c0 |
 | XMAP 0xd, 0xe (image-processor and pipe delay) | `0xa5`, 6 when the board-type word is 2, else `0x64`, 3 | 0x0c009a18-0x0c009aa4 |
@@ -44,7 +48,7 @@ Per channel, the default state rebuild resets the channel record to: source chan
 2. **Firmware load.** `gfxinit` loads `arm1.u` and releases the ARM ([loading the ARM firmware](../../platforms/ir/non-irix-driver.md#1-loading-the-arm-firmware)).
 3. **ARM start** (`init` 0x0c004108, `init_dg_board` 0x0c003d3c): geometry-board set-up; the display generator's default state (as request 17, which empties every channel's format name and date stamp); raster-board set-up; then display set-up: scan-chain configuration (`init_dg_jtag`), blank every channel, run the stored combination or the built-in fallback ([stored combination and fallback](display-channels.md#the-stored-combination-and-the-built-in-fallback)), record the board mask, copy the combination's managed width, height and depth code into the configuration block at +0x84, +0x88 and +0x8c, and only then enter the token loop. No token reaches this start-up code. When the ARM's control register reports a simulator, the display steps are skipped.
 4. **Kernel attach**: the board-set probe at bus address 0x8800 and the interrupt enable ([attach](../xg/README.md), [interrupts](README.md#interrupts)).
-5. **X server.** `konInit` blanks the pipe (`konBlankScreen(0, ...)` sends TempBlankAllChannels with 0), loads the cursor logo with X load cursor and ioctl 0x2715, builds the colour maps and sends the display-id table entries and the gamma tables ([desktop start-up packets](../../platforms/ir/desktop-startup-packets.md), [channel probe](display-channels.md#the-video-initialisers-channel-probe)). A second pass at `XServerVideoInit` (0x53) re-reads the flash and runs only the commands the first pass skipped for option-board channels, plus five that run in both passes.
+5. **X server.** `konInit` unblanks the pipe (`konBlankScreen(0, ...)` sends TempBlankAllChannels with 0, which takes one off the [blank counter](display-channels.md)), loads the cursor logo with X load cursor and ioctl 0x2715, builds the colour maps and sends the display-id table entries and the gamma tables ([desktop start-up packets](../../platforms/ir/desktop-startup-packets.md), [channel probe](display-channels.md#the-video-initialisers-channel-probe)). A second pass at `XServerVideoInit` (0x53) re-reads the flash and runs only the commands the first pass skipped for option-board channels, plus five that run in both passes.
 6. **Combination load** by the X server on a live load ([order](display-channels.md#the-combination-load-order)).
 
 **Established** (absence of a precondition): the display requests were read for the order the firmware itself uses ([firmware stream](README.md#the-firmwares-own-stream-for-one-pipe)); whether a request sent out of that order is refused is **unknown**, with the route given there.
