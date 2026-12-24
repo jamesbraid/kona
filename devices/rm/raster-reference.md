@@ -4,8 +4,7 @@ Scope: what the shipped software, the board's own firmware and the published sou
 
 ## Grades
 
-- **established**: read in full from the board's own program (`arm1.u`, `ge.u`) or stated by a first-party published source about the shipped generation.
-- **established**: what a shipped host program or diagnostic sends or expects. It fixes the contract the software uses, not what the chip does.
+- **established**: read in full from the board's own program (`arm1.u`, `ge.u`), stated by a first-party published source about the shipped generation, or what a shipped host program or diagnostic sends or expects. A host program fixes the contract the software uses, not what the chip does.
 - **inferred**: a reasoned reading, or a statement about a neighbouring generation. The reasoning is in the row.
 - **unknown**: no source read states it. The last column says what would settle it.
 

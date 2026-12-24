@@ -53,12 +53,12 @@ routine writes it. Splitting the state by unit is a reading aid, not a hardware 
 | PG | `0x800`-`0x880` (`PG_`) | flat shading, quad colour, bloat, z offset, line, point and triangle masks, window offset, sample mask, stipple (three words), line width, parameter RAM | `init_pg` and GL state handlers |
 | PG and TG | `0x3fc2`-`0x3fd3` (`PGTG_`) | scissor, z and depth rectangles, size words, enables | register writes |
 | PG, TF and IMP | `0x3be0`-`0x3be1` (`PGTFPIMP_`) | multisample sample locations | register writes |
-| TG | `0xc00`-`0xc06` (`TG_`) | map level, LOD scale (s, t) | register writes |
+| TG | `0xc00`-`0xc06` (`TG_`) | map level, LOD scale (s and t in one word, r in another) | register writes |
 | TG and TM | `0x3fd5`-`0x3fd8` (`TGTM_`) | texture size, centre, clip size | register writes |
 | TM | `0x1000`-`0x13d5` (`TM_`) | memory configuration, 16 two-map base words, 10 3D-mip words, cube map, detail map, global offset, clip offset and breakpoint, read-back range, sync ids | texture bind and draw |
 | TML and TG | `0x5000`-`0x53ff` (`TML_`), `0x7fc0`-`0x7fc5` (`TGTML_`, `0x7fc0` a no-op) | texture download base address, size, start and end, load-scissor enable and other miscellany | texture download |
 | TF pixel half | `0x1401`-`0x153f` (`TFP_`) | texture environment (alpha and colour function), constant colours, fog mode and table, alpha function and mask, A2M tables, pixel and colour format, read-back range | `init_tf` and draw state |
-| TF texture half | `0x1800`-`0x1858` (`TFT_`) | sharpen and detail curves (16 and 16 samples), bicubic weights, texture lookup table, scale and bias | texture bind |
+| TF texture half | `0x1800`-`0x1858` (`TFT_`) | sharpen and detail curves (sixteen registers of four codes each, 64 samples per curve), bicubic weights, texture lookup table, scale and bias | texture bind |
 | IMP | `0x1c00`-`0x1c3f` (`IMP_`) | pixel config, operation word, multisample, clip, stencil, depth, depth clear, bank bases, blend and logic op, clear colours, write masks | `init_imp`, draw and buffer configuration |
 | Common | `0x3ff0`-`0x3ff8` (`COMMON_`) | debug, flush, start, stop, framebuffer-enable, primitive-id and stall registers (`COMMON_VERBOSE` to `COMMON_STALL`), and `COMMON_IFMT` `0x3ff8`, the input pixel format, the host-side pixel packing code | image commands, `init_pg` (`COMMON_PRIMID`) |
 | DG (display bus, not raster bus) | `0x80`-`0xffff` | XMAP, video output controller, DAC and fm blocks | the HIP indirect port and display tokens ([dg](../dg/README.md)) |
@@ -613,7 +613,7 @@ The four `irsaudit` tests that move data through the raster boards, each read fr
 
 ## Interrupts
 
-**Established, negative.** No pin on any raster chip in the six raster netlists (`rm6`, `rm7`, `rm8`, `rm10`, `rm11`, `tm9`) has a name containing `int`, `irq`, `err`, `fault`, `parity`, `alarm`, `ovf` or `trap`. Flow control between the chips is by ready and valid lines only: `tbus_rdy`, `tfpg_rdy` (filter to pixel generator), `tftg_rdy`, `tftm0_rdy`..`tftm7_rdy` (filter to the eight texture memories), `tgpg_scrdy_l`, `tbus_drdy`/`tbus_lrdy`, `imp*tf_rdy`, `rbus_rdy`. The kernel's raster-related events are its own: `HH_INTR_STATUS` has no raster bit ([hip page](../hip/README.md)), the GE event record covers select feedback and memory swap, and RM and kernel timeouts are software timers. **Inferred:** a raster board cannot raise an interrupt; an error (overflow, a lost token) is seen as a stall, a timeout, or in the geometry board's `BEF` counters (`BEF_PERF_COUNT*`, `BEF_DUMP`, [RM.h](RM.h)). The display interrupts are on the display-generator board (below).
+**Established, negative.** No pin on any raster chip in the six raster netlists (`rm6`, `rm7`, `rm8`, `rm10`, `rm11`, `tm9`) has a name containing `int`, `irq`, `err`, `fault`, `parity`, `alarm`, `ovf` or `trap`. Flow control between the chips is by ready and valid lines only: `tbus_rdy`, `tfpg_rdy` (filter to pixel generator), `tftg_rdy`, `tftm0_rdy`..`tftm7_rdy` (filter to the eight texture memories), `tgpg_scrdy_l`, `tbus_drdy`/`tbus_lrdy`, `imp*tf_rdy`, `rbus_rdy`. The kernel's raster-related events are its own: `HH_INTR_STATUS` has no raster bit ([hip page](../hip/README.md)), the GE event record covers select feedback and memory swap, and RM and kernel timeouts are software timers. **Inferred:** a raster board cannot raise an interrupt; an error (overflow, a lost token) is seen as a stall, a timeout, or in the geometry board's `BEF` counters (`BEF_PERF_COUNT*`, `BEF_DUMP`, [RM.h](RM.h)). The display interrupts come from the display-generator board ([dg page](../dg/README.md#interrupts)).
 
 **How a raster fault shows to software.** **Established** from the readers: the kernel sees raster-bus progress only as `HH_TBUS_STATUS` bit 2 (`TBUS_ACTIVE`), which its half-second watchdog samples; with neither raster-bus nor ARM activity it reports "Pipe hung: no TBUS or ARM activity" and forces every timeout (only when `kona_full_timeouts` is 0; the shipped value is 1, see [hip](../hip/README.md#what-the-retrace-interrupt-writes-0x800228-and-0x8003a8)) ([kernel.md](../../software/kernel/kernel.md), `HH_TBUS_STATUS`). The IR diagnostic finds raster faults by comparing scan-chain CRCs (`run_crc_testlist`) and through its BIST tests (`TEST_rm_intbist`, `TEST_rm_extbist`), never by a status bit the chips raise. A finer report of what went wrong inside a raster chip is unknown: no shipped software or published source depends on it, so a model that reports nothing beyond the stall and timeout paths above matches every reader. What would settle it: a published description of the raster chips' fault handling, or an observation of a real pipe after an induced overflow. Routes tried: the six raster netlists (no error pin), the kernel interrupt and timeout code, `HH_INTR_STATUS` (no raster bit), the `irsaudit` read-back and CRC tests, the kpm register table (no raster status register).
 
@@ -738,9 +738,17 @@ A pipe has one, two or four RM boards; the driver turns any other count into one
 - board-local column = (x mod 2) + ((2 * (x / (2N))) mod 80), which is exactly what `screenx_to_rmx` returns;
 - row term = (y / 2) mod 40 (the divide at 0x100ced50).
 
-`screenxy_to_all` does not stop at these terms. It passes them through `pxid_permute` (0x100cef54), then `pxid_to_impnum` (0x100cf050) and `pxid_to_tfnum` (0x100cf0ac), and it has a separate branch for N = 4 that treats the row term differently. The formula above therefore fixes the board, the column and the row term, not the image engine. Whether a managed area or window origin shifts the phase is unknown. What would settle it: a pixel capture of one RM's output for a window at a known odd origin, or a read of `pxid_permute` and the callers of `screenxy_to_all` (the checkout has no `root/` copy of `irsaudit` to read them from).
+**Established** (`irsaudit` 6.5.30m, `screenxy_to_all`, `pxid_permute` 0x100cef54, `pxid_to_impnum` 0x100cf050 and their tables at 0x1020a998, 0x1020a9d8 and 0x1020a9f0). With m the board-local column, row = (y / 2) mod 40, c = (m / 2) mod 8 and divisions truncating, the image engine e (0 to 79) is found as follows:
 
-**Inferred** consequence: pixel ownership depends on the column alone, so a screen tile is not one board's territory when N is above one. The 80 image engines of a board each own one 256K by 32 memory (published, the architecture paper section 2.7), and the routines `pxid_permute` and `pxid_to_impnum` are not read here, so which engine holds a pixel is unknown. What would settle it: a disassembly of `pxid_permute` (0x100cef54) and `pxid_to_impnum` (0x100cf050) with their two data tables, from an install with `root/` populated; no committed reading holds them.
+- P = {0, 2, 4, 6, 34, 32, 38, 36, 28, 30, 24, 26, 62, 60, 58, 56} and Q = {0, 3, 1, 4, 2};
+- k = c mod 4, except that with one board and c >= 4 it is (c mod 4) xor 1;
+- p = (P[4 (row mod 4) + k] + 40 ((row mod 8) / 4) + 8 (c / 4)) mod 80;
+- t = p + (m mod 2) + 16 (m / 16) + 16 Q[row / 8];
+- with one or two boards e = t mod 80; with four, start from e = t mod 40, add 40 when m >= 40, then take (e + 40) mod 80 when row mod 8 has an odd number of one bits.
+
+The image-processor chip is B[2 (e / 8) + (e mod 2)], with B = {0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 2, 3, 6, 7, 10, 11, 14, 15, 18, 19}, and the filter is (e / 2) mod 4. Evaluating this over 80 N screen columns by 80 rows gives every engine the same number of pixels for N = 1, 2 and 4. Whether a managed area or window origin shifts the phase is unknown. What would settle it: a pixel capture of one RM's output for a window at a known odd origin, or a published description of the strip decode.
+
+**Inferred** consequence: with more than one board, ownership depends on the column alone, so a screen tile is not one board's territory. Each of a board's 80 image engines owns one 256K by 32 memory (published, the architecture paper section 2.7). That the diagnostic's engine numbering matches the chips' own is inferred.
 
 **Established** (the plane sizes and their order, read in full from the buffer-configuration handler `arm_buffer_config`, `arm1.u` 0x0c0131a0-0x0c01364c; the layout bytes it writes are in the [arm1 functions](../../software/ucode/arm1_functions.md)). The meaning of the input flags (double buffering, stereo, overlay level, colour-index mode) is **inferred** from the sizes they select. Sizes are in words, S is the sample count, and planes follow each other in this order:
 
@@ -839,3 +847,23 @@ Checklist: complete
 - [What the geometry-engine routines compute](../../software/ucode/ge_compute.md)
 - [Operation codes of the geometry-engine program](../../software/ucode/ge_ops.md)
 - [Geometry-engine commands read one by one](../../software/ucode/geif_commands.md)
+
+## Cold read
+
+Last read at 4b93c10808ba on 2026-12-24: 5 gaps fixed, 29 hardware-only, 15 model approximations listed below. Partial: the guard-band bias for a real window; whether anything but the post-reset replay rewrites the raster registers after a context switch; how the exp and exp2 fog modes differ and the fog table's conversion constants; the float-to-12-bit step of the blend constant colour; whether libGLcore splits draw-pixels wider than 4095; whether the `fog`, `rm_crc_tri` and `rm_crc_pgtest` tests send fractional vertices; what the three untraced helper calls in `tbuRoundPoint` do.
+
+- Vertices snap from 1/256 to 1/8 pixel to nearest, ties up.
+- The single sample sits at the pixel's integer corner; left and bottom edges are out, right and top in.
+- Depth is a 32-bit fixed-point fraction, not the board's leading-ones floating or compressed word.
+- 13-bit colour narrows by rounding to nearest.
+- Blend products round to nearest in 13-bit units.
+- Raster dither is off.
+- Stencil increment and decrement saturate.
+- Fog is evaluated per fragment, not from the 12-bit table by depth.
+- Fragment operations run in OpenGL's order, and blend and logic op both apply when both are on.
+- Multisample colour is the mean of the samples, with no per-sample alpha.
+- Alpha-to-mask covers the first round(alpha x samples) samples, not the fade table's fill order.
+- Smoothed coverage is scaled into alpha from exact area (points from an 8 x 8 sample grid), not from the line ramps.
+- Aliased lines are drawn as rectangles and wide points as squares or discs.
+- Texture filtering uses 8-bit weights, LOD from the 2 x 2 quad, and q/w as the fourth word.
+- An auxiliary buffer takes the words of one colour buffer.
