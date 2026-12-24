@@ -198,15 +198,15 @@
 {"doc":"software/ucode/arm1_functions.md#pixel-path-engine-pipeline-modules","grade":"understood","row":197,"section":"Pixel path: engine pipeline modules","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":198,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":199,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":200,"section":"converter-list","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":200,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":201,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":202,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":203,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":204,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":205,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":206,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":207,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":208,"section":"converter-list","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":205,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":206,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":207,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":208,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":209,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":210,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":211,"section":"converter-list","state":"Done"}
@@ -214,16 +214,16 @@
 {"doc":"software/ucode/formats.md","grade":"understood","row":213,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":214,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":215,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":216,"section":"converter-list","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":216,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":217,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":218,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":219,"section":"Converter lists","state":"Partial"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":220,"section":"converter-list","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":220,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":221,"section":"Converter lists","state":"Partial"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":222,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":223,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":224,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":225,"section":"converter-list","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":222,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":223,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":224,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":225,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":226,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":227,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":228,"section":"Converter lists","state":"Partial"}
@@ -231,10 +231,10 @@
 {"doc":"software/ucode/formats.md","grade":"understood","row":230,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":231,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":232,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":233,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":234,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":235,"section":"converter-list","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":236,"section":"converter-list","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":233,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":234,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":235,"section":"Converter lists","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":236,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":237,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":238,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":239,"section":"Converter lists","state":"Partial"}
@@ -254,82 +254,82 @@
 {"doc":"software/ucode/formats.md","grade":"understood","row":253,"section":"converter-list","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":254,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":255,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":256,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":256,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":257,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":258,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":259,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":260,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":261,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":262,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":263,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":264,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":261,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":262,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":263,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":264,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":265,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":266,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":267,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":268,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":269,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":270,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":271,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":272,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":273,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":274,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":271,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":272,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":273,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":274,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":275,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":276,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":276,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":277,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":278,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":279,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":280,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":281,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":282,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":283,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":284,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":285,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":286,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":287,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":288,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":289,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":290,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":291,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":292,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":293,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":294,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":295,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":296,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":297,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":298,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":299,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":300,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":301,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":302,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":303,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":304,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":305,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":306,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":307,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":308,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":281,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":282,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":283,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":284,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":285,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":286,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":287,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":288,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":289,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":290,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":291,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":292,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":293,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":294,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":295,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":296,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":297,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":298,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":299,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":300,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":301,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":302,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":303,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":304,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":305,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":306,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":307,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":308,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":309,"section":"converter-group","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-x-server-pixel-commands","grade":"understood","row":310,"section":"Pixel path: X server pixel commands","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-x-server-pixel-commands","grade":"understood","row":311,"section":"Pixel path: X server pixel commands","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":312,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":313,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":314,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":315,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":316,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":317,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":318,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":319,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":320,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":321,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":322,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":323,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":324,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":325,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":326,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":327,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":328,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":329,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":330,"section":"output-module","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":331,"section":"output-module","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":314,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":315,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":316,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":317,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":318,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":319,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":320,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":321,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":322,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":323,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":324,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":325,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":326,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":327,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":328,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":329,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":330,"section":"Output-module records","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#output-module-records","grade":"located","row":331,"section":"Output-module records","state":"Partial"}
 {"doc":"software/ucode/formats.md","grade":"understood","row":332,"section":"output-module","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":333,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":334,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
@@ -344,13 +344,13 @@
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":343,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":344,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":345,"section":"Converter lists","state":"Partial"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":346,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":347,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":348,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":349,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":350,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":351,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":352,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":346,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":347,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":348,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":349,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":350,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":351,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":352,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":353,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":354,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":355,"section":"Pixel path: output-module records and conversion lists","state":"Done"}
@@ -395,13 +395,13 @@
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":394,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":395,"section":"Converter lists","state":"Partial"}
 {"doc":"software/ucode/arm1_pixel_tables.md#converter-lists","grade":"located","row":396,"section":"Converter lists","state":"Partial"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":397,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":398,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":399,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":400,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":401,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":402,"section":"converter-group","state":"Done"}
-{"doc":"software/ucode/formats.md","grade":"understood","row":403,"section":"converter-group","state":"Done"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":397,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":398,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":399,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":400,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":401,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":402,"section":"Converter groups","state":"Partial"}
+{"doc":"software/ucode/arm1_pixel_tables.md#converter-groups","grade":"located","row":403,"section":"Converter groups","state":"Partial"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-x-server-pixel-commands","grade":"understood","row":404,"section":"Pixel path: X server pixel commands","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-x-server-pixel-commands","grade":"understood","row":405,"section":"Pixel path: X server pixel commands","state":"Done"}
 {"doc":"software/ucode/arm1_functions.md#pixel-path-output-module-records-and-conversion-lists","grade":"understood","row":406,"section":"Pixel path: output-module records and conversion lists","state":"Done"}

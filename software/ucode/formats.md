@@ -2,7 +2,7 @@
 
 [formats.toml](formats.toml) holds the layouts and `retools/tools/kona/ucode_decode.py` applies them, writing [decoded.tsv](decoded.tsv) (one line per decoded checklist row, with any gap named) and [arm1_data.txt](arm1_data.txt) (the read-write records, field by field). Run `retools/tools/kona/ucode_decode.py` again after changing either input; `--check` compares without writing.
 
-A row is credited only when every bit of its word or record is accounted for, each pointer lands on a symbol of the expected kind, and each geometry-engine handler it names is itself documented. A field nobody has explained keeps the row open and appears in the gaps column. What the layouts say about meaning is no stronger than the pages below.
+A row is credited only when every bit of its word or record is accounted for, each pointer lands on a symbol of the expected kind, each record it points at decodes in turn, and each geometry-engine handler it names is itself documented. A field nobody has explained keeps the row open and appears in the gaps column. What the layouts say about meaning is no stronger than the pages below.
 
 ## ge-command-index
 
@@ -14,7 +14,7 @@ The distributor's word, from the packer in the IR diagnostic: [ged.md](ged.md#wo
 
 ## converter-list
 
-Output component fields, one per word: [arm1_pixel_tables.md](arm1_pixel_tables.md#converter-lists). Bit 25 is set by some lists and no reading of it exists.
+Output component fields, one per word: [arm1_pixel_tables.md](arm1_pixel_tables.md#converter-lists). **Unknown:** what bits 7-0 mean. Where they are nonzero and equal the width they add nothing; other lists put a different value there (16, 32 or 8 beside an empty or half-width field, 1 in the float lists), and the word stays open. **Unknown:** bit 25 (the raster-board page infers integer input, but float lists set it too). What would settle both: the geometry engine's use of the list at control memory 0x1c4 in the output modules, or the netlist.
 
 ## converter-group
 
