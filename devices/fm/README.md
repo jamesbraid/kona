@@ -45,6 +45,8 @@ Fields and grades are in [registers.md](registers.md#registers); the roles and e
 | 0x8f | interrupt state: the get-interrupt-state request writes 0 after replying (**inferred** an acknowledge) |
 | 0x90 | raster-board configuration: write bits 7-5 (0 four boards, 1 two, 3 one) and bits 4-0 (0, 1 or 2 from the scan-chain-detected option); read bits 10-8 (`stuffing` in the registers file) give 0 four boards, 1 two, 3 or 5 one, 7 none; the registers file names bits 4-0 `option`. **Established** (`dgGetNumRMs` 0x0c010d74, `dgSetNumRMs` 0x0c010dd0): the firmware treats read codes 3 and 5 alike as one board and never writes 5; codes 2, 4 and 6 read back as invalid (-1). `dgSetNumRMs` takes a board count, not a code: 1, 2 or 4 boards write 3, 1 or 0. A two-board call writes 0 when the read already reports two (the test at 0x0c010f58). Count 0 keeps the count the read reports; an invalid or none read then prints a message and writes one board. Any other count prints a message and writes one board. The call stores a whole word with only bits 7-5 set, so it writes 0 to bits 4-0 (0x0c010e8c-0x0c010eb4). Its one caller is `DoDGRqstFetal` (count 0, at 0x0c008d50), which writes the option back into bits 4-0 later in the same request (0x0c0093dc-0x0c00940c). Which of 3 and 5 the hardware returns for one board is **unknown**; would be settled by the chip's description or a read on a one-board pipe |
 
+**Read-back.** Several of these registers are read as well as written. **Established:** the firmware reads 0x80, 0x8b and 0x8e before rewriting them (`DoDGRqstFetal` 0x0c00942c, `DoDGRqstInputSync` 0x0c011494, `DoDGRqstMasterClockSelect` 0x0c004cec), and reads 0x90 ([access table](../../software/ucode/dg_access.tsv)). **Established from software:** the diagnostic's register test (`TEST_fmreg`, `irsaudit` 6.5.30m at 0x100684a8, table at 0x101ffd40) expects the written bits back from 0x80 (mask 3), 0x81-0x88 (mask 0x3f) and 0x8b (mask 0x7fffff); it does not test 0x89 or 0x8a. Its bus test (`TEST_fmvcbus`, 0x100688a8) walks a one and then a zero through bits 7-0 of 0x8b and compares the whole 32-bit word, so it expects bits 31-8 to read 0 after an 8-bit value is written. The registers file marks 0x80, 0x81-0x8a, 0x8b and 0x8e `w`, but a model has to return the stored value at the addresses read above (no read of 0x89 or 0x8a was found).
+
 The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2 for 1, 2, 4 boards); they are different registers. Per-register roles with the evidence: [command-table.md](../../formats/token/command-table.md#62-address-map-by-family), [DG.h](../dg/DG.h).
 
 ## Start-up values
@@ -57,7 +59,7 @@ The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2
 
 ## Words and byte order
 
-**Established.** 32-bit words addressed by word; fields numbered by bit. The two window coordinates are stored as 1023 minus the value. Nothing on the board swaps bytes ([dg byte order](../dg/behaviour.md#byte-order)). The host reaches the chip over the 8-bit video-controller bus (`dg4_dat[8]`); this page does not say how the host-interface chip builds a 32-bit word from those transfers. The byte-lane and `SYS_END` account is in [XG byte order](../xg/README.md#byte-order-lanes-and-sys_end), and the little-endian question stays open as [dg byte order](../dg/behaviour.md#byte-order) has it.
+**Established.** 32-bit words addressed by word; fields numbered by bit. The two window coordinates are stored as 1023 minus the value. Nothing on the board swaps bytes ([dg byte order](../dg/behaviour.md#byte-order)). The host reaches the chip over the 8-bit video-controller bus (`dg4_dat[8]`); software handles whole 32-bit words and never sees the transfers (the firmware loads and stores them in its [display-bus window](../dg/README.md#the-firmwares-display-bus-window); the diagnostic's `vcWrite` 0x1014071c and `vcRead` 0x10140bac use `HH_VC_ADDRESS` and `HH_VC_DATA` or send the access through the command stream). **Unknown:** how many 8-bit transfers carry a word and in what order; the netlists give pins only and the diagnostic's bus test walks bits 7-0 of one register, so it would be settled by the host-interface or frame-manager chip's description. The byte-lane and `SYS_END` account is in [XG byte order](../xg/README.md#byte-order-lanes-and-sys_end), and the little-endian question stays open as [dg byte order](../dg/behaviour.md#byte-order) has it.
 
 ## Error behaviour
 
@@ -73,7 +75,7 @@ The read codes at 0x90 differ from the write codes at XMAP register 0xb (0, 1, 2
 
 ## Software expectations
 
-The kernel writes 2 to 0x80 when a swap completes ([Buffer swap and retrace wait](../dg/README.md#buffer-swap-and-retrace-wait)); the firmware's `SWAP_CNTRL`, `DISPMODE`, `DPLEX_SWAP` and `X_LOADXMAP_DID` handlers write 0x80, the mode table, 0xe500 and the XMAP; `irsaudit` reads 0x8d and 0x90 and writes 0x8c, 0x8d and the mode table ([irsaudit](../../software/diags/irsaudit.md)).
+The kernel writes 2 to 0x80 when a swap completes ([Buffer swap and retrace wait](../dg/README.md#buffer-swap-and-retrace-wait)); the firmware's `SWAP_CNTRL`, `DISPMODE`, `DPLEX_SWAP` and `X_LOADXMAP_DID` handlers write 0x80, the mode table, 0xe500 and the XMAP; `irsaudit` reads 0x8d and 0x90, writes 0x8c, 0x8d and the mode table, and writes and reads back 0x80, 0x81-0x88 and 0x8b ([register map](#register-map), [irsaudit](../../software/diags/irsaudit.md)).
 
 ## DMA and descriptors
 
@@ -93,6 +95,6 @@ No register in the file is an address, length or list pointer, and no firmware o
 
 ## Cold read
 
-Last read at 4b93c10808ba on 2026-12-24: 6 gaps fixed, 2 hardware-only, 0 model approximations listed below. Partial: how the host-interface chip builds a 32-bit word from the 8-bit bus (the dg page does not say).
+Last read at e67353d017f2 on 2026-12-24: 2 gaps fixed, 13 hardware-only, 1 model approximations listed below.
 
-No QEMU model covers these registers at sgi-origami 632d1149b12c (`sgi-kona` has retrace and swap, but no 0x80-0x90 register file), so the list is empty.
+- Mode table: QEMU's KONA engine (sgi-origami d21ddde88792, engine pinned at 9cfac1c725a9) uses the X server's mode-byte fields with the XMAP display-id entry to choose the window kind; what the hardware does with each bit is unknown.
