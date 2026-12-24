@@ -225,109 +225,109 @@
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":224,"section":"Other routed tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":225,"section":"Other routed tokens","state":"Done"}
 {"doc":"software/kernel/kernel.md#commands-the-driver-sends","grade":"understood","row":226,"section":"Commands the driver sends","state":"Done"}
-{"doc":"devices/ge/GE.h:3693","grade":"understood","row":227,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3707","grade":"understood","row":228,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3720","grade":"understood","row":229,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3734","grade":"understood","row":230,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3750","grade":"understood","row":231,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3765","grade":"understood","row":232,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3780","grade":"understood","row":233,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3797","grade":"understood","row":234,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3816","grade":"understood","row":235,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3830","grade":"understood","row":236,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3850","grade":"understood","row":237,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3692","grade":"understood","row":227,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3706","grade":"understood","row":228,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3719","grade":"understood","row":229,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3733","grade":"understood","row":230,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3749","grade":"understood","row":231,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3764","grade":"understood","row":232,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3779","grade":"understood","row":233,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3796","grade":"understood","row":234,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3815","grade":"understood","row":235,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3829","grade":"understood","row":236,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3849","grade":"understood","row":237,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":238,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:3877","grade":"understood","row":239,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3890","grade":"understood","row":240,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3904","grade":"understood","row":241,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3919","grade":"understood","row":242,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3933","grade":"understood","row":243,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3876","grade":"understood","row":239,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3889","grade":"understood","row":240,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3903","grade":"understood","row":241,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3918","grade":"understood","row":242,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3932","grade":"understood","row":243,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":244,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:3967","grade":"understood","row":245,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3980","grade":"understood","row":246,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:3993","grade":"understood","row":247,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4008","grade":"understood","row":248,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4023","grade":"understood","row":249,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4036","grade":"understood","row":250,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4055","grade":"understood","row":251,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4069","grade":"understood","row":252,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4084","grade":"understood","row":253,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4099","grade":"understood","row":254,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4116","grade":"understood","row":255,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4134","grade":"understood","row":256,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4147","grade":"understood","row":257,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4160","grade":"understood","row":258,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4173","grade":"understood","row":259,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4187","grade":"understood","row":260,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4200","grade":"understood","row":261,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4222","grade":"understood","row":262,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4234","grade":"understood","row":263,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3966","grade":"understood","row":245,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3979","grade":"understood","row":246,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:3992","grade":"understood","row":247,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4007","grade":"understood","row":248,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4022","grade":"understood","row":249,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4035","grade":"understood","row":250,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4054","grade":"understood","row":251,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4068","grade":"understood","row":252,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4083","grade":"understood","row":253,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4098","grade":"understood","row":254,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4115","grade":"understood","row":255,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4133","grade":"understood","row":256,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4146","grade":"understood","row":257,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4159","grade":"understood","row":258,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4172","grade":"understood","row":259,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4186","grade":"understood","row":260,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4199","grade":"understood","row":261,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4221","grade":"understood","row":262,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4233","grade":"understood","row":263,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":264,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:4257","grade":"understood","row":265,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4268","grade":"understood","row":266,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4256","grade":"understood","row":265,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4267","grade":"understood","row":266,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":267,"section":"Other routed tokens","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":268,"section":"ARM-run host tokens read one by one","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":269,"section":"ARM-run host tokens read one by one","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":270,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:4343","grade":"understood","row":271,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4357","grade":"understood","row":272,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4375","grade":"understood","row":273,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4390","grade":"understood","row":274,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4399","grade":"understood","row":275,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4413","grade":"understood","row":276,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4428","grade":"understood","row":277,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4443","grade":"understood","row":278,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4460","grade":"understood","row":279,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4472","grade":"understood","row":280,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4486","grade":"understood","row":281,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4499","grade":"understood","row":282,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4512","grade":"understood","row":283,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4525","grade":"understood","row":284,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4538","grade":"understood","row":285,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4551","grade":"understood","row":286,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4564","grade":"understood","row":287,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4577","grade":"understood","row":288,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4589","grade":"understood","row":289,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4602","grade":"understood","row":290,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4616","grade":"understood","row":291,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4628","grade":"understood","row":292,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4641","grade":"understood","row":293,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4654","grade":"understood","row":294,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4668","grade":"understood","row":295,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4689","grade":"understood","row":296,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4342","grade":"understood","row":271,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4356","grade":"understood","row":272,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4374","grade":"understood","row":273,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4389","grade":"understood","row":274,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4398","grade":"understood","row":275,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4412","grade":"understood","row":276,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4427","grade":"understood","row":277,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4442","grade":"understood","row":278,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4459","grade":"understood","row":279,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4471","grade":"understood","row":280,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4485","grade":"understood","row":281,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4498","grade":"understood","row":282,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4511","grade":"understood","row":283,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4524","grade":"understood","row":284,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4537","grade":"understood","row":285,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4550","grade":"understood","row":286,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4563","grade":"understood","row":287,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4576","grade":"understood","row":288,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4588","grade":"understood","row":289,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4601","grade":"understood","row":290,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4615","grade":"understood","row":291,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4627","grade":"understood","row":292,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4640","grade":"understood","row":293,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4653","grade":"understood","row":294,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4667","grade":"understood","row":295,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4688","grade":"understood","row":296,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":297,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":298,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:4748","grade":"understood","row":299,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4764","grade":"understood","row":300,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4747","grade":"understood","row":299,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4763","grade":"understood","row":300,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":301,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:4797","grade":"understood","row":302,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4816","grade":"understood","row":303,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4833","grade":"understood","row":304,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4847","grade":"understood","row":305,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4796","grade":"understood","row":302,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4815","grade":"understood","row":303,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4832","grade":"understood","row":304,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4846","grade":"understood","row":305,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":306,"section":"ARM-run host tokens read one by one","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":307,"section":"ARM-run host tokens read one by one","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":308,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:4903","grade":"understood","row":309,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4923","grade":"understood","row":310,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4902","grade":"understood","row":309,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4922","grade":"understood","row":310,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":311,"section":"ARM-run host tokens read one by one","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":312,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:4974","grade":"understood","row":313,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:4990","grade":"understood","row":314,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5005","grade":"understood","row":315,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5021","grade":"understood","row":316,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4973","grade":"understood","row":313,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:4989","grade":"understood","row":314,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5004","grade":"understood","row":315,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5020","grade":"understood","row":316,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":317,"section":"ARM-run host tokens read one by one","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":318,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:5064","grade":"understood","row":319,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5079","grade":"understood","row":320,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5063","grade":"understood","row":319,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5078","grade":"understood","row":320,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":321,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":322,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":323,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":324,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:5194","grade":"understood","row":325,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5181","grade":"understood","row":325,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":326,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":327,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":328,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:5286","grade":"understood","row":329,"section":"","state":"Done"}
+{"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":329,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":330,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":331,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":332,"section":"X server drawing tokens","state":"Done"}
@@ -344,7 +344,7 @@
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":343,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":344,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":345,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:5591","grade":"understood","row":346,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5563","grade":"understood","row":346,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":347,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":348,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":349,"section":"X server drawing tokens","state":"Done"}
@@ -352,79 +352,79 @@
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":351,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":352,"section":"X server drawing tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#x-server-drawing-tokens","grade":"understood","row":353,"section":"X server drawing tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:5717","grade":"understood","row":354,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5728","grade":"understood","row":355,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5740","grade":"understood","row":356,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5751","grade":"understood","row":357,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5763","grade":"understood","row":358,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5779","grade":"understood","row":359,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5689","grade":"understood","row":354,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5700","grade":"understood","row":355,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5712","grade":"understood","row":356,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5723","grade":"understood","row":357,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5735","grade":"understood","row":358,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5751","grade":"understood","row":359,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-arm-tokens.md#arm-run-host-tokens-read-one-by-one","grade":"understood","row":360,"section":"ARM-run host tokens read one by one","state":"Done"}
-{"doc":"devices/ge/GE.h:5812","grade":"understood","row":361,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5826","grade":"understood","row":362,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5837","grade":"understood","row":363,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5852","grade":"understood","row":364,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5865","grade":"understood","row":365,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5877","grade":"understood","row":366,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5784","grade":"understood","row":361,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5798","grade":"understood","row":362,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5809","grade":"understood","row":363,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5824","grade":"understood","row":364,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5837","grade":"understood","row":365,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5849","grade":"understood","row":366,"section":"","state":"Done"}
 {"doc":"devices/ge/README.md#display-lists-the-list-commands","grade":"understood","row":367,"section":"Display lists: the `*LIST*` commands","state":"Done"}
-{"doc":"devices/ge/GE.h:5912","grade":"understood","row":368,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5923","grade":"understood","row":369,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5939","grade":"understood","row":370,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5955","grade":"understood","row":371,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5971","grade":"understood","row":372,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5981","grade":"understood","row":373,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:5994","grade":"understood","row":374,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6009","grade":"understood","row":375,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6022","grade":"understood","row":376,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5884","grade":"understood","row":368,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5895","grade":"understood","row":369,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5911","grade":"understood","row":370,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5927","grade":"understood","row":371,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5943","grade":"understood","row":372,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5953","grade":"understood","row":373,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5966","grade":"understood","row":374,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5981","grade":"understood","row":375,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:5994","grade":"understood","row":376,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":377,"section":"Other routed tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:6062","grade":"understood","row":378,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6081","grade":"understood","row":379,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6097","grade":"understood","row":380,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6116","grade":"understood","row":381,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6131","grade":"understood","row":382,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6152","grade":"understood","row":383,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6168","grade":"understood","row":384,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6178","grade":"understood","row":385,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6192","grade":"understood","row":386,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6210","grade":"understood","row":387,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6223","grade":"understood","row":388,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6234","grade":"understood","row":389,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6245","grade":"understood","row":390,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6256","grade":"understood","row":391,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6267","grade":"understood","row":392,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6277","grade":"understood","row":393,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6288","grade":"understood","row":394,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6299","grade":"understood","row":395,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6309","grade":"understood","row":396,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6319","grade":"understood","row":397,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6329","grade":"understood","row":398,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6339","grade":"understood","row":399,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6348","grade":"understood","row":400,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6357","grade":"understood","row":401,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6367","grade":"understood","row":402,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6377","grade":"understood","row":403,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6386","grade":"understood","row":404,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6396","grade":"understood","row":405,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6406","grade":"understood","row":406,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6415","grade":"understood","row":407,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6424","grade":"understood","row":408,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6434","grade":"understood","row":409,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6444","grade":"understood","row":410,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6454","grade":"understood","row":411,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6463","grade":"understood","row":412,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6472","grade":"understood","row":413,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6481","grade":"understood","row":414,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6490","grade":"understood","row":415,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6502","grade":"understood","row":416,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6513","grade":"understood","row":417,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6527","grade":"understood","row":418,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6538","grade":"understood","row":419,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6549","grade":"understood","row":420,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6563","grade":"understood","row":421,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6580","grade":"understood","row":422,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6595","grade":"understood","row":423,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6609","grade":"understood","row":424,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6627","grade":"understood","row":425,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6648","grade":"understood","row":426,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6034","grade":"understood","row":378,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6053","grade":"understood","row":379,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6069","grade":"understood","row":380,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6088","grade":"understood","row":381,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6103","grade":"understood","row":382,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6124","grade":"understood","row":383,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6140","grade":"understood","row":384,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6150","grade":"understood","row":385,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6164","grade":"understood","row":386,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6182","grade":"understood","row":387,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6195","grade":"understood","row":388,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6206","grade":"understood","row":389,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6217","grade":"understood","row":390,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6228","grade":"understood","row":391,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6239","grade":"understood","row":392,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6249","grade":"understood","row":393,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6260","grade":"understood","row":394,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6271","grade":"understood","row":395,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6281","grade":"understood","row":396,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6291","grade":"understood","row":397,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6301","grade":"understood","row":398,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6311","grade":"understood","row":399,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6320","grade":"understood","row":400,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6329","grade":"understood","row":401,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6339","grade":"understood","row":402,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6349","grade":"understood","row":403,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6358","grade":"understood","row":404,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6368","grade":"understood","row":405,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6378","grade":"understood","row":406,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6387","grade":"understood","row":407,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6396","grade":"understood","row":408,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6406","grade":"understood","row":409,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6416","grade":"understood","row":410,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6426","grade":"understood","row":411,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6435","grade":"understood","row":412,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6444","grade":"understood","row":413,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6453","grade":"understood","row":414,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6462","grade":"understood","row":415,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6474","grade":"understood","row":416,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6485","grade":"understood","row":417,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6499","grade":"understood","row":418,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6510","grade":"understood","row":419,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6521","grade":"understood","row":420,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6535","grade":"understood","row":421,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6552","grade":"understood","row":422,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6567","grade":"understood","row":423,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6581","grade":"understood","row":424,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6599","grade":"understood","row":425,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6620","grade":"understood","row":426,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#packed-vertex-tokens","grade":"understood","row":427,"section":"Packed vertex tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#packed-vertex-tokens","grade":"understood","row":428,"section":"Packed vertex tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#packed-vertex-tokens","grade":"understood","row":429,"section":"Packed vertex tokens","state":"Done"}
@@ -437,95 +437,95 @@
 {"doc":"devices/ge/ge-routed-tokens.md#packed-vertex-tokens","grade":"understood","row":436,"section":"Packed vertex tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#packed-vertex-tokens","grade":"understood","row":437,"section":"Packed vertex tokens","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#packed-vertex-tokens","grade":"understood","row":438,"section":"Packed vertex tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:6930","grade":"understood","row":439,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6942","grade":"understood","row":440,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6959","grade":"understood","row":441,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6975","grade":"understood","row":442,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:6988","grade":"understood","row":443,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7001","grade":"understood","row":444,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7020","grade":"understood","row":445,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6902","grade":"understood","row":439,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6914","grade":"understood","row":440,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6931","grade":"understood","row":441,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6947","grade":"understood","row":442,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6960","grade":"understood","row":443,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6973","grade":"understood","row":444,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:6992","grade":"understood","row":445,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-routed-tokens.md#other-routed-tokens","grade":"understood","row":446,"section":"Other routed tokens","state":"Done"}
-{"doc":"devices/ge/GE.h:7051","grade":"understood","row":447,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7070","grade":"understood","row":448,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7095","grade":"no-software-dependency","row":449,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7113","grade":"understood","row":450,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7131","grade":"understood","row":451,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7142","grade":"understood","row":452,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7156","grade":"understood","row":453,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7168","grade":"understood","row":454,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7183","grade":"understood","row":455,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7196","grade":"understood","row":456,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7207","grade":"understood","row":457,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7223","grade":"understood","row":458,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7237","grade":"understood","row":459,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7249","grade":"understood","row":460,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7264","grade":"understood","row":461,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7273","grade":"understood","row":462,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7284","grade":"understood","row":463,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7301","grade":"understood","row":464,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7315","grade":"understood","row":465,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7326","grade":"understood","row":466,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7341","grade":"understood","row":467,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7359","grade":"understood","row":468,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7382","grade":"understood","row":469,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7398","grade":"understood","row":470,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7412","grade":"understood","row":471,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7428","grade":"understood","row":472,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7444","grade":"understood","row":473,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7460","grade":"understood","row":474,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7473","grade":"understood","row":475,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7487","grade":"understood","row":476,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7500","grade":"understood","row":477,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7515","grade":"understood","row":478,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7526","grade":"understood","row":479,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7539","grade":"understood","row":480,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7551","grade":"understood","row":481,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7565","grade":"understood","row":482,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7579","grade":"understood","row":483,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7596","grade":"understood","row":484,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7609","grade":"understood","row":485,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7623","grade":"understood","row":486,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7637","grade":"understood","row":487,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7649","grade":"understood","row":488,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7660","grade":"understood","row":489,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7671","grade":"understood","row":490,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7686","grade":"understood","row":491,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7714","grade":"understood","row":492,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7726","grade":"understood","row":493,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7742","grade":"understood","row":494,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7756","grade":"understood","row":495,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7770","grade":"understood","row":496,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7783","grade":"understood","row":497,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7794","grade":"understood","row":498,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7812","grade":"understood","row":499,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7826","grade":"understood","row":500,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7837","grade":"understood","row":501,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7848","grade":"understood","row":502,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7861","grade":"understood","row":503,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7876","grade":"understood","row":504,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7892","grade":"understood","row":505,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7909","grade":"understood","row":506,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7919","grade":"understood","row":507,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7934","grade":"understood","row":508,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7947","grade":"understood","row":509,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7957","grade":"understood","row":510,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:7980","grade":"understood","row":511,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8002","grade":"understood","row":512,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8011","grade":"understood","row":513,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8019","grade":"understood","row":514,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8026","grade":"understood","row":515,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8033","grade":"understood","row":516,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8040","grade":"understood","row":517,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8046","grade":"understood","row":518,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8053","grade":"understood","row":519,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8059","grade":"understood","row":520,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8065","grade":"understood","row":521,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8072","grade":"understood","row":522,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8078","grade":"understood","row":523,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8084","grade":"understood","row":524,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8091","grade":"understood","row":525,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8098","grade":"understood","row":526,"section":"","state":"Done"}
-{"doc":"devices/ge/GE.h:8110","grade":"understood","row":527,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7023","grade":"understood","row":447,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7042","grade":"understood","row":448,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7067","grade":"no-software-dependency","row":449,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7085","grade":"understood","row":450,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7103","grade":"understood","row":451,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7114","grade":"understood","row":452,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7128","grade":"understood","row":453,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7140","grade":"understood","row":454,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7155","grade":"understood","row":455,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7168","grade":"understood","row":456,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7179","grade":"understood","row":457,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7195","grade":"understood","row":458,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7209","grade":"understood","row":459,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7221","grade":"understood","row":460,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7236","grade":"understood","row":461,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7245","grade":"understood","row":462,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7256","grade":"understood","row":463,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7273","grade":"understood","row":464,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7287","grade":"understood","row":465,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7298","grade":"understood","row":466,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7313","grade":"understood","row":467,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7331","grade":"understood","row":468,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7354","grade":"understood","row":469,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7370","grade":"understood","row":470,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7384","grade":"understood","row":471,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7400","grade":"understood","row":472,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7416","grade":"understood","row":473,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7432","grade":"understood","row":474,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7445","grade":"understood","row":475,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7459","grade":"understood","row":476,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7472","grade":"understood","row":477,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7487","grade":"understood","row":478,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7498","grade":"understood","row":479,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7511","grade":"understood","row":480,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7523","grade":"understood","row":481,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7537","grade":"understood","row":482,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7551","grade":"understood","row":483,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7568","grade":"understood","row":484,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7581","grade":"understood","row":485,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7595","grade":"understood","row":486,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7609","grade":"understood","row":487,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7621","grade":"understood","row":488,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7632","grade":"understood","row":489,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7643","grade":"understood","row":490,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7658","grade":"understood","row":491,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7686","grade":"understood","row":492,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7698","grade":"understood","row":493,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7714","grade":"understood","row":494,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7728","grade":"understood","row":495,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7742","grade":"understood","row":496,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7755","grade":"understood","row":497,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7766","grade":"understood","row":498,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7784","grade":"understood","row":499,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7798","grade":"understood","row":500,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7809","grade":"understood","row":501,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7820","grade":"understood","row":502,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7833","grade":"understood","row":503,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7848","grade":"understood","row":504,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7864","grade":"understood","row":505,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7881","grade":"understood","row":506,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7891","grade":"understood","row":507,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7906","grade":"understood","row":508,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7919","grade":"understood","row":509,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7929","grade":"understood","row":510,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7952","grade":"understood","row":511,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7974","grade":"understood","row":512,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7983","grade":"understood","row":513,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7991","grade":"understood","row":514,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:7998","grade":"understood","row":515,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8005","grade":"understood","row":516,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8012","grade":"understood","row":517,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8018","grade":"understood","row":518,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8025","grade":"understood","row":519,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8031","grade":"understood","row":520,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8037","grade":"understood","row":521,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8044","grade":"understood","row":522,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8050","grade":"understood","row":523,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8056","grade":"understood","row":524,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8063","grade":"understood","row":525,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8070","grade":"understood","row":526,"section":"","state":"Done"}
+{"doc":"devices/ge/GE.h:8082","grade":"understood","row":527,"section":"","state":"Done"}
 {"doc":"devices/ge/ge-shadow-words.md#shadow-word-map","grade":"understood","row":528,"section":"Shadow word map","state":"Done"}
 {"doc":"devices/ge/ge-shadow-words.md#shadow-word-map","grade":"understood","row":529,"section":"Shadow word map","state":"Done"}
 {"doc":"devices/ge/ge-shadow-words.md#shadow-word-map","grade":"understood","row":530,"section":"Shadow word map","state":"Done"}
