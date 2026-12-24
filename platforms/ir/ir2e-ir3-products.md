@@ -175,17 +175,17 @@ prints it as the last hex word of the `brd:` line. Decode (E, `init_config` 0x0c
 | Bits | Meaning | Checks |
 |---|---|---|
 | 18-16 | channel count minus one | f9391002: 2 ch; 51bf1002: 8 ch |
-| 21-19 | option board: 3 TVO, 4 DPLEX, 5 DVP, 6 GVO, 7 none | f9191002 = 3 (IR4 TVO), f9311002 = 6 (IR3 GVO), f9391002 and 51bf1002 = 7 |
+| 21-19 | option board: 3 TVO, 4 DPLEX, 5 DVP, 6 GVO, 7 none | f9191002 = 3 (TVO), f9311002 = 6 (IR3 GVO), f9391002 and 51bf1002 = 7 |
 | 22 | colour-map size field | |
 | 23 | external-gamma field | 51bf1002 only (prints ", 64K external gamma") |
 | 4-1 | stored at +72, meaning U | |
 
 It does not change per capture for the same hardware: 17 IR2 dumps all show `f9391002`. Across products the
-published values are `f9391002` (IR2, DG5-2 030-1055), `f9311002` (IR3, DG5-2 030-1242 + GVO), `f9191002` (IR4,
-030-1242 + TVO), `51bf1002` (IR2, DG5-8 030-1087), and `f911040c` (Onyx IR1, DG4). The low half-word is 0x1002 on
-every DG5 and 0x040c on the DG4 (I: family marker). If a block of yours shows a different value on every capture
-it is not coming from this register (a DG probe that reads bit 0 set retries once, `dg_board_id`): it should be a
-constant per DG option. Settle: the capture in question next to its `gfxinfo -v`.
+published values are `f9391002` (IR2, DG5-2 030-1055), `f9311002` (IR3, DG5-2 030-1242 + GVO), `51bf1002`
+(IR2, DG5-8 030-1087), and `f911040c` (Onyx IR1, DG4). `f9191002`, a TVO pipe, is an example value from an
+unnamed capture; the bits 21-19 decode is established. The low half-word is 0x1002 on every DG5 and 0x040c on
+the DG4 (I: family marker). If a block of yours shows a different value on every capture it is not coming from
+this register (a DG probe that reads bit 0 set retries once, `dg_board_id`): it should be a constant per DG option. Settle: the capture in question next to its `gfxinfo -v`.
 
 ## Q5. What the pipe returns for the 0x8800 and 0xb00 selectors
 
