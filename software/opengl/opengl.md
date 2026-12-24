@@ -2212,3 +2212,33 @@ Labels follow [published-sources.md](../../references/documents/published-source
 - **Video channels (established, published).** Output channels, "two or eight depending on the Display Generator board type", can each be resized independently with `SGIX_video_resize`; a framebuffer image may be magnified or minified (bilinear filtering for the NTSC and PAL encoder channel); the application can over-render at the swap rate and pan at the refresh rate; the channel's placement precision comes from `glXQueryChannelDeltasSGIX` (007-2392-003 PDF p. 338-340). The deltas are the tile placement modes of [dg page](../../devices/dg/README.md#what-the-published-manuals-add) (160 x 8 tiles). `SGIX_ir_instrument1` exposes pipeline statistics on InfiniteReality (PDF p. 340). Display lists changed often should be given higher priority on InfiniteReality (PDF p. 350).
 - **Extensions the guide marks InfiniteReality-only (established, published).** Each carries a note in its section: detail texture (PDF p. 221), point or line texture generation (223), sharpen texture (231), texture select (235), clip-map (237), reference plane (287), sprite (294), swap barrier (333), video resize (338) and instruments (351) (007-2392-003). The texture colour table is on Fuel and InfinitePerformance as well (PDF p. 213). The guide recommends the ARB or EXT equivalents for new code except on InfiniteReality. No software read here contradicts the list; it is the expected feature set of the 6.5.30 `libGLcore` builds, and the detail and sharpen entries are the two the [published-sources](../../references/documents/published-sources.md) patent entries 13 and 14 explain.
 - **Multipipe decompositions (established, published).** The OpenGL Multipipe SDK divides work by a compound's mode: 2D, 3D, CULL, DB, DPLEX, EYE, FSAA or HMD, with flags ADAPTIVE, ASYNC, HW, MONO, NOCOPY and STEREO (007-4239-005 PDF p. 99). DPLEX (frame multiplexing) gives whole frames to successive pipes, each starting a fraction of a frame after the previous, which scales geometry and fill rate together at a latency of pipes minus one frames (PDF p. 58-59). With HW the SDK uses scalable-graphics hardware: for InfiniteReality the manual says the DPLEX mode must be given with HW and the configuration file must name the hyperpipe whose display pipe is the DPLEX output (PDF p. 79-80; 007-4527-004 PDF p. 84, 87 repeats it and shows the execution of a DPLEX compound). The SDK's own white papers say the Onyx family associates several pipes in one system image (007-4416-001, 007-4516-003). The DPLEX hardware meaning is in [dg page](../../devices/dg/README.md#what-the-published-manuals-add).
+
+## Selection as the Discreet desktop pick uses it
+
+The clip pick behind the desktop's Export Image, Name, Cut and Colour Correct in Discreet Flame 9.5.1
+(`flame_IRIX_6.5_64`) and Inferno 6.2.5 (`inferno_IRIX_6.5_n32`) is OpenGL selection. Addresses are in those
+two executables; `Reel::pick` is the name in their dynamic symbol tables.
+
+**Established** (Flame `Reel::pick` 0x1102c840, read whole): the routine calls `glSelectBuffer` with 100 words,
+`glRenderMode(GL_SELECT)` (0x1c02), `glInitNames` and `glPushName(-1)`; sets a pick volume one pixel square at
+the pointer (`GraphicsPick` 0x110da840, through `gluPickMatrix`); enables the scissor test on the reel; redraws
+the reel's clips; and calls `glRenderMode(GL_RENDER)`. The names are the clip's index on the reel, a frame name
+and a zone, 100 for the frame image and 101 to 105 for the items drawn over it. A zero hit count makes the
+routine store -1 and return false. Any other count makes it return the three names of the first record (buffer
+words 3, 4 and 5); it reads no depth, and no pixel, stencil or overlay plane. **Inferred** for Inferno
+(`Reel::pick` 0x10d06800): the same GL calls and record words; only those parts of the routine were read.
+
+**Established** (Flame 0x11001248) and **inferred** (Inferno 0x10ccd76c, read at its calls): the reel's click
+handler drops a miss without a message and treats the click as a drag of the reel (`Reel::pointerCB`). On a hit
+in zone 100 it hands the clip to `DesktopHotSpot` (Flame 0x10ff7140, Inferno 0x10cc4100), which runs the
+desktop mode in force; if that returns zero the click is dropped the same way. **Inferred:** this handler is
+the one behind the applications' `Reel(n)` log line.
+
+**On InfiniteReality the geometry engine finds the hit.** **Established** from the library entries already read
+([`glRenderMode` and `ResolveSelect`](libglcore-driver-functions.md), [select feedback](../../devices/hip/README.md#pipe-to-host-select-feedback-kona_dmaread)):
+entering `GL_SELECT` sends token 25 (0x19) and the mode, and opens a select feed; the name calls go down the
+pipe as tokens 0x10c, 0xc3 and 0x10d; leaving the mode finishes the feed (token 0x1f6) and waits for event
+0x100. The pipe writes the hit records into host memory by DMA, and `ResolveSelect` turns them into the records
+the application reads. **Inferred:** so the pick needs primitives to be clipped and culled against the pick
+volume in the geometry engine, records written by that DMA and the completion event with the correct count of
+unwritten bytes. It reads back no pixels.
