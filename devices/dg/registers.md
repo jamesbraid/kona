@@ -1,7 +1,7 @@
 <!-- generated from devices/dg/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fac539c718e1ad1f53f959e9a43a730c2ec9dcef3a775a16ee97fb949d152702 -->
+<!-- input sha256 3ffd423a102f8374bf10fa5e524034946d582321754d567ea7484f2f43a04e30 -->
 
 # display generator display-bus map of the InfiniteReality pipe
 
@@ -26,7 +26,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `dispmode`
 
-Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte (third payload word) to the address its second word names, the display id, after updating the frame manager's swap table when the first word is nonzero; the fatal-error path writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id.
+Display-id mode table, one bus address per display id from 0 to 0x7f. The mode request writes its mode byte (third payload word) to the address its second word names, the display id, after updating the frame manager's swap table when the first word is nonzero; the default-state request DoDGRqstFetal, run at every start, writes 0x20 to the first 0x40 entries and 0 to the next 0x20. Inferred: each entry steers pixels carrying that display id.
 
 Array of 128 registers, stride 1.
 
