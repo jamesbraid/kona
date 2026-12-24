@@ -14,7 +14,7 @@ The distributor's word, from the packer in the IR diagnostic: [ged.md](ged.md#wo
 
 ## converter-list
 
-Output component fields, one per word: [arm1_pixel_tables.md](arm1_pixel_tables.md#converter-lists). **Unknown:** what bits 7-0 mean. Where they are nonzero and equal the width they add nothing; other lists put a different value there (16, 32 or 8 beside an empty or half-width field, 1 in the float lists), and the word stays open. **Unknown:** bit 25 (the raster-board page infers integer input, but float lists set it too). What would settle both: the geometry engine's use of the list at control memory 0x1c4 in the output modules, or the netlist.
+Output component fields, one per word: [arm1_pixel_tables.md](arm1_pixel_tables.md#converter-lists). **Unknown:** what bits 7-0 mean. Where they are nonzero and equal the width they add nothing; other lists put a different value there (16, 32 or 8 beside an empty or half-width field, 1 in the float lists), and the word stays open. **Unknown:** bit 25, which integer and float lists both set. What would settle both: the geometry engine's use of the list at control memory 0x1c4 in the output modules, or the netlist.
 
 ## converter-group
 
