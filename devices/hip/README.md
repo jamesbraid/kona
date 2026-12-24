@@ -1,6 +1,6 @@
 # HIP: what the kernel driver shows of the host interface
 
-The hardware-visible side of the 6.5.30m kernel driver's DMA and interrupt handling. Register tables and constants are in [HIP.h](HIP.h); the driver-side structures are in [kernel.md](../../software/kernel/kernel.md). Facts are labelled **established** (read from the disassembly, function named), **established** (what shipped software does or expects of the chip; the chip itself was not measured), **inferred** (reasoning given) or **unknown**. A model's own choice is **inferred**, named as such. First configuration only: one IP27 Onyx2, one InfiniteReality2 (HIP2, XG) pipe.
+The hardware-visible side of the 6.5.30m kernel driver's DMA and interrupt handling. Register tables and constants are in [HIP.h](HIP.h); the driver-side structures are in [kernel.md](../../software/kernel/kernel.md). Facts are labelled **established** (read from the disassembly, function named; where the fact is what shipped software does or expects of the chip, the chip itself was not measured), **inferred** (reasoning given) or **unknown**. A model's own choice is **inferred**, named as such. First configuration only: one IP27 Onyx2, one InfiniteReality2 (HIP2, XG) pipe.
 
 Aliases: HIP, HIP1 and HIP2 (first and second host-interface generation), host interface, host-interface chip, `HH_*` registers (kpm's prefix; `HIP1_` and `HIP2_` where the generations differ), graphics FIFO, ARM co-processor and ARM mailbox, token map (`HA_ICU_*`, 512 entries), `KONA_HIP_*` constants, "HILO" board sets (the diagnostic's name for the second generation), the driver objects `kona_intr_hip2.o`, `kona_edtinit_hip2.o` and `kona_mapram_hip2.o`, and the tool routines `TEST_hh_reg`, `TEST_ge_hip`, `hipReset` and `analyze_hip`. `gfxinfo` names the board (`KONAL` on IP27, `KONAD` on IP35), not this chip.
 
@@ -278,7 +278,7 @@ RM and kernel timeout interrupts are not separate sources: timeouts are software
 | 0x000000 | `HA_SRAM` | 0xffffffff | ARM memory | established |
 | 0x200000 | `HA_ARM_CTRL` | 0x3 | the firmware reads bit 31 as "in a simulator" (outside the writable mask) | established |
 | 0x200010 | `HA_IDMA_PNUM` | 0x1fffffff | input-DMA page number | established |
-| 0x200014 | `HA_IDMA_POFF` | 0xffc | input-DMA page offset | established |
+| 0x200014 | `HA_IDMA_POFF` | 0xffc | input-DMA page offset; the mask stops at bit 11, but the firmware writes the 0x9000 attribute word here ([DMA pools](#dma-pools)), so the HIP2 field is wider than this mask | established |
 | 0x200020 | `HA_IDMA_CTRL` | 0x3 | input-DMA mode (the firmware writes 2, the diagnostic 1) | established |
 | 0x200030 | `HA_LDMA_ADDR` | 0x3fffff8 | list-DMA pipe address | established |
 | 0x20003c | `HA_LDMA_CTRL` | 0x1 | list-DMA control; the firmware never writes it | established |
@@ -636,7 +636,7 @@ The ARM-side registers the host reaches through 0x3e8 and 0x3f0 are in [ARM-side
 
 | Register | After reset | Rating |
 |---|---|---|
-| `HH_GFIFO_LEVEL` 0x208 | 0, an empty FIFO: `irsaudit` requires the level to read 0 after its reset ("Unable to clear the GFX FIFO") | established |
+| `HH_GFIFO_LEVEL` 0x208 | 0, an empty FIFO: `irsaudit` fails unless the level reads 0 after its reset ("Unable to clear the GFX FIFO"), what the software expects and not a measured reset | inferred |
 | `HH_GFIFO_LO` 0x218 | unknown; any mark below the kernel's 0x300 works and 0 fits ([flow control](#flow-control-the-fifo-interrupts)) | unknown |
 | `HH_GFIFO_HI` 0x210 | unknown; the kernel writes 0x700 after every reset, `irsaudit` restores 256 | unknown |
 | `HH_INTR_ENABLE` 0x230 | unknown; the kernel writes 0x100 after every pulse and never reads it ([reading it](#reading-hh_intr_enable-and-the-xg-error-register)) | unknown |
@@ -789,3 +789,22 @@ Checklist: complete
 - [How the ARM firmware (arm1.u) is built and what each token handler does](../../software/ucode/arm1_firmware.md)
 - [Geometry-engine microcode files](../../software/ucode/ge.md)
 - [What the geometry-engine routines compute](../../software/ucode/ge_compute.md)
+
+## Cold read
+
+Last read at 4b93c10808ba on 2026-12-24: 3 gaps fixed, 21 hardware-only, 14 model approximations listed below.
+
+- Mailbox `0x800240` queues up to five words; any write advances it, and a clear of cause bit 4 also consumes an unread completion word at the head, not a reply word. Partial: whether the store or the clear consumes a word on a real pipe, and the queue depth.
+- Reset pulse at `0x800300` zeroes interrupt enable, interrupt info, the high mark and the low window word, and keeps map RAM; a link pulse clears map RAM and the firmware. Partial: which registers a pulse resets, and whether a pulse empties the map RAM valid state.
+- Reset value 0 for every register the page lists as unknown (interrupt status, enable and info, high mark, TBUS status, loader words). Partial: the power-on values of `HH_INTR_STATUS` and `HH_TBUS_STATUS`.
+- Pipe status `0x8003a8`: bits 0, 1 and 3 read zero; bit 2 reads set while stores wait, and latches on command, DMA, load and drawing work until a write with bit 2 clears it. Partial: what sets DRAW, LOAD, ACTIVE and STALL on a real pipe.
+- Interrupt acknowledge `0x800228` is accepted and dropped. Partial: whether the chip needs the write to end an interrupt.
+- A host read with no reply raises no cause bit, no XG error bit and no vector; the page infers XG bit 8. Partial: whether the chip raises XG+0x6c bit 8 in that case.
+- The XG interrupt vector is stored and never sent, so XG error interrupts never reach the host. Partial: whether the chip sends an XG error interrupt for a bad reply.
+- Command FIFO: at most 32 charged stores wait unrun, and the level reads 0x7fe while a display list runs. Partial: the FIFO depth, when the pipe returns a credit, and whether the level falls word by word as the pipe consumes.
+- Flow control: the high-water mark `0x800210` is stored and has no effect, and the low-water cause means the work has drained, not that the level reached `HH_GFIFO_LO`. Partial: when a real pipe raises the FIFO causes.
+- Geometry-engine events: the model queues 16 reasons behind the unread one and drops the 17th, and posts a reason at once rather than after queued work. Partial: the queue depth on a real pipe, which the page does not give.
+- DMA packets fail on a bad tag, lines that are not whole words dividing the total, or a span over 64 MiB; all DMA goes to the one widget the machine names. Partial: how the chip decodes a bad packet, and whether bits 25:22 of the XG control register choose the widget.
+- Video-controller port `0x3c0`/`0x3d0`: the model answers only the two board-class reads through it, reads 0 for other selectors and has no `0x3c8` or `0x3d8`. Partial: what answers the port on a real pipe.
+- ARM data port with increment `0x3f8` is write-and-advance only; [registers.md](registers.md) gives it read-write. Partial: what a read through `0x3f8` returns, and whether it advances.
+- Eight-byte register accesses are accepted; the page says no software makes one and the chip's split of a 64-bit FIFO store is unknown. Partial: how the chip splits a 64-bit store.
