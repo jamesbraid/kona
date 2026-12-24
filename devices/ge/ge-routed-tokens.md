@@ -29,10 +29,10 @@ Each token carries one attribute of the current vertex. Vertex data are not conv
 
 | Token | Map word | Command | Count | Size | Record word | Defaults filled | Last-word bytes | Data | Sender | Effect | Grade |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `HP_TEXCOORD1D` | entry 0xfe496087 | 146 | 2 | double | 16 | 3 | 4 | float | `__glkonim_TexCoord1d` | Current texture coordinate of one doubles narrowed to single precision; the three remaining components get defaults. | inferred |
-| `HP_TEXCOORD1F` | entry 0xde496047 | 146 | 1 | 32-bit | 16 | 3 | 4 | float | `__glkonim_TexCoord1f` | Current texture coordinate of one floats taken as they are; the three remaining components get defaults. | inferred |
-| `HP_TEXCOORD1I` | entry 0xde096047 | 18 | 1 | 32-bit | 16 | 3 | 4 | plain integer | `__glkonim_TexCoord1i` | Current texture coordinate of one signed integers converted without scaling; the three remaining components get defaults. | inferred |
-| `HP_TEXCOORD1S` | entry 0xae096047 | 18 | 1 | short | 16 | 3 | 2 | plain integer | `__glkonim_TexCoord1s` | Current texture coordinate of one signed shorts converted without scaling; the three remaining components get defaults. | inferred |
+| `HP_TEXCOORD1D` | entry 0xfe496087 | 146 | 2 | double | 16 | 3 | 4 | float | `__glkonim_TexCoord1d` | Current texture coordinate of one double narrowed to single precision; the three remaining components get defaults. | inferred |
+| `HP_TEXCOORD1F` | entry 0xde496047 | 146 | 1 | 32-bit | 16 | 3 | 4 | float | `__glkonim_TexCoord1f` | Current texture coordinate of one float taken as it is; the three remaining components get defaults. | inferred |
+| `HP_TEXCOORD1I` | entry 0xde096047 | 18 | 1 | 32-bit | 16 | 3 | 4 | plain integer | `__glkonim_TexCoord1i` | Current texture coordinate of one signed integer converted without scaling; the three remaining components get defaults. | inferred |
+| `HP_TEXCOORD1S` | entry 0xae096047 | 18 | 1 | short | 16 | 3 | 2 | plain integer | `__glkonim_TexCoord1s` | Current texture coordinate of one signed short converted without scaling; the three remaining components get defaults. | inferred |
 | `HP_TEXCOORD2D` | entry 0xfc496107 | 146 | 4 | double | 16 | 2 | 4 | float | `__glkonim_TexCoord2d` | Current texture coordinate of two doubles narrowed to single precision; the last two components get defaults. | inferred |
 | `HP_TEXCOORD2F` | entry 0xdc496087 | 146 | 2 | 32-bit | 16 | 2 | 4 | float | `__glkonim_TexCoord2f` | Current texture coordinate of two floats taken as they are; the last two components get defaults. | inferred |
 | `HP_TEXCOORD2I` | entry 0xdc096087 | 18 | 2 | 32-bit | 16 | 2 | 4 | plain integer | `__glkonim_TexCoord2i` | Current texture coordinate of two signed integers converted without scaling; the last two components get defaults. | inferred |

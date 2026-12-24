@@ -2,7 +2,7 @@
 
 What the geometry-engine program computes, in the form an implementer needs: the arithmetic each unit performs, the numeric formats the pixel stages use, and the algorithm of each vertex-path stage. Addresses, word-by-word readings and counts are in [software/ucode/ge_compute.md](../../software/ucode/ge_compute.md), [software/ucode/ge_ops.md](../../software/ucode/ge_ops.md) and [software/ucode/ge_isa.md](../../software/ucode/ge_isa.md); this page states the contract and rates it. Aliases: geometry engine arithmetic, GE11 operations, transform and lighting formulas, vertex pipeline, texgen, clip, fog, evaluator, pixel path.
 
-Ratings: **established** (the operation code or constant is fixed by the diagnostic's expected results, or read in full from the program; it is what the software expects of the chip, not a measurement of it; **established** is kept for netlist, published or measured facts, of which this page has none), **inferred** (the formula is the OpenGL one and the words fit it; the order of terms inside a sum comes from the memory addresses the words name, not from a register trace) or **unknown**. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). All IRIX 6.5.30m. No arithmetic is read from a chip netlist, so exact rounding where a test does not fix it is unknown.
+Ratings: **established** (the operation code or constant is fixed by the diagnostic's expected results, or read in full from the program; it is what the software expects of the chip, not a measurement of it), **inferred** (the formula is the OpenGL one and the words fit it; the order of terms inside a sum comes from the memory addresses the words name, not from a register trace) or **unknown**. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). All IRIX 6.5.30m. No arithmetic is read from a chip netlist, so exact rounding where a test does not fix it is unknown.
 
 ## Arithmetic of the two units
 
@@ -27,7 +27,7 @@ The engine has two arithmetic units one word can drive together (unit 1 codes in
 
 The diagnostic's full result table is [ge_inst_results.tsv](../../software/ucode/ge_inst_results.tsv); the reference inputs and outputs worth testing against (for example 1024.1024 + 2048.2048 = 0x454004ea, `2 - A x B` on 0x3f1a5a5a and 0x3ff5a5a5 = 0x3f57c750, `(3 - A x B)/2` = 0x3f6be3a8) are in the operation table of [ge_ops.md](../../software/ucode/ge_ops.md#operation-table).
 
-**Unknown:** the port layout of unit 2 and the seed unit, the exact rounding of float to integer and of the double-precision flags, and what the fourth flag condition records; each is settled by a production word that depends on it or by the engine netlist ([ge_ops.md](../../software/ucode/ge_ops.md#the-fourth-flag-condition), [ge_isa.md](../../software/ucode/ge_isa.md#unit-2-and-seed-unit-operands)).
+**Unknown:** the port layout of unit 2 and the seed unit, the exact rounding of float to integer and of the double-precision flags, what the fourth flag condition records, the signed integer multiply and the clamp of a NaN; each is settled by a production word that depends on it or by the engine netlist ([ge_ops.md](../../software/ucode/ge_ops.md#the-fourth-flag-condition), [ge_isa.md](../../software/ucode/ge_isa.md#unit-2-and-seed-unit-operands)).
 
 ## Pixel formats and numeric conventions
 
