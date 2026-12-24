@@ -132,8 +132,8 @@ the pointer lies inside the rectangle, the scaled value is non-negative, so the
 only way to reach a negative position is the hot spot, at most 128 pixels.
 
 **What the part does (established for the published part).** The X and Y
-registers form 16-bit two's complement values; the valid range is -4096 to 4095
-(0xfff). The cursor origin (0, 0) is the cursor image's top-left, and the
+registers form 16-bit two's complement values; the data sheet gives the valid range as
+±FFFh (printed p. 31), so -4096 is not stated as valid. The cursor origin (0, 0) is the cursor image's top-left, and the
 position is taken relative to that point, which is how a negative value puts the
 cursor partly off the left or top edge. The part adds no offset to the value.
 Screen coordinates are measured from the rising edge of BLANK: the first pixel
@@ -144,7 +144,9 @@ pixels and that neither software nor the part adds an offset. Unknown, because i
 depends on the board and not the part: which active-video pixel is (0, 0). The
 part counts from BLANK, so the answer is whatever BLANK edge the display chip
 supplies; whether that edge is the first active pixel or sits a fixed number of
-clocks earlier is not in the software or the data sheet.
+clocks earlier is not in the software. The part's BLANK pipeline delay
+(command register 3 bits 34-32, printed pp. 28-29) is added inside the
+part, and the firmware writes zero to it.
 
 Test: with the cursor channel at a known output format, load a 64 x 64 image
 whose only lit pixel is its top-left, set position 0, 0 and zero hot spot, and
@@ -158,7 +160,7 @@ interlaced format uses the DAC cursor is a separate observation.
 ## 4. Which colour does each 2-bit value select?
 
 **Published part (established for the part).** Table II of the data sheet (the
-vgadoc text has the same table), for cursor mode 1 (X11):
+vgadoc text has the same table), for cursor mode 1 (X11, CCR1:CCR0 = 01 in the figure on printed p. 32):
 
 | Pixel value (bit 1, bit 0) | Colour | Grade |
 |---|---|---|
