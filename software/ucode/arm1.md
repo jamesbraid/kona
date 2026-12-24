@@ -2,7 +2,7 @@
 
 What `usr/gfx/ucode/KONA/arm1.u` (IRIX 6.5.30m, linked as `software/ucode/KONA/arm1.u`) is, and what it says about how a host command token reaches the geometry engine. Facts are labelled **established** (read from the file or its code at the stated address), **inferred** (with the reasoning) or **unknown**.
 
-[retools/tools/kona/arm1_disasm.py](../../retools/tools/kona/arm1_disasm.py) writes the outputs this page cites: [arm1_symbols.tsv](arm1_symbols.tsv) (every symbol), [arm1.s](arm1.s) (the whole read-only image disassembled and labelled) and [icu_map.tsv](icu_map.tsv) (the 512-entry token map). [retools/tools/kona/ged_relocs.py](../../retools/tools/kona/ged_relocs.py) writes [ged_relocs.tsv](ged_relocs.tsv).
+[retools/tools/kona/arm1_disasm.py](../../retools/tools/kona/arm1_disasm.py) writes the outputs this page cites: [arm1_symbols.tsv](arm1_symbols.tsv) (every symbol), [arm1.s](arm1.s) (the whole read-only image disassembled and labelled) and [icu_map.tsv](icu_map.tsv) (the 512-entry token map). [retools/tools/kona/ged_relocs.py](../../retools/tools/kona/ged_relocs.py) writes [ged_relocs.tsv](ged_relocs.tsv). The read-write tables are listed field by field in [arm1_data.txt](arm1_data.txt); [formats.md](formats.md) says how they are decoded.
 
 ## Container
 
