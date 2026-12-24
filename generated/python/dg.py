@@ -1,7 +1,7 @@
 """generated from devices/dg/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 fac539c718e1ad1f53f959e9a43a730c2ec9dcef3a775a16ee97fb949d152702
+input sha256 3ffd423a102f8374bf10fa5e524034946d582321754d567ea7484f2f43a04e30
 display generator display-bus map of the InfiniteReality pipe"""
 
 UNIT = 'dg'
