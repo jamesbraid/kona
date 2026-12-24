@@ -2973,8 +2973,8 @@ enum kona_hp_token {
 
     /* `HP_FOGI` (0x0b8). Inferred: First part of an integer fog command.
      * Routed pass token (command 128, 1 word, chain bit set): the parameter
-     * name enters through handler table index 0 (mgesi_BshRegisterWrite) and
-     * the chained FOGI_cont entry then runs mgeb_Fogi with the value. Payload
+     * name goes alone, with no handler (entry bit 14 clear, so table index 0
+     * does not run), and the chained FOGI_cont entry runs mgeb_Fogi. Payload
      * 1 (plus 4 in the chained entry): fog parameter name (enum); the value
      * and padding follow in HP_FOGI_cont. Established: routed by the host
      * interface with no ARM code, arm1.u token-map entry 0x58401049: command
@@ -3639,9 +3639,8 @@ enum kona_hp_token {
 
     /* `HP_GEPASSCMD` (0x0e1). Inferred: Passes one word through. Routed pass
      * token (command 142, 1 word): handler table index 14 holds
-     * mges_NullCommand, but arm1.md lists this token among those whose own
-     * program picks the handler, so the handler is not established; any
-     * effect would come from the pass-control bits of the map entry. Payload
+     * mges_NullCommand. Inferred: entry bit 14 set and bits 11, 12 clear, so
+     * that handler follows the word to one engine (ge-routed-tokens.md). Payload
      * 1 by the map entry: one command word to hand to the geometry engines
      * (inferred from the name); no sender found. Established: routed by the
      * host interface with no ARM code, arm1.u token-map entry 0x58474041:
@@ -5079,19 +5078,16 @@ enum kona_hp_token {
     KONA_HP_X_UNUSED5                    = 0x140,
 
     /* Read at icu_map.tsv 0x141; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA1` (0x141). Inferred: Map entry 0x58400041: pass form,
      * command 128, count 1, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 1: 1 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 1: 1 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5103,19 +5099,16 @@ enum kona_hp_token {
     KONA_HP_X_DATA1                      = 0x141,
 
     /* Read at icu_map.tsv 0x142; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA2` (0x142). Inferred: Map entry 0x58400081: pass form,
      * command 128, count 2, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 2: 2 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 2: 2 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5129,19 +5122,16 @@ enum kona_hp_token {
     KONA_HP_X_DATA2                      = 0x142,
 
     /* Read at icu_map.tsv 0x143; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA3` (0x143). Inferred: Map entry 0x584000c1: pass form,
      * command 128, count 3, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 3: 3 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 3: 3 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5153,19 +5143,16 @@ enum kona_hp_token {
     KONA_HP_X_DATA3                      = 0x143,
 
     /* Read at icu_map.tsv 0x144; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA4` (0x144). Inferred: Map entry 0x58400101: pass form,
      * command 128, count 4, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 4: 4 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 4: 4 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5194,19 +5181,16 @@ enum kona_hp_token {
     KONA_HP_X_BDATA4                     = 0x145,
 
     /* Read at icu_map.tsv 0x146; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA5` (0x146). Inferred: Map entry 0x58400141: pass form,
      * command 128, count 5, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 5: 5 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 5: 5 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5218,19 +5202,16 @@ enum kona_hp_token {
     KONA_HP_X_DATA5                      = 0x146,
 
     /* Read at icu_map.tsv 0x147; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA6` (0x147). Inferred: Map entry 0x58400181: pass form,
      * command 128, count 6, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 6: 6 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 6: 6 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5242,19 +5223,16 @@ enum kona_hp_token {
     KONA_HP_X_DATA6                      = 0x147,
 
     /* Read at icu_map.tsv 0x148; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA7` (0x148). Inferred: Map entry 0x584001c1: pass form,
      * command 128, count 7, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 7: 7 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 7: 7 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5265,7 +5243,7 @@ enum kona_hp_token {
     KONA_HP_X_DATA7                      = 0x148,
 
     /* Read at icu_map.tsv 0x149; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA8` (0x149). Inferred: map entry 0x58400201 is a pass-form
@@ -5275,30 +5253,27 @@ enum kona_hp_token {
      * routines (konDrawSolidRects, konSolidFillRects, konTiledCAccelFillRects,
      * konPolyFillRect*, konStippledCFillRects, konValidateClip) each store
      * their first word at FIFO pointer + 0x2920 (32 x 0x149) and the rest at
-     * +0. The handler bound at index 0, mgesi_BshRegisterWrite, reads words
-     * 0 to 2 only. B[128] at 0x226 (qstrip.s:22) is the quad-strip class
-     * entry, not a program for this command. No table names the unit that
-     * holds words 3 to 7. Routes tried: hw_route.tsv, ged_route.tsv, ged.md,
-     * the handler listings and the X module senders. The map word and count
+     * +0. Inferred:
+     * map entry bits 11, 12 and 14 are clear, so no handler follows them and
+     * the next drawing command's handler reads all eight
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go).
+     * The map word and count
      * are read from the token table (arm1.u entry 0x58400201, bits 6-10 = 8,
      * with 0 read as 32). The eight routines each add 10528 (0x2920) to the
      * FIFO pointer in kon.s (an addiu, then the store). */
     KONA_HP_X_DATA8                      = 0x149,
 
     /* Read at icu_map.tsv 0x14a; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA9` (0x14a). Inferred: Map entry 0x58400241: pass form,
      * command 128, count 9, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 9: 9 word(s) of the
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 9: 9 word(s) of the
      * first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
@@ -5309,19 +5284,16 @@ enum kona_hp_token {
     KONA_HP_X_DATA9                      = 0x14a,
 
     /* Read at icu_map.tsv 0x14b; hw_route.tsv; ged.md how an entry is chosen;
-     * ge_handlers.md mgesi_BshRegisterWrite (words 0-2); software/opengl/opengl.md
+     * ge-routed-tokens.md (entry bits); software/opengl/opengl.md
      * remainder rule. */
 
     /* `HP_X_DATA10` (0x14b). Inferred: Map entry 0x58400281: pass form,
      * command 128, count 10, 32-bit words. Command 128 is index 0 (qualifier
      * 2). The words are held for the following X drawing command (the
-     * remainder rule). Neither table names their consumer: the handler bound
-     * at index 0, mgesi_BshRegisterWrite, reads only words 0-2; and B[128]
-     * (0x226, qstrip.s:22) is the quad-strip class entry of ged.md's layout,
-     * not a program for this command. Which unit holds the words is unknown:
-     * no shipped software or published source depends on it beyond the count
-     * and order; routes tried: hw_route.tsv, ged_route.tsv, ged.md, the
-     * handler listings and the X module senders. Payload 10: 10 word(s) of
+     * remainder rule). Inferred: map entry bits
+     * 11, 12 and 14 are clear, so no handler follows them and the next drawing
+     * command's handler reads them all; mgesi_BshRegisterWrite does not run
+     * (ge-routed-tokens.md, where HP_X_DATA1 to HP_X_DATA10 go). Payload 10: 10 word(s) of
      * the first items of a remainder list: points (one word each) or
      * rectangle/box corners (two words each), preloading the next X drawing
      * command. Established: routed by the host interface with no ARM code,
