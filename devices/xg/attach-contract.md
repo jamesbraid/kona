@@ -6,7 +6,7 @@ Labels follow the README: **established** is read in full from a shipped binary 
 
 ## Reset values
 
-**Unknown: no shipped software or published source depends on a power-on value.** The driver reads no XG register before it has written it, except the identity word (`+0x04`), the configuration word (`+0x64`) and, in the reset itself, the control word (`+0x24`) and error status (`+0x6c`) to modify and write back ([Reset](README.md#reset-kona_reset_adaptor), steps 4, 8, 9 and 10). The registers file gives `unknown` in every reset cell for that reason.
+**Unknown: no shipped software or published source depends on a power-on value.** The driver reads no XG register before it has written it, except the identity word (`+0x04`), the configuration word (`+0x64`) and, in the reset itself, error status (`+0x6c`) and water-mark word (`+0x74`) to modify and write back ([Reset](README.md#reset-kona_reset_adaptor), steps 8 and 10). The registers file gives `unknown` in every reset cell for that reason.
 
 What is known instead is the state each writer leaves behind:
 
@@ -21,7 +21,7 @@ What is known instead is the state each writer leaves behind:
 | `GFX_DET` (0x7c) | 34 at attach (transaction number 17 shifted left by 1), 1 at detach; the IO6 PROM leaves 0x23 | established |
 | map RAM | every entry `0x10000000 \| index` after `kona_mapram_init` | established |
 
-Two things sit outside the driver's own writes. The identity word's part and manufacturer fields (0xc102, 0x2aa) are the values the driver registers for; that the chip presents them from reset is established. The `XG_CONFIG` word's `SUBSYSTEM` field must read 0 for the kernel to attach and for the PROM to make a board record; its value and the size code in bits 5:3 are board properties no software sets.
+Two things sit outside the driver's own writes. The identity word's part and manufacturer fields (0xc102, 0x2aa) are the values the driver registers for; that the chip presents them from reset is established. The `XG_CONFIG` word's `SUBSYSTEM` field must read 0 for the kernel to attach and for the PROM to make a KONA (0x51) board record, and subsystem 1 gets a different record ([Revision differences](#revision-differences)); its value and the size code in bits 5:3 are board properties no software sets.
 
 **Unknown:** the power-on value of every register above, including the command water marks the driver keeps, the size code in `XG_CONFIG` bits 5:3 on any given board, the contents of the map RAM before its first write, and the widget revision nibble on each product. Would be settled by a published description of the XG, or a published diagnostic transcript that dumps the widget's registers on a freshly powered pipe before any driver writes.
 
