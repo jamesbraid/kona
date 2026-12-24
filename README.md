@@ -96,10 +96,10 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | mmio | 53 | 0 | 0 | 53 | 100.0 | - |
 | tokens | 617 | 0 | 0 | 617 | 100.0 | - |
 | ioctls | 55 | 0 | 1 | 54 | 98.2 | - |
-| ucode | 4411 | 0 | 1444 | 2967 | 67.3 | - |
+| ucode | 4411 | 0 | 54 | 4357 | 98.8 | - |
 | spec-registers | 242 | 0 | 0 | 242 | 100.0 | - |
 
-Checklist key `8bd96fd2c8ff` (655 files in scope); cross-workspace check: crime c7dde701b41d, odsy ce5b83267575.
+Checklist key `9e652a4a7116` (655 files in scope); cross-workspace check: crime c7dde701b41d, odsy ce5b83267575.
 <!-- re-status:end -->
 
 ## License

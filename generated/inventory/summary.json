@@ -1,5 +1,5 @@
 {
-  "checklist_key": "8bd96fd2c8ffe1cd099537068014fa8a99071a7a873fb4f5277875d75a8e0fe2",
+  "checklist_key": "9e652a4a71165c65ac3e116c59775ce1945f4ecc8579ddf21c9fe1c28f293bb6",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -4070,25 +4070,25 @@
       "audited_real_pct": "90.0",
       "audited_sample": 20,
       "computes": 578,
-      "done": 2967,
+      "done": 4357,
       "grades": {
-        "located": 1444,
+        "located": 54,
         "named-only": 0,
         "no-software-dependency": 2,
-        "understood": 2965,
+        "understood": 4355,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 1444,
-      "pct_done": "67.3",
+      "partial": 54,
+      "pct_done": "98.8",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 0,
       "rows": 4411,
       "table": "ucode",
-      "templated": 464,
+      "templated": 53,
       "to_do": 0,
-      "understood_distinct": 2921,
+      "understood_distinct": 2922,
       "understood_with_open": 16
     },
     {

@@ -1,0 +1,147 @@
+# Word and record layouts of the InfiniteReality microcode images, read by
+# retools/tools/kona/ucode_decode.py. formats.md says what each one rests on.
+# A field marked unknown keeps a row Partial when it is nonzero, and names it.
+
+# --- arm1.u read-write data ---
+
+[[format]]
+name = "converter-list"
+pointee = "converter-group"
+repeat = true
+[[format.words]]
+type = "fields"
+fields = [
+  { name = "bit25", bits = [25, 25], unknown = true },
+  { name = "last", bits = [30, 30] },
+  { name = "width", bits = [23, 16] },
+  { name = "position", bits = [13, 8] },
+  { name = "width_copy", bits = [7, 0] },
+]
+
+[[format]]
+name = "converter-group"
+match = "^cvmg_"
+words = [ { name = "count", type = "int" }, { name = "list", type = "ptr" } ]
+
+[[format]]
+name = "output-module"
+match = "[Oo]utputModule$"
+slots = [ "slot", "variant" ]
+words = [
+  { name = "slot", type = "int" }, { name = "variant", type = "int" },
+  { name = "writer", type = "ptr" }, { name = "ptag", type = "ptr" }, { name = "ttag", type = "ptr" },
+  { name = "group", type = "ptr", format = "converter-group" }, { name = "wide", type = "int" },
+]
+
+[[format]]
+name = "scan-chip-type"
+match = "_chip_type$"
+words = [
+  { name = "code", type = "int" }, { name = "uses_code_list", type = "int" },
+  { name = "ir_bits", type = "int" }, { name = "codes", type = "ptr0" },
+  { name = "dr0", type = "int" }, { name = "dr1", type = "int" }, { name = "dr2", type = "int" },
+  { name = "dr3", type = "int" }, { name = "dr4", type = "int" }, { name = "dr5", type = "int" },
+  { name = "dr6", type = "int" }, { name = "dr7", type = "int" }, { name = "dr8", type = "int" },
+  { name = "dr9", type = "int" }, { name = "dr10", type = "int" }, { name = "dr11", type = "int" },
+  { name = "dr12", type = "int" }, { name = "dr13", type = "int" }, { name = "dr14", type = "int" },
+  { name = "dr15", type = "int" },
+]
+
+[[format]]
+name = "scan-element-list"
+match = "_element_list$"
+repeat = true
+words = [
+  { name = "instance", type = "int" }, { name = "type", type = "ptr", format = "scan-chip-type" },
+  { name = "selected_ir", type = "runtime" }, { name = "bit_offset", type = "runtime" },
+]
+
+[[format]]
+name = "scan-chain"
+match = "_chain$"
+words = [
+  { name = "chips", type = "int" }, { name = "ir_bits", type = "int" },
+  { name = "dr_bits", type = "runtime" }, { name = "selected", type = "runtime" },
+  { name = "elements", type = "ptr", format = "scan-element-list" },
+]
+
+[[format]]
+name = "texture-env"
+match = "TevFunc$"
+repeat = true
+[[format.words]]
+type = "fields"
+fields = [
+  { name = "colour", bits = [7, 4], values = { 0 = "fragment", 1 = "texture", 2 = "modulate", 3 = "blend", 4 = "decal", 5 = "add" } },
+  { name = "alpha", bits = [3, 0], values = { 0 = "fragment", 1 = "texture", 2 = "modulate", 3 = "blend", 4 = "decal", 5 = "add" } },
+]
+
+# --- arm1.u one-instruction routines ---
+
+[[format]]
+name = "bad-command-stub"
+match = "^arm_"
+words = [ { type = "branch", target = "arm_badcmd" } ]
+
+[[format]]
+name = "empty-routine"
+match = "^(arm_|DoDGRqst)"
+words = [ { name = "return (mov pc, lr)", type = "const", value = 0xe1a0f00e } ]
+
+# --- distributor program, one 32-bit word; bits 31-30 pick the type ---
+
+[[ged]]
+name = "control"
+type = 0
+fields = [
+  { name = "sub", bits = [29, 27], unknown = true }, { name = "fetch", bits = [26, 26] },
+  { name = "x", bits = [25, 24], unknown = true }, { name = "y", bits = [23, 23], unknown = true },
+  { name = "r", bits = [22, 17], unknown = true }, { name = "a", bits = [16, 16], unknown = true },
+  { name = "b", bits = [15, 15], unknown = true }, { name = "c", bits = [13, 13], unknown = true },
+  { name = "release", bits = [12, 12] }, { name = "z", bits = [11, 10], unknown = true },
+  { name = "n", bits = [9, 0], unknown = true },
+]
+
+[[ged]]
+name = "transfer"
+type = 1
+fields = [
+  { name = "op", bits = [29, 27], values = { 0 = "jump" } }, { name = "fetch", bits = [26, 26] },
+  { name = "p", bits = [25, 25], unknown = true }, { name = "q", bits = [24, 24], unknown = true },
+  { name = "reg", bits = [23, 16], unknown = true }, { name = "value", bits = [15, 10], unknown = true },
+  { name = "target", bits = [9, 0] },
+]
+
+[[ged]]
+name = "load"
+type = 2
+fields = [
+  { name = "op", bits = [29, 27], values = { 0 = "imm", 2 = "copy" } }, { name = "fetch", bits = [26, 26] },
+  { name = "x", bits = [25, 24], unknown = true }, { name = "y", bits = [23, 23], unknown = true },
+  { name = "reg", bits = [22, 16] }, { name = "imm", bits = [15, 0] },
+]
+
+# Distributor registers whose immediate is a geometry-engine slot number.
+[ged_slot_registers]
+registers = [62, 69, 70, 71, 72]
+
+# --- ARM view of the host-interface window, for annotating arm1.s: r9 + offset ---
+
+[window]
+base_register = "r9"
+[[window.range]]
+first = 0x000
+last = 0x040
+name = "payload port"
+[[window.range]]
+first = 0x200
+last = 0x200
+name = "next-handler fetch (HA_CMD)"
+[[window.range]]
+first = 0x400
+last = 0x7ff
+name = "engine port: distributor control"
+[[window.range]]
+first = 0x800
+last = 0x9ff
+name = "engine port: distributor data"
