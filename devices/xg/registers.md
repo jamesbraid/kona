@@ -8,6 +8,7 @@
 Registers of the pipe's crosstalk widget (XG), as the shipped kernel driver and the pipe-monitor diagnostic show them. Offsets are bytes from the start of the 16 MB window mapped on the pipe; the widget registers sit below the 8 MB mark and the host interface starts there (see the hip unit). Every register is a 32-bit word at an offset of 4 modulo 8: the 64-bit crosstalk register slots seen through the big-endian low half (inferred from every offset in the diagnostic's table). The hip unit also lists the configuration and error-status words at 0x64 and 0x6c, as widget_config and widget_err_status; here the same words are config and err_stat, described with their full field lists. Reset values are not given: no shipped software or published source depends on them.
 
 Unit `xg`, macro prefix `XG`.
+Default source: XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,22 +16,22 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `widget_id` | 0x4 | r | 32 |  |  | unknown | established |  |
-| `xt_stat` | 0xc | r | 32 |  |  | unknown | established |  |
-| `xt_ctrl` | 0x24 | rw | 32 |  |  | unknown | established |  |
-| `req_timeout` | 0x2c | rw | 32 |  |  | unknown | inferred |  |
-| `intdest_upper` | 0x34 | rw | 32 |  |  | unknown | inferred |  |
-| `intdest_lower` | 0x3c | rw | 32 |  |  | unknown | inferred |  |
-| `xt_intrvec` | 0x5c | rw | 32 |  |  | unknown | established |  |
-| `config` | 0x64 | r | 32 |  |  | unknown | established |  |
-| `err_stat` | 0x6c | rw | 32 |  |  | unknown | established |  |
-| `hi_lo_water` | 0x74 | rw | 32 |  |  | unknown | established |  |
-| `gfx_det` | 0x7c | rw | 32 |  |  | unknown | established |  |
-| `gfx_avcc` | 0x84 | r | 32 |  |  | unknown | established |  |
-| `gfx_avdwc` | 0x8c | r | 32 |  |  | unknown | established |  |
-| `map_addr` | 0x94 | rw | 32 |  |  | unknown | established |  |
-| `nic` | 0x9c | rw | 32 |  |  | unknown | established |  |
-| `xt_llp_log` | 0xa4 | r | 32 |  |  | unknown | established |  |
+| `widget_id` | 0x4 | r | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `xt_stat` | 0xc | r | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `xt_ctrl` | 0x24 | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `req_timeout` | 0x2c | rw | 32 |  |  | unknown | inferred | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `intdest_upper` | 0x34 | rw | 32 |  |  | unknown | inferred | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `intdest_lower` | 0x3c | rw | 32 |  |  | unknown | inferred | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `xt_intrvec` | 0x5c | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `config` | 0x64 | r | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `err_stat` | 0x6c | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `hi_lo_water` | 0x74 | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `gfx_det` | 0x7c | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `gfx_avcc` | 0x84 | r | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `gfx_avdwc` | 0x8c | r | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `map_addr` | 0x94 | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `nic` | 0x9c | rw | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `xt_llp_log` | 0xa4 | r | 32 |  |  | unknown | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
 
 ### Register `widget_id`
 
@@ -38,9 +39,9 @@ Generic widget identification word. The attach code reads it and keeps the revis
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `revision` | established |  |  | Widget revision, kept by the attach code. |
-| 27:12 | `part` | established |  |  | Part number; 0xc102 for this widget. |
-| 11:1 | `manufacturer` | established |  |  | Manufacturer number; 0x2aa. |
+| 31:28 | `revision` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Widget revision, kept by the attach code. |
+| 27:12 | `part` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Part number; 0xc102 for this widget. |
+| 11:1 | `manufacturer` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Manufacturer number; 0x2aa. |
 
 ### Register `xt_stat`
 
@@ -48,13 +49,13 @@ Crosstalk link status and counters. Named and masked in the diagnostic's table; 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `rec_cnt` | inferred |  |  |  |
-| 23:16 | `tx_cnt` | inferred |  |  |  |
-| 8 | `llp_maxretry` | inferred |  |  |  |
-| 7 | `llp_seqnum_retry` | inferred |  |  |  |
-| 6 | `llp_chkbit_retry` | inferred |  |  |  |
-| 5 | `llp_size` | inferred |  |  |  |
-| 4:0 | `pending` | inferred |  |  |  |
+| 31:24 | `rec_cnt` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 23:16 | `tx_cnt` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 8 | `llp_maxretry` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 7 | `llp_seqnum_retry` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 6 | `llp_chkbit_retry` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 5 | `llp_size` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 4:0 | `pending` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `xt_ctrl`
 
@@ -62,22 +63,22 @@ Widget control register. The adaptor reset writes the base value with the interr
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 28 | `force_perr_guava_out` | established |  |  |  |
-| 27 | `force_perr_guava_in` | established |  |  |  |
-| 26 | `xtalk_classic_mode` | established |  |  |  |
-| 25:22 | `dma_dest_id` | established |  |  | Target widget number the driver writes here: the master Hub widget, the same number it writes to intdest_upper bits 19:16. The name is the diagnostic table's; that it steers the XG's own DMA requests is inferred from the name alone, and which of the two fields routes the interrupt packets is unknown (a description of the XG would settle it). |
-| 21 | `guava_ena_par` | established |  |  |  |
-| 20 | `clr_llp_stats` | established |  |  |  |
-| 19 | `mapram_bad_par` | established |  |  |  |
-| 18 | `mapram_ena_par` | established |  |  |  |
-| 17 | `interrupt_ena` | established |  |  | Set last by the driver. |
-| 16 | `f_bad_pkt` | established |  |  |  |
-| 15:12 | `llp_xbar_crd` | established |  |  | Crossbar credit count the driver writes: 4, or 3 for an early crossbar revision. |
-| 11 | `clr_rllp_cnt` | established |  |  |  |
-| 10 | `clr_tllp_cnt` | established |  |  |  |
-| 9 | `sys_end` | established |  |  |  |
-| 8:4 | `max_trans` | established |  |  |  |
-| 3:0 | `widget_id` | established |  |  |  |
+| 28 | `force_perr_guava_out` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 27 | `force_perr_guava_in` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 26 | `xtalk_classic_mode` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 25:22 | `dma_dest_id` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Target widget number the driver writes here: the master Hub widget, the same number it writes to intdest_upper bits 19:16. The name is the diagnostic table's; that it steers the XG's own DMA requests is inferred from the name alone, and which of the two fields routes the interrupt packets is unknown (a description of the XG would settle it). |
+| 21 | `guava_ena_par` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 20 | `clr_llp_stats` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 19 | `mapram_bad_par` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 18 | `mapram_ena_par` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 17 | `interrupt_ena` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Set last by the driver. |
+| 16 | `f_bad_pkt` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 15:12 | `llp_xbar_crd` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Crossbar credit count the driver writes: 4, or 3 for an early crossbar revision. |
+| 11 | `clr_rllp_cnt` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 10 | `clr_tllp_cnt` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 9 | `sys_end` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 8:4 | `max_trans` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 3:0 | `widget_id` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `req_timeout`
 
@@ -89,8 +90,8 @@ Upper half of the interrupt destination, named from the generic widget layout. T
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:16 | `target_id` | established |  |  |  |
-| 15:0 | `address_hi` | established |  |  |  |
+| 19:16 | `target_id` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 15:0 | `address_hi` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `intdest_lower`
 
@@ -102,11 +103,11 @@ The three interrupt vectors. The adaptor reset writes the second vector's barrie
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:18 | `xg_intr_vec` | established |  |  | The XG's own error interrupt vector. |
-| 17 | `barrier_vec1` | established |  |  |  |
-| 16:9 | `intr_vec1` | established |  |  | Geometry-engine vector, written with its barrier bit set (inferred from the handler order). |
-| 8 | `barrier_vec0` | established |  |  |  |
-| 7:0 | `intr_vec0` | established |  |  | Host-interface vector, no barrier. |
+| 25:18 | `xg_intr_vec` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | The XG's own error interrupt vector. |
+| 17 | `barrier_vec1` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 16:9 | `intr_vec1` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Geometry-engine vector, written with its barrier bit set (inferred from the handler order). |
+| 8 | `barrier_vec0` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 7:0 | `intr_vec0` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Host-interface vector, no barrier. |
 
 ### Register `config`
 
@@ -114,9 +115,9 @@ Widget configuration. The attach code first requires bits 2:0 (subsystem) to be 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `mapram_type` | established |  |  | Named in the diagnostic table; no shipped code found reads it. |
-| 5:3 | `mapram_size` | established |  |  | Fitted page-map RAM size code. |
-| 2:0 | `subsystem` | established |  |  | Must be 0 for the kernel to attach. The node PROM makes a KONA board record for 0 and a different board (type 0x69) for 1. |
+| 7:6 | `mapram_type` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Named in the diagnostic table; no shipped code found reads it. |
+| 5:3 | `mapram_size` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Fitted page-map RAM size code. |
+| 2:0 | `subsystem` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Must be 0 for the kernel to attach. The node PROM makes a KONA board record for 0 and a different board (type 0x69) for 1. |
 
 ### Register `err_stat`
 
@@ -124,37 +125,37 @@ Error status, one bit per error. The error handler reads it and logs one message
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 30 | `xtalk_write_full_input` | established |  |  |  |
-| 29 | `guava_write_too_few` | established |  |  |  |
-| 28 | `idma_response_bad_tnum` | established |  |  |  |
-| 27 | `idma_response_size` | established |  |  |  |
-| 26 | `odma_fifo_overflow` | established |  |  |  |
-| 25 | `cmd_fifo_overflow` | established |  |  |  |
-| 24 | `gfx_dword_credit_udf` | established |  |  |  |
-| 23 | `gfx_dword_credit_ovf` | established |  |  |  |
-| 22 | `gfx_cacheline_credit_udf` | established |  |  |  |
-| 21 | `gfx_cacheline_credit_ovf` | established |  |  |  |
-| 20 | `xtalk_rsp_credit_udf` | established |  |  |  |
-| 19 | `xtalk_rsp_credit_ovf` | established |  |  |  |
-| 18 | `xtalk_req_credit_udf` | established |  |  |  |
-| 17 | `xtalk_req_credit_ovf` | established |  |  |  |
-| 16 | `guava_bus_parity` | established |  |  |  |
-| 15 | `guava_bus_data_parity` | established |  |  |  |
-| 14 | `guava_bus_cmd_parity` | established |  |  |  |
-| 13 | `mapram_invalid` | established |  |  |  |
-| 12 | `mapram_parity` | established |  |  |  |
-| 11 | `gfifo_overflow` | established |  |  |  |
-| 10 | `xtalk_request` | established |  |  |  |
-| 9 | `xtalk_response` | established |  |  |  |
-| 8 | `xtalk_read_req_timeout` | established |  |  |  |
-| 7 | `xtalk_bad_command` | established |  |  |  |
-| 6 | `xtalk_address` | established |  |  |  |
-| 5 | `guava_bad_interrupt` | established |  |  |  |
-| 4 | `guava_bad_command` | established |  |  |  |
-| 3 | `guava_valid_when_idle` | established |  |  |  |
-| 2 | `guava_pio_cmd_ovf` | established |  |  |  |
-| 1 | `guava_pio_data_ovf` | established |  |  |  |
-| 0 | `guava_overlap` | established |  |  |  |
+| 30 | `xtalk_write_full_input` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 29 | `guava_write_too_few` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 28 | `idma_response_bad_tnum` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 27 | `idma_response_size` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 26 | `odma_fifo_overflow` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 25 | `cmd_fifo_overflow` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 24 | `gfx_dword_credit_udf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 23 | `gfx_dword_credit_ovf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 22 | `gfx_cacheline_credit_udf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 21 | `gfx_cacheline_credit_ovf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 20 | `xtalk_rsp_credit_udf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 19 | `xtalk_rsp_credit_ovf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 18 | `xtalk_req_credit_udf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 17 | `xtalk_req_credit_ovf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 16 | `guava_bus_parity` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 15 | `guava_bus_data_parity` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 14 | `guava_bus_cmd_parity` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 13 | `mapram_invalid` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 12 | `mapram_parity` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 11 | `gfifo_overflow` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 10 | `xtalk_request` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 9 | `xtalk_response` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 8 | `xtalk_read_req_timeout` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 7 | `xtalk_bad_command` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 6 | `xtalk_address` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 5 | `guava_bad_interrupt` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 4 | `guava_bad_command` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 3 | `guava_valid_when_idle` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 2 | `guava_pio_cmd_ovf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 1 | `guava_pio_data_ovf` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 0 | `guava_overlap` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `hi_lo_water`
 
@@ -162,10 +163,10 @@ FIFO water marks. The adaptor reset reads it and writes it back with the two com
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27:22 | `cmd_hiwater` | established |  |  |  |
-| 21:16 | `cmd_lowater` | established |  |  |  |
-| 15:8 | `odma_hiwater` | established |  |  |  |
-| 7:0 | `odma_lowater` | established |  |  |  |
+| 27:22 | `cmd_hiwater` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 21:16 | `cmd_lowater` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 15:8 | `odma_hiwater` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 7:0 | `odma_lowater` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `gfx_det`
 
@@ -173,8 +174,8 @@ Flow-control attach register. A sender attaches by writing its transaction numbe
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:1 | `res_tnum` | established |  |  |  |
-| 0 | `detach` | established |  |  |  |
+| 5:1 | `res_tnum` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 0 | `detach` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `gfx_avcc`
 
@@ -182,7 +183,7 @@ Available cache-line credits, read by the diagnostic through the user I/O window
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:0 | `cache_blocks` | established |  |  |  |
+| 11:0 | `cache_blocks` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `gfx_avdwc`
 
@@ -190,7 +191,7 @@ Available doubleword credits, read by the diagnostic like gfx_avcc.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:0 | `dw_credits` | established |  |  |  |
+| 11:0 | `dw_credits` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `map_addr`
 
@@ -198,7 +199,7 @@ Map RAM address register, read by the diagnostic. Inferred from the name: the 18
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 17:0 | `addr` | established |  |  |  |
+| 17:0 | `addr` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `nic`
 
@@ -206,10 +207,10 @@ One-wire serial-number port, named in the diagnostic's table. The node PROM driv
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:10 | `pulse` | established |  |  |  |
-| 9:2 | `sample` | established |  |  |  |
-| 1 | `done` | established |  |  |  |
-| 0 | `rd_data` | established |  |  |  |
+| 19:10 | `pulse` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 9:2 | `sample` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 1 | `done` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 0 | `rd_data` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ### Register `xt_llp_log`
 
@@ -217,14 +218,14 @@ Link-level error counters, named in the diagnostic's table; the driver never rea
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:10 | `chkbit_err_cnt` | inferred |  |  |  |
-| 9:0 | `seqnum_err_cnt` | inferred |  |  |  |
+| 19:10 | `chkbit_err_cnt` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 9:0 | `seqnum_err_cnt` | inferred |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
 
 ## Words
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `MAP_RAM_ENTRY` | 32 | established |  |
+| `MAP_RAM_ENTRY` | 32 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
 
 ### Word `MAP_RAM_ENTRY`
 
@@ -232,10 +233,10 @@ One page map RAM entry. The driver writes the page-size code and the 4 KB frame 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `odd_parity` | established |  |  |  |
-| 30:29 | `pagesize` | established | mapram_pagesize (kb4=0, kb16=1, kb64=2, mb1=3) |  |  |
-| 28 | `invalid` | established |  |  |  |
-| 27:0 | `ppn` | established |  |  | Frame number, in 4 KB units. |
+| 31 | `odd_parity` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 30:29 | `pagesize` | established | mapram_pagesize (kb4=0, kb16=1, kb64=2, mb1=3) | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 28 | `invalid` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |  |
+| 27:0 | `ppn` | established |  | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Frame number, in 4 KB units. |
 
 ## Enums
 
@@ -245,30 +246,30 @@ Page-size codes the 6.5-base driver maps shifts 12, 14, 16 and 20 to, as that dr
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `kb4` | 0 | established |  |
-| `kb16` | 1 | established |  |
-| `kb64` | 2 | established |  |
-| `mb1` | 3 | established |  |
+| `kb4` | 0 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `kb16` | 1 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `kb64` | 2 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
+| `mb1` | 3 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CLIENT_REGS` | 0x800000 | established |  | Host-interface registers, reached without flow control. |
-| `CTRL_RESET_VALUE` | 0x240200 | established |  | Base of the control word the adaptor reset writes: map RAM parity and Guava-bus parity enabled, big-endian system, with the interrupt target, crossbar credit count (4, or 3 for an early crossbar revision) and widget number or-ed in. INTERRUPT_ENA is set by a later write. |
-| `FC_CLIENT_REGS` | 0xc00000 | established |  | The same host-interface registers reached through flow control. That FC means flow control is inferred from the kernel's flow-control kick going here. |
-| `FC_GFX` | 0xc10000 | established |  | Graphics FIFO reached through flow control; the user FIFO page is mapped from here. |
-| `GFX_DET_TNUM` | 0x11 | established |  | Credit transaction number the flow layer uses when a sender attaches to the graphics FIFO; the attach value is that number shifted left by one. |
-| `MAP_RAM_BASE` | 0x100000 | established |  | Start of the page map RAM, one 32-bit entry per 16 KB page, entry n at the base plus 4 n. The window layout comes from the diagnostic's window-base records. |
-| `MAP_RAM_END` | 0x200000 | established |  | End of the page map RAM window (the base plus 0x40000 entries); the fitted size is set by the config register's map RAM size code. |
-| `MAP_RAM_INVALID_INIT` | 0x10000000 | established |  | Value or-ed with the entry number that the driver writes to every map RAM entry at start-up and reads back, declaring the pipe dead on a mismatch. |
-| `ODMA_WATERMARKS_VALUE` | 0x3f40 | established |  | Output-DMA water marks the reset writes into hi_lo_water: low mark 0x40, high mark 0x3f. The command marks keep whatever the chip held. |
-| `TPORT_CTRL_BASE_TARGET_10` | 0x2a40200 | established |  | Textport control word base with target number 10: chosen by the link-9 selector bit reading 0 in one kernel build, and by the pipe widget number being 10 in the other. |
-| `TPORT_CTRL_BASE_TARGET_11` | 0x2e40200 | established |  | Textport control word base with target number 11, used by the kernel build that selects by widget number, for every widget number except 10. |
-| `TPORT_CTRL_BASE_TARGET_9` | 0x2640200 | established |  | Textport control word base with target number 9 (bits 25:22): written by the kernel textport reset (kona_tport_reset_adaptor, build that selects by link-9 status) when bit 31 of the crossbar link-9 status word reads 1. The widget number and credit count are or-ed in; the bits are those of CTRL_RESET_VALUE with the interrupt-enable bit left clear. |
-| `TPORT_ERR_STAT_WRITE` | 0x800000 | established |  | Constant the textport reset writes to the error status register after the control word: bit 23 only. Consistent with write-one-to-clear; what sets bit 23 across a link reset is unknown. |
-| `WIDGET_MFR` | 0x2aa | established |  | Crosstalk manufacturer number the driver registers for. |
-| `WIDGET_PART` | 0xc102 | established |  | Crosstalk part number the driver registers for; the same value Linux lists for the KONA widget. |
+| `CLIENT_REGS` | 0x800000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Host-interface registers, reached without flow control. |
+| `CTRL_RESET_VALUE` | 0x240200 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Base of the control word the adaptor reset writes: map RAM parity and Guava-bus parity enabled, big-endian system, with the interrupt target, crossbar credit count (4, or 3 for an early crossbar revision) and widget number or-ed in. INTERRUPT_ENA is set by a later write. |
+| `FC_CLIENT_REGS` | 0xc00000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | The same host-interface registers reached through flow control. That FC means flow control is inferred from the kernel's flow-control kick going here. |
+| `FC_GFX` | 0xc10000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Graphics FIFO reached through flow control; the user FIFO page is mapped from here. |
+| `GFX_DET_TNUM` | 0x11 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Credit transaction number the flow layer uses when a sender attaches to the graphics FIFO; the attach value is that number shifted left by one. |
+| `MAP_RAM_BASE` | 0x100000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Start of the page map RAM, one 32-bit entry per 16 KB page, entry n at the base plus 4 n. The window layout comes from the diagnostic's window-base records. |
+| `MAP_RAM_END` | 0x200000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | End of the page map RAM window (the base plus 0x40000 entries); the fitted size is set by the config register's map RAM size code. |
+| `MAP_RAM_INVALID_INIT` | 0x10000000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Value or-ed with the entry number that the driver writes to every map RAM entry at start-up and reads back, declaring the pipe dead on a mismatch. |
+| `ODMA_WATERMARKS_VALUE` | 0x3f40 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Output-DMA water marks the reset writes into hi_lo_water: low mark 0x40, high mark 0x3f. The command marks keep whatever the chip held. |
+| `TPORT_CTRL_BASE_TARGET_10` | 0x2a40200 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Textport control word base with target number 10: chosen by the link-9 selector bit reading 0 in one kernel build, and by the pipe widget number being 10 in the other. |
+| `TPORT_CTRL_BASE_TARGET_11` | 0x2e40200 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Textport control word base with target number 11, used by the kernel build that selects by widget number, for every widget number except 10. |
+| `TPORT_CTRL_BASE_TARGET_9` | 0x2640200 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Textport control word base with target number 9 (bits 25:22): written by the kernel textport reset (kona_tport_reset_adaptor, build that selects by link-9 status) when bit 31 of the crossbar link-9 status word reads 1. The widget number and credit count are or-ed in; the bits are those of CTRL_RESET_VALUE with the interrupt-enable bit left clear. |
+| `TPORT_ERR_STAT_WRITE` | 0x800000 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Constant the textport reset writes to the error status register after the control word: bit 23 only. Consistent with write-one-to-clear; what sets bit 23 across a link reset is unknown. |
+| `WIDGET_MFR` | 0x2aa | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Crosstalk manufacturer number the driver registers for. |
+| `WIDGET_PART` | 0xc102 | established | XG.h (devices/xg), IRIX 6.5.30m kona.a kona_edtinit_hip2.o and the pipe-monitor diagnostic's XG register table | Crosstalk part number the driver registers for; the same value Linux lists for the KONA widget. |
 
 ## Test vectors
 

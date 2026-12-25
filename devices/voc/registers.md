@@ -8,6 +8,7 @@
 Video-output chip registers of channel id 0 on the display bus.
 
 Unit `voc`, macro prefix `VOC`.
+Default source: back-end definitions table, formats/token/command-table.md section 6.5.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -512,13 +513,13 @@ Array of 4 registers, stride 1.
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BASE_ADDRESS` | 0x200 | established |  | bus address of register 0 of channel id 0 |
-| `BASE_IDS` | 0x8 | established |  | channel ids on the base board |
-| `EDGE_SLOTS` | 0x8 | established |  | edge slots of the selected signal |
-| `EDGE_SLOT_UNUSED` | 0x1fff | established |  | edge position meaning the slot is unused |
-| `GROUPXEL_PIXELS` | 0x4 | established |  | pixels in a groupxel |
-| `ID_STRIDE` | 0x100 | established |  | bus-address step per channel id |
-| `PAN_GROUPXELS` | 0xa0 | established |  | pan wraps every 160 pixels, the tile width (40 groupxels); the value is in pixels despite the name |
+| `BASE_ADDRESS` | 0x200 | established | back-end definitions table, formats/token/command-table.md section 6.5 | bus address of register 0 of channel id 0 |
+| `BASE_IDS` | 0x8 | established | back-end definitions table, formats/token/command-table.md section 6.5 | channel ids on the base board |
+| `EDGE_SLOTS` | 0x8 | established | back-end definitions table, formats/token/command-table.md section 6.5 | edge slots of the selected signal |
+| `EDGE_SLOT_UNUSED` | 0x1fff | established | back-end definitions table, formats/token/command-table.md section 6.5 | edge position meaning the slot is unused |
+| `GROUPXEL_PIXELS` | 0x4 | established | back-end definitions table, formats/token/command-table.md section 6.5 | pixels in a groupxel |
+| `ID_STRIDE` | 0x100 | established | back-end definitions table, formats/token/command-table.md section 6.5 | bus-address step per channel id |
+| `PAN_GROUPXELS` | 0xa0 | established | back-end definitions table, formats/token/command-table.md section 6.5 | pan wraps every 160 pixels, the tile width (40 groupxels); the value is in pixels despite the name |
 
 ## Test vectors
 

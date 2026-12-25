@@ -8,6 +8,7 @@
 Two register sets of the geometry engine (GE11): the control and status registers the pipe-monitor diagnostic dumps (offsets are bytes from the block base, DIAG_BASE), and the numbered special registers that engine microcode reaches (the ge_special space, offset = special register number). The firmware writes them through two distributor descriptors, one carrying the register address and one the value, and the diagnostic writes the same descriptors to the ARM's engine ports; which physical bus carries them from the distributor to the engine is unknown. Names, numbers and masks are from the diagnostic's tables; roles are marked inferred where only the names or the writers' use show them. Reset values are not given: no shipped software or published source depends on them.
 
 Unit `ge`, macro prefix `GE`.
+Default source: GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -21,45 +22,45 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `execution_control` | 0x0 | rw | 32 |  |  | unknown | established |  |
-| `breakpoint_address` | 0x4 | rw | 32 |  |  | unknown | established |  |
-| `ramscan_control` | 0x8 | rw | 32 |  |  | unknown | established |  |
-| `write_sync_fifo` | 0xc | rw | 32 |  |  | unknown | established |  |
-| `diag_sel` | 0x10 | rw | 32 |  |  | unknown | established |  |
-| `enable_mask` | 0x14 | rw | 32 |  |  | unknown | established |  |
-| `cm_ofifo_tag` | 0x18 | rw | 32 |  |  | unknown | established |  |
-| `ucode_error` | 0x1c | r | 32 |  |  | unknown | established |  |
-| `ofifo0_a_status` | 0x20 | r | 32 |  |  | unknown | established |  |
-| `ofifo0_b_status` | 0x24 | r | 32 |  |  | unknown | established |  |
-| `ofifo1_a_status` | 0x28 | r | 32 |  |  | unknown | established |  |
-| `ofifo1_b_status` | 0x2c | r | 32 |  |  | unknown | established |  |
-| `ofifo2_a_status` | 0x30 | r | 32 |  |  | unknown | established |  |
-| `ofifo2_b_status` | 0x34 | r | 32 |  |  | unknown | established |  |
-| `ofifo_control` | 0x38 | rw | 32 |  |  | unknown | established |  |
-| `wram_wrptr` | 0x0 | rw | 32 |  | ge_special | unknown | established |  |
-| `wram_fifo_hi` | 0x1 | rw | 32 |  | ge_special | unknown | established |  |
-| `wram_fifo_lo` | 0x2 | rw | 32 |  | ge_special | unknown | established |  |
-| `vertex_countt` | 0x3 | rw | 32 |  | ge_special | unknown | established |  |
-| `chip_id` | 0x4 | rw | 32 |  | ge_special | unknown | established |  |
-| `ust_access` | 0x5 | rw | 32 |  | ge_special | unknown | established |  |
-| `chip_rev` | 0x6 | rw | 32 |  | ge_special | unknown | established |  |
-| `diag_pin` | 0x7 | rw | 32 |  | ge_special | unknown | established |  |
-| `comp_format` | 0x8 | rw | 32 |  | ge_special | unknown | established |  |
-| `fpu_mode` | 0x9 | rw | 32 |  | ge_special | unknown | established |  |
-| `lut_mode` | 0xa | rw | 32 |  | ge_special | unknown | established |  |
-| `flag_glob_lo` | 0xb | rw | 32 |  | ge_special | unknown | established |  |
-| `cull` | 0xc | rw | 32 |  | ge_special | unknown | established |  |
-| `clip_homo` | 0xd | rw | 32 |  | ge_special | unknown | established |  |
-| `clip_user` | 0xe | rw | 32 |  | ge_special | unknown | established |  |
-| `flag_glob_hi` | 0xf | rw | 32 |  | ge_special | unknown | established |  |
-| `cull_accum` | 0x1c | rw | 32 |  | ge_special | unknown | established |  |
-| `core_id` | 0x40 | rw | 32 |  | ge_special | unknown | established |  |
-| `fpu_cond_a` | 0x41 | rw | 32 |  | ge_special | unknown | established |  |
-| `flag_thrd_a` | 0x42 | rw | 32 |  | ge_special | unknown | established |  |
-| `flag_thrd_b` | 0x43 | rw | 32 |  | ge_special | unknown | established |  |
-| `sort_thrd_a` | 0x44 | rw | 32 |  | ge_special | unknown | established |  |
-| `sort_thrd_b` | 0x45 | rw | 32 |  | ge_special | unknown | established |  |
-| `fpu_cond_b` | 0x4c | rw | 32 |  | ge_special | unknown | established |  |
+| `execution_control` | 0x0 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `breakpoint_address` | 0x4 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ramscan_control` | 0x8 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `write_sync_fifo` | 0xc | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `diag_sel` | 0x10 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `enable_mask` | 0x14 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `cm_ofifo_tag` | 0x18 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ucode_error` | 0x1c | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo0_a_status` | 0x20 | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo0_b_status` | 0x24 | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo1_a_status` | 0x28 | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo1_b_status` | 0x2c | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo2_a_status` | 0x30 | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo2_b_status` | 0x34 | r | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ofifo_control` | 0x38 | rw | 32 |  |  | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `wram_wrptr` | 0x0 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `wram_fifo_hi` | 0x1 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `wram_fifo_lo` | 0x2 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `vertex_countt` | 0x3 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `chip_id` | 0x4 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `ust_access` | 0x5 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `chip_rev` | 0x6 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `diag_pin` | 0x7 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `comp_format` | 0x8 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `fpu_mode` | 0x9 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `lut_mode` | 0xa | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `flag_glob_lo` | 0xb | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `cull` | 0xc | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `clip_homo` | 0xd | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `clip_user` | 0xe | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `flag_glob_hi` | 0xf | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `cull_accum` | 0x1c | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `core_id` | 0x40 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `fpu_cond_a` | 0x41 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `flag_thrd_a` | 0x42 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `flag_thrd_b` | 0x43 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `sort_thrd_a` | 0x44 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `sort_thrd_b` | 0x45 | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
+| `fpu_cond_b` | 0x4c | rw | 32 |  | ge_special | unknown | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |
 
 ### Register `execution_control`
 
@@ -67,12 +68,12 @@ Execution control. The firmware's engine start-up writes 1 after loading microco
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `inval` | established |  |  |  |
-| 4 | `uclat` | established |  |  | Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (established for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it. |
-| 3 | `bpstall` | established |  |  |  |
-| 2 | `bpset` | established |  |  |  |
-| 1 | `sstep` | established |  |  |  |
-| 0 | `go` | established |  |  |  |
+| 5 | `inval` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 4 | `uclat` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode | Both writers store 1 in the register, so this bit is clear in every value written. The IMPACT sibling's diagnostics name it microcode latency, set for three and clear for four (established for that chip, devices/ge/behaviour.md); what it selects here is unknown, and the engine netlist's latency control or a run that sets it would settle it. |
+| 3 | `bpstall` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 2 | `bpset` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 1 | `sstep` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 0 | `go` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `breakpoint_address`
 
@@ -80,7 +81,7 @@ Breakpoint address. The diagnostic reads it for the register dump and as the fir
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 17:0 | `address` | inferred |  |  |  |
+| 17:0 | `address` | inferred |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ramscan_control`
 
@@ -88,8 +89,8 @@ RAM scan control, 'trashed' by a scan in the diagnostic's name. The diagnostic w
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 18:17 | `scan_path` | inferred |  |  |  |
-| 0 | `step` | inferred |  |  |  |
+| 18:17 | `scan_path` | inferred |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 0 | `step` | inferred |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `write_sync_fifo`
 
@@ -97,8 +98,8 @@ Write/sync FIFO control. The diagnostic writes 13 (disable set, water mark 6) ju
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:1 | `wm` | established |  |  |  |
-| 0 | `disable` | established |  |  |  |
+| 5:1 | `wm` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 0 | `disable` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `diag_sel`
 
@@ -106,7 +107,7 @@ Diagnostic select. The firmware's engine start-up and the diagnostic's microcode
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8 | `output` | established |  |  |  |
+| 8 | `output` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `enable_mask`
 
@@ -114,8 +115,8 @@ Enable mask, two three-bit fields. The diagnostic only reads it and nothing writ
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:4 | `enabmsk_b` | established |  |  |  |
-| 2:0 | `enabmsk_a` | established |  |  |  |
+| 6:4 | `enabmsk_b` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 2:0 | `enabmsk_a` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `cm_ofifo_tag`
 
@@ -123,12 +124,12 @@ Command-memory and output-FIFO tag control. The firmware writes 0x4930 for a Gra
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `pulse_en` | established |  |  |  |
-| 15:13 | `ctrim_dly` | established |  |  |  |
-| 12:10 | `ctrim_wd` | established |  |  |  |
-| 9:7 | `wtrim_dly` | established |  |  |  |
-| 6:4 | `wtrim_wd` | established |  |  |  |
-| 0 | `cfg` | established |  |  |  |
+| 16 | `pulse_en` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 15:13 | `ctrim_dly` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 12:10 | `ctrim_wd` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 9:7 | `wtrim_dly` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:4 | `wtrim_wd` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 0 | `cfg` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ucode_error`
 
@@ -136,26 +137,26 @@ Microcode error flags, twenty one-bit flags each named for a microcode fault. Th
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19 | `aalu_wr` | established |  |  |  |
-| 18 | `cmd_uc_tag` | established |  |  |  |
-| 17 | `pcc_cnfl` | established |  |  |  |
-| 16 | `msk_ovfl` | established |  |  |  |
-| 15 | `rd_spreg` | established |  |  |  |
-| 14 | `wr_spreg` | established |  |  |  |
-| 13 | `inval_adr` | established |  |  |  |
-| 12 | `eram_switch` | established |  |  |  |
-| 11 | `eram_wr` | established |  |  |  |
-| 10 | `eram_rd` | established |  |  |  |
-| 9 | `eram_hist` | established |  |  |  |
-| 8 | `eram_lut` | established |  |  |  |
-| 7 | `elut_adr` | established |  |  |  |
-| 6 | `rd_ofifo` | established |  |  |  |
-| 5 | `fpu_opr` | established |  |  |  |
-| 4 | `cmd_tag` | established |  |  |  |
-| 3 | `crd_cnfl` | established |  |  |  |
-| 2 | `fpu_op` | established |  |  |  |
-| 1 | `wsc_cnfl` | established |  |  |  |
-| 0 | `ecdata_cnfl` | established |  |  |  |
+| 19 | `aalu_wr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 18 | `cmd_uc_tag` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 17 | `pcc_cnfl` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 16 | `msk_ovfl` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 15 | `rd_spreg` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 14 | `wr_spreg` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 13 | `inval_adr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 12 | `eram_switch` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 11 | `eram_wr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 10 | `eram_rd` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 9 | `eram_hist` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 8 | `eram_lut` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 7 | `elut_adr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6 | `rd_ofifo` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 5 | `fpu_opr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 4 | `cmd_tag` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 3 | `crd_cnfl` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 2 | `fpu_op` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 1 | `wsc_cnfl` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 0 | `ecdata_cnfl` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo0_a_status`
 
@@ -163,8 +164,8 @@ Status of the first output FIFO, half A: a seven-bit write pointer and a seven-b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:7 | `rd_ptr` | established |  |  |  |
-| 6:0 | `wr_ptr` | established |  |  |  |
+| 13:7 | `rd_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:0 | `wr_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo0_b_status`
 
@@ -172,8 +173,8 @@ Status of the first output FIFO, half B: a seven-bit write pointer and a seven-b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:7 | `rd_ptr` | established |  |  |  |
-| 6:0 | `wr_ptr` | established |  |  |  |
+| 13:7 | `rd_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:0 | `wr_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo1_a_status`
 
@@ -181,8 +182,8 @@ Status of the second output FIFO, half A: a seven-bit write pointer and a seven-
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:7 | `rd_ptr` | established |  |  |  |
-| 6:0 | `wr_ptr` | established |  |  |  |
+| 13:7 | `rd_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:0 | `wr_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo1_b_status`
 
@@ -190,8 +191,8 @@ Status of the second output FIFO, half B: a seven-bit write pointer and a seven-
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:7 | `rd_ptr` | established |  |  |  |
-| 6:0 | `wr_ptr` | established |  |  |  |
+| 13:7 | `rd_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:0 | `wr_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo2_a_status`
 
@@ -199,8 +200,8 @@ Status of the third output FIFO, half A: a seven-bit write pointer and a seven-b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:7 | `rd_ptr` | established |  |  |  |
-| 6:0 | `wr_ptr` | established |  |  |  |
+| 13:7 | `rd_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:0 | `wr_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo2_b_status`
 
@@ -208,8 +209,8 @@ Status of the third output FIFO, half B: a seven-bit write pointer and a seven-b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:7 | `rd_ptr` | established |  |  |  |
-| 6:0 | `wr_ptr` | established |  |  |  |
+| 13:7 | `rd_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 6:0 | `wr_ptr` | established |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `ofifo_control`
 
@@ -217,8 +218,8 @@ Output FIFO control, 'trashed' by a RAM scan in the diagnostic's name. The firmw
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:10 | `board_config` | inferred |  |  |  |
-| 0 | `bypass` | inferred |  |  |  |
+| 11:10 | `board_config` | inferred |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
+| 0 | `bypass` | inferred |  | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode |  |
 
 ### Register `wram_wrptr`
 
@@ -320,9 +321,9 @@ Thread-B partner of fpu_cond_a, inferred from the name; the highest private regi
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `DIAG_BASE` | 0x40000 | established |  | Address of the first diagnostic register in the address space the diagnostic and the firmware use; the registers below are offsets from it. |
-| `OFIFO_ENTRIES` | 0x80 | inferred |  | Entries per output FIFO half, inferred from the seven-bit pointers in the status registers. |
-| `SPECIAL_WINDOW_BASE` | 0xfffe0000 | inferred |  | Engine-side address of special register 0 as the microcode forms it: special n is at this base plus 4 n, reached through address registers the start-up code loads. Inferred from the production microcode and its listing. |
+| `DIAG_BASE` | 0x40000 | established | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode | Address of the first diagnostic register in the address space the diagnostic and the firmware use; the registers below are offsets from it. |
+| `OFIFO_ENTRIES` | 0x80 | inferred | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode | Entries per output FIFO half, inferred from the seven-bit pointers in the status registers. |
+| `SPECIAL_WINDOW_BASE` | 0xfffe0000 | inferred | GE.h (devices/ge), the pipe-monitor diagnostic's GE register and special-register tables, and the production and diagnostic engine microcode | Engine-side address of special register 0 as the microcode forms it: special n is at this base plus 4 n, reached through address registers the start-up code loads. Inferred from the production microcode and its listing. |
 
 ## Test vectors
 

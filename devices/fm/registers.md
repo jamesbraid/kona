@@ -8,6 +8,7 @@
 Frame-manager registers on the display bus: the swap strobe, the per-channel display ids and the board-level control words.
 
 Unit `fm`, macro prefix `FM`.
+Default source: back-end definitions table, formats/token/command-table.md section 6.2.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -21,20 +22,20 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `swap_strobe` | 0x80 | w | 32 |  | fm_regs | unknown | established |  |
-| `video_output_display_id` | 0x81 | w | 32 | 10 | fm_regs | unknown | established |  |
-| `frame_window_control` | 0x8b | w | 32 |  | fm_regs | unknown | established |  |
-| `display_id_range` | 0x8c | w | 32 |  | fm_regs | unknown | inferred |  |
-| `display_id_status` | 0x8d | rw | 32 |  | fm_regs | unknown | established |  |
-| `clock_select` | 0x8e | w | 32 |  | fm_regs | unknown | established |  |
-| `intr_state` | 0x8f | w | 32 |  | fm_regs | unknown | inferred |  |
-| `raster_config` | 0x90 | rw | 32 |  | fm_regs | unknown | established |  |
+| `swap_strobe` | 0x80 | w | 32 |  | fm_regs | unknown | established | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `video_output_display_id` | 0x81 | w | 32 | 10 | fm_regs | unknown | established | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `frame_window_control` | 0x8b | w | 32 |  | fm_regs | unknown | established | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `display_id_range` | 0x8c | w | 32 |  | fm_regs | unknown | inferred | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `display_id_status` | 0x8d | rw | 32 |  | fm_regs | unknown | established | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `clock_select` | 0x8e | w | 32 |  | fm_regs | unknown | established | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `intr_state` | 0x8f | w | 32 |  | fm_regs | unknown | inferred | back-end definitions table, formats/token/command-table.md section 6.2 |
+| `raster_config` | 0x90 | rw | 32 |  | fm_regs | unknown | established | back-end definitions table, formats/token/command-table.md section 6.2 |
 
 ### Register `swap_strobe`
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1:0 | `strobe` | established |  |  |  |
+| 1:0 | `strobe` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
 
 ### Register `video_output_display_id`
 
@@ -44,7 +45,7 @@ Array of 10 registers, stride 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:0 | `did` | established |  |  |  |
+| 5:0 | `did` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
 
 ### Register `frame_window_control`
 
@@ -52,10 +53,10 @@ formerly xwindow
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22 | `reset_ratio` | established |  |  |  |
-| 21:20 | `sync_source` | established |  |  |  |
-| 19:10 | `x1_inv` | established |  |  |  |
-| 9:0 | `x0_inv` | established |  |  |  |
+| 22 | `reset_ratio` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 21:20 | `sync_source` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 19:10 | `x1_inv` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 9:0 | `x0_inv` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
 
 ### Register `display_id_range`
 
@@ -63,10 +64,10 @@ formerly did_range. The diagnostic writes size_a = 64 and size_b = 32, the lengt
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:19 | `arg_d` | unknown |  |  |  |
-| 18:13 | `arg_c` | unknown |  |  |  |
-| 12:7 | `size_b` | inferred |  |  |  |
-| 6:0 | `size_a` | inferred |  |  |  |
+| 23:19 | `arg_d` | unknown |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 18:13 | `arg_c` | unknown |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 12:7 | `size_b` | inferred |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 6:0 | `size_a` | inferred |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
 
 ### Register `display_id_status`
 
@@ -74,16 +75,16 @@ formerly did_status. Bit 3 is read as set while a display-id table is still load
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `shifting` | established |  |  |  |
+| 3 | `shifting` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
 
 ### Register `clock_select`
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23 | `internal` | established |  |  |  |
-| 22:20 | `arg_22_20` | unknown |  |  |  |
-| 19:10 | `y1_inv` | established |  |  |  |
-| 9:0 | `y0_inv` | established |  |  |  |
+| 23 | `internal` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 22:20 | `arg_22_20` | unknown |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 19:10 | `y1_inv` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 9:0 | `y0_inv` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
 
 ### Register `intr_state`
 
@@ -93,6 +94,6 @@ Raster-board configuration. Write bits 7:5 (boards) and 4:0 (option, 0, 1 or 2 f
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 10:8 | `stuffing` | established |  |  |  |
-| 7:5 | `boards` | established |  |  |  |
-| 4:0 | `option` | inferred |  |  |  |
+| 10:8 | `stuffing` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 7:5 | `boards` | established |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |
+| 4:0 | `option` | inferred |  | back-end definitions table, formats/token/command-table.md section 6.2 |  |

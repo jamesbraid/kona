@@ -8,6 +8,7 @@
 Video DAC and encoder ports of the display bus.
 
 Unit `dac`, macro prefix `DAC`.
+Default source: back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,15 +16,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `index` | 0xb00 | w | 8 |  |  | unknown | established |  |
-| `cmap_data` | 0xb01 | w | 8 |  |  | unknown | inferred |  |
-| `reg_data` | 0xb02 | rw | 8 |  |  | unknown | established |  |
-| `mode` | 0xb03 | w | 8 |  |  | unknown | inferred |  |
-| `enc_gain` | 0x1708 | w | 8 |  |  | unknown | established |  |
-| `enc_ctrl_addr` | 0x1800 | w | 8 |  |  | unknown | established |  |
-| `enc_cmap_addr` | 0x1801 | w | 8 |  |  | unknown | inferred |  |
-| `enc_ctrl_data` | 0x1802 | rw | 8 |  |  | unknown | established |  |
-| `enc_cmap_data` | 0x1803 | rw | 8 |  |  | unknown | inferred |  |
+| `index` | 0xb00 | w | 8 |  |  | unknown | established | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `cmap_data` | 0xb01 | w | 8 |  |  | unknown | inferred | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `reg_data` | 0xb02 | rw | 8 |  |  | unknown | established | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `mode` | 0xb03 | w | 8 |  |  | unknown | inferred | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `enc_gain` | 0x1708 | w | 8 |  |  | unknown | established | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `enc_ctrl_addr` | 0x1800 | w | 8 |  |  | unknown | established | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `enc_cmap_addr` | 0x1801 | w | 8 |  |  | unknown | inferred | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `enc_ctrl_data` | 0x1802 | rw | 8 |  |  | unknown | established | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
+| `enc_cmap_data` | 0x1803 | rw | 8 |  |  | unknown | inferred | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 |
 
 ### Register `index`
 
@@ -39,9 +40,9 @@ Indexed-register data port: 10 significant bits for the cursor colours, a byte f
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 2 | `bus_10bit` | established |  |  | 10-bit processor bus instead of 8-bit (published MR12); set by the firmware value 6. |
-| 1 | `palette_10bit` | established |  |  | 10-bit palette and DACs (published MR11); set by the firmware value 6. |
-| 0 | `strobe` | inferred |  |  | Pixel-port sampling restart (published MR10); the firmware writes 6 then 7, the 0-to-1 step. |
+| 2 | `bus_10bit` | established |  | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 | 10-bit processor bus instead of 8-bit (published MR12); set by the firmware value 6. |
+| 1 | `palette_10bit` | established |  | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 | 10-bit palette and DACs (published MR11); set by the firmware value 6. |
+| 0 | `strobe` | inferred |  | back-end definitions table, formats/token/command-table.md sections 6.2 and 6.6 | Pixel-port sampling restart (published MR10); the firmware writes 6 then 7, the 0-to-1 step. |
 
 ### Register `enc_gain`
 
